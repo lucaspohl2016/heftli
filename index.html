@@ -929,6 +929,7 @@ async function initCloud(){
     db=a;user=b;C.assets=c;C.dl=d;C.desk=e;
     if(db&&user){try{C.uid=await user.id()}catch(e){}}
   }
+  C.rawDb=db;C.rawUid=C.uid;await ghRestore();
   if(db&&C.uid&&!GH.cfg){C.db=db;C.mode='cloud';C.col=db.collection('data/users/'+C.uid)}
   else{if(db&&C.uid)C.claudeCol=db.collection('data/users/'+C.uid);C.uid='local';C.db=new LocalDB();C.mode='local';C.gh=!!GH.cfg;C.col=C.db.collection('data/users/local');C.assets=LocalAssets;await C.db.ready;await LocalAssets.preload().catch(()=>{});if(GH.cfg)ghAttach()}
 }
@@ -2847,7 +2848,29 @@ LocalAssets.putId=async(id,blob)=>{await idb('assets','readwrite',s=>s.put(blob,
 const ON_PAGES=/github\.io$/.test(location.hostname)||/[?&]pages\b/.test(location.search);
 function ghLoad(){try{GH.cfg=JSON.parse(localStorage.getItem('heftli.gh')||'null')}catch(e){GH.cfg=null}
   let st=null;try{st=JSON.parse(localStorage.getItem('heftli.gh.st')||'null')}catch(e){}GH.st=st||{head:null,tree:null,shas:{},dirty:{},dirtyA:{},assets:{}};return GH.st}
-function ghSave(){try{localStorage.setItem('heftli.gh.st',JSON.stringify(GH.st))}catch(e){console.warn('gh state',e)}}
+function ghSave(){try{localStorage.setItem('heftli.gh.st',JSON.stringify(GH.st))}catch(e){console.warn('gh state',e)}clearTimeout(ghSave.t);ghSave.t=setTimeout(()=>KV.put('st',GH.st),300)}
+/* Token und Abgleich-Stand an mehreren Orten sichern, damit nichts verloren geht, wenn der Browser localStorage leert */
+const KV={p:null,open(){return this.p||(this.p=new Promise((res,rej)=>{const r=indexedDB.open('heftli-cfg',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))},
+  async get(k){try{const d=await this.open();return await new Promise(res=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>res(undefined)})}catch(e){return undefined}},
+  async put(k,v){try{const d=await this.open();await new Promise(res=>{const tx=d.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=tx.onerror=()=>res()})}catch(e){}},
+  async del(k){try{const d=await this.open();await new Promise(res=>{const tx=d.transaction('kv','readwrite');tx.objectStore('kv').delete(k);tx.oncomplete=tx.onerror=()=>res()})}catch(e){}}};
+async function ghMacFile(){if(!C.desk||!C.desk.fs||!C.desk.os)return null;try{if(await C.desk.permissions.state('full-access')!=='granted')return null}catch(e){return null}
+  try{return (await C.desk.os.homedir())+'/Library/Application Support/Heftli'}catch(e){return null}}
+const ghCfgDoc=()=>C.rawDb&&C.rawUid?C.rawDb.collection('data/users/'+C.rawUid).doc('ghcfg'):null;
+async function ghRestore(){
+  let c=GH.cfg;
+  if(!c)c=await KV.get('cfg');
+  if(!c){const d=await ghMacFile();if(d){try{c=JSON.parse(dec.decode(await C.desk.fs.readFile(d+'/github.json')))}catch(e){}}}
+  if(!c){const ref=ghCfgDoc();if(ref){try{const sn=await Promise.race([ref.get(),sleep(4000).then(()=>null)]);if(sn&&sn.exists)c=sn.data()}catch(e){}}}
+  if(c&&c.token&&c.repo){GH.cfg=c;try{localStorage.setItem('heftli.gh',JSON.stringify(c))}catch(e){}ghPersist(c,true)}
+  let st=null;try{st=localStorage.getItem('heftli.gh.st')}catch(e){}
+  if(!st){const v=await KV.get('st');if(v){GH.st=v;try{localStorage.setItem('heftli.gh.st',JSON.stringify(v))}catch(e){}}}
+}
+async function ghPersist(c,quiet){
+  await KV.put('cfg',c);
+  const d=await ghMacFile();if(d){try{await C.desk.fs.mkdir(d,{recursive:true})}catch(e){}try{await C.desk.fs.writeFile(d+'/github.json',enc.encode(JSON.stringify(c)))}catch(e){}}
+  const ref=ghCfgDoc();if(ref){try{await Promise.race([c?ref.set(c):ref.delete(),sleep(4000)])}catch(e){}}
+}
 ghLoad();
 const ghPath=p=>p.startsWith(PFX)?'db/'+p.slice(PFX.length)+'.json':null;
 const lcPath=r=>PFX+r.slice(3,-5);
@@ -3034,9 +3057,12 @@ async function ghConnect(token,repo){
     if(r.permissions&&r.permissions.push===false)throw {message:t('ghNoWrite')}}
   catch(e){GH.cfg=prev;throw e}
   try{localStorage.setItem('heftli.gh',JSON.stringify(GH.cfg));localStorage.removeItem('heftli.gh.st')}catch(e){}
+  await KV.del('st');await ghPersist(GH.cfg);
   location.reload();
 }
-function ghDisconnect(){try{localStorage.removeItem('heftli.gh');localStorage.removeItem('heftli.gh.st')}catch(e){}location.reload()}
+async function ghDisconnect(){try{localStorage.removeItem('heftli.gh');localStorage.removeItem('heftli.gh.st')}catch(e){}await KV.del('cfg');await KV.del('st');
+  const d=await ghMacFile();if(d){try{await C.desk.fs.writeFile(d+'/github.json',enc.encode('{}'))}catch(e){}}
+  const ref=ghCfgDoc();if(ref){try{await Promise.race([ref.delete(),sleep(4000)])}catch(e){}}location.reload()}
 function ghCard(){
   if(!GH.cfg)return `<section class="card" id="ghCard"><h2>${esc(t('ghTitle'))}</h2><p class="small" style="margin:0">${esc(t('ghIntro'))}</p>
     <ol class="how small"><li>${t('ghStep1')}</li><li>${t('ghStep2')}</li><li>${t('ghStep3')}</li></ol>
