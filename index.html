@@ -965,6 +965,27 @@ html.holo .mrgpv{background:var(--glass3)}
 html.holo .pxh,html.holo .pxsum{background:var(--glass3)}
 body:has(.tmpill) .toast{bottom:calc(76px + env(safe-area-inset-bottom))!important}body:has(.pxpill.up) .toast{bottom:calc(126px + env(safe-area-inset-bottom))!important}
 @media (max-width:560px){.pxhead,.pxt{grid-template-columns:minmax(0,1fr) 56px 8px 56px 30px}}
+
+.toc [hidden]{display:none!important}
+.tcq{display:flex;align-items:center;gap:6px;padding:5px 8px;border:1px solid var(--line);border-radius:9px;background:var(--bg);margin:2px 0 4px;cursor:text}
+.tcq svg{width:14px;height:14px;flex:none;color:var(--muted)}
+.tcq input{border:0!important;background:transparent!important;padding:0!important;font-size:12.5px;min-width:0;width:100%;outline:none;color:var(--ink);box-shadow:none!important;-webkit-appearance:none;appearance:none}
+.tcq input::-webkit-search-cancel-button{opacity:.6}
+.tcl{display:grid;gap:1px}
+.tch{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.tclv{padding:2px;border-radius:8px}
+.tclv button{font-size:10.5px;padding:2px 7px;text-transform:none;letter-spacing:0;border-radius:6px}
+.tc-a span,.tc-o span{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.3}
+.tc-a.d0{font-weight:600}.tc-a.d1{font-weight:450}.tc-a.d2{font-weight:400;font-size:12px;color:var(--muted)}
+.toc-go.cur{background:var(--soft);box-shadow:inset 2px 0 0 var(--accent)}
+.toc-go.cur span{color:var(--ink)}
+.tcload{display:grid;gap:6px;font-size:12px;color:var(--muted);margin-top:10px}
+.tcload i{display:block;height:3px;border-radius:2px;background:var(--line);overflow:hidden}
+.tcload b{display:block;height:100%;width:0;background:var(--accent);border-radius:2px;transition:width .25s}
+.tcbm{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;padding:6px 8px;margin-top:8px;width:100%;white-space:nowrap}.tcbm span{overflow:hidden;text-overflow:ellipsis}
+.tcbm svg{width:14px;height:14px;flex:none}
+.tcnohit{margin:4px 0 0}
+html.holo .tcq{background:var(--glass3);border-color:var(--rim)}
 </style>
 </head>
 <body data-layout="classic">
@@ -1779,6 +1800,19 @@ Object.assign(L.it,{pxTitle:'Simula esame',pxP:'Risolvi un vecchio esame come se
  pxCancel:'Annulla esame',pxCancelT:'Annullare l’esame?',pxCancelP:'Il timer si ferma e non viene salvato nulla.',pxCancelOk:'Sì, annulla',pxBusy:'C’è già un esame in corso: «{n}».',
  pxCorrT:'Correzione',pxTask:'Esercizio',pxGot:'Punti',pxMax:'su',pxAddTask:'Esercizio',pxTh:'4 al',pxPts:'{p} su {m} punti',pxNoMax:'Inserisci il punteggio massimo di almeno un esercizio.',
  pxScale:'voto lineare, 4 al {t} %, 6 al massimo',pxUsed:'usati {u} di {d}',pxSave:'Salva',pxSaved:'Salvato: voto {g}',pxHistT:'I tuoi tentativi',pxHM:'{h} h {m} min',pxH:'{h} h',pxM:'{m} min'});
+
+Object.assign(L.de,{tcFind:'Im Inhalt suchen',tcScan:'Inhalt wird erkannt …',tcScanN:'Inhalt wird erkannt … {a} / {n}',tcAuto:'Automatisch erkannt',tcHint:'Aus Folientiteln, Überschriften und Aufgaben erkannt',
+ tcNone:'Keine Überschriften gefunden.',tcNoHit:'Nichts gefunden.',tcTop:'Kapitel',tcAll:'Alle',tcBm:'Als Lesezeichen',tcBmT:'Die angezeigten Überschriften als Lesezeichen setzen, sie erscheinen auch im exportierten PDF',tcBmDone:'{n} Lesezeichen gesetzt',tcBmDone1:'1 Lesezeichen gesetzt',
+ tcBmNone:'Diese Seiten haben schon Lesezeichen.',tcShow:'Inhaltsverzeichnis'});
+Object.assign(L.en,{tcFind:'Search contents',tcScan:'Detecting contents …',tcScanN:'Detecting contents … {a} / {n}',tcAuto:'Detected automatically',tcHint:'Detected from slide titles, headings and problems',
+ tcNone:'No headings found.',tcNoHit:'Nothing found.',tcTop:'Chapters',tcAll:'All',tcBm:'Make bookmarks',tcBmT:'Turn the headings shown into bookmarks, which also appear in the exported PDF',tcBmDone:'{n} bookmarks added',tcBmDone1:'1 bookmark added',
+ tcBmNone:'These pages already have bookmarks.',tcShow:'Table of contents'});
+Object.assign(L.fr,{tcFind:'Chercher dans le sommaire',tcScan:'Détection du sommaire …',tcScanN:'Détection du sommaire … {a} / {n}',tcAuto:'Détecté automatiquement',tcHint:'Détecté à partir des titres de diapositives, des titres et des exercices',
+ tcNone:'Aucun titre trouvé.',tcNoHit:'Rien trouvé.',tcTop:'Chapitres',tcAll:'Tout',tcBm:'En faire des signets',tcBmT:'Transformer les titres affichés en signets, qui figurent aussi dans le PDF exporté',tcBmDone:'{n} signets ajoutés',tcBmDone1:'1 signet ajouté',
+ tcBmNone:'Ces pages ont déjà des signets.',tcShow:'Table des matières'});
+Object.assign(L.it,{tcFind:'Cerca nell’indice',tcScan:'Rilevamento indice …',tcScanN:'Rilevamento indice … {a} / {n}',tcAuto:'Rilevato automaticamente',tcHint:'Rilevato da titoli delle slide, intestazioni ed esercizi',
+ tcNone:'Nessun titolo trovato.',tcNoHit:'Nessun risultato.',tcTop:'Capitoli',tcAll:'Tutti',tcBm:'Crea segnalibri',tcBmT:'Trasforma i titoli mostrati in segnalibri, che compaiono anche nel PDF esportato',tcBmDone:'{n} segnalibri aggiunti',tcBmDone1:'1 segnalibro aggiunto',
+ tcBmNone:'Queste pagine hanno già segnalibri.',tcShow:'Indice'});
 function t(k,v){let s=(L[S.lang]||L.de)[k];if(s==null)s=L.de[k];if(s==null)s=k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s}
 
 /* =========================================================
@@ -2763,7 +2797,7 @@ function commit(before){auStamp(before);E.hist.u.push(before);if(E.hist.u.length
 function undo(){if(!E.hist.u.length)return;finishText();E.hist.r.push(snap());E.nb.pages=E.hist.u.pop();clearSel();rebuildAll();markDirty();updUndo()}
 function redo(){if(!E.hist.r.length)return;finishText();E.hist.u.push(snap());E.nb.pages=E.hist.r.pop();clearSel();rebuildAll();markDirty();updUndo()}
 function updUndo(){$('#eUndo').disabled=!E.hist.u.length;$('#eRedo').disabled=!E.hist.r.length}
-function rebuildAll(){const sc=$('#desk').scrollTop;buildPages();buildThumbs();$('#desk').scrollTop=sc}
+function rebuildAll(){const sc=$('#desk').scrollTop;buildPages();buildThumbs();$('#desk').scrollTop=sc;updateIndicator()}
 
 /* ---- Toolbar ---- */
 function buildToolbar(){
@@ -4673,6 +4707,14 @@ Object.assign(ICONS,{
    Jedes Update hängt OBEN einen Eintrag an: {v:<Zahl>,d:'JJJJ-MM-TT',items:[{ic,t:{de,en,fr,it},h:{de,en,fr,it}}]}
    t = Titel, h = so benutzt man es. Die Meldung erscheint einmal pro Gerät nach dem Update. */
 const NEWS=[
+ {v:38,d:'2026-12-02',items:[
+  {ic:'toc',t:{de:'Inhaltsverzeichnis automatisch',en:'Automatic table of contents',fr:'Sommaire automatique',it:'Indice automatico'},
+   h:{de:'Vorlesungsfolien und Skripte ohne eigenes Inhaltsverzeichnis bekommen jetzt eins: Öffne in der Seitenleiste «Inhalt» (oder ⌘K › «Inhaltsverzeichnis»). Heftli erkennt Folientitel, Kapitel, Abschnitte und Aufgaben, fasst gleiche Folien zusammen (z. B. Seiten 4–5) und hebt hervor, wo du gerade bist. Mit dem Suchfeld findest du jedes Thema, mit «Kapitel» siehst du nur die Übersicht, und «Als Lesezeichen» macht daraus Lesezeichen, die auch im exportierten PDF stehen. In ⌘K kannst du direkt nach einer Überschrift suchen.',
+      en:'Lecture slides and scripts without their own table of contents now get one: open “Contents” in the sidebar (or ⌘K › “Table of contents”). Heftli detects slide titles, chapters, sections and problems, groups identical slides (e.g. pages 4–5) and highlights where you are. Use the search field to find any topic, “Chapters” for just the overview, and “Make bookmarks” to turn them into bookmarks that also appear in the exported PDF. In ⌘K you can search for a heading directly.',
+      fr:'Les diapositives et polycopiés sans sommaire en ont maintenant un : ouvre « Sommaire » dans la barre latérale (ou ⌘K › « Table des matières »). Heftli reconnaît les titres de diapositives, chapitres, sections et exercices, regroupe les diapositives identiques (p. ex. pages 4–5) et montre où tu te trouves. Le champ de recherche trouve chaque thème, « Chapitres » n’affiche que l’essentiel, et « En faire des signets » crée des signets qui figurent aussi dans le PDF exporté. Dans ⌘K, tu peux chercher un titre directement.',
+      it:'Slide e dispense senza indice ora ne hanno uno: apri «Indice» nella barra laterale (o ⌘K › «Indice»). Heftli riconosce titoli delle slide, capitoli, sezioni ed esercizi, raggruppa slide uguali (p. es. pagine 4–5) ed evidenzia dove ti trovi. Con il campo di ricerca trovi ogni argomento, «Capitoli» mostra solo la panoramica e «Crea segnalibri» li trasforma in segnalibri che compaiono anche nel PDF esportato. In ⌘K puoi cercare direttamente un titolo.'}},
+  {ic:'check',t:{de:'Behoben: Seitenanzeige nach «Rückgängig»',en:'Fixed: page number after “Undo”',fr:'Corrigé : numéro de page après « Annuler »',it:'Corretto: numero di pagina dopo «Annulla»'},
+   h:{de:'Nach «Rückgängig» zeigte die Seitenanzeige kurz Seite 1, obwohl du weiter auf deiner Seite warst. Jetzt stimmt sie sofort.',en:'After “Undo” the page number briefly showed page 1 although you stayed on your page. Now it is right immediately.',fr:'Après « Annuler », le numéro de page affichait brièvement la page 1 alors que tu restais sur ta page. Il est maintenant juste tout de suite.',it:'Dopo «Annulla» il numero di pagina mostrava per un attimo pagina 1 anche se restavi sulla tua pagina. Ora è subito corretto.'}}]},
  {v:37,d:'2026-12-02',items:[
   {ic:'exam',t:{de:'Prüfung üben',en:'Practice exams',fr:'S’entraîner aux examens',it:'Simulare gli esami'},
    h:{de:'Öffne eine Altklausur und wähle im Menü «…» › «Prüfung üben …» (oder ⌘K). Heftli liest Dauer und Aufgaben mit Punkten aus der Prüfung. Die Zeit läuft unten mit und meldet sich 15 und 5 Minuten vor Schluss. Danach trägst du pro Aufgabe deine Punkte ein und siehst sofort die Note nach Schweizer Skala (4 bei 60 %, einstellbar). Alle Versuche bleiben gespeichert, so siehst du deinen Fortschritt.',
@@ -5501,6 +5543,7 @@ function ckBuild(q){
   nbs.forEach(({id,m,s})=>out.push({g:'nb',cover:m.cover||'#2f55d4',label:m.title||t('untitled'),sub:[(m.folder||[]).join(' › '),m.kind==='pdf'?'PDF':'',(m.n===1?t('page1'):t('pages',{n:m.n||0}))].filter(Boolean).join(' · '),fn:()=>openNb(id,posOf(id)),s:s+(E.nb&&E.nb.id===id?-5:0)}));
   // Lesezeichen im offenen Heft
   if(E.nb&&!$('#vEd').hidden){E.nb.pages.forEach((pg,i)=>{if(!pg.mark)return;const name=pg.ttl||t('ckPage',{n:i+1});const s=qq?ckScore(qq,name):1;if(s>0)out.push({g:'pg',ic:'bookmark',label:name,sub:t('ckPage',{n:i+1}),fn:()=>scrollToPage(i),s})})}
+  if(E.nb&&!$('#vEd').hidden&&qq)try{tcCk(qq).forEach(o=>out.push(o))}catch(e){console.warn(e)}
   // Befehle
   ckCommands().forEach(c=>{const s=qq?Math.max(ckScore(qq,c.label),ckScore(qq,c.kw)*.85)*(1+(c.b||0)*.02):1;if(s>0&&(qq||out.filter(o=>o.g==='cmd').length<6))out.push({...c,s})});
   // Volltext
@@ -7542,6 +7585,256 @@ menu=function(a,items){
 };
 const _ckCommands37=ckCommands;
 ckCommands=function(){const c=_ckCommands37();if(E.nb&&!$('#vEd').hidden)c.push({g:'cmd',ic:'exam',label:t('pxTitle'),fn:()=>pxStartDialog(),kw:'prüfung üben altklausur probeprüfung exam practice mock examen blanc esame simulazione timer note grade',b:1});return c};
+/* ===== Version 38: Inhaltsverzeichnis automatisch ===== */
+/* Für PDFs ohne eigenes Inhaltsverzeichnis erkennt Heftli Folientitel, Kapitel, Abschnitte und Aufgaben
+   aus Schriftgrösse und Lage des Textes. Ergebnis pro PDF-Datei im Gerät zwischengespeichert. */
+Object.assign(ICONS,{toc:'<path d="M4 6h2M9.5 6H20M7 12h2M12.5 12H20M7 18h2M12.5 18H20"/>'});
+const TC={src:new Map(),run:new Map(),has:new Map(),q:'',lastCur:-1,warmT:0};
+const TC_V=1,TC_MAXP=600,TC_KEEP=60;
+const TC_TASK=/^(?:(?:Lösung|Musterlösung|Solution|Corrigé)\s+(?:zu\s+|to\s+|de\s+|di\s+)?)?(?:Aufgabe|Aufg\.|Teilaufgabe|Übung|Problem|Exercise|Question|Task|Exercice|Esercizio|Frage)\s*\d{1,2}(?:\.\d{1,2})?[a-z]?\b/i;
+const TC_PGNUM=/^\s*(?:(?:seite|page|folie|slide|pagina)\s*)?\d{1,4}(?:\s*(?:\/|von|of|de|di|sur)\s*\d{1,4})?\s*$/i;
+const tcNorm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+
+/* --- Zwischenspeicher pro PDF-Datei --- */
+function tcCacheGet(id,n){
+  if(TC.src.has(id))return TC.src.get(id);
+  try{const c=JSON.parse(localStorage.getItem('heftli.toc.'+id)||'null');if(c&&c.v===TC_V&&c.n===n&&Array.isArray(c.l)){TC.src.set(id,c.l);return c.l}}catch(e){}
+  return null;
+}
+function tcCachePut(id,n,l){
+  TC.src.set(id,l);
+  try{localStorage.setItem('heftli.toc.'+id,JSON.stringify({v:TC_V,n,l}));
+    let idx=[];try{idx=JSON.parse(localStorage.getItem('heftli.tocIdx')||'[]')}catch(e){}
+    idx=idx.filter(x=>x!==id);idx.push(id);while(idx.length>TC_KEEP){const o=idx.shift();try{localStorage.removeItem('heftli.toc.'+o)}catch(e){}}
+    localStorage.setItem('heftli.tocIdx',JSON.stringify(idx))}catch(e){}
+}
+
+/* --- Textzeilen einer PDF-Seite mit Schriftgrösse und Lage (Ansicht: y nach unten) --- */
+async function tcPage(doc,i){
+  const p=await doc.getPage(i+1);const vp=p.getViewport({scale:1});const tc=await p.getTextContent();const T=vp.transform;const its=[];
+  for(const it of tc.items){
+    const s=it.str;if(!s||!s.trim())continue;const [a,b,c,d,e,f]=it.transform;const fs=Math.hypot(c,d)||it.height||0;if(fs<3)continue;
+    const dx=T[0]*a+T[2]*b,dy=T[1]*a+T[3]*b;if(dx<=0||Math.abs(dy)>.08*Math.abs(dx))continue;
+    const [x,y]=vp.convertToViewportPoint(e,f);its.push({s,x,y,fs,w:it.width||s.length*fs*.5});
+  }
+  its.sort((u,v)=>u.y-v.y);const rows=[];
+  for(const it of its){const r=rows[rows.length-1];if(r&&Math.abs(r.y-it.y)<=.35*Math.min(r.fs,it.fs)+.5){r.its.push(it);if(it.fs>r.fs)r.fs=it.fs}else rows.push({y:it.y,fs:it.fs,its:[it]})}
+  const lines=[];
+  for(const r of rows){r.its.sort((u,v)=>u.x-v.x);let L=null;
+    for(const it of r.its){
+      if(L&&it.x-L.x1<2.5*Math.max(it.fs,L.fs)&&it.fs<=L.fs*1.3&&it.fs>=L.fs*.75){const gap=it.x-L.x1;L.s+=(gap>.12*it.fs&&!/\s$/.test(L.s)&&!/^\s/.test(it.s)?' ':'')+it.s;L.x1=Math.max(L.x1,it.x+it.w);if(it.fs>L.fs)L.fs=it.fs;L.n+=it.s.trim().length}
+      else{L={s:it.s,x:it.x,x1:it.x+it.w,y:r.y,fs:it.fs,n:it.s.trim().length};lines.push(L)}}}
+  for(const l of lines)l.s=l.s.replace(/\s+/g,' ').trim();
+  return {W:vp.width,H:vp.height,lines};
+}
+
+/* --- Auswertung: Grundschrift, Kopfzeilen, dann Folien oder Dokument --- */
+function tcAnalyze(P){
+  const N=P.length;if(!N)return [];
+  const hist=new Map();P.forEach(p=>p.lines.forEach(l=>{const k=Math.round(l.fs*2)/2;hist.set(k,(hist.get(k)||0)+l.n)}));
+  let body=0,bn=-1;hist.forEach((n,k)=>{if(n>bn){bn=n;body=k}});if(!body)return [];
+  const norm=s=>s.toLowerCase().replace(/\d+/g,'#').replace(/\s+/g,' ').trim();
+  const cnt=new Map();P.forEach(p=>{const seen=new Set();p.lines.forEach(l=>{const k=norm(l.s);if(!seen.has(k)){seen.add(k);cnt.set(k,(cnt.get(k)||0)+1)}})});
+  const runn=l=>{const c=cnt.get(norm(l.s))||0;return N>=4&&((c>=Math.max(3,N*.4)&&l.fs<=body*1.05)||c>=N*.75)};
+  const junk=l=>!l.s||l.s.length>110||TC_PGNUM.test(l.s)||(l.s.match(/\p{L}/gu)||[]).length<2||runn(l);
+  const land=P.filter(p=>p.W>p.H*1.15).length>=N*.6;
+  return land?tcSlides(P,body,junk):tcDoc(P,body,junk);
+}
+const tcCont=s=>tcNorm(s).replace(/\s*\((?:forts(?:etzung)?\.?|fortgesetzt|cont(?:inued|\.|'d)?|suite|seguito|continua(?:zione)?|\d{1,2}|[ivx]{1,4})\)\s*$/i,'').replace(/\s*[–—:,-]?\s*(?:forts(?:etzung)?\.?|cont(?:inued|\.|'d)?|suite|seguito)\s*$/i,'').replace(/[\s:–-]+$/,'').trim();
+function tcSlides(P,body,junk){
+  const out=[];let hasSec=false;
+  P.forEach((p,i)=>{
+    const L=p.lines.filter(l=>!junk(l));if(!L.length)return;
+    const big=L.reduce((m,l)=>l.fs>m.fs?l:m,L[0]);
+    const join=(l)=>{const nx=L.find(x=>x!==l&&Math.abs(x.fs-l.fs)<=l.fs*.06&&x.y>l.y&&x.y-l.y<l.fs*1.7&&Math.abs(x.x-l.x)<l.fs*3);return nx&&!/[.!?]$/.test(l.s)?l.s+' '+nx.s:l.s};
+    // Kapitel-Folie: wenig Text, sehr gross, nicht oben am Rand
+    if(L.length<=3&&big.fs>=body*1.35&&big.y>p.H*.3){out.push({t:join(big),i,sec:1});hasSec=true;return}
+    const top=L.filter(l=>l.y-l.fs<=p.H*.36);if(!top.length)return;
+    const tl=top.reduce((m,l)=>l.fs>m.fs+.3||(Math.abs(l.fs-m.fs)<=.3&&l.y<m.y)?l:m,top[0]);
+    if(tl.fs<body*1.1&&L.length>2)return;
+    out.push({t:join(tl),i});
+  });
+  const res=[];
+  for(const e of out){const last=res[res.length-1];
+    if(last&&!e.sec&&!last.sec&&e.i===last.i2+1&&tcCont(last.t)===tcCont(e.t)){last.i2=e.i;continue}
+    res.push({t:e.t,i:e.i,i2:e.i,dep:hasSec&&!e.sec?1:0})}
+  return res.map(e=>[e.t.slice(0,140),e.i,e.dep,0,e.i2]);
+}
+function tcDoc(P,body,junk){
+  let C=[];
+  P.forEach((p,i)=>{const L=p.lines.filter(l=>!junk(l)).sort((a,b)=>a.y-b.y);
+    for(let k=0;k<L.length;k++){const l=L[k];
+      const m=l.s.match(TC_TASK);const task=!!m&&l.fs>=body*.92&&l.x<p.W*.5&&!/^\s+\d+\s+\d+/.test(l.s.slice(m[0].length));
+      const big=l.fs>=body*1.15&&l.s.length<=100&&!/[=<>≤≥∑∫]/.test(l.s)&&!/[,;]$/.test(l.s);
+      if(!task&&!big)continue;
+      let s=l.s;const nx=L[k+1];
+      if(nx&&Math.abs(nx.fs-l.fs)<=l.fs*.06&&nx.y>l.y&&nx.y-l.y<l.fs*1.7&&!/[.:!?)]$/.test(s)&&s.length+nx.s.length<=140&&!TC_TASK.test(nx.s)&&nx.n<60){s+=' '+nx.s;k++}
+      C.push({t:s,i,fs:l.fs,yf:Math.max(0,Math.min(1,(l.y-l.fs)/p.H)),task,key:task?tcNorm(m[0]).replace(/\s+/g,''):null})}});
+  // Übersichtsseiten (Deckblatt mit Punktetabelle) zählen nicht, wenn die Aufgaben später wieder vorkommen
+  const byPage=new Map();C.forEach(e=>{if(e.task){if(!byPage.has(e.i))byPage.set(e.i,[]);byPage.get(e.i).push(e)}});
+  byPage.forEach((es,i)=>{if(es.length>=3&&es.every(e=>C.some(x=>x.task&&x.i>i&&x.key.replace(/^\D+/,'')===e.key.replace(/^\D+/,''))))C=C.filter(x=>!es.includes(x))});
+  // zu viele Treffer: Schwelle anheben
+  if(C.filter(e=>!e.task).length>P.length*4)C=C.filter(e=>e.task||e.fs>=body*1.35);
+  const sz=e=>Math.round(e.fs*2)/2;
+  const sizes=[...new Set(C.filter(e=>!e.task).map(sz))].sort((a,b)=>b-a);
+  const lv=new Map();sizes.forEach((z,k)=>lv.set(z,k));
+  const topE=C.filter(e=>!e.task&&sz(e)===sizes[0]);
+  if(sizes.length>1&&topE.length<=2&&topE.every(e=>e.i<=1))sizes.forEach((z,k)=>lv.set(z,Math.max(0,k-1)));
+  const out=[];let lastDep=-1,lastKey='';
+  for(const e of C){
+    let dep;
+    if(e.task)dep=Math.min(2,lastDep+1);
+    else{dep=Math.min(2,lv.get(sz(e))??2);const num=e.t.match(/^(\d{1,2}(?:\.\d{1,2}){0,3})\.?\s+\p{L}/u);if(num){const d=(num[1].match(/\./g)||[]).length;if(d>dep)dep=Math.min(2,d)}lastDep=dep}
+    const k=tcNorm(e.t);const prev=out[out.length-1];if(prev&&k===lastKey&&e.i-prev[1]<=1)continue;lastKey=k;
+    out.push([e.t.slice(0,140),e.i,dep,Math.round(e.yf*1000)/1000,e.i]);
+    if(out.length>=500)break;
+  }
+  return out;
+}
+
+/* --- Erkennen pro PDF-Datei (läuft nur einmal gleichzeitig) --- */
+async function tcScan(nb,k,prog){
+  const s=nb.srcs[k];const doc=await getPdfDoc(k);if(!doc)return null;
+  const N=Math.min(TC_MAXP,doc.numPages);const P=[];let bad=0;
+  for(let i=0;i<N;i++){
+    if(E.nb!==nb)return null;
+    try{P.push(await tcPage(doc,i))}catch(e){bad++;P.push({W:1,H:1,lines:[]})}
+    prog&&prog(i+1,N);if(i%6===5)await new Promise(r=>setTimeout(r,0));
+  }
+  if(E.nb!==nb)return null;
+  const l=tcAnalyze(P);if(bad<=N*.1)tcCachePut(s.id||('x'+k),s.n,l);else TC.src.set(s.id||('x'+k),l);
+  return l;
+}
+function tcDetectSrc(nb,k,prog){
+  const s=nb.srcs[k];const id=s.id||('x'+k);const c=tcCacheGet(id,s.n);if(c)return Promise.resolve(c);
+  let r=TC.run.get(id);
+  if(!r||r.nb!==nb){r={nb,ls:new Set()};TC.run.set(id,r);const rr=r;r.p=tcScan(nb,k,(a,n)=>rr.ls.forEach(f=>f(a,n))).catch(e=>{console.warn(e);return null}).finally(()=>{if(TC.run.get(id)===rr)TC.run.delete(id)})}
+  if(prog)r.ls.add(prog);return r.p;
+}
+async function tcHasOutline(nb,k){
+  const id=nb.srcs[k].id||('x'+k);if(TC.has.has(id))return TC.has.get(id);
+  let n=0;try{const d=await getPdfDoc(k);const o=d&&await d.getOutline();const cnt=a=>(a||[]).reduce((m,x)=>m+1+cnt(x.items),0);n=cnt(o)}catch(e){}
+  TC.has.set(id,n>=3);return n>=3;
+}
+/* erkannte Einträge auf die Seiten des Hefts abbilden (Seiten können verschoben oder gelöscht sein) */
+function tcSync(nb){
+  const pm=new Map();nb.pages.forEach((p,i)=>{if(p.pdf!=null&&!pm.has(p.pdf))pm.set(p.pdf,i)});
+  let off=0;const auto=[];
+  nb.srcs.forEach((s,k)=>{const base=off;off+=s.n;const id=s.id||('x'+k);if(TC.has.get(id)===true)return;const l=tcCacheGet(id,s.n);if(!l)return;
+    for(const [tt,i,dep,yf,i2] of l){const pi=pm.get(base+i);if(pi==null)continue;let pi2=pm.get(base+(i2??i));if(pi2==null||pi2<pi)pi2=pi;auto.push({t:tt,pi,pi2,dep,yf:yf||0})}});
+  auto.sort((a,b)=>a.pi-b.pi||a.yf-b.yf);return auto;
+}
+async function tcEntries(nb,prog){
+  const todo=[];
+  for(let k=0;k<nb.srcs.length;k++){const s=nb.srcs[k];if(await tcHasOutline(nb,k))continue;if(!tcCacheGet(s.id||('x'+k),s.n))todo.push(k)}
+  const tot=todo.reduce((a,k)=>a+Math.min(TC_MAXP,nb.srcs[k].n||0),0);let done=0;
+  for(const k of todo){await tcDetectSrc(nb,k,a=>prog&&prog(Math.min(tot,done+a),tot));done+=Math.min(TC_MAXP,nb.srcs[k].n||0);if(E.nb!==nb)return null}
+  return tcSync(nb);
+}
+
+/* --- Springen, auch mitten in eine Seite --- */
+function tcGo(pi,yf){
+  const pg=E.nb&&E.nb.pages[pi];if(!pg)return;const w=E.ps.get(pg.id)?.wrap;
+  if(!w||!yf||yf<.18){scrollToPage(pi);return}
+  const f=(pg.ph||pg.h)/pg.h;$('#desk').scrollTo({top:Math.max(0,w.offsetTop+w.offsetHeight*yf*f-70),behavior:'smooth'});
+}
+
+/* --- Seitenleiste «Inhalt» --- */
+function tcLvl(n){try{const v=localStorage.getItem('heftli.tocLvl');if(v==='all'||v==='top')return v}catch(e){}return n>80?'top':'all'}
+buildToc=function(box){
+  const nb=E.nb;const wrap=document.createElement('div');wrap.className='toc';box.append(wrap);TC.lastCur=-1;
+  const q=document.createElement('label');q.className='tcq';q.innerHTML=icon('search')+`<input type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="${esc(t('tcFind'))}" aria-label="${esc(t('tcFind'))}">`;
+  const qi=q.querySelector('input');qi.value=TC.q||'';
+  qi.oninput=()=>{TC.q=qi.value;tcFilter(wrap)};
+  qi.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();const b=[...wrap.querySelectorAll('.toc-go')].find(x=>!x.hidden&&!x.closest('[hidden]')&&!x.disabled);b&&b.click()}else if(e.key==='Escape'){qi.value='';TC.q='';tcFilter(wrap);qi.blur()}};
+  wrap.append(q);
+  const marks=nb.pages.map((p,i)=>[p,i]).filter(([p])=>p.mark);
+  if(marks.length||!nb.srcs.length){
+  const mh=document.createElement('div');mh.className='toc-h';mh.textContent=t('tocMarks');wrap.append(mh);
+  const ml=document.createElement('div');ml.className='tcl tcmarks';wrap.append(ml);
+  if(!marks.length){const p=document.createElement('p');p.className='muted small tcempty';p.style.margin='0';p.textContent=t('tocEmpty');ml.append(p)}
+  for(const [p,i] of marks){const r=document.createElement('div');r.className='toc-r';const name=p.ttl||t('pageN',{n:i+1});r.dataset.q=tcNorm(name);
+    r.innerHTML=`<button class="toc-go" data-pi="${i}"><i class="bm" style="background:${bmC(p)}"></i><span>${esc(name)}</span><small>${i+1}</small></button><button class="toc-ed" title="${esc(t('rename'))}">✎</button>`;
+    r.querySelector('.toc-go').onclick=()=>scrollToPage(i);r.querySelector('.toc-ed').onclick=()=>nameMark(i);ml.append(r)}}
+  if(nb.srcs.length){const sec=document.createElement('div');sec.className='tcsec';wrap.append(sec);tcFill(sec,nb)}
+  const nh=document.createElement('p');nh.className='muted small tcnohit';nh.hidden=true;nh.textContent=t('tcNoHit');wrap.append(nh);
+  tcFilter(wrap);
+};
+async function tcFill(sec,nb){
+  sec.innerHTML=`<div class="tcload" role="status"><span>${esc(t('tcScan'))}</span><i><b></b></i></div>`;
+  let ol=[],auto=[];
+  try{[ol,auto]=await Promise.all([pdfOutline(nb).catch(()=>[]),tcEntries(nb,(a,n)=>{const b=sec.querySelector('.tcload b'),s=sec.querySelector('.tcload span');if(b){b.style.width=Math.round(a/Math.max(1,n)*100)+'%';s.textContent=t('tcScanN',{a,n})}})])}catch(e){console.warn(e)}
+  if(E.nb!==nb||!sec.isConnected||auto==null)return;
+  sec.innerHTML='';
+  const row=(title,pi,pi2,dep,yf,cls)=>{const b=document.createElement('button');b.type='button';b.className='toc-go toc-pdf '+cls+' d'+dep;b.dataset.q=tcNorm(title);b.dataset.dep=dep;b.title=title;b.style.paddingLeft=(6+dep*12)+'px';
+    if(pi>=0){b.dataset.pi=pi;b.onclick=()=>tcGo(pi,yf)}else b.disabled=true;
+    b.innerHTML=`<span>${esc(title)}</span>${pi>=0?`<small>${pi2>pi?(pi+1)+'–'+(pi2+1):pi+1}</small>`:''}`;return b};
+  if(ol&&ol.length){const h=document.createElement('div');h.className='toc-h';h.textContent=t('tocPdf');const l=document.createElement('div');l.className='tcl';
+    ol.forEach(o=>l.append(row(o.title,o.pi,o.pi,o.dep,0,'tc-o')));sec.append(h,l)}
+  if(auto.length){
+    const h=document.createElement('div');h.className='toc-h tch';h.innerHTML=`<span title="${esc(t('tcHint'))}">${esc(t('tcAuto'))}</span>`;
+    const deep=auto.some(e=>e.dep>0);
+    if(deep){const lv=tcLvl(auto.length);const sg=document.createElement('span');sg.className='lsseg tclv';sg.dataset.g='lvl';
+      sg.innerHTML=`<button type="button" data-v="top" class="${lv==='top'?'on':''}">${esc(t('tcTop'))}</button><button type="button" data-v="all" class="${lv==='all'?'on':''}">${esc(t('tcAll'))}</button>`;
+      sg.querySelectorAll('button').forEach(b=>b.onclick=()=>{try{localStorage.setItem('heftli.tocLvl',b.dataset.v)}catch(e){}sg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));tcFilter(sec.closest('.toc'));tcMark(true)});h.append(sg)}
+    const l=document.createElement('div');l.className='tcl tcauto';auto.forEach(e=>l.append(row(e.t,e.pi,e.pi2,e.dep,e.yf,'tc-a')));
+    const bm=document.createElement('button');bm.type='button';bm.className='tcbm';bm.title=t('tcBmT');bm.innerHTML=icon('bookmark')+`<span>${esc(t('tcBm'))}</span>`;
+    bm.onclick=()=>tcToMarks([...l.querySelectorAll('.toc-go[data-pi]')].filter(b=>!b.hidden).map(b=>({pi:+b.dataset.pi,t:b.title,dep:+b.dataset.dep})));
+    sec.append(h,l,bm);
+  }else if(!(ol&&ol.length)){const p=document.createElement('p');p.className='muted small tcempty';p.style.margin='4px 0 0';p.textContent=t('tcNone');sec.append(p)}
+  const w=sec.closest('.toc');w&&tcFilter(w);tcMark(true);
+}
+function tcFilter(wrap){
+  if(!wrap)return;const qq=tcNorm(TC.q).trim();const lv=wrap.querySelector('.tclv .on')?.dataset.v||'all';let any=false,rows=0;
+  wrap.querySelectorAll('.tcmarks .toc-r').forEach(r=>{const hide=!!qq&&!r.dataset.q.includes(qq);r.hidden=hide;rows++;if(!hide)any=true});
+  wrap.querySelectorAll('.tcsec .toc-go').forEach(b=>{const hide=qq?!b.dataset.q.includes(qq):(b.classList.contains('tc-a')&&lv==='top'&&+b.dataset.dep>0);b.hidden=hide;rows++;if(!hide)any=true});
+  wrap.querySelectorAll('.tcempty').forEach(p=>p.hidden=!!qq);
+  wrap.querySelectorAll('.tcmarks').forEach(l=>{const h=l.previousElementSibling;if(h&&h.classList.contains('toc-h'))h.hidden=!!qq&&!l.querySelector('.toc-r:not([hidden])')});
+  wrap.querySelectorAll('.tcsec .tcl').forEach(l=>{const h=l.previousElementSibling;if(h&&h.classList.contains('toc-h'))h.hidden=!!qq&&!l.querySelector('.toc-go:not([hidden])')});
+  wrap.querySelectorAll('.tcbm').forEach(b=>b.hidden=!!qq);
+  const nh=wrap.querySelector('.tcnohit');if(nh)nh.hidden=!(qq&&rows&&!any);
+}
+function tcMark(force){
+  if(E.thumbFilter!=='toc'||!E.nb)return;const cur=E.cur;if(!force&&cur===TC.lastCur)return;TC.lastCur=cur;
+  $$('#thumbs .tcsec .tcl').forEach(l=>{let best=null;l.querySelectorAll('.toc-go[data-pi]').forEach(b=>{if(!b.hidden&&+b.dataset.pi<=cur)best=b});
+    l.querySelectorAll('.toc-go.cur').forEach(b=>{if(b!==best)b.classList.remove('cur')});if(best&&!best.classList.contains('cur')){best.classList.add('cur');if(!TC.q)best.scrollIntoView({block:'nearest'})}});
+}
+const _updInd38=updateIndicator;
+updateIndicator=function(){_updInd38.apply(this,arguments);try{tcMark()}catch(e){}};
+
+/* erkannte Überschriften als Lesezeichen (erscheinen auch im exportierten PDF) */
+function tcToMarks(list){
+  const nb=E.nb;if(!nb||!list.length)return;const top=list.filter(e=>e.dep===0);const use=top.length>=2?top:list;
+  const b=snap();let n=0;const seen=new Set();
+  for(const e of use){if(seen.has(e.pi))continue;seen.add(e.pi);const pg=nb.pages[e.pi];if(!pg||pg.mark)continue;nb.pages[e.pi]={...pg,mark:true,ttl:String(e.t).slice(0,80)};n++}
+  if(!n){toast(t('tcBmNone'));return}
+  commit(b);buildThumbs();updMark();toast(t(n===1?'tcBmDone1':'tcBmDone',{n}));
+}
+function tcShow(){
+  if(!E.nb)return;E.thumbFilter='toc';
+  if(S.layout==='focus')document.body.classList.add('showThumbs');else document.body.classList.remove('hideThumbs');
+  buildThumbs();E.z=calcZ();setZoom(E.zu);if(!matchMedia('(pointer:coarse)').matches)setTimeout(()=>$('#thumbs .tcq input')?.focus({preventScroll:true}),60);
+}
+
+/* --- ⌘K: Überschriften des offenen Hefts --- */
+function tcCk(qq){
+  const nb=E.nb;if(!nb)return [];const out=[];const seen=new Set();
+  const add=(title,pi,yf)=>{if(pi<0)return;const pg=nb.pages[pi];if(pg&&pg.mark&&pg.ttl===title)return;const k=title+'|'+pi;if(seen.has(k))return;seen.add(k);const s=ckScore(qq,title);if(s>0)out.push({g:'pg',ic:'toc',label:title,sub:t('ckPage',{n:pi+1})+' · '+t('toc'),fn:()=>tcGo(pi,yf),s:s*.97})};
+  if(E.outline&&E.outline.nb===nb)E.outline.list.forEach(o=>add(o.title,o.pi,0));
+  tcSync(nb).forEach(e=>add(e.t,e.pi,e.yf));
+  return out;
+}
+const _ckCommands38=ckCommands;
+ckCommands=function(){const c=_ckCommands38();if(E.nb&&!$('#vEd').hidden)c.push({g:'cmd',ic:'toc',label:t('tcShow'),fn:()=>tcShow(),kw:'inhalt inhaltsverzeichnis toc contents kapitel chapter überschriften headings sommaire indice folien slides',b:1});return c};
+
+/* im Hintergrund vorbereiten, damit ⌘K die Überschriften kennt */
+function tcWarm(){
+  const nb=E.nb;if(!nb||!nb.srcs.length||$('#vEd').hidden)return;
+  if(nb.srcs.reduce((a,s)=>a+(s.n||0),0)>400)return;
+  tcEntries(nb).catch(e=>console.warn(e));
+}
+const _openNb38=openNb;
+openNb=async function(...a){const r=await _openNb38.apply(this,a);clearTimeout(TC.warmT);TC.warmT=setTimeout(tcWarm,3500);return r};
 (async()=>{
   applyTheme();applyI18n();renderLib();nightApply();holoBoot();
   await initCloud();
