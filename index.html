@@ -664,6 +664,38 @@ html.holo .ckic{background:var(--glass3)}
 .lkpane select,.lkpane input{width:100%}
 html.holo #lkBack{background:var(--glass)!important;backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--rim2)!important;box-shadow:inset 0 1px 0 var(--hi),0 14px 40px rgba(0,0,0,.4)!important}
 html.holo .lkseg{background:var(--glass3)}html.holo .lkseg button.on{background:var(--glass)!important;box-shadow:inset 0 0 0 1px var(--rim2)!important}
+
+.nbkind{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:var(--soft)}
+.nbkind button{display:flex;align-items:center;justify-content:center;gap:8px;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:9px;padding:9px 6px;font-weight:500;color:var(--muted)}
+.nbkind button svg{width:17px;height:17px}.nbkind button.on{background:var(--surface)!important;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)!important}.nbkind button.on svg{color:var(--accent)}
+html.holo .nbkind{background:var(--glass3)}html.holo .nbkind button.on{background:var(--glass)!important;box-shadow:inset 0 0 0 1px var(--rim2)!important}
+#cs{position:fixed;inset:0;z-index:110;display:grid;grid-template-rows:auto 1fr auto;background:var(--bg);color:var(--ink);animation:ckIn .2s ease-out;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.cs-top{display:flex;align-items:center;gap:12px;padding:12px 16px}.cs-top .cs-t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:30vw}
+.cs-top button{display:inline-flex;align-items:center;gap:6px}.cs-top button svg{width:18px;height:18px}
+.cs-prog{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden;min-width:40px}.cs-prog i{display:block;height:100%;width:0;background:var(--accent);border-radius:4px;transition:width .4s cubic-bezier(.2,.8,.2,1)}
+.cs-n{font-family:'Geist Mono',ui-monospace,monospace;font-size:13px;color:var(--muted);min-width:52px;text-align:right}
+.cs-stage{display:grid;place-items:center;perspective:1800px;overflow:hidden;min-height:0;padding:12px}
+.cs-card{position:relative;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.7,.2,1);cursor:pointer}
+.cs-card.instant{transition:none}.cs-card.flip{transform:rotateY(180deg)}
+.cs-card.enter{animation:csIn .38s cubic-bezier(.2,.8,.2,1)}@keyframes csIn{from{opacity:0;transform:translateY(14px) scale(.97)}}
+.cs-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 24px 70px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06)}
+.cs-face canvas{width:100%;height:100%;display:block}.cs-back{transform:rotateY(180deg)}
+.cs-bar{display:flex;justify-content:center;gap:10px;padding:14px 16px 22px;flex-wrap:wrap}
+.cs-bar button{min-height:48px;padding:8px 20px;border-radius:14px;font-weight:500}
+.cs-bar kbd{font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;padding:1px 6px;border-radius:6px;border:1px solid currentColor;opacity:.5;margin-left:8px}
+.cs-flipb{min-width:220px}
+.cs-r{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;column-gap:8px;align-items:center;min-width:120px;text-align:left}
+.cs-r b{font-weight:600}.cs-r small{grid-row:2;font-size:12px;color:var(--muted)}.cs-r kbd{grid-row:1/3;grid-column:2;justify-self:end;margin:0}
+.cs-again b{color:#e5484d}.cs-hard b{color:#e2913b}.cs-good b{color:var(--accent)}.cs-easy b{color:#30a46c}
+.cs-done{display:grid;justify-items:center;gap:6px;text-align:center;animation:csIn .4s cubic-bezier(.2,.8,.2,1)}.cs-done h2{margin:12px 0 0}.cs-done p{margin:0;max-width:420px}
+.cs-ring{--p:0;width:132px;height:132px;border-radius:50%;display:grid;place-content:center;justify-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--line) 0);position:relative}
+.cs-ring::before{content:'';position:absolute;inset:9px;border-radius:50%;background:var(--bg)}.cs-ring b,.cs-ring small{position:relative}.cs-ring b{font-size:38px;font-weight:600;line-height:1}.cs-ring small{color:var(--muted)}
+body.cs-on{overflow:hidden}
+#csGo{position:absolute;right:22px;bottom:22px;z-index:35;display:flex;align-items:center;gap:8px;padding:11px 18px 11px 14px;border-radius:999px;background:var(--accent)!important;color:#fff!important;border:0!important;font-weight:600;box-shadow:0 10px 30px color-mix(in srgb,var(--accent) 40%,transparent)!important;animation:lkIn .25s cubic-bezier(.2,.8,.2,1)}
+#csGo svg{width:18px;height:18px}#csGo em{font-style:normal;font-size:12px;background:rgba(255,255,255,.22);border-radius:999px;padding:1px 8px}
+html.holo #cs{background:var(--bg)}html.holo .cs-face{box-shadow:0 0 0 1px var(--rim2),0 30px 90px rgba(0,0,0,.55),0 0 60px color-mix(in srgb,var(--accent) 12%,transparent)}
+html.holo .cs-bar button:not(.primary){background:var(--glass)!important;border:1px solid var(--rim2)!important}
+@media (max-width:640px){.cs-r{min-width:0;flex:1 1 40%}.cs-top .cs-t{display:none}.cs-top [data-a=edit] span{display:none}#csGo{right:14px;bottom:14px}}
 </style>
 </head>
 <body data-layout="classic">
@@ -1298,6 +1330,10 @@ Object.assign(L.de,{lkBack:'Zurück zu Seite {n}',lkBackNb:'Zurück zu «{t}»',
 Object.assign(L.en,{lkBack:'Back to page {n}',lkBackNb:'Back to “{t}”',lkNoTarget:'The target of this link no longer exists',lkHintMod:'{k}-click opens the link',lkToPage:'Link to page {n}',lkToNb:'Link to notebook “{t}”',lkBtn:'Link',lkSet:'Add link',lkTitle:'Link',lkP:'Later, tap the selection or the small link badge with your finger to jump there.',lkKPage:'Page',lkKNb:'Other notebook',lkKUrl:'Website',lkNoNb:'You don’t have another notebook yet.',lkDel:'Remove link',lkNone:'No target chosen',lkSaved:'Link saved',lkRemoved:'Link removed'});
 Object.assign(L.fr,{lkBack:'Retour à la page {n}',lkBackNb:'Retour à « {t} »',lkNoTarget:'La cible de ce lien n’existe plus',lkHintMod:'{k}-clic ouvre le lien',lkToPage:'Lien vers la page {n}',lkToNb:'Lien vers le cahier « {t} »',lkBtn:'Lien',lkSet:'Ajouter un lien',lkTitle:'Lien',lkP:'Ensuite, touche la sélection ou le petit badge de lien avec le doigt pour y aller.',lkKPage:'Page',lkKNb:'Autre cahier',lkKUrl:'Site web',lkNoNb:'Tu n’as pas encore d’autre cahier.',lkDel:'Supprimer le lien',lkNone:'Aucune cible choisie',lkSaved:'Lien enregistré',lkRemoved:'Lien supprimé'});
 Object.assign(L.it,{lkBack:'Torna a pagina {n}',lkBackNb:'Torna a «{t}»',lkNoTarget:'La destinazione di questo link non esiste più',lkHintMod:'{k}-clic apre il link',lkToPage:'Link a pagina {n}',lkToNb:'Link al quaderno «{t}»',lkBtn:'Link',lkSet:'Aggiungi link',lkTitle:'Link',lkP:'Poi tocca la selezione o il piccolo simbolo del link con il dito per andarci.',lkKPage:'Pagina',lkKNb:'Altro quaderno',lkKUrl:'Sito web',lkNoNb:'Non hai ancora un altro quaderno.',lkDel:'Rimuovi link',lkNone:'Nessuna destinazione scelta',lkSaved:'Link salvato',lkRemoved:'Link rimosso'});
+Object.assign(L.de,{tpl_card:'Karteikarte',csFront:'Vorderseite',csBack:'Rückseite',csKNb:'Heft',csKCards:'Karteikarten',csDeck:'Karteikarten',csEmpty:'Schreib zuerst etwas auf eine Karte: oben die Frage, unten die Antwort.',csEdit:'Bearbeiten',csFlip:'Umdrehen',csEasy:'Leicht',csMin:'{n} Min.',csHrs:'{n} Std.',csDays:'{n} T.',csDone:'Geschafft!',csDoneP:'Du hast {ok} von {n} Karten auf Anhieb gewusst.',csNext:'Die nächsten Karten sind in {t} fällig.',csAll:'Alle nochmal',csGo:'Lernen'});
+Object.assign(L.en,{tpl_card:'Flashcard',csFront:'Front',csBack:'Back',csKNb:'Notebook',csKCards:'Flashcards',csDeck:'Flashcards',csEmpty:'Write something on a card first: question on top, answer below.',csEdit:'Edit',csFlip:'Flip',csEasy:'Easy',csMin:'{n} min',csHrs:'{n} h',csDays:'{n} d',csDone:'Done!',csDoneP:'You knew {ok} of {n} cards right away.',csNext:'The next cards are due in {t}.',csAll:'All again',csGo:'Study'});
+Object.assign(L.fr,{tpl_card:'Fiche',csFront:'Recto',csBack:'Verso',csKNb:'Cahier',csKCards:'Fiches',csDeck:'Fiches',csEmpty:'Écris d’abord sur une fiche : la question en haut, la réponse en bas.',csEdit:'Modifier',csFlip:'Retourner',csEasy:'Facile',csMin:'{n} min',csHrs:'{n} h',csDays:'{n} j',csDone:'Terminé !',csDoneP:'Tu as su {ok} fiches sur {n} du premier coup.',csNext:'Les prochaines fiches sont dues dans {t}.',csAll:'Tout revoir',csGo:'Réviser'});
+Object.assign(L.it,{tpl_card:'Flashcard',csFront:'Fronte',csBack:'Retro',csKNb:'Quaderno',csKCards:'Flashcard',csDeck:'Flashcard',csEmpty:'Scrivi prima qualcosa su una carta: domanda sopra, risposta sotto.',csEdit:'Modifica',csFlip:'Gira',csEasy:'Facile',csMin:'{n} min',csHrs:'{n} h',csDays:'{n} g',csDone:'Fatto!',csDoneP:'Hai saputo {ok} carte su {n} al primo colpo.',csNext:'Le prossime carte sono da ripassare tra {t}.',csAll:'Tutte di nuovo',csGo:'Studia'});
 function t(k,v){let s=(L[S.lang]||L.de)[k];if(s==null)s=L.de[k];if(s==null)s=k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s}
 
 /* =========================================================
@@ -1502,7 +1538,7 @@ function metaToNb(id,meta,content){
 function nbMetaCore(nb){
   return {v:2,title:nb.title,cover:nb.cover,kind:nb.kind,folder:nb.folder||[],created:nb.created,fav:!!nb.fav,fmt:nb.fmt||null,
     images:nb.images||{},srcs:nb.srcs||[],srcName:nb.srcName||null,file:nb.file||null,audio:nb.audio||[],
-    ...(nb.quick?{quick:true}:{}),...(nb.hw&&Object.keys(nb.hw).length?{hw:nb.hw}:{}),...(nb.tags&&nb.tags.length?{tags:nb.tags}:{}),pages:nb.pages.map(p=>({id:p.id,w:p.w,h:p.h,tpl:p.tpl,paper:p.paper,pdf:p.pdf,M:p.M,mark:!!p.mark,...(p.ttl?{ttl:p.ttl}:{}),...(p.date?{date:p.date}:{})}))};
+    ...(nb.quick?{quick:true}:{}),...(nb.hw&&Object.keys(nb.hw).length?{hw:nb.hw}:{}),...(nb.tags&&nb.tags.length?{tags:nb.tags}:{}),pages:nb.pages.map(p=>({id:p.id,w:p.w,h:p.h,tpl:p.tpl,paper:p.paper,pdf:p.pdf,M:p.M,mark:!!p.mark,...(p.ttl?{ttl:p.ttl}:{}),...(p.date?{date:p.date}:{}),...(p.mc?{mc:p.mc}:{}),...(p.sr?{sr:p.sr}:{})})),...(nb.deck?{deck:true}:{})};
 }
 function nbMetaFull(nb,thumb){
   const core=nbMetaCore(nb);const pg=nb.pages[0];
@@ -1927,12 +1963,13 @@ const paperPicker=cur=>`<div class="seg">${Object.keys(PAPERS).map(k=>`<button t
 async function newNbDialog(){
   const cov=COVERS[Math.floor(Math.random()*COVERS.length)];
   const f=await dialog(`<h2>${esc(t('newNb'))}</h2>
+   <div class="nbkind" role="tablist"><button type="button" data-kind="nb" class="on">${icon('book')}<span>${esc(t('csKNb'))}</span></button><button type="button" data-kind="cards">${icon('cards')}<span>${esc(t('csKCards'))}</span></button></div>
    <div class="field"><label>${esc(t('title'))}</label><input type="text" name="title" value="${esc(t('untitled'))}"></div>
    <div class="field"><span class="lab">${esc(t('cover'))}</span><div class="covs">${COVERS.map(c=>`<button type="button" data-c="${c}" style="background:${c}" class="${c===cov?'on':''}" aria-label="${c}"></button>`).join('')}</div><input type="hidden" name="cover" value="${cov}"></div>
    <div class="field"><span class="lab">${esc(t('template'))}</span>${tplPicker(null,S.defTpl)}</div>
    <div class="field"><span class="lab">${esc(t('paper'))}</span>${paperPicker(S.defPaper)}</div>
    <div class="field"><label>${esc(t('format'))}</label><select name="fmt">${Object.keys(FORMATS).map(k=>`<option value="${k}" ${k===S.defFmt?'selected':''}>${esc(t('fmt_'+k))}</option>`).join('')}</select></div>`,
-   {okLabel:t('create'),onOpen:f=>{wireTpl(f);f.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{f.cover.value=b.dataset.c;f.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b))})}});
+   {okLabel:t('create'),onOpen:f=>{wireTpl(f);nbKindWire(f);f.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{f.cover.value=b.dataset.c;f.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b))})}});
   if(!f)return;
   const title=f.title.value.trim()||t('untitled');
   const nb=newNb(title,f.cover.value,f.fmt.value,f.tpl.value,f.paper.value,'nb',Lib.path.slice());
@@ -4187,6 +4224,10 @@ Object.assign(ICONS,{
    Jedes Update hängt OBEN einen Eintrag an: {v:<Zahl>,d:'JJJJ-MM-TT',items:[{ic,t:{de,en,fr,it},h:{de,en,fr,it}}]}
    t = Titel, h = so benutzt man es. Die Meldung erscheint einmal pro Gerät nach dem Update. */
 const NEWS=[
+ {v:22,d:'2026-12-02',items:[
+  {ic:'cards',t:{de:'Karteikarten-Stapel',en:'Flashcard decks',fr:'Paquets de fiches',it:'Mazzi di flashcard'},
+   h:{de:'Tippe auf «Neues Heft» und oben auf «Karteikarten». Jede Seite ist eine Karte: oben schreibst du die Frage, unten die Antwort. Mit «+» kommt die nächste Karte dazu. Tippe unten rechts auf «Lernen»: Die Karte erscheint gross, ein Tipp dreht sie um. Dann wählst du «Nochmal», «Schwierig», «Gewusst» oder «Leicht». Heftli zeigt dir jede Karte genau dann wieder, wenn du sie fast vergessen hättest. Fällige Stapel stehen auf der Startseite unter «Heute lernen». Auf dem Mac: Leertaste dreht um, 1 bis 4 bewertet.',en:'Tap “New notebook” and choose “Flashcards” at the top. Each page is a card: question on top, answer below. “+” adds the next card. Tap “Study” at the bottom right: the card appears large and a tap flips it. Then choose “Again”, “Hard”, “Knew it” or “Easy”. Heftli shows each card again right before you would forget it. Due decks appear on the home page under “Study today”. On the Mac: space flips, 1 to 4 rates.',fr:'« Nouveau cahier » → « Fiches ». Chaque page est une fiche : question en haut, réponse en bas. Touche « Réviser » : la fiche se retourne d’un tap, puis choisis « Encore », « Difficile », « Su » ou « Facile ».',it:'«Nuovo quaderno» → «Flashcard». Ogni pagina è una carta: domanda sopra, risposta sotto. Tocca «Studia»: un tocco gira la carta, poi scegli «Ancora», «Difficile», «Saputo» o «Facile».'}},
+ ]},
  {v:21,d:'2026-12-02',items:[
   {ic:'link',t:{de:'Links in PDFs und eigene Links',en:'Links in PDFs and your own links',fr:'Liens dans les PDF et tes propres liens',it:'Link nei PDF e link tuoi'},
    h:{de:'Links in PDFs funktionieren jetzt: Tippe im Skript mit dem Finger auf einen Eintrag im Inhaltsverzeichnis oder auf einen Verweis, und Heftli springt genau zu dieser Stelle. Unten erscheint «Zurück zu Seite …», damit du wieder dort weiterliest, wo du warst. Mit dem Pencil schreibst du wie gewohnt weiter. Auf dem Mac öffnet ein ⌘-Klick den Link (die Taste ⌘ halten zeigt alle Links). Eigene Links: Wähle etwas mit dem Lasso aus und tippe auf «Link». Ziel kann eine Seite, ein anderes Heft oder eine Webseite sein. Ein kleines Link-Zeichen zeigt, wo ein Link ist.',en:'Links in PDFs now work: tap an entry in a table of contents or a reference with your finger, and Heftli jumps right there. “Back to page …” appears at the bottom so you can return. With the Pencil you keep writing as usual. On the Mac, ⌘-click opens a link (hold ⌘ to see all links). Your own links: select something with the lasso and tap “Link”. The target can be a page, another notebook or a website. A small link badge shows where a link is.',fr:'Les liens des PDF fonctionnent : touche avec le doigt une entrée de la table des matières, Heftli y va directement, puis « Retour à la page … » te ramène. Sur Mac : ⌘-clic. Tes liens : sélectionne au lasso et touche « Lien » (page, autre cahier ou site web).',it:'I link nei PDF funzionano: tocca con il dito una voce dell’indice e Heftli ci va subito, poi «Torna a pagina …» ti riporta indietro. Su Mac: ⌘-clic. Link tuoi: seleziona con il lazo e tocca «Link» (pagina, altro quaderno o sito).'}},
@@ -5115,6 +5156,118 @@ async function lkDialog(){
 /* Zurück-Knopf verschwindet mit dem Heft */
 const _closeEditor21=closeEditor;
 closeEditor=async function(...a){const r=await _closeEditor21.apply(this,a);if($('#vEd').hidden){$('#lkBack')?.remove()}return r};
+/* ===== Version 22: Karteikarten-Stapel mit Umdrehen und Wiederholung ===== */
+FORMATS.card=[420,520];
+TPLS.push('card');
+const _tplOps22=tplOps;
+tplOps=function(tpl,w,h,paper,date){
+  if(tpl!=='card')return _tplOps22(tpl,w,h,paper,date);
+  const dark=paper==='dark',c=dark?'#ffffff':'#3c5a8a',o={lines:[],dots:[],texts:[]},m=h/2;
+  for(let x=16;x<w-16;x+=12)o.lines.push([x,m,Math.min(x+6,w-16),m,.9,c,dark?.32:.38]);
+  o.texts.push([18,24,t('csFront').toUpperCase(),7.5,c,dark?.42:.5]);o.texts.push([18,m+22,t('csBack').toUpperCase(),7.5,c,dark?.42:.5]);
+  return o;
+};
+const _newNb22=newNb;
+newNb=function(title,cover,fmt,tpl,paper,kind,folder){if(tpl==='card'){fmt='card';const nb=_newNb22(title,cover,fmt,tpl,paper,kind,folder);nb.deck=true;return nb}return _newNb22(title,cover,fmt,tpl,paper,kind,folder)};
+const isCard=pg=>pg&&pg.tpl==='card'&&pg.pdf==null;
+const cardPages=nb=>(nb&&nb.pages||[]).filter(p=>isCard(p)&&p.items&&p.items.length);
+/* Lernzähler und Übersicht zählen Karten mit */
+const _lrnMeta22=lrnMeta;
+lrnMeta=function(nb){const base=_lrnMeta22(nb);const cs=cardPages(nb);if(!cs.length)return base;
+  const d=(base?base.d:[]).concat(cs.map(p=>p.sr?Math.round(p.sr.due/60000):0)).sort((a,b)=>a-b).slice(0,300);return {n:(base?base.n:0)+cs.length,d}};
+const _learnCount22=learnCount;
+learnCount=function(){const [d0,n0]=_learnCount22();const cs=cardPages(E.nb);if(!cs.length)return [d0,n0];const now=Date.now();return [d0+cs.filter(p=>!p.sr||p.sr.due<=now).length,n0+cs.length]};
+const _startLearn22=startLearn;
+startLearn=async function(){if(E.nb&&cardPages(E.nb).length)return cardStudy();return _startLearn22()};
+/* -- Karte als Bild -- */
+function cardCanvas(pg,W,redraw){
+  const s=W/pg.w,cv=document.createElement('canvas');cv.width=Math.round(W);cv.height=Math.round(pg.h*s);const x=cv.getContext('2d');
+  drawBg(x,pg,s,null);drawItems(x,x,pg,s,null,redraw||(()=>{}));return cv;
+}
+function cardPaint(f,pg){
+  const fr=f.querySelector('.cs-front canvas'),bk=f.querySelector('.cs-back canvas');const W=Math.round(fr.parentElement.clientWidth*DPR())||800;
+  const go=()=>{const cv=cardCanvas(pg,W,()=>{if(CS&&CS.pg===pg)go()});const H=Math.round(cv.height/2),g=Math.round(5*W/pg.w),h2=H-g;
+    for(const [el,y] of [[fr,0],[bk,H+g]]){el.width=cv.width;el.height=h2;el.getContext('2d').drawImage(cv,0,y,cv.width,h2,0,0,cv.width,h2)}};
+  go();
+}
+/* -- Wiederholung: Fächer wie im Lernmodus, mit «Leicht» -- */
+const csIv=(pg,r)=>{const b0=(pg.sr&&pg.sr.b)||0,mx=SR_DAYS.length-1;if(r===0)return {b:0,ms:10*60000};if(r===1)return {b:b0,ms:b0?Math.max(864e5,SR_DAYS[b0]*.6*864e5)-36e5:6*36e5};const b=Math.min(mx,b0+(r===2?1:2));return {b,ms:SR_DAYS[b]*864e5-36e5}};
+const csFmt=ms=>ms<36e5?t('csMin',{n:Math.max(1,Math.round(ms/6e4))}):ms<20*36e5?t('csHrs',{n:Math.round(ms/36e5)}):t('csDays',{n:Math.round((ms+36e5)/864e5)});
+let CS=null;
+async function cardStudy(all){
+  if(!E.nb)return;finishText();clearSel();const cs=cardPages(E.nb);if(!cs.length){toast(t('csEmpty'));return}
+  const now=Date.now();let q=all?cs.slice():cs.filter(p=>!p.sr||p.sr.due<=now);
+  if(!q.length){if(!(await dialog(`<p style="margin:0;font-size:16px">${esc(t('lrnAllDone',{n:cs.length}))}</p>`,{okLabel:t('lrnAnyway')})))return;q=cs.slice()}
+  q.sort((a,b)=>((a.sr||{}).b||0)-((b.sr||{}).b||0)||Math.random()-.5);
+  CS={q:q.map(p=>p.id),k:0,ok:0,n:q.length,seen:new Set(),pg:null,flip:false,t0:Date.now()};
+  let w=$('#cs');w?.remove();w=document.createElement('div');w.id='cs';w.setAttribute('role','dialog');
+  w.innerHTML=`<div class="cs-top"><b class="cs-t">${esc(E.nb.title||'')}</b><span class="cs-prog"><i></i></span><span class="cs-n"></span><button type="button" class="ghost" data-a="edit">${icon('pen')}<span>${esc(t('csEdit'))}</span></button><button type="button" class="ghost" data-a="end" aria-label="✕">${icon('xclose')}</button></div>
+   <div class="cs-stage"><div class="cs-card"><div class="cs-face cs-front"><canvas></canvas></div><div class="cs-face cs-back"><canvas></canvas></div></div></div>
+   <div class="cs-bar"></div>`;
+  document.body.append(w);document.body.classList.add('cs-on');
+  w.querySelector('[data-a=end]').onclick=()=>csEnd();
+  w.querySelector('[data-a=edit]').onclick=()=>{const id=CS&&CS.pg&&CS.pg.id;csEnd();const i=E.nb.pages.findIndex(p=>p.id===id);if(i>=0)scrollToPage(i,false)};
+  w.querySelector('.cs-card').onclick=()=>{if(CS&&!CS.flip&&CS.pg)csFlip()};
+  csShow();
+}
+function csSize(){const w=$('#cs');if(!w||!CS||!CS.pg)return;const st=w.querySelector('.cs-stage'),pg=CS.pg,ar=pg.w/(pg.h/2);
+  const W=Math.min(st.clientWidth-24,(st.clientHeight-24)*ar,900);const card=w.querySelector('.cs-card');card.style.width=W+'px';card.style.height=W/ar+'px'}
+function csShow(){
+  const w=$('#cs');if(!w||!CS)return;const bar=w.querySelector('.cs-bar'),card=w.querySelector('.cs-card');
+  w.querySelector('.cs-prog i').style.width=(CS.n?Math.min(100,CS.seen.size/CS.n*100):0)+'%';
+  if(CS.k>=CS.q.length){CS.pg=null;card.hidden=true;w.querySelector('[data-a=edit]').hidden=true;w.querySelector('.cs-n').textContent=CS.n+' / '+CS.n;
+    const cs=cardPages(E.nb),nx=cs.map(p=>p.sr?p.sr.due:0).filter(d=>d>Date.now()).sort((a,b)=>a-b)[0];
+    const st=w.querySelector('.cs-stage');st.querySelector('.cs-done')?.remove();const d=document.createElement('div');d.className='cs-done';
+    d.innerHTML=`<div class="cs-ring" style="--p:${CS.n?Math.round(CS.ok/CS.n*100):0}"><b>${CS.ok}</b><small>/ ${CS.n}</small></div><h2>${esc(t('csDone'))}</h2><p class="muted">${esc(t('csDoneP',{ok:CS.ok,n:CS.n}))}${nx?' '+esc(t('csNext',{t:csFmt(nx-Date.now())})):''}</p>`;
+    st.append(d);bar.innerHTML=`<button type="button" data-a="again">${esc(t('csAll'))}</button><button type="button" class="primary" data-a="close">${esc(t('close'))}</button>`;
+    bar.querySelector('[data-a=close]').onclick=()=>csEnd();bar.querySelector('[data-a=again]').onclick=()=>{csEnd();cardStudy(true)};
+    try{bar.querySelector('[data-a=close]').focus({preventScroll:true})}catch(e){}return}
+  const pg=pageOf(CS.q[CS.k]);if(!pg){CS.k++;return csShow()}
+  CS.pg=pg;CS.flip=false;card.hidden=false;w.querySelector('.cs-done')?.remove();w.querySelector('[data-a=edit]').hidden=false;
+  card.classList.add('instant');card.classList.remove('flip');void card.offsetWidth;card.classList.remove('instant');
+  card.classList.remove('enter');void card.offsetWidth;card.classList.add('enter');
+  w.querySelector('.cs-n').textContent=Math.min(CS.seen.size+(CS.seen.has(pg.id)?0:1),CS.n)+' / '+CS.n;
+  csSize();cardPaint(w,pg);
+  bar.innerHTML=`<button type="button" class="primary cs-flipb" data-a="flip">${esc(t('csFlip'))}<kbd>␣</kbd></button>`;
+  bar.querySelector('[data-a=flip]').onclick=()=>csFlip();
+}
+function csFlip(){
+  const w=$('#cs');if(!w||!CS||!CS.pg||CS.flip)return;CS.flip=true;w.querySelector('.cs-card').classList.add('flip');
+  const pg=CS.pg,bar=w.querySelector('.cs-bar');const L=[['again','lrnAgain'],['hard','lrnHard'],['good','lrnGood'],['easy','csEasy']];
+  bar.innerHTML=L.map(([k,l],i)=>`<button type="button" class="cs-r cs-${k}" data-r="${i}"><b>${esc(t(l))}</b><small>${esc(csFmt(csIv(pg,i).ms))}</small><kbd>${i+1}</kbd></button>`).join('');
+  bar.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>csRate(+b.dataset.r));
+}
+function csRate(r){
+  if(!CS||!CS.pg||!CS.flip)return;const pg=CS.pg,{b,ms}=csIv(pg,r);pg.sr={b,due:Date.now()+ms};markDirty();
+  const first=!CS.seen.has(pg.id);CS.seen.add(pg.id);if(r>0&&first)CS.ok++;if(r===0)CS.q.push(pg.id);CS.k++;csShow();
+}
+function csEnd(){if(!CS&&!$('#cs'))return;CS=null;$('#cs')?.remove();document.body.classList.remove('cs-on');try{if(E.nb)renderLib()}catch(e){}csGoBtn()}
+document.addEventListener('keydown',e=>{if(!CS||!$('#cs'))return;if(e.target.closest&&e.target.closest('input,textarea'))return;
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();csEnd();return}
+  if(!CS.pg)return;
+  if(!CS.flip&&(e.key===' '||e.key==='Enter')){e.preventDefault();e.stopPropagation();csFlip();return}
+  if(CS.flip&&/^[1-4]$/.test(e.key)){e.preventDefault();e.stopPropagation();csRate(+e.key-1)}},true);
+window.addEventListener('resize',()=>{if(CS&&CS.pg){csSize();clearTimeout(csSize._t);csSize._t=setTimeout(()=>{if(CS&&CS.pg)cardPaint($('#cs'),CS.pg)},150)}});
+/* -- Knopf «Lernen» unten rechts in einem Stapel -- */
+function csGoBtn(){
+  let b=$('#csGo');const show=E.nb&&!$('#vEd').hidden&&cardPages(E.nb).length>0&&!CS;if(!show){b&&b.remove();return}
+  if(!b){b=document.createElement('button');b.id='csGo';b.type='button';b.onclick=()=>cardStudy();$('#vEd').append(b)}
+  const [d]=learnCount();b.innerHTML=icon('cards')+'<span>'+esc(t('csGo'))+'</span>'+(d?`<em>${d}</em>`:'');b.title=t('lrnMenu',{d,n:cardPages(E.nb).length});
+}
+const _markDirty22=markDirty;
+markDirty=function(...a){const r=_markDirty22.apply(this,a);clearTimeout(csGoBtn._t);csGoBtn._t=setTimeout(csGoBtn,400);return r};
+const _openNb22=openNb;
+openNb=async function(...a){const r=await _openNb22.apply(this,a);csGoBtn();return r};
+const _closeEditor22=closeEditor;
+closeEditor=async function(...a){if(CS)csEnd();const r=await _closeEditor22.apply(this,a);csGoBtn();return r};
+/* -- Neues Heft: Umschalter Heft / Karteikarten -- */
+function nbKindWire(f){
+  const seg=f.querySelector('.nbkind');if(!seg)return;const fields=[f.querySelector('.tplg')?.closest('.field'),f.fmt?.closest('.field')].filter(Boolean);let prevTpl=f.tpl.value,prevTitle=null;
+  seg.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{const cards=b.dataset.kind==='cards';seg.querySelectorAll('[data-kind]').forEach(x=>x.classList.toggle('on',x===b));
+    fields.forEach(x=>x.hidden=cards);f.classList.toggle('kcards',cards);
+    if(cards){if(f.tpl.value!=='card')prevTpl=f.tpl.value;f.tpl.value='card';if(f.title.value===t('untitled')){prevTitle=f.title.value;f.title.value=t('csDeck')}}
+    else{f.tpl.value=prevTpl==='card'?(S.defTpl||'lined'):prevTpl;f.querySelectorAll('[data-tpl]').forEach(x=>x.classList.toggle('on',x.dataset.tpl===f.tpl.value));if(prevTitle!=null&&f.title.value===t('csDeck'))f.title.value=prevTitle}});
+}
 (async()=>{
   applyTheme();applyI18n();renderLib();nightApply();holoBoot();
   await initCloud();
