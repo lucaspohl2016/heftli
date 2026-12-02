@@ -417,6 +417,10 @@ body.ro #toolbar{display:none!important}
 #toolbar .tb[data-tool]{position:relative}
 .tcol{position:absolute;left:11px;right:11px;bottom:4px;height:3px;border-radius:3px;pointer-events:none}
 #toolbar .tb.on .tcol{box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}
+
+body.two #pages{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:flex-start;align-content:flex-start;min-width:0;margin:0 auto}
+body.nightpg .page{filter:invert(.9) hue-rotate(180deg);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.4)}
+body.nightpg #desk{background:#15171c}
 </style>
 </head>
 <body data-layout="classic">
@@ -1019,6 +1023,10 @@ Object.assign(L.de,{grN:'Gute Nacht',grM:'Guten Morgen',grD:'Guten Tag',grA:'Gut
 Object.assign(L.en,{grN:'Good night',grM:'Good morning',grD:'Hello',grA:'Good afternoon',grE:'Good evening',hCont:'Pick up where you left off',hGo:'Continue',hFocus:'{m} min focused today'});
 Object.assign(L.fr,{grN:'Bonne nuit',grM:'Bonjour',grD:'Bonjour',grA:'Bon après-midi',grE:'Bonsoir',hCont:'Reprendre',hGo:'Continuer',hFocus:'{m} min de concentration aujourd’hui'});
 Object.assign(L.it,{grN:'Buona notte',grM:'Buongiorno',grD:'Buongiorno',grA:'Buon pomeriggio',grE:'Buonasera',hCont:'Riprendi',hGo:'Continua',hFocus:'{m} min di concentrazione oggi'});
+Object.assign(L.de,{twoUp:'Zwei Seiten nebeneinander',nightPg:'Seiten dunkel (Nacht)',set_twoUp:'Zwei Seiten nebeneinander anzeigen',set_nightPg:'Seiten im Heft dunkel darstellen (Nachtmodus)'});
+Object.assign(L.en,{twoUp:'Two pages side by side',nightPg:'Dark pages (night)',set_twoUp:'Show two pages side by side',set_nightPg:'Show pages dark (night mode)'});
+Object.assign(L.fr,{twoUp:'Deux pages côte à côte',nightPg:'Pages sombres (nuit)',set_twoUp:'Afficher deux pages côte à côte',set_nightPg:'Afficher les pages en sombre (mode nuit)'});
+Object.assign(L.it,{twoUp:'Due pagine affiancate',nightPg:'Pagine scure (notte)',set_twoUp:'Mostra due pagine affiancate',set_nightPg:'Mostra le pagine scure (modalità notte)'});
 function t(k,v){let s=(L[S.lang]||L.de)[k];if(s==null)s=L.de[k];if(s==null)s=k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s}
 
 /* =========================================================
@@ -1030,7 +1038,7 @@ const DEF={lang:'de',design:'tinte',mode:'auto',layout:'classic',libView:'grid',
  custom:'#8a4fd8'};
 let S=(()=>{try{const o=JSON.parse(localStorage.getItem('heftli.settings')||'{}');return {...DEF,...o,tools:{...DEF.tools,...(o.tools||{})}}}catch(e){return structuredClone(DEF)}})();
 if(!L[S.lang]){const nl=(navigator.language||'de').slice(0,2);S.lang=L[nl]?nl:'de'}
-function saveS(){try{localStorage.setItem('heftli.settings',JSON.stringify(S))}catch(e){}}
+function saveS(){try{localStorage.setItem('heftli.settings',JSON.stringify(S))}catch(e){}if(typeof nightApply==='function')nightApply()}
 
 const DESIGNS={
  tinte:{l:{accent:'#2f55d4',soft:'#e7ecfb',bg:'#f5f4ef',desk:'#e7e5dd'},d:{accent:'#8ca6ff',soft:'#1f2742',bg:'#12151c',desk:'#0b0d12'}},
@@ -2039,10 +2047,10 @@ function buildOpts(){
 }
 
 /* ---- Seiten-Darstellung ---- */
-function calcZ(){const desk=$('#desk');const maxW=Math.max(...E.nb.pages.map(p=>p.w),400);const avail=Math.min(desk.clientWidth-48,880);return Math.max(.2,avail/maxW)*E.zu}
+function calcZ(){const desk=$('#desk');const maxW=Math.max(...E.nb.pages.map(p=>p.w),400);const avail=twoOn()?Math.min((desk.clientWidth-48-22)/2,880):Math.min(desk.clientWidth-48,880);return Math.max(.2,avail/maxW)*E.zu}
 function buildPages(){
   const host=$('#pages');E.ps.forEach(p=>p.io&&p.io.disconnect());E.ps.clear();host.innerHTML='';
-  E.z=calcZ();updZoomLbl();
+  E.z=calcZ();updZoomLbl();twoFit();
   const io=new IntersectionObserver(ents=>{for(const en of ents){const ps=E.ps.get(en.target.dataset.pid);if(!ps)continue;ps.vis=en.isIntersecting;if(ps.vis)rqAdd(ps);else{RQ.set.delete(ps);releasePage(ps)}}},{root:$('#desk'),rootMargin:IOS?'30% 0px':'120% 0px'});
   E.nb.pages.forEach((pg,i)=>{
     const w=document.createElement('div');w.className='page'+(pg.paper==='dark'?' darkp':'');w.dataset.pid=pg.id;
@@ -2093,7 +2101,7 @@ function setZoom(zu,anchor){
   const desk=$('#desk');const old=E.z;E.zu=clamp(zu,.3,5);const nz=calcZ();if(Math.abs(nz-old)<1e-4)return;
   const ax=anchor?anchor.x:desk.clientWidth/2,ay=anchor?anchor.y:desk.clientHeight/2;
   const cx=(desk.scrollLeft+ax),cy=(desk.scrollTop+ay);
-  E.z=nz;E.nb.pages.forEach(pg=>{const ps=E.ps.get(pg.id);ps.wrap.style.width=pg.w*nz+'px';ps.wrap.style.height=pg.h*nz+'px';if(ps.sh){const o=ps.sh._o;Object.assign(ps.sh.style,{left:o.u0*nz+'px',top:o.v0*nz+'px',width:o.uw*nz+'px',height:o.vh*nz+'px'})}});
+  E.z=nz;E.nb.pages.forEach(pg=>{const ps=E.ps.get(pg.id);ps.wrap.style.width=pg.w*nz+'px';ps.wrap.style.height=pg.h*nz+'px';if(ps.sh){const o=ps.sh._o;Object.assign(ps.sh.style,{left:o.u0*nz+'px',top:o.v0*nz+'px',width:o.uw*nz+'px',height:o.vh*nz+'px'})}});twoFit();
   // ungefähr am gleichen Punkt bleiben
   const r=nz/old;desk.scrollLeft=cx*r-ax;desk.scrollTop=(cy-26)*r+26-ay;
   updZoomLbl();positionSel();
@@ -2549,6 +2557,8 @@ $('#eMore').onclick=e=>menu(e.currentTarget,[
   {label:t('photoPage'),fn:()=>$('#photoIn').click()},
   '-',
   {label:t('focusOn'),fn:()=>focusToggle(true)},
+  {label:(S.twoUp?'✓ ':'')+t('twoUp'),fn:()=>twoToggle()},
+  {label:(S.nightPg?'✓ ':'')+t('nightPg'),fn:()=>nightToggle()},
   {label:E.ro?t('roOff'):t('roOn'),fn:()=>roToggle()},
   '-',
   macState()==='on'&&M.map[E.nb.id]?{label:t('reveal'),fn:async()=>{await flush();C.desk.shell.showItemInFolder(M.dir+'/'+M.map[E.nb.id].file).catch(e=>toast(e.message))}}:null,
@@ -2576,8 +2586,10 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){clearSel();closeMenus();$('.findbox')?.remove();return}
   const map={p:'pen',h:'hl',e:'eraser',l:'lasso',s:'shape',t:'text',k:'laser',i:'image',n:'note',b:'tape'};
   if(map[e.key.toLowerCase()]){setTool(map[e.key.toLowerCase()]);return}
-  if(e.key==='PageDown'||e.key==='ArrowRight'&&document.body.classList.contains('present')){e.preventDefault();scrollToPage(Math.min(E.nb.pages.length-1,curPageIdx()+1))}
-  if(e.key==='PageUp'||e.key==='ArrowLeft'&&document.body.classList.contains('present')){e.preventDefault();scrollToPage(Math.max(0,curPageIdx()-1))}
+  if(e.key==='PageDown'||e.key==='ArrowRight'||(e.key===' '&&!e.shiftKey)){e.preventDefault();scrollToPage(Math.min(E.nb.pages.length-1,curPageIdx()+pgStep()))}
+  if(e.key==='PageUp'||e.key==='ArrowLeft'||(e.key===' '&&e.shiftKey)){e.preventDefault();scrollToPage(Math.max(0,curPageIdx()-pgStep()))}
+  if(e.key==='Home'){e.preventDefault();scrollToPage(0)}
+  if(e.key==='End'){e.preventDefault();scrollToPage(E.nb.pages.length-1)}
 });
 document.addEventListener('paste',e=>{
   if(!E.nb||$('#vEd').hidden||e.target.closest('input,textarea'))return;
@@ -2638,7 +2650,7 @@ function renderSettings(){
     <div class="field"><span class="lab">${esc(t('set_lang'))}</span>${seg('lang',[['de','Deutsch'],['en','English'],['fr','Français'],['it','Italiano']])}</div>
   </section>
   <section class="card"><h2>${esc(t('set_write'))}</h2>
-    ${tg('tapUndo',t('set_tapUndo'))}${tg('scribble',t('set_scribble'))}${tg('erBack',t('set_erBack'))}${tg('magAdv',t('set_magAdv'))}${tg('hold',t('set_hold'))}${tg('straightHl',t('set_straight'))}${tg('snapHl',t('set_snap'))}${tg('pressure',t('set_pressure'))}
+    ${tg('tapUndo',t('set_tapUndo'))}${tg('twoUp',t('set_twoUp'))}${tg('nightPg',t('set_nightPg'))}${tg('scribble',t('set_scribble'))}${tg('erBack',t('set_erBack'))}${tg('magAdv',t('set_magAdv'))}${tg('hold',t('set_hold'))}${tg('straightHl',t('set_straight'))}${tg('snapHl',t('set_snap'))}${tg('pressure',t('set_pressure'))}
     <div class="field"><span class="lab">${esc(t('set_finger'))}</span>${seg('finger',[['auto',t('fg_auto')],['scroll',t('fg_scroll')],['draw',t('fg_draw')]])}<span class="muted small">${esc(t('fg_hint'))}</span></div>
     <div class="field"><span class="lab">${esc(t('set_smooth'))}</span>${seg('smooth',[[0,t('sm_0')],[1,t('sm_1')],[2,t('sm_2')]])}</div>
     <div class="field"><span class="lab">${esc(t('set_defaults'))}</span>
@@ -3898,6 +3910,14 @@ Object.assign(ICONS,{
    Jedes Update hängt OBEN einen Eintrag an: {v:<Zahl>,d:'JJJJ-MM-TT',items:[{ic,t:{de,en,fr,it},h:{de,en,fr,it}}]}
    t = Titel, h = so benutzt man es. Die Meldung erscheint einmal pro Gerät nach dem Update. */
 const NEWS=[
+ {v:14,d:'2026-12-02',items:[
+  {ic:'book',t:{de:'Zwei Seiten nebeneinander',en:'Two pages side by side',fr:'Deux pages côte à côte',it:'Due pagine affiancate'},
+   h:{de:'Tippe oben auf «⋯» und dann auf «Zwei Seiten nebeneinander». Ideal für das iPad quer oder den Mac: Du siehst zwei Seiten wie in einem offenen Buch und kannst auf beiden schreiben. Ausschalten geht gleich.',en:'Tap “⋯” at the top, then “Two pages side by side”. Great for iPad in landscape or the Mac: you see two pages like an open book and can write on both.',fr:'Touche « ⋯ » en haut puis « Deux pages côte à côte ». Idéal pour l’iPad à l’horizontale ou le Mac : deux pages comme un livre ouvert.',it:'Tocca «⋯» in alto e poi «Due pagine affiancate». Ideale per iPad in orizzontale o Mac: vedi due pagine come un libro aperto.'}},
+  {ic:'moon',t:{de:'Nachtmodus für Seiten',en:'Night mode for pages',fr:'Mode nuit pour les pages',it:'Modalità notte per le pagine'},
+   h:{de:'Unter «⋯» schaltest du «Seiten dunkel (Nacht)» ein. Weisse PDF-Seiten werden dunkel, die Schrift hell. Angenehm für die Augen, wenn du abends noch lernst. Deine Notizen bleiben dabei unverändert.',en:'Under “⋯” turn on “Dark pages (night)”. White PDF pages turn dark and text turns light. Easier on the eyes when you study late. Your notes stay unchanged.',fr:'Sous « ⋯ », active « Pages sombres (nuit) ». Les pages blanches deviennent sombres. Plus doux pour les yeux le soir.',it:'In «⋯» attiva «Pagine scure (notte)». Le pagine bianche diventano scure. Più riposante la sera.'}},
+  {ic:'pages',t:{de:'Blättern mit Tasten am Mac',en:'Turn pages with keys on the Mac',fr:'Tourner les pages au clavier sur Mac',it:'Sfoglia con i tasti sul Mac'},
+   h:{de:'Am Mac blätterst du mit den Pfeiltasten links und rechts oder der Leertaste eine Seite weiter (in der Zwei-Seiten-Ansicht gleich zwei). Pos1 und Ende springen an den Anfang und ans Ende.',en:'On the Mac, the left/right arrow keys or the space bar turn one page (two in two-page view). Home and End jump to the start and end.',fr:'Sur Mac, les flèches gauche/droite ou la barre d’espace tournent une page. Début et Fin sautent au début et à la fin.',it:'Sul Mac, le frecce sinistra/destra o la barra spaziatrice girano una pagina. Inizio e Fine saltano all’inizio e alla fine.'}},
+ ]},
  {v:13,d:'2026-12-02',items:[
   {ic:'pages',t:{de:'Neue Startseite: Weitermachen',en:'New home: pick up where you left off',fr:'Nouvel accueil : reprendre',it:'Nuova home: riprendi'},
    h:{de:'Oben in der Bibliothek siehst du deine letzten drei Hefte mit der Seite, auf der du warst, und einem Fortschrittsbalken. Tippe darauf, und das Heft öffnet sich genau dort. Auch jedes andere Heft öffnet sich jetzt auf deiner letzten Seite.',en:'At the top of the library you see your last three notebooks with the page you were on and a progress bar. Tap one and it opens right there. Every notebook now reopens on your last page.',fr:'En haut de la bibliothèque, tes trois derniers cahiers avec la page où tu étais. Touche et il s’ouvre là. Chaque cahier rouvre à ta dernière page.',it:'In cima alla libreria vedi gli ultimi tre quaderni con la pagina dove eri. Toccane uno e si apre lì. Ogni quaderno si riapre all’ultima pagina.'}},
@@ -4276,8 +4296,18 @@ function homeHead(all){
   return w;
 }
 function toolColBars(){$$('#toolbar [data-tool]').forEach(b=>{const k=b.dataset.tool;if(k!=='pen'&&k!=='hl')return;let i=b.querySelector('.tcol');if(!i){i=document.createElement('i');i.className='tcol';b.append(i)}i.style.background=(S.tools[k]||{}).c||'#000'})}
+/* ===== Version 14: Zwei Seiten nebeneinander, Nachtmodus für Seiten, Blättern mit Tasten ===== */
+Object.assign(ICONS,{moon:'<path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/>',book:'<path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5z"/><path d="M12 6v14"/>'});
+const twoOn=()=>!!S.twoUp&&!!E.nb;
+function twoFit(){const p=$('#pages');if(!p||!E.nb)return;document.body.classList.toggle('two',twoOn());
+  if(!twoOn()){p.style.width='';return}
+  const ws=E.nb.pages.map(pg=>pg.w*E.z);const mx=Math.max(...ws,100);p.style.width=Math.ceil(mx*2+22+48+2)+'px'}
+function twoToggle(on){S.twoUp=on==null?!S.twoUp:on;saveS();if(!E.nb)return;const i=curPageIdx();const zu=E.zu;E.zu=zu+1e-6;setZoom(zu);twoFit();requestAnimationFrame(()=>scrollToPage(i,false))}
+function nightApply(){document.body.classList.toggle('nightpg',!!S.nightPg)}
+function nightToggle(on){S.nightPg=on==null?!S.nightPg:on;saveS();nightApply()}
+const pgStep=()=>twoOn()?2:1;
 (async()=>{
-  applyTheme();applyI18n();renderLib();
+  applyTheme();applyI18n();renderLib();nightApply();
   await initCloud();
   if(C.desk){try{C.installState=await C.desk.install.state()}catch(e){}
     if(C.desk.fs){try{M.perm=await C.desk.permissions.state('full-access')}catch(e){}setupDesktop()}}
