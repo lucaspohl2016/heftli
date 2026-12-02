@@ -641,6 +641,29 @@ html.holo-light .ckbox{box-shadow:inset 0 1px 0 #fff,0 30px 80px rgba(20,25,45,.
 html.holo .ckin,html.holo .ckfoot{border-color:var(--rim)}html.holo .ckbox kbd{border-color:var(--rim2)}
 html.holo .ckit.on{background:var(--soft)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 35%,transparent)!important}
 html.holo .ckic{background:var(--glass3)}
+
+.lkl{position:absolute;inset:0;pointer-events:none;z-index:3}
+.lkl .lk{position:absolute;border-radius:3px;transition:background .15s,box-shadow .15s}
+#desk.lkshow .lkl .lk,.lkl .lk.hov{background:color-mix(in srgb,var(--accent) 14%,transparent);box-shadow:inset 0 -1.5px 0 color-mix(in srgb,var(--accent) 70%,transparent)}
+.lkl .lk.flash,.lkl .lkb.flash{animation:lkFlash .7s ease-out}
+@keyframes lkFlash{0%{background:color-mix(in srgb,var(--accent) 38%,transparent)}100%{background:transparent}}
+.lkl .lku{position:absolute;height:0;border-bottom:1.5px dashed color-mix(in srgb,var(--accent) 65%,transparent);transform:translateY(3px)}
+.lkl .lkb{position:absolute;pointer-events:auto;width:22px;height:22px;min-height:0;padding:0;margin:-11px 0 0 -6px;border-radius:50%;display:grid;place-items:center;background:var(--accent)!important;color:#fff!important;border:2px solid var(--surface)!important;box-shadow:0 2px 8px rgba(0,0,0,.25)!important;cursor:pointer}
+.lkl .lkb svg{width:12px;height:12px;stroke-width:2.4}
+#desk.lkcur,#desk.lkcur canvas{cursor:pointer!important}
+.page .lkmark{position:absolute;left:0;right:0;height:3px;margin-top:-1px;background:var(--accent);opacity:0;pointer-events:none;z-index:3;animation:lkMark 1.8s ease-out;box-shadow:0 0 14px var(--accent)}
+@keyframes lkMark{0%{opacity:0}12%{opacity:.85}70%{opacity:.6}100%{opacity:0}}
+#lkBack{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:8px;padding:9px 16px 9px 12px;border-radius:999px;background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.22);font-weight:500;font-size:14px;animation:lkIn .22s cubic-bezier(.2,.8,.2,1);transition:opacity .4s}
+#lkBack svg{width:16px;height:16px;color:var(--accent)}#lkBack.fade{opacity:.55}#lkBack:hover{opacity:1}
+@keyframes lkIn{from{opacity:0;transform:translate(-50%,8px)}}
+.selmenu .lkbtn{display:inline-flex;align-items:center;gap:5px}.selmenu .lkbtn svg{width:15px;height:15px}.selmenu .lkbtn.on{color:var(--accent)}
+.lkdlg{width:min(480px,94vw)!important;gap:12px}
+.lkseg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:12px;background:var(--soft)}
+.lkseg button{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:9px;padding:8px 6px;font-weight:500;color:var(--muted)}
+.lkseg button.on{background:var(--surface)!important;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)!important}
+.lkpane select,.lkpane input{width:100%}
+html.holo #lkBack{background:var(--glass)!important;backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--rim2)!important;box-shadow:inset 0 1px 0 var(--hi),0 14px 40px rgba(0,0,0,.4)!important}
+html.holo .lkseg{background:var(--glass3)}html.holo .lkseg button.on{background:var(--glass)!important;box-shadow:inset 0 0 0 1px var(--rim2)!important}
 </style>
 </head>
 <body data-layout="classic">
@@ -1271,6 +1294,10 @@ Object.assign(L.de,{ckPh:'Hefte, Lesezeichen und Befehle suchen …',ckNb:'Hefte
 Object.assign(L.en,{ckPh:'Search notebooks, bookmarks and commands …',ckNb:'Notebooks',ckRecent:'Recently opened',ckPg:'Pages',ckCmd:'Commands',ckFind:'Search all notebooks for “{q}”',ckGo:'Go to page {n}',ckPage:'Page {n}',ckNone:'Nothing found',ckSel:'select',ckRun:'open',ckMenu:'Quick search',ckHint:'Quick search: notebooks, bookmarks and commands',ckBack:'Back to library'});
 Object.assign(L.fr,{ckPh:'Chercher cahiers, signets et commandes …',ckNb:'Cahiers',ckRecent:'Ouverts récemment',ckPg:'Pages',ckCmd:'Commandes',ckFind:'Chercher « {q} » dans tous les cahiers',ckGo:'Aller à la page {n}',ckPage:'Page {n}',ckNone:'Aucun résultat',ckSel:'choisir',ckRun:'ouvrir',ckMenu:'Recherche rapide',ckHint:'Recherche rapide : cahiers, signets et commandes',ckBack:'Retour à la bibliothèque'});
 Object.assign(L.it,{ckPh:'Cerca quaderni, segnalibri e comandi …',ckNb:'Quaderni',ckRecent:'Aperti di recente',ckPg:'Pagine',ckCmd:'Comandi',ckFind:'Cerca «{q}» in tutti i quaderni',ckGo:'Vai a pagina {n}',ckPage:'Pagina {n}',ckNone:'Nessun risultato',ckSel:'scegli',ckRun:'apri',ckMenu:'Ricerca rapida',ckHint:'Ricerca rapida: quaderni, segnalibri e comandi',ckBack:'Torna alla libreria'});
+Object.assign(L.de,{lkBack:'Zurück zu Seite {n}',lkBackNb:'Zurück zu «{t}»',lkNoTarget:'Das Ziel dieses Links gibt es nicht mehr',lkHintMod:'{k}-Klick öffnet den Link',lkToPage:'Link zu Seite {n}',lkToNb:'Link zum Heft «{t}»',lkBtn:'Link',lkSet:'Link setzen',lkTitle:'Link',lkP:'Tippe später mit dem Finger auf die Auswahl oder auf das kleine Link-Zeichen, um dorthin zu springen.',lkKPage:'Seite',lkKNb:'Anderes Heft',lkKUrl:'Webseite',lkNoNb:'Du hast noch kein anderes Heft.',lkDel:'Link entfernen',lkNone:'Kein Ziel gewählt',lkSaved:'Link gespeichert',lkRemoved:'Link entfernt'});
+Object.assign(L.en,{lkBack:'Back to page {n}',lkBackNb:'Back to “{t}”',lkNoTarget:'The target of this link no longer exists',lkHintMod:'{k}-click opens the link',lkToPage:'Link to page {n}',lkToNb:'Link to notebook “{t}”',lkBtn:'Link',lkSet:'Add link',lkTitle:'Link',lkP:'Later, tap the selection or the small link badge with your finger to jump there.',lkKPage:'Page',lkKNb:'Other notebook',lkKUrl:'Website',lkNoNb:'You don’t have another notebook yet.',lkDel:'Remove link',lkNone:'No target chosen',lkSaved:'Link saved',lkRemoved:'Link removed'});
+Object.assign(L.fr,{lkBack:'Retour à la page {n}',lkBackNb:'Retour à « {t} »',lkNoTarget:'La cible de ce lien n’existe plus',lkHintMod:'{k}-clic ouvre le lien',lkToPage:'Lien vers la page {n}',lkToNb:'Lien vers le cahier « {t} »',lkBtn:'Lien',lkSet:'Ajouter un lien',lkTitle:'Lien',lkP:'Ensuite, touche la sélection ou le petit badge de lien avec le doigt pour y aller.',lkKPage:'Page',lkKNb:'Autre cahier',lkKUrl:'Site web',lkNoNb:'Tu n’as pas encore d’autre cahier.',lkDel:'Supprimer le lien',lkNone:'Aucune cible choisie',lkSaved:'Lien enregistré',lkRemoved:'Lien supprimé'});
+Object.assign(L.it,{lkBack:'Torna a pagina {n}',lkBackNb:'Torna a «{t}»',lkNoTarget:'La destinazione di questo link non esiste più',lkHintMod:'{k}-clic apre il link',lkToPage:'Link a pagina {n}',lkToNb:'Link al quaderno «{t}»',lkBtn:'Link',lkSet:'Aggiungi link',lkTitle:'Link',lkP:'Poi tocca la selezione o il piccolo simbolo del link con il dito per andarci.',lkKPage:'Pagina',lkKNb:'Altro quaderno',lkKUrl:'Sito web',lkNoNb:'Non hai ancora un altro quaderno.',lkDel:'Rimuovi link',lkNone:'Nessuna destinazione scelta',lkSaved:'Link salvato',lkRemoved:'Link rimosso'});
 function t(k,v){let s=(L[S.lang]||L.de)[k];if(s==null)s=L.de[k];if(s==null)s=k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s}
 
 /* =========================================================
@@ -4160,6 +4187,10 @@ Object.assign(ICONS,{
    Jedes Update hängt OBEN einen Eintrag an: {v:<Zahl>,d:'JJJJ-MM-TT',items:[{ic,t:{de,en,fr,it},h:{de,en,fr,it}}]}
    t = Titel, h = so benutzt man es. Die Meldung erscheint einmal pro Gerät nach dem Update. */
 const NEWS=[
+ {v:21,d:'2026-12-02',items:[
+  {ic:'link',t:{de:'Links in PDFs und eigene Links',en:'Links in PDFs and your own links',fr:'Liens dans les PDF et tes propres liens',it:'Link nei PDF e link tuoi'},
+   h:{de:'Links in PDFs funktionieren jetzt: Tippe im Skript mit dem Finger auf einen Eintrag im Inhaltsverzeichnis oder auf einen Verweis, und Heftli springt genau zu dieser Stelle. Unten erscheint «Zurück zu Seite …», damit du wieder dort weiterliest, wo du warst. Mit dem Pencil schreibst du wie gewohnt weiter. Auf dem Mac öffnet ein ⌘-Klick den Link (die Taste ⌘ halten zeigt alle Links). Eigene Links: Wähle etwas mit dem Lasso aus und tippe auf «Link». Ziel kann eine Seite, ein anderes Heft oder eine Webseite sein. Ein kleines Link-Zeichen zeigt, wo ein Link ist.',en:'Links in PDFs now work: tap an entry in a table of contents or a reference with your finger, and Heftli jumps right there. “Back to page …” appears at the bottom so you can return. With the Pencil you keep writing as usual. On the Mac, ⌘-click opens a link (hold ⌘ to see all links). Your own links: select something with the lasso and tap “Link”. The target can be a page, another notebook or a website. A small link badge shows where a link is.',fr:'Les liens des PDF fonctionnent : touche avec le doigt une entrée de la table des matières, Heftli y va directement, puis « Retour à la page … » te ramène. Sur Mac : ⌘-clic. Tes liens : sélectionne au lasso et touche « Lien » (page, autre cahier ou site web).',it:'I link nei PDF funzionano: tocca con il dito una voce dell’indice e Heftli ci va subito, poi «Torna a pagina …» ti riporta indietro. Su Mac: ⌘-clic. Link tuoi: seleziona con il lazo e tocca «Link» (pagina, altro quaderno o sito).'}},
+ ]},
  {v:20,d:'2026-12-02',items:[
   {ic:'search',t:{de:'Schnellsuche mit ⌘K',en:'Quick search with ⌘K',fr:'Recherche rapide avec ⌘K',it:'Ricerca rapida con ⌘K'},
    h:{de:'Drück ⌘K (auf dem Mac oder am iPad mit Tastatur) oder tippe im Suchfeld der Bibliothek auf «⌘K». Ein Fenster zeigt deine letzten Hefte. Tippst du ein paar Buchstaben, findest du jedes Heft, jedes Lesezeichen und Befehle wie «Seite hinzufügen», «Als PDF herunterladen» oder «Hell / Dunkel». Eine Zahl wie «12» springt im offenen Heft direkt zu Seite 12. Pfeiltasten wählen, Enter öffnet. Im Heft findest du die Schnellsuche auch unter «⋯».',en:'Press ⌘K (on the Mac or on iPad with a keyboard) or tap “⌘K” in the library search field. A window shows your recent notebooks. Type a few letters to find any notebook, bookmark or command such as “Add page”, “Download as PDF” or “Light / dark”. A number like “12” jumps straight to page 12 in the open notebook. Arrow keys select, Enter opens. Inside a notebook it is also under “⋯”.',fr:'Appuie sur ⌘K ou touche « ⌘K » dans le champ de recherche. Trouve n’importe quel cahier, signet ou commande. Un nombre comme « 12 » va directement à la page 12.',it:'Premi ⌘K o tocca «⌘K» nel campo di ricerca. Trova qualsiasi quaderno, segnalibro o comando. Un numero come «12» porta subito a pagina 12.'}},
@@ -4951,6 +4982,139 @@ function ckToggle(){CK.el?ckClose():ckOpen()}
 document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&!e.altKey&&e.key&&e.key.toLowerCase()==='k'){if($('.scrim'))return;e.preventDefault();e.stopPropagation();ckToggle()}},true);
 /* Knopf im Suchfeld der Bibliothek */
 (()=>{const s=$('.lbar .search');if(!s)return;const b=document.createElement('button');b.type='button';b.className='ckhint';b.textContent=ckKey();b.title=t('ckHint');b.onclick=e=>{e.preventDefault();ckOpen()};s.append(b)})();
+/* ===== Version 21: Links – anklickbare PDF-Links und eigene Verknüpfungen ===== */
+Object.assign(ICONS,{link:'<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>',ext:'<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'});
+const LK={pdf:new Map(),res:new Map(),back:null,nb:null};
+const LK_DRAW=new Set(['pen','hl','eraser','shape','text','note','tape','laser']);
+/* -- PDF-Links einer Seite lesen (einmal je Seite, Koordinaten in Seitenpunkten) -- */
+function lkPdf(pg){
+  if(!E.nb||!pg||pg.pdf==null||!window.pdfjsLib)return Promise.resolve([]);
+  if(LK.nb!==E.nb){LK.nb=E.nb;LK.pdf.clear();LK.res.clear()}
+  const key=pg.id+'|'+pg.pdf;if(LK.pdf.has(key))return LK.pdf.get(key);
+  const r=srcOf(E.nb,pg.pdf);if(!r)return Promise.resolve([]);const nb=E.nb;
+  const pr=(async()=>{try{const doc=await getPdfDoc(r.s);if(!doc||E.nb!==nb)return[];const p=await doc.getPage(r.i+1);const an=await p.getAnnotations({intent:'display'});
+    const inv=invM(pg.M||[1,0,0,-1,0,pg.h]);const ap=(x,y)=>[inv[0]*x+inv[2]*y+inv[4],inv[1]*x+inv[3]*y+inv[5]];const out=[];
+    for(const a of an){if(a.subtype!=='Link'||!a.rect)continue;let u=a.url||a.unsafeUrl||null;if(u&&!/^(https?:|mailto:)/i.test(u))u=null;const dest=a.dest!=null?a.dest:null;if(!u&&dest==null)continue;
+      const [x1,y1,x2,y2]=a.rect,P=ap(x1,y1),Q=ap(x2,y2),x=Math.min(P[0],Q[0]),y=Math.min(P[1],Q[1]),w=Math.abs(Q[0]-P[0]),h=Math.abs(Q[1]-P[1]);
+      if(w<1||h<1||w*h>pg.w*pg.h*.6)continue;out.push({x,y,w,h,url:u,dest,s:r.s})}
+    LK.res.set(pg.id,out);return out}catch(e){console.warn(e);LK.res.set(pg.id,[]);return[]}})();
+  LK.pdf.set(key,pr);return pr;
+}
+/* -- Ziel eines internen PDF-Links in eine Heftseite übersetzen -- */
+async function lkDest(l){
+  const doc=await getPdfDoc(l.s);if(!doc)return null;let d=l.dest;
+  if(typeof d==='string'){try{d=await doc.getDestination(d)}catch(e){d=null}}
+  if(!Array.isArray(d)||!d.length)return null;
+  let pi;try{pi=typeof d[0]==='number'?d[0]:await doc.getPageIndex(d[0])}catch(e){return null}
+  const idx=E.nb.pages.findIndex(pg=>{if(pg.pdf==null)return false;const r=srcOf(E.nb,pg.pdf);return r&&r.s===l.s&&r.i===pi});if(idx<0)return null;
+  const pg=E.nb.pages[idx],k=d[1]&&d[1].name;let top=null,left=0;
+  if(k==='XYZ'){left=d[2]||0;top=d[3]}else if(k==='FitH'||k==='FitBH'){top=d[2]}else if(k==='FitR'){left=d[2]||0;top=d[5]}
+  let y=null;if(top!=null&&isFinite(top)){const inv=invM(pg.M||[1,0,0,-1,0,pg.h]);y=inv[1]*left+inv[3]*top+inv[5];if(!(y>4))y=null;else y=Math.min(y,pg.h)}
+  return {idx,y};
+}
+/* -- Treffer unter dem Finger/Zeiger -- */
+function lkHit(e,{items=true,pdf=true}={}){
+  if(!E.nb)return null;const el=document.elementFromPoint(e.clientX,e.clientY);const w=el&&el.closest&&el.closest('.page');if(!w)return null;
+  const ps=E.ps.get(w.dataset.pid),pg=ps&&pageOf(ps.pid);if(!pg)return null;const [x,y]=ptOf(e,ps);const tol=6/Math.min(E.z,1.5);
+  if(items)for(let i=pg.items.length-1;i>=0;i--){const it=pg.items[i];if(!it.ln)continue;const b=itemBB(it);if(x>=b.x-tol&&x<=b.x+b.w+tol&&y>=b.y-tol&&y<=b.y+b.h+tol)return {pg,ps,item:it,ln:it.ln}}
+  if(pdf){const ls=LK.res.get(pg.id)||[];for(const l of ls)if(x>=l.x-2&&x<=l.x+l.w+2&&y>=l.y-2&&y<=l.y+l.h+2)return {pg,ps,pdf:l}}
+  return null;
+}
+/* -- Folgen -- */
+function lkSaveBack(){if(!E.nb)return;const d=$('#desk');LK.back={nb:E.nb.id,title:E.nb.title||'',page:curPageIdx(),top:d.scrollTop,left:d.scrollLeft}}
+function lkChip(){
+  let c=$('#lkBack');const b=LK.back;if(!b||!E.nb||$('#vEd').hidden){c&&c.remove();return}
+  if(!c){c=document.createElement('button');c.id='lkBack';c.type='button';$('#vEd').append(c);
+    c.onclick=async()=>{const b=LK.back;LK.back=null;lkChip();if(!b)return;if(E.nb&&E.nb.id===b.nb){$('#desk').scrollTo({top:b.top,left:b.left,behavior:'smooth'})}else if(Lib.nbs.has(b.nb)){await openNb(b.nb,b.page)}}}
+  const same=E.nb.id===b.nb;c.innerHTML=icon('back')+'<span>'+esc(same?t('lkBack',{n:b.page+1}):t('lkBackNb',{t:b.title||t('untitled')}))+'</span>';
+  clearTimeout(c._t);c.classList.remove('fade');c._t=setTimeout(()=>c.classList.add('fade'),9000);
+}
+function lkGo(idx,y){
+  const pg=E.nb.pages[idx];if(!pg)return;const ps=E.ps.get(pg.id);if(!ps)return;lkSaveBack();
+  const desk=$('#desk'),top=ps.wrap.offsetTop+(y!=null?Math.max(0,y*E.z-80):-20);desk.scrollTo({top,behavior:'smooth'});lkChip();
+  if(y!=null){const m=document.createElement('i');m.className='lkmark';m.style.top=(y/pg.h*100)+'%';ps.wrap.append(m);setTimeout(()=>m.remove(),1900)}
+}
+function lkUrl(u){try{const w=window.open(u,'_blank','noopener');if(!w)location.href=u}catch(e){toast(u)}}
+async function lkFollow(h){
+  if(h.pdf){const l=h.pdf;if(l.url){lkUrl(l.url);return}const d=await lkDest(l);if(d)lkGo(d.idx,d.y);else toast(t('lkNoTarget'));return}
+  const ln=h.ln||h;if(!ln)return;
+  if(ln.k==='u'){lkUrl(ln.u);return}
+  if(ln.k==='p'){const i=E.nb.pages.findIndex(p=>p.id===ln.p);if(i<0){toast(t('lkNoTarget'));return}lkGo(i,null);return}
+  if(ln.k==='nb'){if(!Lib.nbs.has(ln.nb)||Lib.nbs.get(ln.nb).trash){toast(t('lkNoTarget'));return}lkSaveBack();const pi=ln.pi!=null?ln.pi:posOf(ln.nb);await openNb(ln.nb,pi);lkChip()}
+}
+/* Finger-Tipp (und Klick im Nur-lesen-Modus) */
+const _fingerTap=fingerTap;
+fingerTap=function(e){const h=lkHit(e);if(h){lkFlash(h);lkFollow(h);return}_fingerTap(e)};
+/* Maus, Trackpad und Pencil: folgen, wenn kein Schreibwerkzeug aktiv ist oder ⌘/Ctrl gedrückt ist */
+const lkActive=e=>!!E.nb&&(E.ro||e.metaKey||e.ctrlKey||!LK_DRAW.has(E.tool));
+const LKD={id:null,x:0,y:0,h:null,pass:false};
+desk.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button>0||!lkActive(e))return;if(e.target.closest&&e.target.closest('button,a,.selmenu,.selbox,.tx'))return;
+  const mod=e.metaKey||e.ctrlKey,pass=E.tool==='lasso'&&!mod;const h=lkHit(e,{items:!pass,pdf:true});if(!h)return;if(!pass){e.stopImmediatePropagation();e.preventDefault()}Object.assign(LKD,{id:e.pointerId,x:e.clientX,y:e.clientY,h,pass})},true);
+['pointerup','pointercancel'].forEach(n=>desk.addEventListener(n,e=>{if(LKD.id!==e.pointerId)return;if(!LKD.pass)e.stopImmediatePropagation();const h=LKD.h;LKD.id=null;LKD.h=null;
+  if(n==='pointerup'&&Math.hypot(e.clientX-LKD.x,e.clientY-LKD.y)<8){lkFlash(h);lkFollow(h)}},true));
+/* Zeiger über Link: Hand-Cursor und Markierung */
+let lkHov=null;
+desk.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||e.buttons)return;const h=lkHit(e);const on=!!h&&lkActive(e);desk.classList.toggle('lkcur',on);
+  const el=h&&h.pdf?h.pdf._el:null;if(lkHov!==el){lkHov&&lkHov.classList.remove('hov');lkHov=el;el&&el.classList.add('hov')}
+  desk.title=h&&!lkActive(e)?t('lkHintMod',{k:IS_MAC?'⌘':'Ctrl'}):''},{passive:true});
+window.addEventListener('keydown',e=>{if((e.key==='Meta'||e.key==='Control')&&E.nb)desk.classList.add('lkshow')});
+window.addEventListener('keyup',e=>{if(e.key==='Meta'||e.key==='Control')desk.classList.remove('lkshow')});
+window.addEventListener('blur',()=>desk.classList.remove('lkshow'));
+function lkFlash(h){const el=h.pdf?h.pdf._el:h.ps&&h.ps.wrap.querySelector(`.lkb[data-it="${h.item&&h.item.id}"]`);if(el){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}}
+/* -- Ebene mit Link-Flächen und Abzeichen je Seite -- */
+function lkPaint(ps){
+  const pg=pageOf(ps.pid);if(!pg)return;let L=ps.wrap.querySelector(':scope>.lkl');
+  const own=pg.items.filter(it=>it.ln),pdf=LK.res.get(pg.id)||[];
+  if(!own.length&&!pdf.length){L&&L.remove();return}
+  const sig=pdf.length+'|'+own.map(it=>{const b=itemBB(it);return it.id+':'+Math.round(b.x)+','+Math.round(b.y)+','+Math.round(b.w)+(it.ln.k)}).join(';');
+  if(L&&L._sig===sig)return;
+  if(!L){L=document.createElement('div');L.className='lkl';ps.wrap.append(L)}L._sig=sig;L.innerHTML='';
+  const pc=v=>(v*100).toFixed(3)+'%';
+  for(const l of pdf){const d=document.createElement('i');d.className='lk';Object.assign(d.style,{left:pc(l.x/pg.w),top:pc(l.y/pg.h),width:pc(l.w/pg.w),height:pc(l.h/pg.h)});d.title=l.url||'';l._el=d;L.append(d)}
+  for(const it of own){const b=itemBB(it);const u=document.createElement('i');u.className='lku';Object.assign(u.style,{left:pc(b.x/pg.w),top:pc((b.y+b.h)/pg.h),width:pc(b.w/pg.w)});L.append(u);
+    const k=document.createElement('button');k.type='button';k.className='lkb';k.dataset.it=it.id;k.innerHTML=icon(it.ln.k==='u'?'ext':'link');k.title=lkLabel(it.ln);
+    Object.assign(k.style,{left:pc(Math.min(b.x+b.w,pg.w)/pg.w),top:pc(Math.max(0,b.y)/pg.h)});
+    k.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault()});k.onclick=e=>{e.stopPropagation();const h={pg,ps,item:it,ln:it.ln};lkFlash(h);lkFollow(h)};L.append(k)}
+}
+function lkLabel(ln){if(!ln)return'';if(ln.k==='u')return ln.u;if(ln.k==='p'){const i=E.nb?E.nb.pages.findIndex(p=>p.id===ln.p):-1;const pg=E.nb&&E.nb.pages[i];return t('lkToPage',{n:i+1})+(pg&&pg.ttl?' · '+pg.ttl:'')}
+  if(ln.k==='nb'){const m=Lib.nbs.get(ln.nb);return t('lkToNb',{t:m?m.title||t('untitled'):'?'})}return''}
+const _renderPage=renderPage;
+renderPage=function(ps,what='all'){_renderPage(ps,what);try{const pg=pageOf(ps.pid);if(!pg)return;
+  if(pg.pdf!=null&&!LK.res.has(pg.id)&&(LK.nb!==E.nb||!LK.pdf.has(pg.id+'|'+pg.pdf)))lkPdf(pg).then(()=>{const p2=E.ps.get(pg.id);p2&&lkPaint(p2)});
+  lkPaint(ps)}catch(e){console.warn(e)}};
+/* -- Link setzen über das Lasso-Menü -- */
+const _positionSel21=positionSel;
+positionSel=function(){_positionSel21();const m=$('.selmenu');if(!m||!E.sel)return;const its=selItems();if(!its.length)return;
+  const has=its.some(i=>i.ln);const b=document.createElement('button');b.className='lkbtn'+(has?' on':'');b.innerHTML=icon('link')+'<span>'+esc(t('lkBtn'))+'</span>';b.title=has?lkLabel(its.find(i=>i.ln).ln):t('lkSet');
+  b.onclick=()=>lkDialog();const del=m.querySelector('[data-a="copy"]');del?m.insertBefore(b,del):m.append(b)};
+async function lkDialog(){
+  if(!E.sel)return;const pid=E.sel.pid,ids=E.sel.ids.slice();const its=selItems();const cur=(its.find(i=>i.ln)||{}).ln||null;
+  const pages=E.nb.pages.map((p,i)=>({id:p.id,i,name:p.ttl||''})).filter(p=>p.id!==pid||E.nb.pages.length===1);
+  const nbs=[...Lib.nbs.entries()].filter(([id,m])=>!m.trash&&id!==E.nb.id).sort((a,b)=>(a[1].title||'').localeCompare(b[1].title||'',S.lang));
+  const k0=cur?cur.k:'p';
+  const f=await dialog(`<h2 class="fxh">${icon('link')}<span>${esc(t('lkTitle'))}</span></h2><p class="small" style="margin:0">${esc(t('lkP'))}</p>
+   <div class="seg lkseg" role="tablist">${[['p',t('lkKPage')],['nb',t('lkKNb')],['u',t('lkKUrl')]].map(([k,l])=>`<button type="button" data-k="${k}" class="${k===k0?'on':''}">${esc(l)}</button>`).join('')}</div>
+   <div class="lkpane" data-k="p"><select name="p">${pages.map(p=>`<option value="${esc(p.id)}" ${cur&&cur.k==='p'&&cur.p===p.id?'selected':''}>${esc(t('ckPage',{n:p.i+1})+(p.name?' · '+p.name:''))}</option>`).join('')}</select></div>
+   <div class="lkpane" data-k="nb">${nbs.length?`<select name="nb">${nbs.map(([id,m])=>`<option value="${esc(id)}" ${cur&&cur.k==='nb'&&cur.nb===id?'selected':''}>${esc(m.title||t('untitled'))}</option>`).join('')}</select>`:`<p class="small muted" style="margin:0">${esc(t('lkNoNb'))}</p>`}</div>
+   <div class="lkpane" data-k="u"><input type="text" name="u" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="https://…" value="${esc(cur&&cur.k==='u'?cur.u:'')}"></div>
+   ${cur?`<div class="row"><button type="button" class="ghost danger" id="lkDel">${icon('trash')}<span>${esc(t('lkDel'))}</span></button></div>`:''}`,{okLabel:t('save'),onOpen:f=>{
+    f.classList.add('lkdlg');f.dataset.k=k0;const show=k=>{f.dataset.k=k;f.querySelectorAll('.lkseg [data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===k));f.querySelectorAll('.lkpane').forEach(p=>p.hidden=p.dataset.k!==k);const x=f.querySelector(`.lkpane[data-k="${k}"] input,.lkpane[data-k="${k}"] select`);x&&setTimeout(()=>x.focus(),0)};
+    f.querySelectorAll('.lkseg [data-k]').forEach(b=>b.onclick=()=>show(b.dataset.k));show(k0);
+    const d=f.querySelector('#lkDel');if(d)d.onclick=()=>{f.dataset.del='1';f.requestSubmit()}}});
+  if(!f)return;
+  let ln=null;const k=f.dataset.k;
+  if(f.dataset.del!=='1'){
+    if(k==='p'){const v=f.querySelector('[name=p]')?.value;if(v)ln={k:'p',p:v}}
+    else if(k==='nb'){const v=f.querySelector('[name=nb]')?.value;if(v)ln={k:'nb',nb:v}}
+    else{let u=(f.querySelector('[name=u]')?.value||'').trim();if(u&&!/^[a-z][a-z0-9+.-]*:/i.test(u))u='https://'+u;if(u&&/^(https?:|mailto:)/i.test(u))ln={k:'u',u}}
+    if(!ln){toast(t('lkNone'));return}}
+  const pg=pageOf(pid);if(!pg)return;const b=snap();
+  pg.items=pg.items.map(it=>{if(!ids.includes(it.id))return it;const n={...it};if(ln)n.ln=ln;else delete n.ln;return n});
+  commit(b);const ps=E.ps.get(pid);if(ps){renderPage(ps,'ink')}E.sel={pid,ids};positionSel();scheduleThumbs(pid);toast(ln?t('lkSaved'):t('lkRemoved'));
+}
+/* Zurück-Knopf verschwindet mit dem Heft */
+const _closeEditor21=closeEditor;
+closeEditor=async function(...a){const r=await _closeEditor21.apply(this,a);if($('#vEd').hidden){$('#lkBack')?.remove()}return r};
 (async()=>{
   applyTheme();applyI18n();renderLib();nightApply();holoBoot();
   await initCloud();
