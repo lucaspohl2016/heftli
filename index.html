@@ -748,6 +748,24 @@ html.holo #bdFit{background:var(--glass)!important;backdrop-filter:blur(20px);-w
 .mchead.ok i{background:color-mix(in srgb,#30a46c 16%,transparent);color:#30a46c}.mchead.bad i{background:color-mix(in srgb,#e5484d 14%,transparent);color:#e5484d}
 .mcbody{display:grid;gap:8px;line-height:1.55}.mcbody p{margin:0}
 html.holo #aiBusy{background:var(--glass)!important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--rim2)!important}
+
+#aiPanel{position:absolute;right:12px;top:170px;bottom:12px;width:min(400px,calc(100vw - 24px));z-index:44;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.25);overflow:hidden;animation:aiIn .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes aiIn{from{opacity:0;transform:translateX(16px)}}
+.aih{display:flex;align-items:center;justify-content:space-between;padding:10px 10px 8px 14px;border-bottom:1px solid var(--line)}.aihl{display:flex;align-items:center;gap:8px}.aihl svg{width:18px;height:18px;color:var(--accent)}.aih button svg{width:16px;height:16px}
+.aiacts{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px}.aiacts button{display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 8px;border-radius:12px;font-weight:500;font-size:13.5px}.aiacts svg{width:16px;height:16px;color:var(--accent)}
+.aiout{flex:1;overflow:auto;padding:4px 14px 14px;display:grid;gap:10px;align-content:start}
+.aiqq{font-weight:600;font-size:14px;padding:8px 12px;border-radius:12px;background:var(--soft);justify-self:end;max-width:90%}
+.aitext{display:grid;gap:7px;line-height:1.55;font-size:14px}.aitext p{margin:0}
+.aipg{display:inline;min-height:0;margin:0 1px!important;padding:0 5px;border-radius:6px;border:0!important;background:color-mix(in srgb,var(--accent) 14%,transparent)!important;color:var(--accent)!important;font:inherit;font-weight:500;box-shadow:none!important;cursor:pointer}
+.aiload{display:flex;align-items:center;gap:10px;color:var(--muted);padding:8px 2px}
+.aiwarn{margin:0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#e2913b 14%,transparent);line-height:1.5;font-size:13.5px}
+.aicards{margin:0;padding-left:20px;display:grid;gap:8px;font-size:13.5px}.aicards li{display:grid;gap:2px}.aicards span{color:var(--muted)}
+.aiout .row{display:flex;gap:8px;flex-wrap:wrap}.aiout .row button{display:inline-flex;align-items:center;gap:6px}.aiout .row svg{width:15px;height:15px}
+.aiq{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}.aiq input{flex:1;min-width:0}.aiq button{width:42px;padding:0;display:grid;place-items:center}.aiq svg{width:17px;height:17px}
+#eAi.on{color:var(--accent)}
+html.holo #aiPanel{background:var(--glass)!important;backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5);border:1px solid var(--rim2)!important;box-shadow:inset 0 1px 0 var(--hi),0 30px 90px rgba(0,0,0,.5)!important}
+html.holo .aih,html.holo .aiq{border-color:var(--rim)}html.holo .aiqq{background:var(--glass3)}
+@media (max-width:640px){#aiPanel{top:auto;height:70vh;right:8px;left:8px;width:auto}}
 </style>
 </head>
 <body data-layout="classic">
@@ -4306,6 +4324,10 @@ Object.assign(ICONS,{
    Jedes Update hängt OBEN einen Eintrag an: {v:<Zahl>,d:'JJJJ-MM-TT',items:[{ic,t:{de,en,fr,it},h:{de,en,fr,it}}]}
    t = Titel, h = so benutzt man es. Die Meldung erscheint einmal pro Gerät nach dem Update. */
 const NEWS=[
+ {v:27,d:'2026-12-02',items:[
+  {ic:'spark',t:{de:'Claude im Heft',en:'Claude in your notebook',fr:'Claude dans ton cahier',it:'Claude nel quaderno'},
+   h:{de:'Auf dem Mac (Heftli in der Claude-App) gibt es oben ein neues Funken-Symbol «Claude fragen». Claude kennt das ganze Heft: PDF-Text, getippten Text, Notizen und deine erkannte Handschrift. «Zusammenfassen» liefert die wichtigsten Punkte mit Seitenangaben, ein Tipp auf «Seite 3» springt hin. «Karteikarten erzeugen» macht daraus einen Lernstapel, den du sofort mit «Lernen» üben kannst. Unten kannst du jede Frage zum Stoff stellen. Antworten lassen sich als Seite ins Heft einfügen.',en:'On the Mac (Heftli in the Claude app) there is a new spark icon “Ask Claude” at the top. Claude knows the whole notebook: PDF text, typed text, notes and your recognised handwriting. “Summarize” lists the key points with page references; tap “Page 3” to jump there. “Create flashcards” turns it into a deck you can study right away. Ask any question about the material at the bottom. Answers can be inserted into the notebook as a page.',fr:'Sur le Mac : nouvelle icône « Demander à Claude ». Résumé avec renvois aux pages, création de fiches à réviser, et questions libres sur le contenu du cahier.',it:'Sul Mac: nuova icona «Chiedi a Claude». Riassunto con rimandi alle pagine, flashcard da studiare e domande libere sul contenuto del quaderno.'}},
+ ]},
  {v:26,d:'2026-12-02',items:[
   {ic:'aa',t:{de:'Handschrift wird Text',en:'Handwriting becomes text',fr:'L’écriture devient texte',it:'La scrittura diventa testo'},
    h:{de:'Auf dem Mac (Heftli in der Claude-App): Wähle Handschrift mit dem Lasso aus und tippe auf «Text». Claude liest deine Schrift, du kannst den Text noch korrigieren und dann die Schrift ersetzen oder nur kopieren. Formeln werden mit Zeichen wie ², √ und ∫ geschrieben.',en:'On the Mac (Heftli in the Claude app): select handwriting with the lasso and tap “Text”. Claude reads your writing; you can correct the text and then replace the writing or just copy it. Formulas use symbols like ², √ and ∫.',fr:'Sur le Mac : sélectionne ton écriture au lasso et touche « Texte ». Claude la lit, tu corriges puis remplaces ou copies.',it:'Sul Mac: seleziona la scrittura con il lazo e tocca «Testo». Claude la legge, la correggi e poi la sostituisci o la copi.'}},
@@ -5624,6 +5646,86 @@ positionSel=function(){_positionSel26();const m=$('.selmenu');if(!m||!E.sel||!ai
 const _positionSel26b=positionSel;
 positionSel=function(){_positionSel26b();const m=$('.selmenu');if(!m||!E.sel||!E.sel.bb)return;const bb=E.sel.bb,z=E.z,h=m.offsetHeight||40;
   const above=bb.y*z-h-12;m.style.top=(above>=0?above:(bb.y+bb.h)*z+40)+'px'};
+/* ===== Version 27: Claude im Heft – zusammenfassen, Fragen stellen, Karteikarten erzeugen (Mac) ===== */
+const AIP={busy:false,log:[]};ICONS.send='<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>';
+/* Inhalt des Hefts als Text: PDF-Text, getippter Text, Notizen und erkannte Handschrift */
+function aiContext(nb,max=60000){
+  const hw=nb.hw||{};let out='',n=0;
+  nb.pages.forEach((p,i)=>{const parts=[p.ttl?'['+p.ttl+']':'',p.txt||'',...p.items.filter(x=>x.t==='t'||x.t==='n').map(x=>x.text||''),hw[p.id]&&hw[p.id].t||''].filter(s=>s&&s.trim());
+    if(!parts.length)return;const s=`\n--- ${t('ckPage',{n:i+1})} ---\n`+parts.join('\n').replace(/\s{3,}/g,'  ');if(out.length+s.length>max)return;out+=s;n++});
+  return {text:out.trim(),pages:n};
+}
+async function aiImgs(nb,lim=4){
+  const out=[];for(const p of nb.pages){if(out.length>=lim)break;const st=strokesOf(p.items);if(st.length<3)continue;if(nb.hw&&nb.hw[p.id]&&nb.hw[p.id].t)continue;try{out.push(await hwImage(p,st))}catch(e){}}return out;
+}
+const aiLang=()=>LANGN[S.lang]||'Deutsch';
+async function aiRun(kind,q){
+  if(!E.nb||AIP.busy)return;if(!aiOk()){toast(t('aiNoHere'));return}
+  const nb=E.nb,ctx=aiContext(nb);const imgs=ctx.text.length<1500?await aiImgs(nb):[];
+  if(!ctx.text&&!imgs.length){aiShow({k:kind,q,err:t('aiEmpty')});return}
+  const base=`You help a university student (ETH Zürich) with their own notes. Below is the content of the notebook «${nb.title||''}»${imgs.length?' (plus images of handwritten pages)':''}. Answer in ${aiLang()}. Plain text: no markdown headings, no bold, no LaTeX; Unicode math symbols are fine. When you use something from a page, cite it as (${t('ckPage',{n:'N'})}).\n\n${ctx.text}\n\n`;
+  let prompt;
+  if(kind==='sum')prompt=base+`Task: write a compact summary of the most important ideas, definitions and results, as 6–12 short bullet points starting with "• ". End with one line starting with "→" naming what to review first.`;
+  else if(kind==='ask')prompt=base+`Question: ${q}\nAnswer clearly in at most 8 sentences, based on the notes. If the notes do not contain the answer, say so and then answer briefly from general knowledge, marked as such.`;
+  else prompt=base+`Task: create 8 to 14 flashcards for exam preparation from these notes. Reply ONLY with JSON: an array of objects {"q": question, "a": short answer}. Questions specific, answers at most 2 short lines.`;
+  AIP.busy=true;aiShow({k:kind,q,busy:true});
+  try{const r=await HW.s(prompt,{images:imgs.length?imgs:undefined,modelTier:'default',cache:false});const text=(r&&r.text||'').trim();
+    if(kind==='cards'){const m=text.match(/\[[\s\S]*\]/);let cards=[];try{cards=JSON.parse(m?m[0]:text)}catch(e){}cards=(Array.isArray(cards)?cards:[]).filter(c=>c&&c.q&&c.a).slice(0,30);
+      if(!cards.length)aiShow({k:kind,err:t('aiCardsFail')});else aiShow({k:kind,cards})}
+    else aiShow({k:kind,q,text})}
+  catch(e){const c=e&&(e.code||e.message)||String(e);aiShow({k:kind,q,err:c==='not_granted'?t('aiDenied'):c==='rate_limited'?t('aiRate'):t('aiErr',{e:c})})}
+  finally{AIP.busy=false}
+}
+/* -- Seitenzahlen «(Seite 3)» anklickbar machen -- */
+function aiLinkify(s){
+  const w=esc(t('ckPage',{n:'§'})).replace('§','(\\d{1,4})');const re=new RegExp(w,'g');
+  return esc(s).replace(re,(m,n)=>`<button type="button" class="aipg" data-pg="${+n-1}">${m}</button>`);
+}
+function aiPanel(){
+  if(!E.nb)return;let p=$('#aiPanel');if(p){p.remove();$('#eAi')?.classList.remove('on');return}
+  p=document.createElement('aside');p.id='aiPanel';$('#vEd').append(p);$('#eAi')?.classList.add('on');
+  p.innerHTML=`<div class="aih"><span class="aihl">${icon('spark')}<b>${esc(t('aiTitle'))}</b></span><button type="button" class="ghost" data-a="x" aria-label="✕">${icon('xclose')}</button></div>
+   <div class="aiacts"><button type="button" data-k="sum">${icon('book')}<span>${esc(t('aiSum'))}</span></button><button type="button" data-k="cards">${icon('cards')}<span>${esc(t('aiCards'))}</span></button></div>
+   <div class="aiout"><p class="muted small">${esc(t('aiIntro'))}</p></div>
+   <form class="aiq"><input type="text" name="q" placeholder="${esc(t('aiAskPh'))}" autocomplete="off"><button type="submit" class="primary" aria-label="${esc(t('aiAsk'))}">${icon('send')}</button></form>`;
+  p.querySelector('[data-a=x]').onclick=()=>aiPanel();
+  p.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>aiRun(b.dataset.k));
+  p.querySelector('.aiq').onsubmit=e=>{e.preventDefault();const v=p.querySelector('[name=q]').value.trim();if(!v)return;p.querySelector('[name=q]').value='';aiRun('ask',v)};
+  if(!aiOk()){p.querySelector('.aiout').innerHTML=`<p class="aiwarn">${esc(t('aiNoHereLong'))}</p>`;p.querySelectorAll('button[data-k],.aiq button,.aiq input').forEach(b=>b.disabled=true)}
+  setTimeout(()=>p.querySelector('[name=q]')?.focus({preventScroll:true}),60);
+}
+function aiShow(r){
+  const p=$('#aiPanel');if(!p)return;const o=p.querySelector('.aiout');AIP.last=r;
+  const head=r.k==='ask'?`<div class="aiqq">${esc(r.q||'')}</div>`:`<div class="aiqq">${esc(r.k==='sum'?t('aiSum'):t('aiCards'))}</div>`;
+  if(r.busy){o.innerHTML=head+`<div class="aiload"><i class="aispin"></i><span>${esc(t('aiThinking'))}</span></div>`;return}
+  if(r.err){o.innerHTML=head+`<p class="aiwarn">${esc(r.err)}</p>`;return}
+  if(r.cards){o.innerHTML=head+`<ol class="aicards">${r.cards.map(c=>`<li><b>${esc(c.q)}</b><span>${esc(c.a)}</span></li>`).join('')}</ol><div class="row"><button type="button" class="primary" data-a="deck">${icon('cards')}<span>${esc(t('aiDeck',{n:r.cards.length}))}</span></button></div>`;
+    o.querySelector('[data-a=deck]').onclick=()=>aiDeck(r.cards);return}
+  o.innerHTML=head+`<div class="aitext">${r.text.split(/\n+/).map(l=>`<p>${aiLinkify(l)}</p>`).join('')}</div><div class="row"><button type="button" class="ghost" data-a="copy">${esc(t('txCopy'))}</button><button type="button" class="ghost" data-a="page">${icon('plus')}<span>${esc(t('aiAsPage'))}</span></button></div><p class="muted small" style="margin:0">${esc(t('mcHint'))}</p>`;
+  o.querySelectorAll('.aipg').forEach(b=>b.onclick=()=>scrollToPage(+b.dataset.pg));
+  o.querySelector('[data-a=copy]').onclick=async()=>{try{await navigator.clipboard.writeText(r.text);toast(t('copied'))}catch(e){toast(t('aiCopyFail'))}};
+  o.querySelector('[data-a=page]').onclick=()=>aiAsPage((r.k==='ask'?r.q+'\n\n':t('aiSum')+'\n\n')+r.text);
+}
+/* Antwort als neue Seite am Ende */
+function aiAsPage(text){
+  if(!E.nb)return;const last=E.nb.pages.length-1;addPage(last);const pg=E.nb.pages[last+1];if(!pg)return;
+  const size=12,w=pg.w-96;const it={t:'t',id:uid(),x:48,y:56,w,size,c:'#1d2230',text:text.slice(0,6000)};it.lines=wrapText(it.text,size,w);
+  pg.items.push(it);pg.ttl=t('aiPageTtl');pg.mark=true;markDirty();rebuildAll();setTimeout(()=>scrollToPage(last+1),80);toast(t('aiPageDone'));
+}
+/* Karteikarten-Stapel aus der Antwort */
+async function aiDeck(cards){
+  const title=t('aiDeckTitle',{t:E.nb.title||t('untitled')});const nb=newNb(title,E.nb.cover||'#2f55d4','card','card',S.defPaper||'white','nb',(Lib.nbs.get(E.nb.id)||{}).folder||[]);
+  nb.pages=cards.map(()=>newPage('card','card',S.defPaper||'white'));
+  nb.pages.forEach((pg,i)=>{const mk=(txt,y,size)=>{const it={t:'t',id:uid(),x:28,y,w:pg.w-56,text:txt,size,c:'#1d2230'};it.lines=wrapText(txt,size,it.w);return it};pg.items.push(mk(String(cards[i].q),70,20),mk(String(cards[i].a),pg.h/2+50,17))});
+  try{const id=await createNb(nb,thumbData(nb));Lib.nbs.set(id,nbMetaFull(nb,null));$('#aiPanel')?.remove();await openNb(id,0);toast(t('aiDeckDone',{n:cards.length}))}catch(e){toast(dbErr(e))}
+}
+/* Knopf oben in der Kopfzeile (nur wenn Claude erreichbar ist) und Schnellsuche */
+function aiBtn(){const f=$('#eFind');if(!f||$('#eAi'))return;const b=document.createElement('button');b.className='tb';b.id='eAi';b.title=t('aiTitle');b.innerHTML=icon('spark');b.onclick=()=>aiPanel();f.before(b);b.hidden=!aiOk()}
+aiBtn();setTimeout(()=>{const b=$('#eAi');if(b)b.hidden=!aiOk()},4000);
+const _openNb27=openNb;
+openNb=async function(...a){$('#aiPanel')?.remove();$('#eAi')?.classList.remove('on');const r=await _openNb27.apply(this,a);const b=$('#eAi');if(b)b.hidden=!aiOk();return r};
+const _ckCommands27=ckCommands;
+ckCommands=function(){const c=_ckCommands27();if(E.nb&&!$('#vEd').hidden&&aiOk()){c.push({g:'cmd',ic:'spark',label:t('aiTitle'),fn:()=>{if(!$('#aiPanel'))aiPanel()},kw:'ki ai claude frage question fragen',b:0});c.push({g:'cmd',ic:'spark',label:t('aiSum'),fn:()=>{if(!$('#aiPanel'))aiPanel();aiRun('sum')},kw:'zusammenfassung summary',b:0})}return c};
 (async()=>{
   applyTheme();applyI18n();renderLib();nightApply();holoBoot();
   await initCloud();
