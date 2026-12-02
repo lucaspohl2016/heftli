@@ -887,6 +887,34 @@ html.holo .plpv{border-color:var(--rim2)}
 html.holo #spk{background:var(--bg)}
 html.holo .spkit{background:var(--glass)!important;border-color:var(--rim2)!important}
 @media (max-width:760px){.spkb{grid-template-columns:1fr;grid-template-rows:auto 1fr}.spkside{max-height:40vh}.spkpv figure{width:min(260px,44vw)}}
+
+.lprow{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.lpcard{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;padding:14px 14px 14px 20px;border-radius:14px;background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.lpmain{display:grid;gap:5px;flex:1;min-width:0}
+.lphd{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lphd b{color:var(--ink);font-weight:600}
+.lptask{font-size:15px;font-weight:600;line-height:1.35}.lpnew .lptask{font-size:13.5px;font-weight:400;color:var(--muted)}
+.lpbar{height:5px;border-radius:3px;background:var(--soft);overflow:hidden;margin-top:2px}.lpbar i{display:block;height:100%;background:var(--xc);border-radius:3px;transition:width .4s}
+.lpprog{font-size:11.5px;color:var(--muted)}
+.lpacts{display:flex;flex-direction:column;gap:6px;align-items:stretch;flex:none}.lpacts button{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;padding:7px 12px;font-size:13.5px}.lpacts svg{width:15px;height:15px}
+.lpacts .lpedit{font-size:12px;color:var(--muted);padding:4px 8px;min-height:0}.lpacts .lpedit svg{width:13px;height:13px}
+.lpdlg{width:580px;max-width:min(580px,96vw)!important}
+.lpsub{margin:-6px 0 0}
+.lpsec{display:grid;gap:6px}
+.lpnbs{display:grid;gap:1px;max-height:168px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:4px}
+.lpnb{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:8px;cursor:pointer}.lpnb:hover{background:var(--soft)}
+.lpnb input{width:16px;height:16px;margin:0;accent-color:var(--accent);flex:none}.lpnb i{width:9px;height:13px;border-radius:2px;flex:none}.lpnb span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}.lpnb small{color:var(--muted);font-size:12px;flex:none}
+.lprowf{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-end}
+.lpdone{display:grid;gap:6px}.lpdone input{width:84px}.lptot{color:var(--muted);font-size:13px}
+.lpwd{display:flex;gap:4px;flex-wrap:wrap}.lpwd button{min-width:46px;padding:6px 8px;font-size:13px}
+.lpwd button.on{background:color-mix(in srgb,var(--accent) 16%,transparent)!important;border-color:var(--accent)!important;color:var(--ink)}
+.lppv{border:1px solid var(--line);border-radius:12px;padding:10px 12px;max-height:230px;overflow:auto}
+.lppv ol{list-style:none;margin:0;padding:0;display:grid}
+.lppv li{display:flex;gap:12px;font-size:13px;padding:4px 0;border-bottom:1px dashed var(--line)}.lppv li:last-child{border-bottom:0}
+.lppv li span{width:112px;flex:none;color:var(--muted)}.lppv li b{font-weight:500}.lppv li em{font-style:normal;color:var(--muted)}.lppv li.rv em{color:var(--accent)}.lppv li.off{opacity:.55}
+.lpper{margin:0 0 6px}
+.lpdel{margin-right:auto;color:#d6452f!important}
+html.holo .lpcard{background:var(--glass)!important;border-color:var(--rim2)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+@media (max-width:560px){.lpcard{flex-direction:column;align-items:stretch}.lpacts{flex-direction:row;flex-wrap:wrap}}
 </style>
 </head>
 <body data-layout="classic">
@@ -1625,6 +1653,30 @@ Object.assign(L.it,{spkTitle:'Bigino',spkSub:'Ritagli da tutti i quaderni, compa
  spkEmpty:'Ancora vuoto. Cerchia qualcosa con il lazo in un quaderno, anche testo del PDF o una formula, e tocca «Bigino». Così raccogli da tutti i quaderni, e qui diventa un foglio.',
  spkJump:'Vai al punto nel quaderno',spkUp:'Sposta su',spkDown:'Sposta giù',spkRemove:'Rimuovi',spkPages:'Lunghezza',spkP1:'1 pagina',spkP2:'1 foglio fronte retro',spkP4:'2 fogli fronte retro',spkCols:'Colonne',spkAuto:'Auto',spkSrc:'Mostra fonte',spkFrame:'Cornici',
  spkMake:'Crea quaderno',spkUpdate:'Aggiorna quaderno',spkInfo:'{c} su {n} pagine · testo a circa il {p} % della dimensione originale.',spkInfo1:'{c} su 1 pagina · testo a circa il {p} % della dimensione originale.',spkOver:'Non sta del tutto su {n} pagine, diventano {m}.',spkTiny:'Diventa molto piccolo: meglio più pagine o meno ritagli.'});
+Object.assign(L.de,{lpTitle:'Lernplan',lpToday:'Heute dran',lpFor:'Lernplan: {n}',lpLeft:'noch {n} Tage',lpLeft1:'Prüfung morgen',lpExamToday:'Heute ist die Prüfung. Viel Erfolg!',
+ lpNoPlan:'Noch kein Lernplan. Heftli verteilt deinen Stoff auf die Tage bis zur Prüfung.',lpMake:'Lernplan erstellen',lpNoPages:'Im gewählten Stoff sind keine Seiten.',lpDoneToday:'Heute geschafft: {r}',lpUndo:'Rückgängig',lpAhead:'Vorarbeiten',
+ lpOff:'Heute frei.',lpNext:'Als Nächstes: {r}',lpAnyway:'Trotzdem lernen',lpLearn:'{r} lernen',lpOpen:'Öffnen',lpDone:'Erledigt',lpAllDone:'Alles durch. Wiederhole jetzt, was du markiert hast.',lpReview:'Wiederholen: Markierungen, Karteikarten und Spickzettel.',
+ lpProg:'{d} von {p} Seiten · {q} %',lpGood:'Stark! Der Plan ist angepasst.',lpMat:'Stoff',lpNPages:'{n} S.',lpNoNbs:'Noch keine Hefte.',lpAlready:'Schon gelernt',lpOf:'von {p} Seiten',lpRev:'Wiederholen am Schluss (Tage)',lpFree:'Freie Tage',
+ lpNone:'Wähl mindestens ein Heft als Stoff.',lpPerDay:'Etwa {n} Seiten an jedem der {d} Lerntage. Verpasst du einen Tag, verteilt Heftli den Rest neu.',lpPvEmpty:'Bis zur Prüfung bleibt kein Lerntag mehr.',lpPvOff:'frei',lpPvRev:'wiederholen',
+ lpSave:'Plan speichern',lpDel:'Plan löschen',lpDeleted:'Lernplan gelöscht',lpSaved:'Lernplan gespeichert. Du findest ihn auf der Startseite unter «Heute dran».',lpPage:'S. {a}',lpPages:'S. {a}–{b}'});
+Object.assign(L.en,{lpTitle:'Study plan',lpToday:'Due today',lpFor:'Study plan: {n}',lpLeft:'{n} days left',lpLeft1:'exam tomorrow',lpExamToday:'The exam is today. Good luck!',
+ lpNoPlan:'No study plan yet. Heftli spreads your material over the days until the exam.',lpMake:'Create study plan',lpNoPages:'The chosen material has no pages.',lpDoneToday:'Done today: {r}',lpUndo:'Undo',lpAhead:'Work ahead',
+ lpOff:'Day off today.',lpNext:'Next: {r}',lpAnyway:'Study anyway',lpLearn:'Study {r}',lpOpen:'Open',lpDone:'Done',lpAllDone:'All covered. Now review what you highlighted.',lpReview:'Review: highlights, flashcards and cheat sheet.',
+ lpProg:'{d} of {p} pages · {q} %',lpGood:'Great! The plan has been adjusted.',lpMat:'Material',lpNPages:'{n} p.',lpNoNbs:'No notebooks yet.',lpAlready:'Already studied',lpOf:'of {p} pages',lpRev:'Review at the end (days)',lpFree:'Days off',
+ lpNone:'Pick at least one notebook as material.',lpPerDay:'About {n} pages on each of the {d} study days. Miss a day and Heftli spreads the rest again.',lpPvEmpty:'No study day is left before the exam.',lpPvOff:'off',lpPvRev:'review',
+ lpSave:'Save plan',lpDel:'Delete plan',lpDeleted:'Study plan deleted',lpSaved:'Study plan saved. You find it on the home screen under “Due today”.',lpPage:'p. {a}',lpPages:'pp. {a}–{b}'});
+Object.assign(L.fr,{lpTitle:'Plan de révision',lpToday:'Au programme aujourd’hui',lpFor:'Plan de révision : {n}',lpLeft:'encore {n} jours',lpLeft1:'examen demain',lpExamToday:'L’examen, c’est aujourd’hui. Bonne chance !',
+ lpNoPlan:'Pas encore de plan. Heftli répartit ta matière sur les jours jusqu’à l’examen.',lpMake:'Créer un plan',lpNoPages:'La matière choisie n’a pas de pages.',lpDoneToday:'Fait aujourd’hui : {r}',lpUndo:'Annuler',lpAhead:'Prendre de l’avance',
+ lpOff:'Jour libre.',lpNext:'Ensuite : {r}',lpAnyway:'Réviser quand même',lpLearn:'Réviser {r}',lpOpen:'Ouvrir',lpDone:'Fait',lpAllDone:'Tout est vu. Révise maintenant ce que tu as surligné.',lpReview:'Réviser : surlignages, cartes et antisèche.',
+ lpProg:'{d} sur {p} pages · {q} %',lpGood:'Bravo ! Le plan est ajusté.',lpMat:'Matière',lpNPages:'{n} p.',lpNoNbs:'Pas encore de cahiers.',lpAlready:'Déjà révisé',lpOf:'sur {p} pages',lpRev:'Révision à la fin (jours)',lpFree:'Jours libres',
+ lpNone:'Choisis au moins un cahier comme matière.',lpPerDay:'Environ {n} pages pour chacun des {d} jours de révision. Si tu manques un jour, Heftli répartit le reste à nouveau.',lpPvEmpty:'Il ne reste aucun jour de révision avant l’examen.',lpPvOff:'libre',lpPvRev:'réviser',
+ lpSave:'Enregistrer le plan',lpDel:'Supprimer le plan',lpDeleted:'Plan supprimé',lpSaved:'Plan enregistré. Tu le trouves sur l’accueil sous « Au programme aujourd’hui ».',lpPage:'p. {a}',lpPages:'p. {a}–{b}'});
+Object.assign(L.it,{lpTitle:'Piano di studio',lpToday:'Da fare oggi',lpFor:'Piano di studio: {n}',lpLeft:'ancora {n} giorni',lpLeft1:'esame domani',lpExamToday:'Oggi c’è l’esame. In bocca al lupo!',
+ lpNoPlan:'Ancora nessun piano. Heftli distribuisce la materia sui giorni fino all’esame.',lpMake:'Crea piano di studio',lpNoPages:'La materia scelta non ha pagine.',lpDoneToday:'Fatto oggi: {r}',lpUndo:'Annulla',lpAhead:'Portarsi avanti',
+ lpOff:'Oggi libero.',lpNext:'Prossimo: {r}',lpAnyway:'Studia lo stesso',lpLearn:'Studia {r}',lpOpen:'Apri',lpDone:'Fatto',lpAllDone:'Tutto fatto. Ora ripassa ciò che hai evidenziato.',lpReview:'Ripassa: evidenziazioni, flashcard e bigino.',
+ lpProg:'{d} di {p} pagine · {q} %',lpGood:'Ottimo! Il piano è stato adattato.',lpMat:'Materia',lpNPages:'{n} p.',lpNoNbs:'Ancora nessun quaderno.',lpAlready:'Già studiato',lpOf:'di {p} pagine',lpRev:'Ripasso alla fine (giorni)',lpFree:'Giorni liberi',
+ lpNone:'Scegli almeno un quaderno come materia.',lpPerDay:'Circa {n} pagine per ognuno dei {d} giorni di studio. Se salti un giorno, Heftli ridistribuisce il resto.',lpPvEmpty:'Non resta nessun giorno di studio prima dell’esame.',lpPvOff:'libero',lpPvRev:'ripasso',
+ lpSave:'Salva piano',lpDel:'Elimina piano',lpDeleted:'Piano eliminato',lpSaved:'Piano salvato. Lo trovi nella pagina iniziale sotto «Da fare oggi».',lpPage:'p. {a}',lpPages:'pp. {a}–{b}'});
 function t(k,v){let s=(L[S.lang]||L.de)[k];if(s==null)s=L.de[k];if(s==null)s=k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s}
 
 /* =========================================================
@@ -4518,6 +4570,9 @@ Object.assign(ICONS,{
    Jedes Update hängt OBEN einen Eintrag an: {v:<Zahl>,d:'JJJJ-MM-TT',items:[{ic,t:{de,en,fr,it},h:{de,en,fr,it}}]}
    t = Titel, h = so benutzt man es. Die Meldung erscheint einmal pro Gerät nach dem Update. */
 const NEWS=[
+ {v:34,d:'2026-12-02',items:[
+  {ic:'plan',t:{de:'Lernplan bis zur Prüfung',en:'Study plan up to the exam',fr:'Plan de révision jusqu’à l’examen',it:'Piano di studio fino all’esame'},
+   h:{de:'Trag auf der Startseite unter «Prüfung eintragen» eine Prüfung ein und tippe bei «Heute dran» auf «Lernplan erstellen». Wähl die Hefte mit dem Stoff, freie Tage und wie viele Tage du am Schluss wiederholen willst. Heftli verteilt die Seiten auf die Lerntage und zeigt jeden Tag, was dran ist: «Öffnen» springt zur richtigen Seite, «Erledigt» hakt ab. Verpasst du einen Tag, verteilt Heftli den Rest automatisch neu. An den letzten Tagen schlägt Heftli Wiederholen vor, mit deinen Markierungen, Karteikarten und dem Spickzettel.',en:'Add an exam on the home screen under “Add exam”, then tap “Create study plan” under “Due today”. Pick the notebooks with the material, days off and how many days you want to review at the end. Heftli spreads the pages over the study days and shows what is due each day: “Open” jumps to the right page, “Done” ticks it off. Miss a day and Heftli spreads the rest again by itself. On the last days Heftli suggests reviewing with your highlights, flashcards and cheat sheet.',fr:'Ajoute un examen sur l’accueil sous « Ajouter un examen », puis touche « Créer un plan » sous « Au programme aujourd’hui ». Choisis les cahiers de la matière, les jours libres et combien de jours tu veux réviser à la fin. Heftli répartit les pages sur les jours de révision et montre chaque jour ce qui est prévu : « Ouvrir » va à la bonne page, « Fait » coche. Si tu manques un jour, Heftli répartit le reste tout seul. Les derniers jours, Heftli propose de réviser avec tes surlignages, cartes et antisèche.',it:'Aggiungi un esame nella pagina iniziale sotto «Aggiungi esame», poi tocca «Crea piano di studio» sotto «Da fare oggi». Scegli i quaderni con la materia, i giorni liberi e quanti giorni vuoi ripassare alla fine. Heftli distribuisce le pagine sui giorni di studio e mostra ogni giorno cosa c’è da fare: «Apri» va alla pagina giusta, «Fatto» spunta. Se salti un giorno, Heftli ridistribuisce il resto da solo. Negli ultimi giorni Heftli propone di ripassare con evidenziazioni, flashcard e bigino.'}}]},
  {v:33,d:'2026-12-02',items:[
   {ic:'spk',t:{de:'Spickzettel aus allen Heften',en:'Cheat sheet from all notebooks',fr:'Antisèche depuis tous les cahiers',it:'Bigino da tutti i quaderni'},
    h:{de:'Kreise in einem Heft mit dem Lasso etwas ein, auch PDF-Text, eine Formel oder deine Notizen, und tippe «Spick». Der Ausschnitt kommt genau so auf deinen Spickzettel, wie er im Heft aussieht. So sammelst du aus allen Heften. Unter «Spickzettel» (Startseite, Menü «…» oder ⌘K) wählst du den Umfang, zum Beispiel 1 Blatt beidseitig, und die Spalten: Heftli packt alles so gross wie möglich darauf und sagt dir, wie gross die Schrift wird. «Als Heft erstellen» macht daraus ein Heft zum Drucken, jede Quelle ist zurück verlinkt.',en:'Circle something in a notebook with the lasso, PDF text, a formula or your own notes, and tap “Clip”. The clip lands on your cheat sheet exactly as it looks in the notebook. That way you collect from all notebooks. Under “Cheat sheet” (home screen, “…” menu or ⌘K) you choose the length, for example 1 sheet both sides, and the columns: Heftli packs everything on as large as possible and tells you how big the text will be. “Create notebook” turns it into a notebook ready to print, every source linked back.',fr:'Entoure quelque chose au lasso dans un cahier, du texte PDF, une formule ou tes notes, et touche « Antisèche ». L’extrait arrive sur ton antisèche tel qu’il apparaît dans le cahier. Tu rassembles ainsi depuis tous les cahiers. Sous « Antisèche » (accueil, menu « … » ou ⌘K) tu choisis la taille, par exemple 1 feuille recto verso, et les colonnes : Heftli y place tout aussi grand que possible et t’indique la taille du texte. « Créer le cahier » en fait un cahier prêt à imprimer, chaque source reliée.',it:'Cerchia qualcosa con il lazo in un quaderno, testo del PDF, una formula o i tuoi appunti, e tocca «Bigino». Il ritaglio finisce sul bigino esattamente come appare nel quaderno. Così raccogli da tutti i quaderni. In «Bigino» (pagina iniziale, menu «…» o ⌘K) scegli la lunghezza, per esempio 1 foglio fronte retro, e le colonne: Heftli ci mette tutto il più grande possibile e ti dice quanto sarà grande il testo. «Crea quaderno» lo trasforma in un quaderno da stampare, ogni fonte collegata.'}},
@@ -5267,7 +5322,7 @@ async function examDialog(){
     if(!list.length)f.querySelector('#xAdd').click();
   }});
   if(!f)return;
-  list=list.filter(x=>(x.name||'').trim()||x.nb).map(x=>({id:x.id||uid(),name:(x.name||'').trim(),date:x.date,nb:x.nb||''})).filter(x=>exDays(x.date)!=null);
+  list=list.filter(x=>(x.name||'').trim()||x.nb).map(x=>({...x,id:x.id||uid(),name:(x.name||'').trim(),date:x.date,nb:x.nb||''})).filter(x=>exDays(x.date)!=null);
   await examSave(list);renderLib();
 }
 
@@ -6962,6 +7017,112 @@ const _ckCommands33=ckCommands;
 ckCommands=function(){const c=_ckCommands33();c.push({g:'cmd',ic:'spk',label:t('spkTitle'),fn:()=>spkOpen(),kw:'spickzettel cheat sheet zusammenfassung summary antisèche bigino prüfung exam',b:1});return c};
 const _closeEditor33=closeEditor;
 closeEditor=function(...a){spkMiniClose();return _closeEditor33.apply(this,a)};
+/* ===== Version 34: Lernplan bis zur Prüfung – Stoff auf die Tage verteilen, «Heute dran» auf der Startseite ===== */
+Object.assign(ICONS,{plan:'<rect x="3.5" y="4.5" width="17" height="16" rx="2.5"/><path d="M3.5 9.5h17M8 2.8v3.4M16 2.8v3.4"/><path d="M8 14.5l2.2 2.2 4.6-4.6"/>'});
+function lpIso(d){return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+function lpTodayIso(){return lpIso(new Date())}
+function lpCount(id){const m=Lib.nbs.get(id);return m&&!m.trash?(m.n||0):0}
+function lpTotal(pl){return (pl.nbs||[]).reduce((s,id)=>s+lpCount(id),0)}
+/* Tage von heute bis zum Tag vor der Prüfung; die letzten Lerntage sind zum Wiederholen */
+function lpDays(x,pl){
+  const out=[];const t0=new Date();t0.setHours(0,0,0,0);const ex=new Date(x.date+'T00:00:00');if(isNaN(ex))return out;
+  for(const d=new Date(t0);d<ex&&out.length<400;d.setDate(d.getDate()+1)){const wd=(d.getDay()+6)%7;out.push({d:lpIso(d),wd,off:(pl.off||[]).includes(wd)})}
+  let r=pl.rev??2;for(let i=out.length-1;i>=0&&r>0;i--)if(!out[i].off){out[i].rev=true;r--}
+  return out}
+/* Der Plan wird jedes Mal neu gerechnet: übrige Seiten gleichmässig auf die übrigen Lerntage */
+function lpPlan(x,pl){
+  pl=pl||x.pl;const P=lpTotal(pl),days=lpDays(x,pl),today=lpTodayIso();let D=Math.max(0,Math.min(P,pl.done||0));const done0=D;
+  const doneToday=!!(pl.last===today&&days[0]&&days[0].d===today);
+  const isLearn=(d,i)=>!d.off&&!d.rev&&!(i===0&&doneToday);
+  if(P-D>0&&!days.some(isLearn))days.forEach(d=>d.rev=false);
+  let k=days.filter(isLearn).length,left=P-D;
+  days.forEach((d,i)=>{if(!isLearn(d,i))return;const n=k>0?Math.ceil(left/k):0;d.a=D;d.b=D+n;D+=n;left-=n;k--});
+  if(doneToday)days[0].doneN=(pl.log||{})[today]||0;
+  return {days,P,done:done0,doneToday};
+}
+function lpLoc(pl,g){for(const id of pl.nbs||[]){const n=lpCount(id);if(g<n)return {id,p:g};g-=n}return null}
+function lpRange(pl,a,b){
+  const parts=[];let g=0;const multi=(pl.nbs||[]).filter(id=>lpCount(id)).length>1;
+  for(const id of pl.nbs||[]){const n=lpCount(id);const s=Math.max(a,g),e=Math.min(b,g+n);
+    if(e>s){const pa=s-g+1,pb=e-g;const r=pa===pb?t('lpPage',{a:pa}):t('lpPages',{a:pa,b:pb});parts.push(multi?`${(Lib.nbs.get(id)||{}).title||t('untitled')} ${r}`:r)}g+=n}
+  return parts.join(', ')}
+/* -- Startseite: «Heute dran» unter den Prüfungen -- */
+const _homeHead34=homeHead;
+homeHead=function(all){const w=_homeHead34(all);try{const r=w.querySelector('.exrow');const sec=r&&lpSection();if(sec)r.after(...sec)}catch(e){console.warn(e)}return w};
+function lpSection(){
+  const list=examsSoon().slice(0,4);if(!list.length)return null;
+  const row=document.createElement('div');row.className='lprow';
+  for(const x0 of list){const x=(Lib.exams||[]).find(e=>e.id===x0.id);if(x)row.append(lpCard(x,x0.dl))}
+  if(!row.children.length)return null;
+  const h=document.createElement('h3');h.textContent=t('lpToday');return [h,row]}
+function lpCard(x,dl){
+  const m=x.nb&&Lib.nbs.get(x.nb);const c=document.createElement('div');c.className='lpcard';c.dataset.ex=x.id;c.style.setProperty('--xc',m&&m.cover||'var(--accent)');
+  const head=`<small class="lphd"><b>${esc(x.name||t('exUnnamed'))}</b> · ${esc(dl===0?t('exToday'):dl===1?t('lpLeft1'):t('lpLeft',{n:dl}))}</small>`;
+  if(dl===0){c.innerHTML=`<i class="xbar"></i><div class="lpmain">${head}<b class="lptask">${esc(t('lpExamToday'))}</b></div>`;return c}
+  if(!x.pl){c.classList.add('lpnew');c.innerHTML=`<i class="xbar"></i><div class="lpmain">${head}<span class="lptask">${esc(t('lpNoPlan'))}</span></div><div class="lpacts"><button type="button" class="primary" data-a="make">${icon('plan')}<span>${esc(t('lpMake'))}</span></button></div>`;
+    c.querySelector('[data-a=make]').onclick=()=>lpDialog(x.id);return c}
+  const R=lpPlan(x),d0=R.days[0],pct=R.P?Math.round(R.done/R.P*100):0;
+  const nextLearn=R.days.find((d,i)=>d.b>d.a&&i>0);let task='',acts='',go=null;
+  if(!R.P)task=t('lpNoPages');
+  else if(R.doneToday){task='✓ '+t('lpDoneToday',{r:lpRange(x.pl,R.done-(d0.doneN||0),R.done)});acts=`<button type="button" class="ghost" data-a="undo">${esc(t('lpUndo'))}</button>`;
+    if(nextLearn){go=nextLearn.a;acts=`<button type="button" data-a="open">${icon('play')}<span>${esc(t('lpAhead'))}</span></button>`+acts}}
+  else if(d0&&d0.off){task=t('lpOff')+(nextLearn?' '+t('lpNext',{r:lpRange(x.pl,nextLearn.a,nextLearn.b)}):'');if(nextLearn){go=nextLearn.a;acts=`<button type="button" data-a="open">${esc(t('lpAnyway'))}</button>`}}
+  else if(d0&&d0.b>d0.a){task=t('lpLearn',{r:lpRange(x.pl,d0.a,d0.b)});go=d0.a;
+    acts=`<button type="button" class="primary" data-a="open">${icon('play')}<span>${esc(t('lpOpen'))}</span></button><button type="button" data-a="done">${icon('check')}<span>${esc(t('lpDone'))}</span></button>`}
+  else{task=t(R.done>=R.P?'lpAllDone':'lpReview');go=0;acts=`<button type="button" data-a="marks">${icon('mk')}<span>${esc(t('mkTitle'))}</span></button><button type="button" data-a="open">${esc(t('lpOpen'))}</button>`}
+  c.innerHTML=`<i class="xbar"></i><div class="lpmain">${head}<b class="lptask">${esc(task)}</b><span class="lpbar"><i style="width:${pct}%"></i></span><small class="lpprog">${esc(t('lpProg',{d:R.done,p:R.P,q:pct}))}</small></div>
+    <div class="lpacts">${acts}<button type="button" class="ghost lpedit" data-a="edit">${icon('plan')}<span>${esc(t('lpTitle'))}</span></button></div>`;
+  const q=s=>c.querySelector(`[data-a=${s}]`);
+  q('edit').onclick=()=>lpDialog(x.id);
+  if(q('open'))q('open').onclick=()=>lpGo(x,go);
+  if(q('done'))q('done').onclick=()=>lpMark(x.id,true);
+  if(q('undo'))q('undo').onclick=()=>lpMark(x.id,false);
+  if(q('marks'))q('marks').onclick=async()=>{await lpGo(x,0);setTimeout(()=>{if(E.nb&&!$('#vEd').hidden&&!$('#mkPanel'))mkOpen()},350)};
+  return c}
+async function lpGo(x,g){const L=lpLoc(x.pl,g||0);if(!L){toast(t('lkNoTarget'));return}await openNb(L.id,L.p)}
+async function lpMark(id,on){
+  const list=(Lib.exams||[]).map(e=>({...e}));const x=list.find(e=>e.id===id);if(!x||!x.pl)return;
+  const pl={...x.pl,log:{...(x.pl.log||{})}};const today=lpTodayIso();
+  if(on){const R=lpPlan(x),d0=R.days[0];if(!d0||!(d0.b>d0.a))return;const n=d0.b-d0.a;pl.done=Math.min(R.P,(pl.done||0)+n);pl.last=today;pl.log[today]=n}
+  else{const n=pl.log[today]||0;pl.done=Math.max(0,(pl.done||0)-n);delete pl.log[today];pl.last=null}
+  const ks=Object.keys(pl.log).sort();while(ks.length>60)delete pl.log[ks.shift()];
+  x.pl=pl;await examSave(list);renderLib();if(on)toast(t('lpGood'))}
+/* -- Plan einstellen -- */
+async function lpDialog(id){
+  const x=(Lib.exams||[]).find(e=>e.id===id);if(!x)return;const dl=exDays(x.date);
+  const pl=structuredClone(x.pl||{nbs:x.nb&&Lib.nbs.has(x.nb)&&!Lib.nbs.get(x.nb).trash?[x.nb]:[],done:0,off:[],rev:2,last:null,log:{}});pl.off=pl.off||[];
+  const nbs=[...Lib.nbs.entries()].filter(([,m])=>!m.trash&&m.n).sort((a,b)=>(pl.nbs.includes(b[0])-pl.nbs.includes(a[0]))||((b[1].modified||0)-(a[1].modified||0)));
+  const wd=[0,1,2,3,4,5,6].map(i=>new Date(2024,0,1+i).toLocaleDateString(loc(),{weekday:'short'}));
+  const ds=new Date(x.date+'T00:00:00').toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long'});
+  const html=`<h2 class="fxh">${icon('plan')}<span>${esc(t('lpFor',{n:x.name||t('exUnnamed')}))}</span></h2>
+    <p class="small muted lpsub">${esc(ds)} · ${esc(dl===1?t('lpLeft1'):t('lpLeft',{n:dl}))}</p>
+    <div class="lpsec"><span class="lslbl">${esc(t('lpMat'))}</span><div class="lpnbs">${nbs.map(([nid,m])=>`<label class="lpnb"><input type="checkbox" value="${esc(nid)}" ${pl.nbs.includes(nid)?'checked':''}><i style="background:${esc(m.cover||'#888')}"></i><span>${esc(m.title||t('untitled'))}</span><small>${esc(t('lpNPages',{n:m.n}))}</small></label>`).join('')||`<p class="small muted">${esc(t('lpNoNbs'))}</p>`}</div></div>
+    <div class="lprowf"><label class="lpdone"><span class="lslbl">${esc(t('lpAlready'))}</span><span><input type="number" name="done" min="0" step="1" value="${pl.done||0}" inputmode="numeric"> <span class="lptot"></span></span></label>
+      <div class="lpsec"><span class="lslbl">${esc(t('lpRev'))}</span><div class="seg lprev">${[0,1,2,3].map(n=>`<button type="button" data-rev="${n}" class="${(pl.rev??2)===n?'on':''}">${n}</button>`).join('')}</div></div></div>
+    <div class="lpsec"><span class="lslbl">${esc(t('lpFree'))}</span><div class="lpwd">${wd.map((w,i)=>`<button type="button" data-wd="${i}" class="${pl.off.includes(i)?'on':''}">${esc(w)}</button>`).join('')}</div></div>
+    <div class="lppv"></div>`;
+  const f=await dialog(html,{okLabel:t('lpSave'),onOpen:f=>{f.classList.add('lpdlg');
+    const read=()=>{pl.nbs=[...f.querySelectorAll('.lpnb input:checked')].map(i=>i.value);pl.done=Math.max(0,parseInt(f.done.value,10)||0)};
+    const paint=()=>{read();const P=lpTotal(pl);f.querySelector('.lptot').textContent=t('lpOf',{p:P});const pv=f.querySelector('.lppv');
+      if(!pl.nbs.length){pv.innerHTML=`<p class="small muted">${esc(t('lpNone'))}</p>`;return}
+      const R=lpPlan(x,pl);const ld=R.days.filter(d=>d.b>d.a);const per=ld.length?Math.ceil((P-Math.min(P,pl.done))/ld.length):0;
+      pv.innerHTML=`<p class="small lpper">${esc(ld.length?t('lpPerDay',{n:per,d:ld.length}):t('lpPvEmpty'))}</p><ol>${R.days.slice(0,30).map((d,i)=>{const dt=new Date(d.d+'T00:00:00').toLocaleDateString(loc(),{weekday:'short',day:'numeric',month:'short'});
+        const w=d.off?`<em>${esc(t('lpPvOff'))}</em>`:d.b>d.a?esc(lpRange(pl,d.a,d.b)):i===0&&R.doneToday?'✓':`<em>${esc(t('lpPvRev'))}</em>`;
+        return `<li class="${d.off?'off':d.b>d.a?'ld':'rv'}"><span>${esc(dt)}</span><b>${w}</b></li>`}).join('')}${R.days.length>30?'<li class="more"><span>…</span></li>':''}</ol>`};
+    f.querySelectorAll('.lpnb input').forEach(i=>i.onchange=paint);f.done.oninput=paint;
+    f.querySelectorAll('[data-rev]').forEach(b=>b.onclick=()=>{pl.rev=+b.dataset.rev;f.querySelectorAll('[data-rev]').forEach(y=>y.classList.toggle('on',y===b));paint()});
+    f.querySelectorAll('[data-wd]').forEach(b=>b.onclick=()=>{const i=+b.dataset.wd;const on=!pl.off.includes(i);if(on&&pl.off.length>=6)return;pl.off=on?[...pl.off,i]:pl.off.filter(v=>v!==i);b.classList.toggle('on',on);paint()});
+    if(x.pl){const del=document.createElement('button');del.type='button';del.className='ghost lpdel';del.textContent=t('lpDel');
+      del.onclick=async()=>{const list=(Lib.exams||[]).map(e=>({...e}));const y=list.find(e=>e.id===id);if(y)delete y.pl;await examSave(list);f.querySelector('[data-x]')?.click();renderLib();toast(t('lpDeleted'))};f.querySelector('.acts').prepend(del)}
+    paint()}});
+  if(!f)return;
+  if(!pl.nbs.length){toast(t('lpNone'));return}
+  const list=(Lib.exams||[]).map(e=>({...e}));const y=list.find(e=>e.id===id);if(!y)return;const P=lpTotal(pl);
+  y.pl={nbs:pl.nbs,done:Math.min(P,pl.done||0),off:pl.off||[],rev:pl.rev??2,last:pl.last||null,log:pl.log||{}};
+  await examSave(list);renderLib();toast(t('lpSaved'));
+}
+const _ckCommands34=ckCommands;
+ckCommands=function(){const c=_ckCommands34();for(const x of examsSoon().filter(x=>x.dl>0).slice(0,4))c.push({g:'cmd',ic:'plan',label:t('lpFor',{n:x.name||t('exUnnamed')}),fn:()=>lpDialog(x.id),kw:'lernplan study plan plan d’étude piano di studio prüfung exam',b:1});return c};
 (async()=>{
   applyTheme();applyI18n();renderLib();nightApply();holoBoot();
   await initCloud();
