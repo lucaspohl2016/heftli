@@ -616,6 +616,31 @@ html.holo-still *{animation:none!important}
 html.holo .xcard{background:var(--glass)!important;backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--rim)!important;box-shadow:inset 0 1px 0 var(--hi),0 10px 30px rgba(0,0,0,.22)!important}
 html.holo .xnum strong,html.holo .xmeta small{font-family:var(--f-display)}html.holo .xmeta small{font-family:var(--f-mono);font-size:11px}
 html.holo #libBody.enter .xcard{animation:hin .5s cubic-bezier(.2,.8,.2,1) both}
+
+.ckwrap{position:fixed;inset:0;z-index:120;background:rgba(10,12,20,.28);display:flex;justify-content:center;align-items:flex-start;padding:12vh 16px 16px;animation:ckIn .16s ease-out}
+.ckbox{width:min(640px,100%);max-height:min(560px,76vh);display:flex;flex-direction:column;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 80px rgba(0,0,0,.35);overflow:hidden;animation:ckBox .18s cubic-bezier(.2,.8,.2,1)}
+@keyframes ckIn{from{opacity:0}}@keyframes ckBox{from{opacity:0;transform:translateY(-6px) scale(.985)}}
+.ckin{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}.ckin svg{width:20px;height:20px;color:var(--muted);flex:none}
+.ckin input{flex:1;border:0!important;background:transparent!important;font-size:18px;padding:4px 0;outline:none!important;box-shadow:none!important;color:var(--ink);min-width:0}
+.ckbox kbd{font-family:'Geist Mono',ui-monospace,Menlo,monospace;font-size:11px;padding:2px 6px;border-radius:6px;border:1px solid var(--line);color:var(--muted);background:transparent}
+.cklist{overflow:auto;padding:6px;display:grid;gap:1px;align-content:start}
+.ckh{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 10px 4px}
+.ckit{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px 10px;border-radius:10px;border:0!important;background:transparent!important;color:var(--ink)!important;box-shadow:none!important;min-height:44px}
+.ckit.on{background:var(--soft)!important}.ckit.on .ckic{color:var(--accent)}
+.ckic{width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:var(--line);color:var(--muted);flex:none}.ckic svg{width:16px;height:16px}
+.ckcv{width:22px;height:28px;border-radius:3px 6px 6px 3px;flex:none;margin:0 3px;box-shadow:inset 3px 0 0 rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.08)}
+.ckt{display:grid;gap:1px;flex:1;min-width:0}.ckt b{font-weight:500;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ckt small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ckempty{padding:26px;text-align:center;color:var(--muted)}
+.ckfoot{display:flex;gap:16px;align-items:center;padding:9px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.ckfoot .ckk{margin-left:auto;font-family:'Geist Mono',ui-monospace,monospace}
+.lbar .search .ckhint{position:absolute;right:6px;top:50%;transform:translateY(-50%);height:26px;padding:0 8px;font-size:11.5px;font-family:'Geist Mono',ui-monospace,Menlo,monospace;color:var(--muted);border-radius:7px;background:transparent;border:1px solid var(--line)}
+.lbar .search input{padding-right:64px}
+html.holo .ckwrap{background:rgba(4,6,12,.42);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+html.holo-light .ckwrap{background:rgba(20,25,45,.16)}
+html.holo .ckbox{background:var(--glass)!important;backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5);border:1px solid var(--rim2)!important;box-shadow:inset 0 1px 0 var(--hi),0 30px 90px rgba(0,0,0,.5)!important}
+html.holo-light .ckbox{box-shadow:inset 0 1px 0 #fff,0 30px 80px rgba(20,25,45,.18)!important}
+html.holo .ckin,html.holo .ckfoot{border-color:var(--rim)}html.holo .ckbox kbd{border-color:var(--rim2)}
+html.holo .ckit.on{background:var(--soft)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 35%,transparent)!important}
+html.holo .ckic{background:var(--glass3)}
 </style>
 </head>
 <body data-layout="classic">
@@ -1242,6 +1267,10 @@ Object.assign(L.de,{exT:'Prüfungen',exP:'Trag deine Prüfungen ein. Auf der Sta
 Object.assign(L.en,{exT:'Exams',exP:'Add your exams. The home screen then shows how many days are left. Tap a card to open the matching notebook.',exSubj:'Subject, e.g. Calculus I',exNoNb:'No notebook',exNew:'Add exam',exNone:'No exams yet.',exAdd:'Add exam',exManage:'Exams',exToday:'Today',exDay:'day',exDays:'days',exUnnamed:'Exam',exName:'Name',exDate:'Date',exSeries:'Sheet',exTask:'Problem',tpl_mm:'Millimetre',tpl_coord:'Coordinates',tpl_ex:'Exercise sheet'});
 Object.assign(L.fr,{exT:'Examens',exP:'Ajoute tes examens. L’accueil montre combien de jours il reste. Touche une carte pour ouvrir le cahier lié.',exSubj:'Matière, p. ex. Analyse I',exNoNb:'Aucun cahier',exNew:'Ajouter un examen',exNone:'Aucun examen.',exAdd:'Ajouter un examen',exManage:'Examens',exToday:'Aujourd’hui',exDay:'jour',exDays:'jours',exUnnamed:'Examen',exName:'Nom',exDate:'Date',exSeries:'Série',exTask:'Exercice',tpl_mm:'Millimétré',tpl_coord:'Repères',tpl_ex:'Feuille d’exercices'});
 Object.assign(L.it,{exT:'Esami',exP:'Inserisci i tuoi esami. La home mostra quanti giorni mancano. Tocca una scheda per aprire il quaderno collegato.',exSubj:'Materia, es. Analisi I',exNoNb:'Nessun quaderno',exNew:'Aggiungi esame',exNone:'Ancora nessun esame.',exAdd:'Aggiungi esame',exManage:'Esami',exToday:'Oggi',exDay:'giorno',exDays:'giorni',exUnnamed:'Esame',exName:'Nome',exDate:'Data',exSeries:'Serie',exTask:'Esercizio',tpl_mm:'Millimetrata',tpl_coord:'Assi',tpl_ex:'Foglio esercizi'});
+Object.assign(L.de,{ckPh:'Hefte, Lesezeichen und Befehle suchen …',ckNb:'Hefte',ckRecent:'Zuletzt geöffnet',ckPg:'Seiten',ckCmd:'Befehle',ckFind:'In allen Heften nach «{q}» suchen',ckGo:'Zu Seite {n} springen',ckPage:'Seite {n}',ckNone:'Nichts gefunden',ckSel:'wählen',ckRun:'öffnen',ckMenu:'Schnellsuche',ckHint:'Schnellsuche: Hefte, Lesezeichen und Befehle',ckBack:'Zurück zur Bibliothek'});
+Object.assign(L.en,{ckPh:'Search notebooks, bookmarks and commands …',ckNb:'Notebooks',ckRecent:'Recently opened',ckPg:'Pages',ckCmd:'Commands',ckFind:'Search all notebooks for “{q}”',ckGo:'Go to page {n}',ckPage:'Page {n}',ckNone:'Nothing found',ckSel:'select',ckRun:'open',ckMenu:'Quick search',ckHint:'Quick search: notebooks, bookmarks and commands',ckBack:'Back to library'});
+Object.assign(L.fr,{ckPh:'Chercher cahiers, signets et commandes …',ckNb:'Cahiers',ckRecent:'Ouverts récemment',ckPg:'Pages',ckCmd:'Commandes',ckFind:'Chercher « {q} » dans tous les cahiers',ckGo:'Aller à la page {n}',ckPage:'Page {n}',ckNone:'Aucun résultat',ckSel:'choisir',ckRun:'ouvrir',ckMenu:'Recherche rapide',ckHint:'Recherche rapide : cahiers, signets et commandes',ckBack:'Retour à la bibliothèque'});
+Object.assign(L.it,{ckPh:'Cerca quaderni, segnalibri e comandi …',ckNb:'Quaderni',ckRecent:'Aperti di recente',ckPg:'Pagine',ckCmd:'Comandi',ckFind:'Cerca «{q}» in tutti i quaderni',ckGo:'Vai a pagina {n}',ckPage:'Pagina {n}',ckNone:'Nessun risultato',ckSel:'scegli',ckRun:'apri',ckMenu:'Ricerca rapida',ckHint:'Ricerca rapida: quaderni, segnalibri e comandi',ckBack:'Torna alla libreria'});
 function t(k,v){let s=(L[S.lang]||L.de)[k];if(s==null)s=L.de[k];if(s==null)s=k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s}
 
 /* =========================================================
@@ -2770,6 +2799,7 @@ $('#eTitle').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur();e
 $('#eTitle').addEventListener('change',e=>{const v=e.target.value.trim();if(!v||!E.nb)return;E.nb.title=v;markDirty(true)});
 $('#eMore').onclick=e=>menu(e.currentTarget,[
   (()=>{const [d,n]=learnCount();return n?{label:t('lrnMenu',{d,n}),fn:startLearn}:null})(),
+  {label:t('ckMenu')+' ('+ckKey()+')',fn:()=>ckOpen()},
   {label:t('addPage'),fn:()=>addPage(curPageIdx())},
   {label:t('changeTpl'),fn:()=>tplDialog(curPageIdx())},
   {label:t('insertPdf'),fn:()=>$('#pdfAppend').click()},
@@ -4130,6 +4160,10 @@ Object.assign(ICONS,{
    Jedes Update hängt OBEN einen Eintrag an: {v:<Zahl>,d:'JJJJ-MM-TT',items:[{ic,t:{de,en,fr,it},h:{de,en,fr,it}}]}
    t = Titel, h = so benutzt man es. Die Meldung erscheint einmal pro Gerät nach dem Update. */
 const NEWS=[
+ {v:20,d:'2026-12-02',items:[
+  {ic:'search',t:{de:'Schnellsuche mit ⌘K',en:'Quick search with ⌘K',fr:'Recherche rapide avec ⌘K',it:'Ricerca rapida con ⌘K'},
+   h:{de:'Drück ⌘K (auf dem Mac oder am iPad mit Tastatur) oder tippe im Suchfeld der Bibliothek auf «⌘K». Ein Fenster zeigt deine letzten Hefte. Tippst du ein paar Buchstaben, findest du jedes Heft, jedes Lesezeichen und Befehle wie «Seite hinzufügen», «Als PDF herunterladen» oder «Hell / Dunkel». Eine Zahl wie «12» springt im offenen Heft direkt zu Seite 12. Pfeiltasten wählen, Enter öffnet. Im Heft findest du die Schnellsuche auch unter «⋯».',en:'Press ⌘K (on the Mac or on iPad with a keyboard) or tap “⌘K” in the library search field. A window shows your recent notebooks. Type a few letters to find any notebook, bookmark or command such as “Add page”, “Download as PDF” or “Light / dark”. A number like “12” jumps straight to page 12 in the open notebook. Arrow keys select, Enter opens. Inside a notebook it is also under “⋯”.',fr:'Appuie sur ⌘K ou touche « ⌘K » dans le champ de recherche. Trouve n’importe quel cahier, signet ou commande. Un nombre comme « 12 » va directement à la page 12.',it:'Premi ⌘K o tocca «⌘K» nel campo di ricerca. Trova qualsiasi quaderno, segnalibro o comando. Un numero come «12» porta subito a pagina 12.'}},
+ ]},
  {v:19,d:'2026-12-02',items:[
   {ic:'cal',t:{de:'Prüfungen im Blick',en:'Exams at a glance',fr:'Examens en vue',it:'Esami sotto controllo'},
    h:{de:'Tippe auf der Startseite neben der Begrüssung auf «Prüfung eintragen». Gib Fach und Datum ein und wähle das passende Heft. Danach zeigt die Startseite für jede Prüfung, wie viele Tage noch bleiben, in der letzten Woche hervorgehoben. Ein Tipp auf die Karte öffnet das Heft dort, wo du aufgehört hast. Die Liste ist auf iPad und Mac gleich.',en:'On the home screen, tap “Add exam” next to the greeting. Enter subject and date and pick the matching notebook. The home screen then shows how many days are left for each exam, highlighted in the final week. Tap a card to open the notebook where you left off. The list is the same on iPad and Mac.',fr:'Sur l’accueil, touche « Ajouter un examen » à côté du message de bienvenue. Indique matière, date et cahier. L’accueil affiche ensuite le nombre de jours restants. Une carte ouvre le cahier.',it:'Nella home tocca «Aggiungi esame» accanto al saluto. Inserisci materia, data e quaderno. La home mostra poi quanti giorni mancano. Una scheda apre il quaderno.'}},
@@ -4841,6 +4875,82 @@ tplOps=function(tpl,w,h,paper,date){
     L(28,92,w-28,92,1.1,c,a*2);const g=5*mm;for(let y=92+g;y<h-24;y+=g)L(28,y,w-28,y,.4);for(let x=28+g;x<w-28;x+=g)L(x,92,x,h-24-((h-24-92)%g),.4)}
   return o;
 };
+/* ===== Version 20: Schnellsuche (⌘K) für Hefte, Seiten und Befehle ===== */
+const CK={el:null,items:[],sel:0,prev:null};
+const IS_MAC=/Mac|iPhone|iPad/.test(navigator.platform||'')||/Mac OS/.test(navigator.userAgent||'');
+const ckKey=()=>IS_MAC?'⌘K':'Ctrl K';
+const ckNorm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+function ckScore1(q,s){if(!q)return 1;const i=s.indexOf(q);if(i===0)return 100-s.length*.01;if(i>0)return (/[\s\-_/(.·]/.test(s[i-1])?80:60)-i*.05;
+  let last=-1,gaps=0;for(const ch of q){const j=s.indexOf(ch,last+1);if(j<0)return 0;gaps+=j-last-1;last=j}return gaps>q.length*3?0:Math.max(1,40-gaps)}
+function ckScore(q,s){const ws=ckNorm(q).split(/\s+/).filter(Boolean);if(!ws.length)return 1;const n=ckNorm(s);let t=0;for(const w of ws){const k=ckScore1(w,n);if(!k)return 0;t+=k}return t/ws.length}
+function ckCommands(){
+  const ed=!$('#vEd').hidden&&!!E.nb,lib=!$('#vLib').hidden,C2=[];
+  const add=(ic,label,fn,kw,b)=>C2.push({g:'cmd',ic,label,fn,kw:kw||'',b:b||0});
+  if(lib){add('plus',t('newNb'),()=>$('#bNewNb').click(),'neu new nouveau nuovo heft notebook',3);add('pdf',t('importPdf'),()=>$('#bImport').click());add('bolt',t('quick'),()=>$('#bQuick').click());add('folderPlus',t('newFolder'),()=>$('#bNewFolder').click());add('cal',t(Lib.exams&&Lib.exams.length?'exManage':'exAdd'),()=>examDialog(),'prüfung exam')}
+  if(ed){add('back',t('ckBack'),()=>closeEditor(),'bibliothek library home');add('plus',t('addPage'),()=>addPage(curPageIdx()),'seite page');add('pages',t('changeTpl'),()=>tplDialog(curPageIdx()),'vorlage template');add('fx',t('fxTitle'),()=>fxDialog(),'latex mathe math');
+    add('image',t('tool_image').replace(/\s*\(.\)$/,''),()=>$('#imgIn').click());add('camera',t('photoPage'),()=>$('#photoIn').click());add('pdf',t('insertPdf'),()=>$('#pdfAppend').click());
+    add('book',(S.twoUp?'✓ ':'')+t('twoUp'),()=>twoToggle());add('moon',(S.nightPg?'✓ ':'')+t('nightPg'),()=>nightToggle());add('focus',t('focusOn'),()=>focusToggle(true));
+    add('pdf',t('exportPdf'),async()=>{toast(t('preparing'));try{await download(await exportPdf(E.nb,E.srcCache),safeName(E.nb.title)+'.pdf')}catch(err){toast(String(err.message||err))}},'export');
+    add('laser',t('present'),()=>{document.body.classList.add('present');setTool('laser');document.documentElement.requestFullscreen?.().catch(()=>{});setTimeout(()=>setZoom(E.zu),300)})}
+  for(const [m,ic] of [['light','gear'],['dark','moon'],['auto','gear']])if(S.mode!==m)add(ic,t('set_mode')+': '+t('mode_'+m),()=>{S.mode=m;saveS();applyTheme()},'theme design hell dunkel light dark');
+  add('gear',t('settings'),()=>showSettings(ed?'ed':'lib'),'einstellungen preferences');
+  return C2;
+}
+function ckBuild(q){
+  const out=[],qq=q.trim();
+  // Seite anspringen
+  if(E.nb&&!$('#vEd').hidden){const m=qq.match(/^(?:s|seite|p|page|pagina|p\.)?\s*(\d{1,4})$/i);if(m){const n=+m[1];if(n>=1&&n<=E.nb.pages.length)out.push({g:'pg',ic:'pages',label:t('ckGo',{n}),sub:E.nb.title||'',fn:()=>scrollToPage(n-1),s:999})}}
+  // Hefte
+  const all=[...Lib.nbs.entries()].filter(([,m])=>m&&!m.trash);let nbs;
+  if(!qq){const rc=recents();nbs=rc.map(id=>all.find(([k])=>k===id)).filter(Boolean).slice(0,6).map(([id,m])=>({id,m,s:1}))}
+  else nbs=all.map(([id,m])=>({id,m,s:Math.max(ckScore(qq,m.title||''),ckScore(qq,(m.folder||[]).join(' ')+' '+(m.title||''))*.8,(m.tags||[]).length?ckScore(qq,(m.tags||[]).join(' '))*.7:0)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,8);
+  nbs.forEach(({id,m,s})=>out.push({g:'nb',cover:m.cover||'#2f55d4',label:m.title||t('untitled'),sub:[(m.folder||[]).join(' › '),m.kind==='pdf'?'PDF':'',(m.n===1?t('page1'):t('pages',{n:m.n||0}))].filter(Boolean).join(' · '),fn:()=>openNb(id,posOf(id)),s:s+(E.nb&&E.nb.id===id?-5:0)}));
+  // Lesezeichen im offenen Heft
+  if(E.nb&&!$('#vEd').hidden){E.nb.pages.forEach((pg,i)=>{if(!pg.mark)return;const name=pg.ttl||t('ckPage',{n:i+1});const s=qq?ckScore(qq,name):1;if(s>0)out.push({g:'pg',ic:'bookmark',label:name,sub:t('ckPage',{n:i+1}),fn:()=>scrollToPage(i),s})})}
+  // Befehle
+  ckCommands().forEach(c=>{const s=qq?Math.max(ckScore(qq,c.label),ckScore(qq,c.kw)*.85)*(1+(c.b||0)*.02):1;if(s>0&&(qq||out.filter(o=>o.g==='cmd').length<6))out.push({...c,s})});
+  // Volltext
+  if(qq.length>=2)out.push({g:'find',ic:'search',label:t('ckFind',{q:qq}),fn:()=>{const go=()=>{$('#q').value=qq;Lib.q=qq;renderLib();$('#q').focus()};if(!$('#vEd').hidden)closeEditor().then(go);else if(!$('#vSet').hidden){leaveSettings();setTimeout(go,50)}else go()},s:0});
+  const order={pg:0,nb:1,cmd:2,find:3};
+  const grp={pg:[],nb:[],cmd:[],find:[]};out.forEach(o=>grp[o.g].push(o));
+  grp.pg.sort((a,b)=>b.s-a.s);grp.cmd.sort((a,b)=>b.s-a.s);grp.cmd=grp.cmd.slice(0,qq?7:6);grp.pg=grp.pg.slice(0,6);
+  // stärkster Treffer zuerst: Gruppen nach bestem Wert ordnen (Seitensprung bleibt oben)
+  const keys=Object.keys(grp).filter(k=>grp[k].length).sort((a,b)=>a==='find'?1:b==='find'?-1:a==='pg'&&grp.pg[0].s===999?-1:b==='pg'&&grp.pg[0].s===999?1:qq?(grp[b][0].s-grp[a][0].s):(order[a]-order[b]));
+  return keys.flatMap(k=>grp[k]);
+}
+function ckRender(){
+  const l=CK.el.querySelector('.cklist'),q=CK.el.querySelector('input').value;CK.items=ckBuild(q);CK.sel=Math.min(CK.sel,Math.max(0,CK.items.length-1));
+  if(!CK.items.length){l.innerHTML=`<div class="ckempty">${esc(t('ckNone'))}</div>`;return}
+  const head={pg:t('ckPg'),nb:q.trim()?t('ckNb'):t('ckRecent'),cmd:t('ckCmd'),find:''};let last='';
+  l.innerHTML=CK.items.map((it,i)=>{let h='';if(it.g!==last){last=it.g;if(head[it.g])h=`<div class="ckh">${esc(head[it.g])}</div>`}
+    const ic=it.g==='nb'?`<span class="ckcv" style="background:${esc(it.cover)}"></span>`:`<span class="ckic">${icon(it.ic||'search')}</span>`;
+    return h+`<button type="button" class="ckit${i===CK.sel?' on':''}" data-x="${i}" role="option">${ic}<span class="ckt"><b>${esc(it.label)}</b>${it.sub?`<small>${esc(it.sub)}</small>`:''}</span>${i===CK.sel?'<kbd>↵</kbd>':''}</button>`}).join('');
+  l.querySelectorAll('.ckit').forEach(b=>{b.onclick=()=>ckRun(+b.getAttribute('data-x'));b.onpointermove=()=>{const i=+b.getAttribute('data-x');if(i!==CK.sel){CK.sel=i;ckMark()}}});
+}
+function ckMark(){CK.el.querySelectorAll('.ckit').forEach((b,i)=>{const on=i===CK.sel;b.classList.toggle('on',on);const k=b.querySelector('kbd');if(on&&!k)b.insertAdjacentHTML('beforeend','<kbd>↵</kbd>');if(!on&&k)k.remove();if(on)b.scrollIntoView({block:'nearest'})})}
+function ckRun(i){const it=CK.items[i];if(!it)return;ckClose();try{const r=it.fn();if(r&&r.catch)r.catch(e=>console.warn(e))}catch(e){console.error(e)}}
+function ckOpen(){
+  if(CK.el){CK.el.querySelector('input').focus();return}
+  closeMenus&&closeMenus();CK.prev=document.activeElement;
+  const w=document.createElement('div');w.className='ckwrap';
+  w.innerHTML=`<div class="ckbox" role="dialog" aria-label="${esc(t('ckMenu'))}"><div class="ckin">${icon('search')}<input type="text" placeholder="${esc(t('ckPh'))}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${esc(t('ckMenu'))}"><kbd>esc</kbd></div><div class="cklist" role="listbox"></div><div class="ckfoot"><span><kbd>↑</kbd><kbd>↓</kbd> ${esc(t('ckSel'))}</span><span><kbd>↵</kbd> ${esc(t('ckRun'))}</span><span class="ckk">${esc(ckKey())}</span></div></div>`;
+  document.body.append(w);CK.el=w;CK.sel=0;
+  const inp=w.querySelector('input');
+  inp.addEventListener('input',()=>{CK.sel=0;ckRender()});
+  inp.addEventListener('keydown',e=>{e.stopPropagation();
+    if(e.key==='ArrowDown'){e.preventDefault();CK.sel=Math.min(CK.items.length-1,CK.sel+1);ckMark()}
+    else if(e.key==='ArrowUp'){e.preventDefault();CK.sel=Math.max(0,CK.sel-1);ckMark()}
+    else if(e.key==='Enter'){e.preventDefault();ckRun(CK.sel)}
+    else if(e.key==='Escape'){e.preventDefault();ckClose()}
+    else if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();ckClose()}});
+  w.addEventListener('pointerdown',e=>{if(e.target===w)ckClose()});
+  ckRender();requestAnimationFrame(()=>inp.focus({preventScroll:true}));
+}
+function ckClose(){if(!CK.el)return;CK.el.remove();CK.el=null;CK.items=[];try{CK.prev&&CK.prev.focus&&CK.prev.isConnected&&CK.prev.focus({preventScroll:true})}catch(e){}}
+function ckToggle(){CK.el?ckClose():ckOpen()}
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&!e.altKey&&e.key&&e.key.toLowerCase()==='k'){if($('.scrim'))return;e.preventDefault();e.stopPropagation();ckToggle()}},true);
+/* Knopf im Suchfeld der Bibliothek */
+(()=>{const s=$('.lbar .search');if(!s)return;const b=document.createElement('button');b.type='button';b.className='ckhint';b.textContent=ckKey();b.title=t('ckHint');b.onclick=e=>{e.preventDefault();ckOpen()};s.append(b)})();
 (async()=>{
   applyTheme();applyI18n();renderLib();nightApply();holoBoot();
   await initCloud();
