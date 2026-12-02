@@ -373,6 +373,11 @@ body.ro #toolbar{display:none!important}
 .bmcols input:checked+i{box-shadow:0 0 0 2.5px var(--ink)}
 .bmfilt{display:flex;gap:4px;flex-wrap:wrap}.bmfilt button{padding:3px 7px;font-size:12px;min-height:0}.bmfilt button.on{border-color:var(--accent);background:var(--soft)}
 .bmfilt i{display:block;width:12px;height:12px;border-radius:50%}
+
+#rpBar{position:fixed;left:50%;bottom:calc(72px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:31;display:flex;align-items:center;gap:10px;padding:6px 8px 6px 14px;border-radius:999px;background:var(--ink);color:var(--surface);box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100% - 24px)}
+#rpBar .rpt{font-weight:700;font-variant-numeric:tabular-nums}
+#rpBar .muted{color:inherit;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rpBar .tb{color:inherit;width:30px;height:30px}
 </style>
 </head>
 <body data-layout="classic">
@@ -967,6 +972,10 @@ Object.assign(L.de,{ds_solid:'Durchgezogen',ds_dash:'Gestrichelt',ds_dot:'Gepunk
 Object.assign(L.en,{ds_solid:'Solid',ds_dash:'Dashed',ds_dot:'Dotted',bmColor:'Colour',lzTrail:'Trail',lzDot:'Dot only'});
 Object.assign(L.fr,{ds_solid:'Continu',ds_dash:'Tirets',ds_dot:'Pointillé',bmColor:'Couleur',lzTrail:'Traînée',lzDot:'Point seul'});
 Object.assign(L.it,{ds_solid:'Continuo',ds_dash:'Tratteggiato',ds_dot:'Puntinato',bmColor:'Colore',lzTrail:'Scia',lzDot:'Solo punto'});
+Object.assign(L.de,{rpLinked:'{n} Notizen verknüpft',rpHint:'Tippe auf Schrift, um dorthin zu springen',rpJump:'Springe zu {t}'});
+Object.assign(L.en,{rpLinked:'{n} notes linked',rpHint:'Tap your writing to jump there',rpJump:'Jumping to {t}'});
+Object.assign(L.fr,{rpLinked:'{n} notes liées',rpHint:'Touche ton écriture pour y sauter',rpJump:'Saut à {t}'});
+Object.assign(L.it,{rpLinked:'{n} appunti collegati',rpHint:'Tocca la scrittura per saltare lì',rpJump:'Salto a {t}'});
 function t(k,v){let s=(L[S.lang]||L.de)[k];if(s==null)s=L.de[k];if(s==null)s=k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s}
 
 /* =========================================================
@@ -1235,7 +1244,7 @@ function strokePath(ctx,it,s){
 }
 function drawStroke(ctx,it,s,alpha){if(isPr(it))return drawPr(ctx,it,s);
   ctx.save();ctx.lineCap=it.tool==='hl'?'butt':'round';ctx.lineJoin='round';ctx.strokeStyle=it.c;ctx.lineWidth=Math.max(it.w*s,.6);if(it.ds)dashSet(ctx,it,s);
-  ctx.globalAlpha=alpha??(it.tool==='hl'?.38:1);
+  ctx.globalAlpha=alpha??(it.tool==='hl'?.38:1);if(rpFade(it))ctx.globalAlpha*=.15;
   if(strokePath(ctx,it,s))ctx.stroke();ctx.restore();
 }
 function svgPath(it){
@@ -1277,7 +1286,7 @@ function drawItems(hl,ink,pg,s,skip,redraw,nbx){
   for(const it of pg.items){
     if(skip&&skip.has(it.id))continue;
     if(it.t==='s'){if(it.tool==='hl'){if(hl)drawStroke(hl,it,s)}else if(ink)drawStroke(ink,it,s)}
-    else if(it.t==='t'&&ink){ink.save();ink.fillStyle=it.c;ink.font=`${it.size*s}px ${FONT}`;ink.textBaseline='alphabetic';
+    else if(it.t==='t'&&ink){ink.save();if(rpFade(it))ink.globalAlpha=.15;ink.fillStyle=it.c;ink.font=`${it.size*s}px ${FONT}`;ink.textBaseline='alphabetic';
       (it.lines||[]).forEach((ln,i)=>ink.fillText(ln,it.x*s,(it.y+it.size+i*it.size*1.3)*s));ink.restore()}
     else if(it.t==='i'&&ink){const n=nbx||E.nb;const src=assetUrl(n&&n.images[it.src]);if(src){const im=getImg(src,redraw);if(im)ink.drawImage(im,it.x*s,it.y*s,it.w*s,it.h*s)}}
   }
@@ -1854,7 +1863,7 @@ async function closeEditor(keepView){
   for(const p of E.pdfs)p&&p.then(d=>d&&d.destroy()).catch(()=>{});
   E.nb=null;E.pdfs=[];E.srcCache=[];E.pdfCache=new Map();E.ps.forEach(p=>{p.io&&p.io.disconnect()});E.ps.clear();$('#pages').innerHTML='';$('#thumbs').innerHTML='';
   document.body.classList.remove('present','showThumbs');
-  refClose();laserToggle(false);focusToggle(false);roToggle(false);if(MG.on)magToggle(false);if(RL.on)rulerToggle(false);
+  refClose();laserToggle(false);rpEnd();focusToggle(false);roToggle(false);if(MG.on)magToggle(false);if(RL.on)rulerToggle(false);
   if(!keepView){$('#vEd').hidden=true;$('#vLib').hidden=false;renderLib();learnEnd()}else learnEnd();
 }
 function getPdfDoc(s){
@@ -1938,7 +1947,7 @@ window.addEventListener('pagehide',()=>{if(E.nb)flush()});
 
 /* ---- Undo ---- */
 function snap(){return E.nb.pages.map(p=>({...p,items:p.items.slice()}))}
-function commit(before){E.hist.u.push(before);if(E.hist.u.length>120)E.hist.u.shift();E.hist.r=[];markDirty();updUndo()}
+function commit(before){auStamp(before);E.hist.u.push(before);if(E.hist.u.length>120)E.hist.u.shift();E.hist.r=[];markDirty();updUndo()}
 function undo(){if(!E.hist.u.length)return;finishText();E.hist.r.push(snap());E.nb.pages=E.hist.u.pop();clearSel();rebuildAll();markDirty();updUndo()}
 function redo(){if(!E.hist.r.length)return;finishText();E.hist.u.push(snap());E.nb.pages=E.hist.r.pop();clearSel();rebuildAll();markDirty();updUndo()}
 function updUndo(){$('#eUndo').disabled=!E.hist.u.length;$('#eRedo').disabled=!E.hist.r.length}
@@ -2667,7 +2676,7 @@ function prGeom(it){
   g={poly,dots};prCache.set(it,g);return g;
 }
 function drawPr(ctx,it,s){
-  const g=prGeom(it);ctx.save();ctx.globalAlpha=1;ctx.fillStyle=it.c;ctx.beginPath();
+  const g=prGeom(it);ctx.save();ctx.globalAlpha=rpFade(it)?.15:1;ctx.fillStyle=it.c;ctx.beginPath();
   for(let i=0;i<g.poly.length;i+=2)ctx[i?'lineTo':'moveTo'](g.poly[i]*s,g.poly[i+1]*s);ctx.closePath();ctx.fill('nonzero');
   for(const [x,y,r] of g.dots){ctx.beginPath();ctx.arc(x*s,y*s,Math.max(r*s,.3),0,7);ctx.fill()}
   ctx.restore();
@@ -2950,11 +2959,11 @@ const fmtDur=s=>{s=Math.round(s||0);const h=Math.floor(s/3600),m=Math.floor(s/60
 async function recStart(){
   if(AU.rec)return;const mime=auMime();if(mime==null){toast(t('auNoRec'));return}
   let st;try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){console.warn(e);toast(t('auDenied'));renderAudio();return}
-  AU.stream=st;AU.parts=[];AU.t0=Date.now();AU.nb=E.nb;AU.id=uid();AU.mime=mime;AU.seg();
+  AU.stream=st;AU.parts=[];AU.offs=[];AU.t0=Date.now();AU.nb=E.nb;AU.id=uid();AU.mime=mime;AU.seg();
   AU.tick=setInterval(()=>{updRecBtn();if(Date.now()-AU.segT0>25*60e3)AU.rec&&AU.rec.stop()},1000);updRecBtn();renderAudio();
 }
 AU.seg=function(){
-  const r=new MediaRecorder(AU.stream,AU.mime?{mimeType:AU.mime,audioBitsPerSecond:64000}:{});const ch=[];AU.segT0=Date.now();
+  const r=new MediaRecorder(AU.stream,AU.mime?{mimeType:AU.mime,audioBitsPerSecond:64000}:{});const ch=[];AU.segT0=Date.now();(AU.offs=AU.offs||[]).push(Math.max(0,(AU.segT0-AU.t0)/1000));
   r.ondataavailable=e=>{if(e.data&&e.data.size)ch.push(e.data)};
   r.onstop=async()=>{const blob=new Blob(ch,{type:(r.mimeType||AU.mime||'audio/mp4').split(';')[0]});const more=!AU.stopping&&AU.stream;
     if(more)AU.seg();AU.parts.push(auUpload(blob));if(!more)auFinish()};
@@ -2964,7 +2973,7 @@ function recStop(){if(!AU.rec)return;AU.stopping=true;AU.rec.stop();AU.stream.ge
 async function auUpload(blob){const ty=/webm/.test(blob.type)?'video/webm':'video/mp4';const u=new Uint8Array(await blob.arrayBuffer());if(u.length>19.5*1024*1024)throw new Error(t('tooLarge'));return upload(u,ty)}
 async function auFinish(){
   const nb=AU.nb,dur=(Date.now()-AU.t0)/1000;AU.rec=null;AU.stopping=false;updRecBtn();toast(t('auSaving'));
-  try{const parts=await Promise.all(AU.parts);const a={id:AU.id,name:t('auName',{d:new Date(AU.t0).toLocaleString(loc(),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}),created:AU.t0,dur:Math.round(dur),parts};
+  try{const parts=await Promise.all(AU.parts);const a={id:AU.id,name:t('auName',{d:new Date(AU.t0).toLocaleString(loc(),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}),created:AU.t0,dur:Math.round(dur),parts,offs:AU.offs};
     if(E.nb===nb){nb.audio=[...(nb.audio||[]),a];markDirty(true)}else{const m=await nbRef(nb.id).get();const au=[...((m.data()||{}).audio||[]),a];await dbw(()=>nbRef(nb.id).update({audio:au}))}
     toast(t('auSaved'))}catch(e){console.error(e);toast(dbErr(e))}
   renderAudio();
@@ -2977,7 +2986,7 @@ async function auAddFile(f){
   catch(e){console.error(e);toast(dbErr(e))}
 }
 function updRecBtn(){const b=$('#eRec');if(!b)return;b.classList.toggle('rec',!!AU.rec);const l=$('#recT');if(l)l.textContent=AU.rec?fmtDur((Date.now()-AU.t0)/1000):'';const pl=$('.aubox .recnow');if(pl)pl.textContent=AU.rec?fmtDur((Date.now()-AU.t0)/1000):''}
-function toggleAudio(){let b=$('.aubox');if(b){b.remove();return}$('.findbox')?.remove();b=document.createElement('div');b.className='findbox aubox';$('#vEd').append(b);renderAudio()}
+function toggleAudio(){let b=$('.aubox');if(b){b.remove();if(RP.au&&RP.au.paused)rpEnd();return}$('.findbox')?.remove();b=document.createElement('div');b.className='findbox aubox';$('#vEd').append(b);renderAudio()}
 function renderAudio(){
   const box=$('.aubox');if(!box||!E.nb)return;const list=E.nb.audio||[];
   box.innerHTML=`<div class="row"><b style="flex:1">${esc(t('audio'))}</b>${AU.rec?`<span class="recdot"></span><span class="recnow small"></span><button class="primary" data-a="stop">${icon('stop')}${esc(t('auStop'))}</button>`:`<button class="primary" data-a="rec">${icon('mic')}${esc(t('auRec'))}</button>`}</div>
@@ -2986,8 +2995,8 @@ function renderAudio(){
   if(!list.length)ul.innerHTML=`<span class="muted small">${esc(t('auEmpty'))}</span>`;
   [...list].reverse().forEach(a=>{const r=document.createElement('div');r.className='aurow';
     r.innerHTML=`<button class="tb" data-p>${icon('play')}</button><span class="aun"><b>${esc(a.name)}</b><small class="muted">${fmtDur(a.dur)}</small></span><button class="tb" data-m>${icon('more')}</button><audio preload="none"></audio>`;
-    const au=r.querySelector('audio');let k=0;const load=async()=>{au.src=await auUrl(a.parts[k])};
-    au.onended=()=>{if(++k<a.parts.length){load().then(()=>au.play()).catch(e=>toast(e.message))}else{k=0;r.classList.remove('on')}};
+    const au=r.querySelector('audio');let k=0;const load=async()=>{au.src=await auUrl(a.parts[k])};rpWire(a,au,()=>k,v=>{k=v},load,r);
+    au.onended=()=>{if(++k<a.parts.length){load().then(()=>au.play()).catch(e=>toast(e.message))}else{k=0;r.classList.remove('on');rpEnd()}};
     r.querySelector('[data-p]').onclick=async()=>{if(!au.src)try{await load()}catch(e){toast(e.message);return}if(au.paused){$$('.aurow audio').forEach(x=>{if(x!==au)x.pause()});au.controls=true;au.play().catch(e=>toast(e.message));r.classList.add('on')}else au.pause()};
     r.querySelector('[data-m]').onclick=e=>menu(e.currentTarget,[
       {label:t('rename'),fn:async()=>{const v=await ask(t('rename'),a.name);if(!v)return;E.nb.audio=E.nb.audio.map(x=>x.id===a.id?{...x,name:v}:x);markDirty(true);renderAudio()}},
@@ -3845,6 +3854,10 @@ Object.assign(ICONS,{
    Jedes Update hängt OBEN einen Eintrag an: {v:<Zahl>,d:'JJJJ-MM-TT',items:[{ic,t:{de,en,fr,it},h:{de,en,fr,it}}]}
    t = Titel, h = so benutzt man es. Die Meldung erscheint einmal pro Gerät nach dem Update. */
 const NEWS=[
+ {v:12,d:'2026-12-02',items:[
+  {ic:'mic',t:{de:'Ton und Notizen verknüpft',en:'Audio linked to your notes',fr:'Audio lié à tes notes',it:'Audio collegato agli appunti'},
+   h:{de:'Starte oben mit dem Mikrofon eine Aufnahme und schreib ganz normal mit. Spielst du die Aufnahme später ab, erscheint deine Schrift genau in dem Moment, in dem du sie geschrieben hast, und noch nicht Geschriebenes ist blass. Tippe auf ein Wort, dann springt der Ton an diese Stelle. Ideal, um eine Vorlesung nachzuhören.',en:'Start a recording with the microphone at the top and take notes as usual. When you play it back, your writing appears exactly when you wrote it, and what comes later is faded. Tap a word to jump the audio to that moment. Perfect for reviewing a lecture.',fr:'Lance un enregistrement avec le micro en haut et écris normalement. À la lecture, ton écriture apparaît au moment où tu l’as écrite. Touche un mot pour sauter à cet instant de l’audio.',it:'Avvia una registrazione con il microfono in alto e scrivi come sempre. In riproduzione la scrittura appare nel momento in cui l’hai scritta. Tocca una parola per saltare a quel punto dell’audio.'}},
+ ]},
  {v:11,d:'2026-12-02',items:[
   {ic:'pen',t:{de:'Gestrichelter und gepunkteter Stift',en:'Dashed and dotted pen',fr:'Stylo en tirets et pointillé',it:'Penna tratteggiata e puntinata'},
    h:{de:'Tippe auf den Stift. Rechts in der Leiste wählst du zwischen durchgezogen, gestrichelt und gepunktet. Ideal für Hilfslinien, Grenzen und Skizzen. Im PDF bleibt die Linie gestrichelt.',en:'Tap the pen. On the right of the bar choose solid, dashed or dotted. Great for guide lines, boundaries and sketches. The PDF keeps the dashes.',fr:'Touche le stylo. À droite de la barre, choisis continu, tirets ou pointillé. Idéal pour les lignes d’aide et les croquis. Le PDF garde les tirets.',it:'Tocca la penna. A destra nella barra scegli continuo, tratteggiato o puntinato. Ideale per linee guida e schizzi. Il PDF mantiene il tratteggio.'}},
@@ -4087,7 +4100,7 @@ function tryScribble(d,it){
   const ids=new Set(scribbleHits(d.pg,bb,it.pts));if(!ids.size)return false;
   const b=snap();d.pg.items=d.pg.items.filter(x=>!ids.has(x.id));commit(b);renderPage(d.ps,'ink');scheduleThumbs(d.pg.id);gestHint2(t('scribDone',{n:ids.size}));return true;
 }
-function gestHint2(txt){let h=$('#gestHint');if(!h){h=document.createElement('div');h.id='gestHint';document.body.append(h)}h.innerHTML=icon('eraser')+'<span>'+esc(txt)+'</span>';h.classList.remove('on');void h.offsetWidth;h.classList.add('on')}
+function gestHint2(txt,ic='eraser'){let h=$('#gestHint');if(!h){h=document.createElement('div');h.id='gestHint';document.body.append(h)}h.innerHTML=icon(ic)+'<span>'+esc(txt)+'</span>';h.classList.remove('on');void h.offsetWidth;h.classList.add('on')}
 
 /* -- Fokusmodus: alles ausser der Seite ausblenden (vier Finger tippen) -- */
 function focusToggle(on){const b=document.body;const v=on==null?!b.classList.contains('focusw'):on;b.classList.toggle('focusw',v);
@@ -4151,6 +4164,48 @@ function laserOpts(){
     `<button class="opt ${m==='trail'?'on':''}" data-lzm="trail">${esc(t('lzTrail'))}</button><button class="opt ${m==='dot'?'on':''}" data-lzm="dot">${esc(t('lzDot'))}</button>`;
 }
 function laserWire(o){o.querySelectorAll('[data-lzc]').forEach(b=>b.onclick=()=>{S.laserC=b.dataset.lzc;saveS();buildOpts()});o.querySelectorAll('[data-lzm]').forEach(b=>b.onclick=()=>{S.laserMode=b.dataset.lzm;saveS();buildOpts()})}
+/* ===== Version 12: Ton und Notizen verknüpft (Wiedergabe wie im Hörsaal) ===== */
+ICONS.pause='<rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor"/>';
+const RP={a:null,t:0,au:null,shown:-1,raf:0,seek:null,downAt:0};
+function rpFade(it){return RP.a&&it.au&&it.au[0]===RP.a&&it.au[1]>RP.t}
+/* Beim Aufnehmen: jedes neue Element bekommt die Zeit in der Aufnahme */
+function auStamp(before){
+  if(!AU.rec||AU.nb!==E.nb||!before)return;const now=Date.now();const at=(RP.downAt&&now-RP.downAt<60e3?Math.min(now,RP.downAt):now)-AU.t0;
+  const old=new Map(before.map(p=>[p.id,new Set(p.items.map(i=>i.id))]));
+  for(const pg of E.nb.pages){const o=old.get(pg.id);for(const it of pg.items){if(it.au||(o&&o.has(it.id)))continue;it.au=[AU.id,Math.max(0,Math.round(at))]}}
+}
+desk.addEventListener('pointerdown',()=>{RP.downAt=Date.now()},true);
+function rpCount(a){let n=0;if(!E.nb)return 0;for(const pg of E.nb.pages)for(const it of pg.items)if(it.au&&it.au[0]===a)n++;return n}
+function rpShown(){let n=0;for(const pg of E.nb.pages)for(const it of pg.items)if(it.au&&it.au[0]===RP.a&&it.au[1]<=RP.t)n++;return n}
+function rpRepaint(){E.ps.forEach(ps=>{if(ps.vis&&ps.s)renderPage(ps,'ink')})}
+function rpPartStart(a,k){return a.offs&&a.offs[k]!=null?a.offs[k]:k*1500}
+function rpLoop(){RP.raf=0;if(!RP.a||!RP.au)return;const a=RP.meta;RP.t=(rpPartStart(a,RP.k())+RP.au.currentTime)*1000;
+  const n=rpShown();if(n!==RP.shown){RP.shown=n;rpRepaint()}rpBar();if(!RP.au.paused)RP.raf=requestAnimationFrame(rpLoop)}
+function rpWire(a,au,getK,setK,load,row){
+  const n=rpCount(a.id);if(!n)return;
+  const nm=row.querySelector('.aun small');if(nm)nm.textContent+=' · '+t('rpLinked',{n});
+  au.addEventListener('play',()=>{if(RP.a!==a.id){RP.a=a.id;RP.shown=-1}RP.au=au;RP.meta=a;RP.k=getK;RP.seek=async ms=>{let k=0;for(let i=0;i<a.parts.length;i++)if(rpPartStart(a,i)*1000<=ms)k=i;
+      if(k!==getK()){setK(k);await load()}const go=()=>{au.currentTime=Math.max(0,ms/1000-rpPartStart(a,k)-1.5);au.play().catch(()=>{})};if(au.readyState>=1)go();else au.addEventListener('loadedmetadata',go,{once:true})};
+    if(!RP.raf)RP.raf=requestAnimationFrame(rpLoop)});
+  au.addEventListener('pause',()=>{if(RP.au===au)rpLoop()});
+}
+function rpEnd(){if(!RP.a)return;RP.a=null;RP.au=null;RP.seek=null;cancelAnimationFrame(RP.raf);RP.raf=0;rpRepaint();$('#rpBar')?.remove()}
+function rpBar(){
+  let b=$('#rpBar');if(!RP.a){b?.remove();return}
+  if(!b){b=document.createElement('div');b.id='rpBar';b.innerHTML=`<button class="tb" data-pp>${icon('pause')}</button><span class="rpt"></span><span class="muted small">${esc(t('rpHint'))}</span><button class="tb" data-x>${icon('xclose')}</button>`;$('#vEd').append(b);
+    b.querySelector('[data-x]').onclick=()=>{RP.au&&RP.au.pause();rpEnd()};b.querySelector('[data-pp]').onclick=()=>{if(RP.au)RP.au.paused?RP.au.play():RP.au.pause()}}
+  b.querySelector('.rpt').textContent=fmtDur(RP.t/1000);const pz=!!(RP.au&&RP.au.paused);if(b._pz!==pz){b._pz=pz;b.querySelector('[data-pp]').innerHTML=icon(pz?'play':'pause')}
+}
+/* Tippen auf verknüpfte Schrift springt im Ton dorthin */
+function rpHit(e){
+  const w=e.target.closest&&e.target.closest('.page');if(!w)return null;const pg=pageOf(w.dataset.pid);if(!pg)return null;const r=w.getBoundingClientRect();const x=(e.clientX-r.left)/E.z,y=(e.clientY-r.top)/E.z;const tol=10/Math.min(E.z,1.5);
+  let best=null,bd=tol;
+  for(const it of pg.items){if(!it.au||it.au[0]!==RP.a)continue;
+    if(it.t==='s'){for(let i=0;i<it.pts.length;i+=2){const d=Math.hypot(it.pts[i]-x,it.pts[i+1]-y);if(d<bd){bd=d;best=it}}}
+    else if(it.t==='t'&&x>=it.x&&x<=it.x+it.w&&y>=it.y&&y<=it.y+textH(it)){best=it;bd=0}}
+  return best;
+}
+desk.addEventListener('pointerdown',e=>{if(!RP.a||!RP.seek||e.button>0)return;const it=rpHit(e);if(!it)return;e.stopImmediatePropagation();e.preventDefault();RP.seek(it.au[1]);gestHint2(t('rpJump',{t:fmtDur(it.au[1]/1000)}),'play')},true);
 (async()=>{
   applyTheme();applyI18n();renderLib();
   await initCloud();
