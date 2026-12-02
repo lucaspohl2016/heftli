@@ -915,6 +915,17 @@ html.holo .spkit{background:var(--glass)!important;border-color:var(--rim2)!impo
 .lpdel{margin-right:auto;color:#d6452f!important}
 html.holo .lpcard{background:var(--glass)!important;border-color:var(--rim2)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 @media (max-width:560px){.lpcard{flex-direction:column;align-items:stretch}.lpacts{flex-direction:row;flex-wrap:wrap}}
+
+.subdlg{width:600px;max-width:min(600px,96vw)!important}
+.subp{margin:-6px 0 0}
+.subgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}.subgrid .field{margin:0}.subwide{grid-column:1/-1}
+.subrg{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.subrg input{width:76px}.subq{margin-left:auto}
+.subth{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;min-height:20px}
+.subt{display:grid;justify-items:center;gap:3px;font-size:10.5px;color:var(--muted)}.subt canvas{border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.25);background:#fff}
+.subt.off{opacity:.35}.subt.more{align-self:center;font-size:12.5px;padding:0 4px}
+.subopts{display:flex;flex-wrap:wrap;gap:8px 18px}
+.subfn{margin:0;color:var(--muted);font-family:var(--f-mono,ui-monospace,monospace);font-size:12px;word-break:break-all}.subfn.warn{color:#c47a00;font-family:inherit}
+@media (max-width:560px){.subgrid{grid-template-columns:1fr}.subq{margin-left:0}}
 </style>
 </head>
 <body data-layout="classic">
@@ -1677,6 +1688,18 @@ Object.assign(L.it,{lpTitle:'Piano di studio',lpToday:'Da fare oggi',lpFor:'Pian
  lpProg:'{d} di {p} pagine · {q} %',lpGood:'Ottimo! Il piano è stato adattato.',lpMat:'Materia',lpNPages:'{n} p.',lpNoNbs:'Ancora nessun quaderno.',lpAlready:'Già studiato',lpOf:'di {p} pagine',lpRev:'Ripasso alla fine (giorni)',lpFree:'Giorni liberi',
  lpNone:'Scegli almeno un quaderno come materia.',lpPerDay:'Circa {n} pagine per ognuno dei {d} giorni di studio. Se salti un giorno, Heftli ridistribuisce il resto.',lpPvEmpty:'Non resta nessun giorno di studio prima dell’esame.',lpPvOff:'libero',lpPvRev:'ripasso',
  lpSave:'Salva piano',lpDel:'Elimina piano',lpDeleted:'Piano eliminato',lpSaved:'Piano salvato. Lo trovi nella pagina iniziale sotto «Da fare oggi».',lpPage:'p. {a}',lpPages:'pp. {a}–{b}'});
+Object.assign(L.de,{subTitle:'Abgabe-PDF',subP:'Für Serien und Übungen: nur die Seiten mit deiner Lösung, mit Name und Legi-Nummer.',subName:'Name',subLegi:'Legi-Nr.',subLegiShort:'Legi',subFach:'Fach',subSerie:'Serie',subGrp:'Übungsgruppe (freiwillig)',
+ subPages:'Seiten',subTo:'bis',subCur:'Diese Seite',subRest:'Ab hier',subAll:'Alle',subHead:'Kopfzeile mit Name',subNum:'Seitenzahlen',subCover:'Deckblatt',subClean:'Ohne Linien und Karos',subSkip:'Leere Seiten weglassen',
+ subMake:'PDF erstellen',subNone:'In diesem Bereich ist keine Seite mit Inhalt.',subCount:'{n} Seiten',subCount1:'1 Seite',subPageOf:'Seite {a} von {b}'});
+Object.assign(L.en,{subTitle:'Submission PDF',subP:'For problem sets: only the pages with your solution, with your name and Legi number.',subName:'Name',subLegi:'Legi no.',subLegiShort:'Legi',subFach:'Course',subSerie:'Set',subGrp:'Exercise group (optional)',
+ subPages:'Pages',subTo:'to',subCur:'This page',subRest:'From here',subAll:'All',subHead:'Header with name',subNum:'Page numbers',subCover:'Cover page',subClean:'Without lines and grid',subSkip:'Leave out empty pages',
+ subMake:'Create PDF',subNone:'There is no page with content in this range.',subCount:'{n} pages',subCount1:'1 page',subPageOf:'Page {a} of {b}'});
+Object.assign(L.fr,{subTitle:'PDF de rendu',subP:'Pour les séries d’exercices : seulement les pages avec ta solution, avec ton nom et ton numéro Legi.',subName:'Nom',subLegi:'N° Legi',subLegiShort:'Legi',subFach:'Cours',subSerie:'Série',subGrp:'Groupe d’exercices (facultatif)',
+ subPages:'Pages',subTo:'à',subCur:'Cette page',subRest:'À partir d’ici',subAll:'Toutes',subHead:'En-tête avec le nom',subNum:'Numéros de page',subCover:'Page de garde',subClean:'Sans lignes ni carreaux',subSkip:'Omettre les pages vides',
+ subMake:'Créer le PDF',subNone:'Aucune page avec du contenu dans cette plage.',subCount:'{n} pages',subCount1:'1 page',subPageOf:'Page {a} sur {b}'});
+Object.assign(L.it,{subTitle:'PDF di consegna',subP:'Per le serie di esercizi: solo le pagine con la tua soluzione, con nome e numero Legi.',subName:'Nome',subLegi:'N. Legi',subLegiShort:'Legi',subFach:'Corso',subSerie:'Serie',subGrp:'Gruppo di esercizi (facoltativo)',
+ subPages:'Pagine',subTo:'a',subCur:'Questa pagina',subRest:'Da qui',subAll:'Tutte',subHead:'Intestazione con nome',subNum:'Numeri di pagina',subCover:'Copertina',subClean:'Senza righe né quadretti',subSkip:'Ometti pagine vuote',
+ subMake:'Crea PDF',subNone:'Nessuna pagina con contenuto in questo intervallo.',subCount:'{n} pagine',subCount1:'1 pagina',subPageOf:'Pagina {a} di {b}'});
 function t(k,v){let s=(L[S.lang]||L.de)[k];if(s==null)s=L.de[k];if(s==null)s=k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s}
 
 /* =========================================================
@@ -4570,6 +4593,9 @@ Object.assign(ICONS,{
    Jedes Update hängt OBEN einen Eintrag an: {v:<Zahl>,d:'JJJJ-MM-TT',items:[{ic,t:{de,en,fr,it},h:{de,en,fr,it}}]}
    t = Titel, h = so benutzt man es. Die Meldung erscheint einmal pro Gerät nach dem Update. */
 const NEWS=[
+ {v:35,d:'2026-12-02',items:[
+  {ic:'sub',t:{de:'Abgabe-PDF für Serien',en:'Submission PDF for problem sets',fr:'PDF de rendu pour les séries',it:'PDF di consegna per le serie'},
+   h:{de:'Menü «…» › «Abgabe-PDF …» (oder ⌘K): Name, Legi-Nr., Fach und Serie eintragen, Seiten wählen, fertig. Heftli setzt eine Kopfzeile mit deinem Namen und Seitenzahlen auf jede Seite, auf Wunsch mit Deckblatt und ohne Linien oder Karos, lässt leere Seiten weg und gibt der Datei einen sauberen Namen wie Analysis-I_Serie05_Pohl.pdf. Name und Legi-Nr. merkt sich Heftli, die nächste Serie zählt automatisch weiter und beginnt nach den zuletzt abgegebenen Seiten. Dein Heft selbst bleibt unverändert.',en:'“…” menu › “Submission PDF …” (or ⌘K): enter name, Legi number, course and set, pick the pages, done. Heftli puts a header with your name and page numbers on every page, optionally with a cover page and without lines or grid, leaves out empty pages and gives the file a clean name like Analysis-I_Set05_Pohl.pdf. Heftli remembers your name and Legi number, and the next set counts up and starts after the pages you handed in last. Your notebook itself stays unchanged.',fr:'Menu « … » › « PDF de rendu … » (ou ⌘K) : saisis nom, numéro Legi, cours et série, choisis les pages, c’est prêt. Heftli ajoute un en-tête avec ton nom et les numéros de page sur chaque page, au choix avec page de garde et sans lignes ni carreaux, omet les pages vides et donne au fichier un nom propre comme Analysis-I_Serie05_Pohl.pdf. Heftli retient ton nom et ton numéro Legi, la série suivante est comptée automatiquement et commence après les dernières pages rendues. Ton cahier reste inchangé.',it:'Menu «…» › «PDF di consegna …» (o ⌘K): inserisci nome, numero Legi, corso e serie, scegli le pagine, fatto. Heftli mette un’intestazione con il tuo nome e i numeri di pagina su ogni pagina, a scelta con copertina e senza righe né quadretti, omette le pagine vuote e dà al file un nome pulito come Analysis-I_Serie05_Pohl.pdf. Heftli ricorda nome e numero Legi, la serie successiva conta da sola e inizia dopo le ultime pagine consegnate. Il tuo quaderno resta invariato.'}}]},
  {v:34,d:'2026-12-02',items:[
   {ic:'plan',t:{de:'Lernplan bis zur Prüfung',en:'Study plan up to the exam',fr:'Plan de révision jusqu’à l’examen',it:'Piano di studio fino all’esame'},
    h:{de:'Trag auf der Startseite unter «Prüfung eintragen» eine Prüfung ein und tippe bei «Heute dran» auf «Lernplan erstellen». Wähl die Hefte mit dem Stoff, freie Tage und wie viele Tage du am Schluss wiederholen willst. Heftli verteilt die Seiten auf die Lerntage und zeigt jeden Tag, was dran ist: «Öffnen» springt zur richtigen Seite, «Erledigt» hakt ab. Verpasst du einen Tag, verteilt Heftli den Rest automatisch neu. An den letzten Tagen schlägt Heftli Wiederholen vor, mit deinen Markierungen, Karteikarten und dem Spickzettel.',en:'Add an exam on the home screen under “Add exam”, then tap “Create study plan” under “Due today”. Pick the notebooks with the material, days off and how many days you want to review at the end. Heftli spreads the pages over the study days and shows what is due each day: “Open” jumps to the right page, “Done” ticks it off. Miss a day and Heftli spreads the rest again by itself. On the last days Heftli suggests reviewing with your highlights, flashcards and cheat sheet.',fr:'Ajoute un examen sur l’accueil sous « Ajouter un examen », puis touche « Créer un plan » sous « Au programme aujourd’hui ». Choisis les cahiers de la matière, les jours libres et combien de jours tu veux réviser à la fin. Heftli répartit les pages sur les jours de révision et montre chaque jour ce qui est prévu : « Ouvrir » va à la bonne page, « Fait » coche. Si tu manques un jour, Heftli répartit le reste tout seul. Les derniers jours, Heftli propose de réviser avec tes surlignages, cartes et antisèche.',it:'Aggiungi un esame nella pagina iniziale sotto «Aggiungi esame», poi tocca «Crea piano di studio» sotto «Da fare oggi». Scegli i quaderni con la materia, i giorni liberi e quanti giorni vuoi ripassare alla fine. Heftli distribuisce le pagine sui giorni di studio e mostra ogni giorno cosa c’è da fare: «Apri» va alla pagina giusta, «Fatto» spunta. Se salti un giorno, Heftli ridistribuisce il resto da solo. Negli ultimi giorni Heftli propone di ripassare con evidenziazioni, flashcard e bigino.'}}]},
@@ -7123,6 +7149,88 @@ async function lpDialog(id){
 }
 const _ckCommands34=ckCommands;
 ckCommands=function(){const c=_ckCommands34();for(const x of examsSoon().filter(x=>x.dl>0).slice(0,4))c.push({g:'cmd',ic:'plan',label:t('lpFor',{n:x.name||t('exUnnamed')}),fn:()=>lpDialog(x.id),kw:'lernplan study plan plan d’étude piano di studio prüfung exam',b:1});return c};
+/* ===== Version 35: Abgabe-PDF – Serien abgeben mit Name, Legi-Nr. und nur den richtigen Seiten ===== */
+Object.assign(ICONS,{sub:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M12 17.5v-7M9 13.5l3-3 3 3"/>'});
+function subMem(id){try{return JSON.parse(localStorage.getItem('heftli.sub.'+id)||'null')||{}}catch(e){return {}}}
+function subMemSet(id,v){try{localStorage.setItem('heftli.sub.'+id,JSON.stringify(v))}catch(e){}}
+function subAscii(s){return String(s||'').replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/Ä/g,'Ae').replace(/Ö/g,'Oe').replace(/Ü/g,'Ue').replace(/ß/g,'ss').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9._-]+/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'')}
+function subFile(o){const last=(o.name||'').trim().split(/\s+/).pop();const sn=/^\d+$/.test(String(o.serie||'').trim())?String(+o.serie).padStart(2,'0'):subAscii(o.serie);
+  return [subAscii(o.fach)||'Abgabe',sn?(subAscii(t('subSerie'))+sn):'',subAscii(last)].filter(Boolean).join('_')+'.pdf'}
+function subHeadText(o){const ds=new Date().toLocaleDateString(loc(),{day:'numeric',month:'long',year:'numeric'});
+  return [o.name,o.legi&&`${t('subLegiShort')} ${o.legi}`,o.fach,o.serie&&`${t('subSerie')} ${o.serie}`,o.grp,ds].map(x=>String(x||'').trim()).filter(Boolean).join('  ·  ')}
+function subTxt(x,y,s,size,c){mctx.font=`${size}px ${FONT}`;const w=Math.ceil(mctx.measureText(s).width)+2;return {t:'t',id:uid(),x:r1(x),y:r1(y),w,size,c,text:s,lines:[s]}}
+function subEmpty(p){return p.pdf==null&&!p.items.length}
+/* Abgabe-Heft zusammenstellen (Kopie, das echte Heft bleibt unverändert) */
+function subPages(nb,o){
+  let pages=nb.pages.slice(o.a,o.b+1);if(o.skip)pages=pages.filter(p=>!subEmpty(p));if(!pages.length)return [];
+  const N=pages.length+(o.cover?1:0),head=subHeadText(o),grey='#5b6475';
+  const out=pages.map((p,i)=>{const q={...p,items:[...p.items]};if(o.clean)q.tpl='blank';
+    if(o.head){const it=subTxt(16,7,head,7.5,grey);if(it.w>q.w-32){let s=head;while(s.length>8&&subTxt(0,0,s+'…',7.5,grey).w>q.w-32)s=s.slice(0,-1);Object.assign(it,subTxt(16,7,s+'…',7.5,grey))}q.items.push(it)}
+    if(o.num){const s=t('subPageOf',{a:i+1+(o.cover?1:0),b:N});const it=subTxt(0,q.h-17,s,7.5,grey);it.x=r1(q.w-16-it.w);q.items.push(it)}
+    return q});
+  if(o.cover){const c=newPage('a4','blank','white');const ink='#1d2230',mut='#5b6475',X=72;let y=150;const L=(s,sz,col,gap)=>{if(!String(s||'').trim())return;c.items.push(subTxt(X,y,String(s).trim(),sz,col));y+=sz*1.3+gap};
+    L(o.fach,26,ink,6);L(o.serie&&`${t('subSerie')} ${o.serie}`,18,ink,26);
+    c.items.push({t:'s',id:uid(),tool:'pen',c:'#c9cfdb',w:.8,sharp:true,pts:[X,y-12,c.w-X,y-12]});
+    L(o.name,14,ink,4);L(o.legi&&`${t('subLegi')} ${o.legi}`,12,mut,4);L(o.grp,12,mut,4);
+    L(new Date().toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long',year:'numeric'}),12,mut,4);
+    L(t(pages.length===1?'subCount1':'subCount',{n:pages.length}),12,mut,0);
+    if(o.num){const s=t('subPageOf',{a:1,b:N});const it=subTxt(0,c.h-17,s,7.5,mut);it.x=r1(c.w-16-it.w);c.items.push(it)}
+    out.unshift(c)}
+  return out;
+}
+async function subDialog(){
+  if(!E.nb)return;finishText&&finishText();const nb=E.nb,n=nb.pages.length,mem=subMem(nb.id),me=S.sub||{},cur=curPageIdx();
+  const ser=mem.serie!=null&&/^\d+$/.test(String(mem.serie))?String(+mem.serie+1):(mem.serie||'1');
+  let a=mem.b!=null&&mem.b+1<n?mem.b+1:cur,b=n-1;
+  const ck=(k,lbl,on)=>`<label class="plck"><input type="checkbox" name="${k}" ${on?'checked':''}><span>${esc(t(lbl))}</span></label>`;
+  const op=mem.op||{head:1,num:1,cover:0,clean:0,skip:1};
+  const html=`<h2 class="fxh">${icon('sub')}<span>${esc(t('subTitle'))}</span></h2><p class="small muted subp">${esc(t('subP'))}</p>
+    <div class="subgrid"><label class="field"><span class="lab">${esc(t('subName'))}</span><input type="text" name="nm" value="${esc(me.name||'')}" autocomplete="name" autocapitalize="words"></label>
+     <label class="field"><span class="lab">${esc(t('subLegi'))}</span><input type="text" name="legi" value="${esc(me.legi||'')}" placeholder="12-345-678" inputmode="numeric" autocomplete="off"></label>
+     <label class="field"><span class="lab">${esc(t('subFach'))}</span><input type="text" name="fach" value="${esc(mem.fach||nb.title||'')}"></label>
+     <label class="field"><span class="lab">${esc(t('subSerie'))}</span><input type="text" name="serie" value="${esc(ser)}" inputmode="numeric" autocomplete="off"></label>
+     <label class="field subwide"><span class="lab">${esc(t('subGrp'))}</span><input type="text" name="grp" value="${esc(mem.grp||'')}" autocomplete="off"></label></div>
+    <div class="field"><span class="lab">${esc(t('subPages'))}</span><div class="subrg"><input type="number" name="a" min="1" max="${n}" value="${a+1}"><span>${esc(t('subTo'))}</span><input type="number" name="b" min="1" max="${n}" value="${b+1}">
+      <span class="seg subq"><button type="button" data-q="cur">${esc(t('subCur'))}</button><button type="button" data-q="rest">${esc(t('subRest'))}</button><button type="button" data-q="all">${esc(t('subAll'))}</button></span></div></div>
+    <div class="subth"></div>
+    <div class="subopts">${ck('head','subHead',op.head)}${ck('num','subNum',op.num)}${ck('cover','subCover',op.cover)}${ck('clean','subClean',op.clean)}${ck('skip','subSkip',op.skip)}</div>
+    <p class="small subfn"></p>`;
+  const read=f=>{const A=clamp((parseInt(f.a.value,10)||1)-1,0,n-1),B=clamp((parseInt(f.b.value,10)||n)-1,0,n-1);
+    return {name:f.nm.value.trim(),legi:f.legi.value.trim(),fach:f.fach.value.trim(),serie:f.serie.value.trim(),grp:f.grp.value.trim(),a:Math.min(A,B),b:Math.max(A,B),
+      head:f.head.checked,num:f.num.checked,cover:f.cover.checked,clean:f.clean.checked,skip:f.skip.checked}};
+  let last=null;
+  const f=await dialog(html,{okLabel:t('subMake'),onOpen:f=>{f.classList.add('subdlg');
+    const paint=()=>{const o=read(f);last=o;const sel=nb.pages.slice(o.a,o.b+1);const keep=o.skip?sel.filter(p=>!subEmpty(p)):sel;
+      const th=f.querySelector('.subth');th.innerHTML='';
+      sel.slice(0,14).forEach((p,k)=>{const i=o.a+k;const d=document.createElement('div');d.className='subt'+(o.skip&&subEmpty(p)?' off':'');const cv=document.createElement('canvas');
+        const W=54,H=Math.round(W*p.h/p.w);cv.width=W*2;cv.height=H*2;cv.style.width=W+'px';cv.style.height=H+'px';const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);
+        const src=$(`#thumbs .th[data-pid="${p.id}"] canvas`);if(src&&src.width)try{x.drawImage(src,0,0,cv.width,cv.height)}catch(e){}
+        d.append(cv);const s=document.createElement('span');s.textContent=i+1;d.append(s);th.append(d)});
+      if(sel.length>14){const m=document.createElement('div');m.className='subt more';m.textContent='+'+(sel.length-14);th.append(m)}
+      const fn=f.querySelector('.subfn');
+      if(!keep.length){fn.textContent=t('subNone');fn.classList.add('warn')}
+      else{fn.classList.remove('warn');fn.textContent=`${subFile(o)} · ${t(keep.length+(o.cover?1:0)===1?'subCount1':'subCount',{n:keep.length+(o.cover?1:0)})}`}};
+    f.querySelectorAll('input').forEach(i=>i.addEventListener('input',paint));f.querySelectorAll('input[type=checkbox]').forEach(i=>i.addEventListener('change',paint));
+    f.querySelectorAll('[data-q]').forEach(bt=>bt.onclick=()=>{const q=bt.dataset.q;const c=curPageIdx();if(q==='cur'){f.a.value=c+1;f.b.value=c+1}else if(q==='rest'){f.a.value=c+1;f.b.value=n}else{f.a.value=1;f.b.value=n}paint()});
+    paint();setTimeout(()=>{const e=f.nm.value?(f.legi.value?f.fach:f.legi):f.nm;e.focus({preventScroll:true})},40)}});
+  if(!f)return;const o=read(f);
+  S.sub={name:o.name,legi:o.legi};saveS();
+  subMemSet(nb.id,{fach:o.fach,serie:o.serie,grp:o.grp,b:o.b,op:{head:+o.head,num:+o.num,cover:+o.cover,clean:+o.clean,skip:+o.skip}});
+  const pages=subPages(nb,o);if(!pages.length){toast(t('subNone'));return}
+  toast(t('preparing'));let bytes;
+  try{bytes=await exportPdf({...nb,pages},E.srcCache)}catch(e){console.warn(e);toast(String(e&&e.message||e));return}
+  SUB.last={name:subFile(o),n:pages.length,size:bytes.length};
+  await hfDeliver(bytes,subFile(o),'application/pdf','pdf');
+}
+const SUB={last:null};
+const _menu35=menu;
+menu=function(a,items){
+  const i=(items||[]).findIndex(x=>x&&x!=='-'&&x.label===t('exportPdf'));
+  if(i>=0&&E.nb&&!$('#vEd').hidden&&!_hfMenuId)items=[...items.slice(0,i),{label:t('subTitle')+' …',fn:()=>subDialog()},...items.slice(i)];
+  return _menu35(a,items);
+};
+const _ckCommands35=ckCommands;
+ckCommands=function(){const c=_ckCommands35();if(E.nb&&!$('#vEd').hidden)c.push({g:'cmd',ic:'sub',label:t('subTitle'),fn:()=>subDialog(),kw:'abgabe serie übung submission problem set rendu série consegna serie legi moodle',b:1});return c};
 (async()=>{
   applyTheme();applyI18n();renderLib();nightApply();holoBoot();
   await initCloud();
