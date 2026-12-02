@@ -937,6 +937,34 @@ html.holo .lpcard{background:var(--glass)!important;border-color:var(--rim2)!imp
 .mrgrm{margin-right:auto}
 html.holo .mrgpv{background:var(--glass3)}
 @media (max-width:560px){.mrgrow{align-items:flex-start;flex-direction:column}}
+
+.pxdlg{width:540px;max-width:min(540px,96vw)!important}
+.pxp{margin:-6px 0 0}
+.pxrow{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}.pxrow .lslbl{min-width:58px}
+.pxmin{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}.pxmin input{width:78px}
+.pxfound{margin:0;color:var(--accent);font-weight:600}
+.pxhist{display:grid;gap:6px;margin-top:4px}
+.pxspark{width:100%;height:46px;overflow:visible}.pxspark polyline{fill:none;stroke:var(--accent);stroke-width:2;vector-effect:non-scaling-stroke}
+.pxspark circle{fill:#2f9e6a}.pxspark circle.bad{fill:#e0524a}.pxspark .pxl4{stroke:var(--line);stroke-dasharray:4 4;vector-effect:non-scaling-stroke}
+.pxh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;background:var(--soft);font-size:13px}
+.pxh .muted{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pxg{display:inline-grid;place-items:center;min-width:46px;height:26px;padding:0 8px;border-radius:8px;font-weight:700;font-variant-numeric:tabular-nums;background:rgba(47,158,106,.15);color:#2f9e6a}
+.pxg.bad{background:rgba(224,82,74,.14);color:#e0524a}
+.pxhead,.pxt{display:grid;grid-template-columns:minmax(0,1fr) 70px 10px 70px 32px;align-items:center;gap:6px}
+.pxhead{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:-4px}
+.pxtasks{display:grid;gap:6px;max-height:min(36vh,300px);overflow:auto;padding:2px}
+.pxt input{min-width:0;text-align:center}.pxt .pxn{text-align:left}.pxt>span{text-align:center;color:var(--muted)}
+.pxt .pxx{width:32px;height:32px;min-height:0;padding:0;display:grid;place-items:center;font-size:16px;color:var(--muted)}
+.pxaddt{justify-self:start;margin-top:-2px}
+.pxsum{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;background:var(--soft)}
+.pxgrade{font-size:32px;font-weight:750;min-width:78px;text-align:center;font-variant-numeric:tabular-nums;color:#2f9e6a;letter-spacing:-.02em}
+.pxgrade.bad{color:#e0524a}
+.pxsum b{display:block;font-size:15px}.pxsum small{color:var(--muted)}
+.pxpill svg{color:#7a4fd0}.pxpill.up{bottom:calc(68px + env(safe-area-inset-bottom))}
+.pxpill.over{border-color:rgba(224,82,74,.55)}.pxpill.over svg{color:#e0524a}
+html.holo .pxh,html.holo .pxsum{background:var(--glass3)}
+body:has(.tmpill) .toast{bottom:calc(76px + env(safe-area-inset-bottom))!important}body:has(.pxpill.up) .toast{bottom:calc(126px + env(safe-area-inset-bottom))!important}
+@media (max-width:560px){.pxhead,.pxt{grid-template-columns:minmax(0,1fr) 56px 8px 56px 30px}}
 </style>
 </head>
 <body data-layout="classic">
@@ -1727,6 +1755,30 @@ Object.assign(L.it,{mrgTitle:'Spazio per gli appunti',mrgP:'Aggiunge spazio con 
  mrgPaper:'Carta',mrgLined:'Righe',mrgGrid:'Quadretti',mrgDots:'Puntini',mrgBlank:'Vuoto',mrgFor:'Per',mrgAll:'Tutte le pagine PDF ({n})',mrgCur:'Solo questa pagina',mrgApply:'Applica',mrgRemove:'Rimuovi margine',
  mrgDone:'Spazio per appunti su {n} pagine',mrgDone1:'Spazio per appunti su 1 pagina',mrgRemoved:'Margine rimosso',mrgKept:'{n} pagine mantengono il margine perché contiene appunti.',mrgKept1:'1 pagina mantiene il margine perché contiene appunti.',
  mrgNoPdf:'Lo spazio per gli appunti funziona sulle pagine PDF, per esempio le slide delle lezioni.',mrgHint:'Slide di lezione? Aggiungi spazio per gli appunti sotto ogni slide.',mrgHintBtn:'Aggiungi'});
+Object.assign(L.de,{pxTitle:'Prüfung üben',pxP:'Löse eine alte Prüfung wie im Ernstfall: Die Zeit läuft unten mit, am Schluss korrigierst du selbst und siehst deine Note.',pxDurL:'Dauer',pxMinU:'Min.',pxStartL:'Start',pxFrom:'ab Seite',
+ pxFoundDur:'Dauer aus der Prüfung: {d}',pxFoundTasks:'{n} Aufgaben erkannt',pxFoundTasks1:'1 Aufgabe erkannt',pxGoBtn:'Starten',pxGo:'Viel Erfolg! Die Zeit läuft: {d}.',pxRun:'Prüfung',pxOver:'Zeit um',pxCorrect:'Korrigieren',
+ pxWarn:'Noch {m} Minuten',pxUpT:'Zeit ist um',pxUpP:'Die {d} sind vorbei. Leg den Stift weg und korrigiere mit der Lösung.',pxPlus10:'+10 Min.',pxAdded:'{m} Minuten dazu',pxSubmit:'Abgeben und korrigieren',pxBack:'Zurück zu «{n}»',
+ pxCancel:'Prüfung abbrechen',pxCancelT:'Prüfung abbrechen?',pxCancelP:'Die Zeit wird gestoppt und nichts gespeichert.',pxCancelOk:'Ja, abbrechen',pxBusy:'Es läuft schon eine Prüfung: «{n}».',
+ pxCorrT:'Korrektur',pxTask:'Aufgabe',pxGot:'Punkte',pxMax:'von',pxAddTask:'Aufgabe',pxTh:'4 bei',pxPts:'{p} von {m} Punkten',pxNoMax:'Trage bei mindestens einer Aufgabe die volle Punktzahl ein.',
+ pxScale:'Note linear, 4 bei {t} %, 6 bei voller Punktzahl',pxUsed:'gebraucht {u} von {d}',pxSave:'Speichern',pxSaved:'Gespeichert: Note {g}',pxHistT:'Deine Versuche',pxHM:'{h} h {m} min',pxH:'{h} h',pxM:'{m} min'});
+Object.assign(L.en,{pxTitle:'Practice exam',pxP:'Solve an old exam like the real thing: the time runs at the bottom, at the end you correct it yourself and see your grade.',pxDurL:'Duration',pxMinU:'min',pxStartL:'Start',pxFrom:'from page',
+ pxFoundDur:'Duration from the exam: {d}',pxFoundTasks:'{n} problems found',pxFoundTasks1:'1 problem found',pxGoBtn:'Start',pxGo:'Good luck! Time is running: {d}.',pxRun:'Exam',pxOver:'Time’s up',pxCorrect:'Correct',
+ pxWarn:'{m} minutes left',pxUpT:'Time’s up',pxUpP:'The {d} are over. Put the pen down and correct it with the solution.',pxPlus10:'+10 min',pxAdded:'{m} more minutes',pxSubmit:'Hand in and correct',pxBack:'Back to “{n}”',
+ pxCancel:'Cancel exam',pxCancelT:'Cancel the exam?',pxCancelP:'The timer stops and nothing is saved.',pxCancelOk:'Yes, cancel',pxBusy:'An exam is already running: “{n}”.',
+ pxCorrT:'Correction',pxTask:'Problem',pxGot:'Points',pxMax:'of',pxAddTask:'Problem',pxTh:'4 at',pxPts:'{p} of {m} points',pxNoMax:'Enter the full points for at least one problem.',
+ pxScale:'linear grade, 4 at {t} %, 6 at full points',pxUsed:'used {u} of {d}',pxSave:'Save',pxSaved:'Saved: grade {g}',pxHistT:'Your attempts',pxHM:'{h} h {m} min',pxH:'{h} h',pxM:'{m} min'});
+Object.assign(L.fr,{pxTitle:'S’entraîner à l’examen',pxP:'Résous un ancien examen comme pour de vrai : le temps défile en bas, à la fin tu corriges toi-même et tu vois ta note.',pxDurL:'Durée',pxMinU:'min',pxStartL:'Début',pxFrom:'dès la page',
+ pxFoundDur:'Durée tirée de l’examen : {d}',pxFoundTasks:'{n} exercices trouvés',pxFoundTasks1:'1 exercice trouvé',pxGoBtn:'Commencer',pxGo:'Bonne chance ! Le temps tourne : {d}.',pxRun:'Examen',pxOver:'Temps écoulé',pxCorrect:'Corriger',
+ pxWarn:'Encore {m} minutes',pxUpT:'Temps écoulé',pxUpP:'Les {d} sont passées. Pose le stylo et corrige avec la solution.',pxPlus10:'+10 min',pxAdded:'{m} minutes de plus',pxSubmit:'Rendre et corriger',pxBack:'Retour à « {n} »',
+ pxCancel:'Annuler l’examen',pxCancelT:'Annuler l’examen ?',pxCancelP:'Le chrono s’arrête et rien n’est enregistré.',pxCancelOk:'Oui, annuler',pxBusy:'Un examen est déjà en cours : « {n} ».',
+ pxCorrT:'Correction',pxTask:'Exercice',pxGot:'Points',pxMax:'sur',pxAddTask:'Exercice',pxTh:'4 à',pxPts:'{p} sur {m} points',pxNoMax:'Indique le total des points pour au moins un exercice.',
+ pxScale:'note linéaire, 4 à {t} %, 6 au maximum',pxUsed:'{u} utilisées sur {d}',pxSave:'Enregistrer',pxSaved:'Enregistré : note {g}',pxHistT:'Tes essais',pxHM:'{h} h {m} min',pxH:'{h} h',pxM:'{m} min'});
+Object.assign(L.it,{pxTitle:'Simula esame',pxP:'Risolvi un vecchio esame come se fosse vero: il tempo scorre in basso, alla fine correggi da solo e vedi il tuo voto.',pxDurL:'Durata',pxMinU:'min',pxStartL:'Inizio',pxFrom:'da pagina',
+ pxFoundDur:'Durata dall’esame: {d}',pxFoundTasks:'{n} esercizi trovati',pxFoundTasks1:'1 esercizio trovato',pxGoBtn:'Inizia',pxGo:'In bocca al lupo! Il tempo scorre: {d}.',pxRun:'Esame',pxOver:'Tempo scaduto',pxCorrect:'Correggi',
+ pxWarn:'Ancora {m} minuti',pxUpT:'Tempo scaduto',pxUpP:'I {d} sono finiti. Posa la penna e correggi con la soluzione.',pxPlus10:'+10 min',pxAdded:'{m} minuti in più',pxSubmit:'Consegna e correggi',pxBack:'Torna a «{n}»',
+ pxCancel:'Annulla esame',pxCancelT:'Annullare l’esame?',pxCancelP:'Il timer si ferma e non viene salvato nulla.',pxCancelOk:'Sì, annulla',pxBusy:'C’è già un esame in corso: «{n}».',
+ pxCorrT:'Correzione',pxTask:'Esercizio',pxGot:'Punti',pxMax:'su',pxAddTask:'Esercizio',pxTh:'4 al',pxPts:'{p} su {m} punti',pxNoMax:'Inserisci il punteggio massimo di almeno un esercizio.',
+ pxScale:'voto lineare, 4 al {t} %, 6 al massimo',pxUsed:'usati {u} di {d}',pxSave:'Salva',pxSaved:'Salvato: voto {g}',pxHistT:'I tuoi tentativi',pxHM:'{h} h {m} min',pxH:'{h} h',pxM:'{m} min'});
 function t(k,v){let s=(L[S.lang]||L.de)[k];if(s==null)s=L.de[k];if(s==null)s=k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s}
 
 /* =========================================================
@@ -2184,6 +2236,7 @@ function subscribeLib(){
       if(id==='plan'){Lib.plan=ch.type==='removed'?[]:((d.data()||{}).slots||[]);continue}
       if(id==='exams'){Lib.exams=ch.type==='removed'?[]:((d.data()||{}).list||[]);continue}
       if(id==='elements'){Lib.els=ch.type==='removed'?[]:((d.data()||{}).list||[]);if($('#elPanel'))elRender();continue}
+      if(id==='practice'){const v=ch.type==='removed'?{}:(d.data()||{});if(ch.type!=='removed'&&(v.rev||0)<(Lib.px.rev||0))continue;Lib.px={list:v.list||[],rev:v.rev||0};pxRefresh();continue}
       if(id==='spick'){const v=ch.type==='removed'?{}:(d.data()||{});if(ch.type!=='removed'&&(v.rev||0)<(Lib.spk.rev||0))continue;Lib.spk={sheets:v.sheets||[],cur:v.cur||null,rev:v.rev||0};if($('#spk'))spkRender();continue}
       if(id==='lib'){Lib.folders=ch.type==='removed'?[]:((d.data()||{}).folders||[]);continue}
       if(!id.startsWith('nb_'))continue;const nid=id.slice(3);
@@ -4620,6 +4673,12 @@ Object.assign(ICONS,{
    Jedes Update hängt OBEN einen Eintrag an: {v:<Zahl>,d:'JJJJ-MM-TT',items:[{ic,t:{de,en,fr,it},h:{de,en,fr,it}}]}
    t = Titel, h = so benutzt man es. Die Meldung erscheint einmal pro Gerät nach dem Update. */
 const NEWS=[
+ {v:37,d:'2026-12-02',items:[
+  {ic:'exam',t:{de:'Prüfung üben',en:'Practice exams',fr:'S’entraîner aux examens',it:'Simulare gli esami'},
+   h:{de:'Öffne eine Altklausur und wähle im Menü «…» › «Prüfung üben …» (oder ⌘K). Heftli liest Dauer und Aufgaben mit Punkten aus der Prüfung. Die Zeit läuft unten mit und meldet sich 15 und 5 Minuten vor Schluss. Danach trägst du pro Aufgabe deine Punkte ein und siehst sofort die Note nach Schweizer Skala (4 bei 60 %, einstellbar). Alle Versuche bleiben gespeichert, so siehst du deinen Fortschritt.',
+      en:'Open an old exam and choose “…” menu › “Practice exam …” (or ⌘K). Heftli reads the duration and the problems with their points from the exam. The time runs at the bottom and reminds you 15 and 5 minutes before the end. Then you enter your points per problem and immediately see the grade on the Swiss scale (4 at 60 %, adjustable). All attempts are saved so you can see your progress.',
+      fr:'Ouvre un ancien examen et choisis menu « … » › « S’entraîner à l’examen … » (ou ⌘K). Heftli lit la durée et les exercices avec leurs points. Le temps défile en bas et te prévient 15 et 5 minutes avant la fin. Ensuite tu saisis tes points par exercice et vois tout de suite la note sur l’échelle suisse (4 à 60 %, réglable). Tous les essais sont enregistrés pour suivre tes progrès.',
+      it:'Apri un vecchio esame e scegli menu «…» › «Simula esame …» (o ⌘K). Heftli legge la durata e gli esercizi con i punti. Il tempo scorre in basso e ti avvisa 15 e 5 minuti prima della fine. Poi inserisci i tuoi punti per esercizio e vedi subito il voto sulla scala svizzera (4 al 60 %, regolabile). Tutti i tentativi restano salvati, così vedi i tuoi progressi.'}}]},
  {v:36,d:'2026-12-02',items:[
   {ic:'mrg',t:{de:'Platz für Notizen neben Folien',en:'Room for notes next to slides',fr:'Place pour les notes à côté des diapositives',it:'Spazio per appunti accanto alle slide'},
    h:{de:'Menü «…» › «Platz für Notizen …» (oder ⌘K): Wähle unten oder rechts, wie viel Platz und ob Linien, Karo, Punkte oder leer, für alle PDF-Seiten oder nur diese. Die Folie bleibt gleich gross, Text markieren, Links und Suche funktionieren weiter, und der Rand kommt auch ins PDF beim Teilen und Abgeben. Wenn du Vorlesungsfolien importierst, schlägt Heftli es dir gleich vor. «Rand entfernen» macht es wieder rückgängig, Seiten mit Notizen im Rand bleiben dabei unverändert.',
@@ -7360,6 +7419,129 @@ menu=function(a,items){
 };
 const _ckCommands36=ckCommands;
 ckCommands=function(){const c=_ckCommands36();if(E.nb&&!$('#vEd').hidden&&E.nb.pages.some(p=>p.pdf!=null))c.push({g:'cmd',ic:'mrg',label:t('mrgTitle'),fn:()=>mrgDialog(),kw:'rand notizrand platz notizen folien slides margin room notes marge notes diapositives margine appunti slide',b:1});return c};
+/* ===== Version 37: Prüfung üben – Altklausur mit Zeit lösen, selbst korrigieren, Note nach Schweizer Skala ===== */
+Object.assign(ICONS,{exam:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><circle cx="12" cy="13.5" r="4"/><path d="M12 11.5v2.2l1.5 1"/>'});
+Lib.px={list:[],rev:0};
+const pxRef=()=>C.col.doc('practice');
+async function pxSave(){const L=Lib.px;L.rev=(L.rev||0)+1;try{await dbw(()=>pxRef().set({list:structuredClone(L.list),rev:L.rev}))}catch(e){toast(dbErr(e))}}
+const PX={s:null,iv:0};
+function pxLoad(){try{PX.s=JSON.parse(localStorage.getItem('heftli.px')||'null')}catch(e){PX.s=null}}
+function pxStore(){try{if(PX.s)localStorage.setItem('heftli.px',JSON.stringify(PX.s));else localStorage.removeItem('heftli.px')}catch(e){}}
+const pxTot=s=>(s.dur+(s.extra||0))*60000;
+const pxLeft=()=>PX.s?PX.s.start+pxTot(PX.s)-Date.now():0;
+function pxFmt(ms){const s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')}
+function pxDur(min){min=Math.max(0,Math.round(min));const h=Math.floor(min/60),m=min%60;return h?(m?t('pxHM',{h,m}):t('pxH',{h})):t('pxM',{m})}
+/* Note: linear, 1 bei 0 Punkten, 4 bei der Bestehensgrenze, 6 bei voller Punktzahl, auf Viertelnoten gerundet */
+function pxGrade(p,m,th=.6){if(!(m>0))return null;const r=Math.max(0,Math.min(1,p/m));const g=r<=th?1+3*r/th:4+2*(r-th)/(1-th);return Math.round(g*4)/4}
+const pxGs=g=>g==null?'–':(g*2%1===0?g.toFixed(1):g.toFixed(2));
+/* Aus dem PDF-Text: Dauer und Aufgaben mit Punkten */
+const PX_KW='Aufgabe|Aufg\\.|Problem|Exercise|Question|Task|Exercice|Esercizio|Frage';
+function pxGuessDur(nb,a){if(!nb)return null;const tx=nb.pages.slice(a,a+3).map(p=>p.txt||'').join(' ');
+  let m=/(?:Dauer|Prüfungsdauer|Bearbeitungszeit|Zeit|Duration|Time|Durée|Durata)\D{0,30}?(\d{2,3})\s*(?:Minuten|Min\.?|minutes|minuti|min)\b/i.exec(tx);if(m&&+m[1]>=10&&+m[1]<=360)return +m[1];
+  m=/(?:Dauer|Prüfungsdauer|Bearbeitungszeit|Zeit|Duration|Time|Durée|Durata)\D{0,30}?(\d(?:[.,]5)?)\s*(?:Stunden|Std\.?|hours?|heures?|ore|h)\b/i.exec(tx);if(m){const v=parseFloat(m[1].replace(',','.'))*60;if(v>=10&&v<=360)return v}
+  return null}
+function pxTasks(nb,a){if(!nb)return [];const map=new Map(),re=new RegExp('(?:^|[\\s(])('+PX_KW+')\\s*(\\d{1,2})(?!\\d|[.,]\\d)([^]{0,90})','gi'),cut=new RegExp(PX_KW,'i');
+  for(const pg of nb.pages.slice(a,a+60)){const tx=pg.txt||'';let m;re.lastIndex=0;
+    while((m=re.exec(tx))){const n=m[2],tail=m[3].split(cut)[0];
+      const pm=/(\d{1,3}(?:[.,]\d)?)\s*(?:Punkte|Pkt\.?|Pt\.?|P\.(?=[\s)])|points?|pts\.?|punti)/i.exec(tail);const pts=pm?parseFloat(pm[1].replace(',','.')):null;
+      const e=map.get(n);if(!e)map.set(n,{n:m[1].replace(/\.$/,'')+' '+n,m:pts});else if(e.m==null&&pts!=null)e.m=pts;
+      re.lastIndex=m.index+m[0].length-m[3].length}}
+  return [...map.entries()].sort((x,y)=>+x[0]-+y[0]).map(e=>e[1]).slice(0,20)}
+function pxHist(id){return (Lib.px.list||[]).filter(e=>e.nb===id).sort((a,b)=>a.at-b.at)}
+function pxHistHtml(id){const h=pxHist(id);if(!h.length)return '';
+  const pts=h.slice(-12),W=300,H=44,x=i=>pts.length<2?W/2:8+i*(W-16)/(pts.length-1),y=g=>H-6-(g-1)/5*(H-12);
+  const spark=pts.length>1?`<svg class="pxspark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><line x1="0" x2="${W}" y1="${y(4)}" y2="${y(4)}" class="pxl4"/><polyline points="${pts.map((e,i)=>x(i)+','+y(e.g)).join(' ')}"/>${pts.map((e,i)=>`<circle cx="${x(i)}" cy="${y(e.g)}" r="3" class="${e.g<4?'bad':''}"/>`).join('')}</svg>`:'';
+  return `<div class="pxhist"><span class="lslbl">${esc(t('pxHistT'))}</span>${spark}${h.slice(-4).reverse().map(e=>`<div class="pxh"><span>${esc(new Date(e.at).toLocaleDateString(loc(),{day:'numeric',month:'short'}))}</span><span class="muted">${esc(t('pxPts',{p:e.p,m:e.m}))} · ${esc(pxDur(e.used))}</span><b class="pxg${e.g<4?' bad':''}">${pxGs(e.g)}</b></div>`).join('')}</div>`}
+/* -- Zeitanzeige unten -- */
+function pxTick(){let p=$('#pxPill');
+  if(!PX.s){p&&p.remove();clearInterval(PX.iv);PX.iv=0;return}
+  const left=pxLeft(),over=left<=0;
+  if(!p){p=document.createElement('button');p.id='pxPill';p.type='button';p.onclick=()=>pxMenu(p);document.body.append(p)}
+  p.className='tmpill pxpill'+(over?' over':'')+($('#tmPill')?' up':'');
+  p.style.setProperty('--pp',Math.min(100,(1-Math.max(0,left)/pxTot(PX.s))*100)+'%');
+  p.innerHTML=`${icon('exam')}<span>${esc(over?t('pxOver'):t('pxRun'))}</span><b>${over?esc(t('pxCorrect')):pxFmt(left)}</b>`;
+  if(!over){for(const w of [15,5])if(left<=w*60000&&left>(w-1)*60000&&!PX.s['w'+w]&&pxTot(PX.s)>w*60000*1.5){PX.s['w'+w]=1;pxStore();toast(t('pxWarn',{m:w}))}}
+  else if(!PX.s.up){PX.s.up=1;pxStore();try{tmBeep()}catch(e){}pxTimeUp()}
+  if(!PX.iv)PX.iv=setInterval(pxTick,1000)}
+async function pxTimeUp(){const s=PX.s;if(!s)return;let more=false;
+  const f=await dialog(`<h2 class="fxh">${icon('exam')}<span>${esc(t('pxUpT'))}</span></h2><p class="muted" style="margin:0">${esc(t('pxUpP',{d:pxDur(s.dur+(s.extra||0))}))}</p>`,{okLabel:t('pxCorrect'),onOpen:f=>{f.classList.add('pxup');
+    const b=document.createElement('button');b.type='button';b.className='ghost pxmore';b.textContent=t('pxPlus10');b.onclick=()=>{more=true;f.querySelector('[data-x]')?.click()};f.querySelector('.acts').prepend(b)}});
+  if(more){pxAdd(10);return}if(f)pxCorrect()}
+function pxAdd(m){if(!PX.s)return;const over=Math.max(0,-pxLeft());PX.s.extra=(PX.s.extra||0)+m+Math.ceil(over/60000);PX.s.up=0;delete PX.s.w5;delete PX.s.w15;pxStore();pxTick();toast(t('pxAdded',{m}))}
+function pxMenu(a){const s=PX.s;if(!s)return;const here=E.nb&&E.nb.id===s.nb&&!$('#vEd').hidden;
+  menu(a,[{label:t('pxSubmit'),fn:()=>pxCorrect()},{label:t('pxPlus10'),fn:()=>pxAdd(10)},here?null:{label:t('pxBack',{n:s.title}),fn:()=>openNb(s.nb,s.page||0)},'-',{label:t('pxCancel'),fn:()=>pxCancel(),danger:true}].filter(Boolean))}
+async function pxCancel(){const f=await dialog(`<h2>${esc(t('pxCancelT'))}</h2><p class="muted" style="margin:0">${esc(t('pxCancelP'))}</p>`,{okLabel:t('pxCancelOk'),danger:true});
+  if(f){PX.s=null;pxStore();pxTick()}}
+/* -- Start -- */
+async function pxStartDialog(){
+  if(!E.nb||$('#vEd').hidden)return;finishText&&finishText();
+  if(PX.s){if(PX.s.nb===E.nb.id)return pxMenu($('#pxPill')||$('#eMore'));toast(t('pxBusy',{n:PX.s.title}));return}
+  const nb=E.nb,n=nb.pages.length,cur=curPageIdx();
+  const a0=nb.pages.slice(0,cur+1).some(p=>p.pdf!=null)?Math.max(0,nb.pages.findIndex(p=>p.pdf!=null)):cur;
+  const guess=pxGuessDur(nb,a0),tasks=pxTasks(nb,a0);let mem=120;try{mem=+localStorage.getItem('heftli.pxDur')||120}catch(e){}
+  const dur=guess||mem,DUR=[30,60,90,120,180];
+  const found=[guess?t('pxFoundDur',{d:pxDur(guess)}):'',tasks.length?t(tasks.length===1?'pxFoundTasks1':'pxFoundTasks',{n:tasks.length}):''].filter(Boolean).join(' · ');
+  const html=`<h2 class="fxh">${icon('exam')}<span>${esc(t('pxTitle'))}</span></h2><p class="small muted pxp">${esc(t('pxP'))}</p>
+    <div class="pxrow"><span class="lslbl">${esc(t('pxDurL'))}</span><div class="lsseg" data-g="dur">${DUR.map(d=>`<button type="button" data-v="${d}">${esc(pxDur(d))}</button>`).join('')}</div>
+      <label class="pxmin"><input type="number" name="min" min="5" max="600" step="5" value="${dur}" inputmode="numeric"> <span>${esc(t('pxMinU'))}</span></label></div>
+    <div class="pxrow"><span class="lslbl">${esc(t('pxStartL'))}</span><label class="pxmin"><span>${esc(t('pxFrom'))}</span> <input type="number" name="pg" min="1" max="${n}" value="${a0+1}" inputmode="numeric"></label></div>
+    ${found?`<p class="small pxfound">✓ ${esc(found)}</p>`:''}${pxHistHtml(nb.id)}`;
+  const f=await dialog(html,{okLabel:t('pxGoBtn'),onOpen:f=>{f.classList.add('pxdlg');
+    const sync=()=>f.querySelectorAll('[data-g=dur] button').forEach(b=>b.classList.toggle('on',+b.dataset.v===+f.min.value));
+    f.querySelectorAll('[data-g=dur] button').forEach(b=>b.onclick=()=>{f.min.value=b.dataset.v;sync()});f.min.oninput=sync;sync()}});
+  if(!f||E.nb!==nb)return;
+  const min=clamp(parseInt(f.min.value,10)||dur,5,600),pg=clamp((parseInt(f.pg.value,10)||1)-1,0,n-1);
+  try{localStorage.setItem('heftli.pxDur',String(min))}catch(e){}
+  PX.s={id:uid(),nb:nb.id,title:nb.title||t('untitled'),start:Date.now(),dur:min,extra:0,page:pg};pxStore();pxTick();
+  scrollToPage(pg,false);toast(t('pxGo',{d:pxDur(min)}));
+}
+/* -- Korrektur -- */
+async function pxCorrect(){
+  const s=PX.s;if(!s)return;
+  let nb=E.nb&&E.nb.id===s.nb?E.nb:null;if(!nb){try{nb=await loadFullNb(s.nb)}catch(e){}}
+  let rows=pxTasks(nb,s.page||0).map(x=>({n:x.n,p:'',m:x.m!=null?x.m:''}));
+  if(!rows.length)rows=[1,2,3,4].map(i=>({n:t('pxTask')+' '+i,p:'',m:''}));
+  const used=Math.min(Date.now()-s.start,pxTot(s))/60000;let th=.6;try{th=+localStorage.getItem('heftli.pxTh')||.6}catch(e){}
+  const html=`<h2 class="fxh">${icon('exam')}<span>${esc(t('pxCorrT'))}</span></h2><p class="small muted pxp">«${esc(s.title)}» · ${esc(t('pxUsed',{u:pxDur(used),d:pxDur(s.dur+(s.extra||0))}))}</p>
+    <div class="pxhead"><span>${esc(t('pxTask'))}</span><span>${esc(t('pxGot'))}</span><span></span><span>${esc(t('pxMax'))}</span><span></span></div>
+    <div class="pxtasks"></div><button type="button" class="ghost pxaddt">+ ${esc(t('pxAddTask'))}</button>
+    <div class="pxrow"><span class="lslbl">${esc(t('pxTh'))}</span><div class="lsseg" data-g="th">${[.5,.55,.6].map(v=>`<button type="button" data-v="${v}">${Math.round(v*100)} %</button>`).join('')}</div></div>
+    <div class="pxsum"><div class="pxgrade"></div><div><b class="pxpts"></b><small class="pxinfo"></small></div></div>`;
+  let res=null;
+  const f=await dialog(html,{okLabel:t('pxSave'),onOpen:f=>{f.classList.add('pxdlg','pxcorr');const box=f.querySelector('.pxtasks');
+    const num=v=>{const x=parseFloat(String(v).replace(',','.'));return isFinite(x)?x:null};
+    const calc=()=>{let p=0,m=0,ok=0;rows.forEach(r=>{const a=num(r.p),b=num(r.m);if(b>0){m+=b;ok++}if(a!=null)p+=a});const g=pxGrade(p,m,th);
+      const ge=f.querySelector('.pxgrade');ge.textContent=pxGs(g);ge.classList.toggle('bad',g!=null&&g<4);
+      f.querySelector('.pxpts').textContent=m>0?t('pxPts',{p:+p.toFixed(2),m:+m.toFixed(2)}):t('pxNoMax');
+      f.querySelector('.pxinfo').textContent=m>0?`${Math.round(p/m*100)} % · ${t('pxScale',{t:Math.round(th*100)})}`:'';
+      res=m>0?{p:+p.toFixed(2),m:+m.toFixed(2),g}:null;
+      f.querySelectorAll('[data-g=th] button').forEach(b=>b.classList.toggle('on',+b.dataset.v===th))};
+    const draw=()=>{box.innerHTML='';rows.forEach((r,i)=>{const d=document.createElement('div');d.className='pxt';d.dataset.r=i;
+      d.innerHTML=`<input type="text" class="pxn" value="${esc(r.n)}" aria-label="${esc(t('pxTask'))}"><input type="text" class="pxpt" inputmode="decimal" value="${esc(String(r.p))}" placeholder="0"><span>/</span><input type="text" class="pxm" inputmode="decimal" value="${esc(String(r.m))}" placeholder="–"><button type="button" class="pxx" aria-label="×">×</button>`;
+      d.querySelector('.pxn').oninput=e=>{r.n=e.target.value};d.querySelector('.pxpt').oninput=e=>{r.p=e.target.value;calc()};d.querySelector('.pxm').oninput=e=>{r.m=e.target.value;calc()};
+      d.querySelector('.pxx').onclick=()=>{rows.splice(i,1);draw();calc()};box.append(d)})};
+    f.querySelector('.pxaddt').onclick=()=>{rows.push({n:t('pxTask')+' '+(rows.length+1),p:'',m:''});draw();calc();box.querySelector('.pxt:last-child .pxpt')?.focus()};
+    f.querySelectorAll('[data-g=th] button').forEach(b=>b.onclick=()=>{th=+b.dataset.v;calc()});
+    draw();calc();setTimeout(()=>box.querySelector('.pxpt')?.focus({preventScroll:true}),60)}});
+  if(!f)return;
+  if(!res){toast(t('pxNoMax'));return}
+  try{localStorage.setItem('heftli.pxTh',String(th))}catch(e){}
+  const num=v=>{const x=parseFloat(String(v).replace(',','.'));return isFinite(x)?x:0};
+  const e={id:s.id,nb:s.nb,title:s.title,at:Date.now(),d:lpTodayIso(),dur:s.dur+(s.extra||0),used:Math.round(used),th,p:res.p,m:res.m,g:res.g,tasks:rows.filter(r=>num(r.m)>0||num(r.p)>0).map(r=>({n:String(r.n).slice(0,40),p:num(r.p),m:num(r.m)}))};
+  Lib.px.list=[...(Lib.px.list||[]).filter(x=>x.id!==e.id),e].slice(-200);
+  PX.s=null;pxStore();pxTick();await pxSave();toast(t('pxSaved',{g:pxGs(e.g)}));
+}
+function pxRefresh(){}
+pxLoad();setTimeout(pxTick,500);
+addEventListener('storage',e=>{if(e.key==='heftli.px'){pxLoad();pxTick()}});
+const _menu37=menu;
+menu=function(a,items){
+  const i=(items||[]).findIndex(x=>x&&x!=='-'&&x.label===t('exportPdf'));
+  if(i>=0&&E.nb&&!$('#vEd').hidden&&!_hfMenuId)items=[...items.slice(0,i),{label:(PX.s&&PX.s.nb===E.nb.id?t('pxSubmit'):t('pxTitle')+' …'),fn:()=>PX.s&&PX.s.nb===E.nb.id?pxCorrect():pxStartDialog()},...items.slice(i)];
+  return _menu37(a,items);
+};
+const _ckCommands37=ckCommands;
+ckCommands=function(){const c=_ckCommands37();if(E.nb&&!$('#vEd').hidden)c.push({g:'cmd',ic:'exam',label:t('pxTitle'),fn:()=>pxStartDialog(),kw:'prüfung üben altklausur probeprüfung exam practice mock examen blanc esame simulazione timer note grade',b:1});return c};
 (async()=>{
   applyTheme();applyI18n();renderLib();nightApply();holoBoot();
   await initCloud();
