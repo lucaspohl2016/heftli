@@ -926,6 +926,17 @@ html.holo .lpcard{background:var(--glass)!important;border-color:var(--rim2)!imp
 .subopts{display:flex;flex-wrap:wrap;gap:8px 18px}
 .subfn{margin:0;color:var(--muted);font-family:var(--f-mono,ui-monospace,monospace);font-size:12px;word-break:break-all}.subfn.warn{color:#c47a00;font-family:inherit}
 @media (max-width:560px){.subgrid{grid-template-columns:1fr}.subq{margin-left:0}}
+
+.mrgdlg{width:520px;max-width:min(520px,96vw)!important}
+.mrgp{margin:-6px 0 0}
+.mrgpv{display:flex;align-items:center;justify-content:center;height:188px;border-radius:14px;background:var(--soft);padding:12px;box-sizing:border-box}
+.mrgpv canvas{border-radius:3px;box-shadow:0 2px 10px rgba(0,0,0,.22),0 0 0 .5px rgba(0,0,0,.08);background:#fff}
+.mrgopts{display:grid;gap:10px}
+.mrgrow{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap}
+.mrgrow .lsseg{flex-wrap:wrap}
+.mrgrm{margin-right:auto}
+html.holo .mrgpv{background:var(--glass3)}
+@media (max-width:560px){.mrgrow{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body data-layout="classic">
@@ -1700,6 +1711,22 @@ Object.assign(L.fr,{subTitle:'PDF de rendu',subP:'Pour les séries d’exercices
 Object.assign(L.it,{subTitle:'PDF di consegna',subP:'Per le serie di esercizi: solo le pagine con la tua soluzione, con nome e numero Legi.',subName:'Nome',subLegi:'N. Legi',subLegiShort:'Legi',subFach:'Corso',subSerie:'Serie',subGrp:'Gruppo di esercizi (facoltativo)',
  subPages:'Pagine',subTo:'a',subCur:'Questa pagina',subRest:'Da qui',subAll:'Tutte',subHead:'Intestazione con nome',subNum:'Numeri di pagina',subCover:'Copertina',subClean:'Senza righe né quadretti',subSkip:'Ometti pagine vuote',
  subMake:'Crea PDF',subNone:'Nessuna pagina con contenuto in questo intervallo.',subCount:'{n} pagine',subCount1:'1 pagina',subPageOf:'Pagina {a} di {b}'});
+Object.assign(L.de,{mrgTitle:'Platz für Notizen',mrgP:'Neben oder unter jeder Folie entsteht Platz mit Linien, Karos oder Punkten. Die Folie bleibt gleich gross, Text, Links und Markierungen funktionieren weiter.',mrgWhere:'Wo',mrgBelow:'Unten',mrgRight:'Rechts',mrgSize:'Wie viel',mrgS:'Etwas',mrgM:'Mittel',mrgL:'Viel',
+ mrgPaper:'Papier',mrgLined:'Linien',mrgGrid:'Karo',mrgDots:'Punkte',mrgBlank:'Leer',mrgFor:'Für',mrgAll:'Alle PDF-Seiten ({n})',mrgCur:'Nur diese Seite',mrgApply:'Anwenden',mrgRemove:'Rand entfernen',
+ mrgDone:'Platz für Notizen auf {n} Seiten',mrgDone1:'Platz für Notizen auf 1 Seite',mrgRemoved:'Rand entfernt',mrgKept:'{n} Seiten behalten den Rand, weil dort Notizen stehen.',mrgKept1:'1 Seite behält den Rand, weil dort Notizen stehen.',
+ mrgNoPdf:'Platz für Notizen gibt es für PDF-Seiten, zum Beispiel Vorlesungsfolien.',mrgHint:'Vorlesungsfolien? Unter jeder Folie Platz für Notizen.',mrgHintBtn:'Platz schaffen'});
+Object.assign(L.en,{mrgTitle:'Room for notes',mrgP:'Adds space with lines, grid or dots next to or below every slide. The slide keeps its size; text, links and highlights keep working.',mrgWhere:'Where',mrgBelow:'Below',mrgRight:'Right',mrgSize:'How much',mrgS:'A little',mrgM:'Medium',mrgL:'A lot',
+ mrgPaper:'Paper',mrgLined:'Lines',mrgGrid:'Grid',mrgDots:'Dots',mrgBlank:'Blank',mrgFor:'For',mrgAll:'All PDF pages ({n})',mrgCur:'Only this page',mrgApply:'Apply',mrgRemove:'Remove margin',
+ mrgDone:'Room for notes on {n} pages',mrgDone1:'Room for notes on 1 page',mrgRemoved:'Margin removed',mrgKept:'{n} pages keep their margin because there are notes in it.',mrgKept1:'1 page keeps its margin because there are notes in it.',
+ mrgNoPdf:'Room for notes works on PDF pages, such as lecture slides.',mrgHint:'Lecture slides? Add room for notes below every slide.',mrgHintBtn:'Add room'});
+Object.assign(L.fr,{mrgTitle:'Place pour les notes',mrgP:'Ajoute de la place avec lignes, carreaux ou points à côté ou sous chaque diapositive. La diapositive garde sa taille ; texte, liens et surlignages fonctionnent toujours.',mrgWhere:'Où',mrgBelow:'En dessous',mrgRight:'À droite',mrgSize:'Combien',mrgS:'Un peu',mrgM:'Moyen',mrgL:'Beaucoup',
+ mrgPaper:'Papier',mrgLined:'Lignes',mrgGrid:'Carreaux',mrgDots:'Points',mrgBlank:'Vide',mrgFor:'Pour',mrgAll:'Toutes les pages PDF ({n})',mrgCur:'Cette page seulement',mrgApply:'Appliquer',mrgRemove:'Retirer la marge',
+ mrgDone:'Place pour les notes sur {n} pages',mrgDone1:'Place pour les notes sur 1 page',mrgRemoved:'Marge retirée',mrgKept:'{n} pages gardent leur marge, car elle contient des notes.',mrgKept1:'1 page garde sa marge, car elle contient des notes.',
+ mrgNoPdf:'La place pour les notes fonctionne sur les pages PDF, par exemple des diapositives de cours.',mrgHint:'Des diapositives de cours ? Ajoute de la place pour les notes.',mrgHintBtn:'Ajouter'});
+Object.assign(L.it,{mrgTitle:'Spazio per gli appunti',mrgP:'Aggiunge spazio con righe, quadretti o puntini accanto o sotto ogni slide. La slide mantiene le sue dimensioni; testo, link ed evidenziazioni continuano a funzionare.',mrgWhere:'Dove',mrgBelow:'Sotto',mrgRight:'A destra',mrgSize:'Quanto',mrgS:'Poco',mrgM:'Medio',mrgL:'Molto',
+ mrgPaper:'Carta',mrgLined:'Righe',mrgGrid:'Quadretti',mrgDots:'Puntini',mrgBlank:'Vuoto',mrgFor:'Per',mrgAll:'Tutte le pagine PDF ({n})',mrgCur:'Solo questa pagina',mrgApply:'Applica',mrgRemove:'Rimuovi margine',
+ mrgDone:'Spazio per appunti su {n} pagine',mrgDone1:'Spazio per appunti su 1 pagina',mrgRemoved:'Margine rimosso',mrgKept:'{n} pagine mantengono il margine perché contiene appunti.',mrgKept1:'1 pagina mantiene il margine perché contiene appunti.',
+ mrgNoPdf:'Lo spazio per gli appunti funziona sulle pagine PDF, per esempio le slide delle lezioni.',mrgHint:'Slide di lezione? Aggiungi spazio per gli appunti sotto ogni slide.',mrgHintBtn:'Aggiungi'});
 function t(k,v){let s=(L[S.lang]||L.de)[k];if(s==null)s=L.de[k];if(s==null)s=k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s}
 
 /* =========================================================
@@ -1904,7 +1931,7 @@ function metaToNb(id,meta,content){
 function nbMetaCore(nb){
   return {v:2,title:nb.title,cover:nb.cover,kind:nb.kind,folder:nb.folder||[],created:nb.created,fav:!!nb.fav,fmt:nb.fmt||null,
     images:nb.images||{},srcs:nb.srcs||[],srcName:nb.srcName||null,file:nb.file||null,audio:nb.audio||[],
-    ...(nb.quick?{quick:true}:{}),...(nb.hw&&Object.keys(nb.hw).length?{hw:nb.hw}:{}),...(nb.tags&&nb.tags.length?{tags:nb.tags}:{}),pages:nb.pages.map(p=>({id:p.id,w:p.w,h:p.h,tpl:p.tpl,paper:p.paper,pdf:p.pdf,M:p.M,mark:!!p.mark,...(p.ttl?{ttl:p.ttl}:{}),...(p.date?{date:p.date}:{}),...(p.mc?{mc:p.mc}:{}),...(p.sr?{sr:p.sr}:{})})),...(nb.deck?{deck:true}:{})};
+    ...(nb.quick?{quick:true}:{}),...(nb.hw&&Object.keys(nb.hw).length?{hw:nb.hw}:{}),...(nb.tags&&nb.tags.length?{tags:nb.tags}:{}),pages:nb.pages.map(p=>({id:p.id,w:p.w,h:p.h,tpl:p.tpl,paper:p.paper,pdf:p.pdf,M:p.M,mark:!!p.mark,...(p.ttl?{ttl:p.ttl}:{}),...(p.date?{date:p.date}:{}),...(p.mc?{mc:p.mc}:{}),...(p.sr?{sr:p.sr}:{}),...(p.pw?{pw:p.pw,ph:p.ph}:{})})),...(nb.deck?{deck:true}:{})};
 }
 function nbMetaFull(nb,thumb){
   const core=nbMetaCore(nb);const pg=nb.pages[0];
@@ -2000,8 +2027,8 @@ const imgCache=new Map();
 function getImg(src,cb){let e=imgCache.get(src);if(e){if(e.complete&&e.naturalWidth)return e;if(cb){e._cb=cb;if(!e._w){e._w=1;e.addEventListener('load',()=>{e._cb&&e._cb()},{once:true})}}return null}e=new Image();e.onload=()=>cb&&cb();e.src=src;imgCache.set(src,e);return null}
 function drawBg(ctx,pg,s,pdfBmp){
   ctx.fillStyle=PAPERS[pg.paper]||'#fff';ctx.fillRect(0,0,pg.w*s,pg.h*s);
-  if(pdfBmp)ctx.drawImage(pdfBmp,0,0,pg.w*s,pg.h*s);
-  const o=tplOps(pg.tpl,pg.w,pg.h,pg.paper,pg.date);
+  if(pdfBmp)ctx.drawImage(pdfBmp,0,0,(pg.pw||pg.w)*s,(pg.ph||pg.h)*s);
+  const o=mrgOps(pg);
   ctx.save();ctx.lineCap='butt';
   for(const [x1,y1,x2,y2,wd,c,a] of o.lines){ctx.globalAlpha=a;ctx.strokeStyle=c;ctx.lineWidth=Math.max(wd*s,.5);ctx.beginPath();ctx.moveTo(x1*s,y1*s);ctx.lineTo(x2*s,y2*s);ctx.stroke()}
   for(const [x,y,r,c,a] of o.dots){ctx.globalAlpha=a;ctx.fillStyle=c;ctx.beginPath();ctx.arc(x*s,y*s,Math.max(r*s,.6),0,7);ctx.fill()}
@@ -2062,13 +2089,13 @@ async function buildPdf(nb,srcBytes,imgBytes){
     let page;const r=pg.pdf!=null?srcOf(nb,pg.pdf):null;const key=r&&r.s+':'+r.i;
     if(r&&copied.has(key)){let cp=copied.get(key);
       if(used.has(key)){const src=await PDFDocument.load(srcBytes[r.s],{ignoreEncryption:true});[cp]=await out.copyPages(src,[r.i])}
-      used.add(key);page=out.addPage(cp);page.translateContent(0,0)}
+      used.add(key);page=out.addPage(cp);page.translateContent(0,0);if(pg.pw&&pg.M)mrgBox(page,pg)}
     else page=out.addPage([pg.w,pg.h]);
     const isPdf=!!(r&&copied.has(key));
     const M=isPdf&&pg.M?pg.M:[1,0,0,-1,0,pg.h];
     page.pushOperators(pushGraphicsState(),concatTransformationMatrix(M[0],M[1],-M[2],-M[3],M[4],M[5]),setLineJoin(LineJoinStyle.Round));
-    if(!isPdf)page.drawRectangle({x:0,y:-pg.h,width:pg.w,height:pg.h,color:hexRgb(PAPERS[pg.paper]||'#ffffff')});
-    const o=tplOps(pg.tpl,pg.w,pg.h,pg.paper,pg.date);
+    if(!isPdf)page.drawRectangle({x:0,y:-pg.h,width:pg.w,height:pg.h,color:hexRgb(PAPERS[pg.paper]||'#ffffff')});if(isPdf&&pg.pw)mrgFill(page,pg);
+    const o=mrgOps(pg);
     for(const [x1,y1,x2,y2,wd,c,a] of o.lines)page.drawLine({start:{x:x1,y:-y1},end:{x:x2,y:-y2},thickness:wd,color:hexRgb(c),opacity:a});
     for(const [x,y,rr,c,a] of o.dots)page.drawCircle({x,y:-y,size:rr,color:hexRgb(c),opacity:a});
     for(const [x,y,str,sz,c,a] of o.texts)page.drawText(latin(str),{x,y:-y,size:sz,font,color:hexRgb(c),opacity:a});
@@ -4593,6 +4620,12 @@ Object.assign(ICONS,{
    Jedes Update hängt OBEN einen Eintrag an: {v:<Zahl>,d:'JJJJ-MM-TT',items:[{ic,t:{de,en,fr,it},h:{de,en,fr,it}}]}
    t = Titel, h = so benutzt man es. Die Meldung erscheint einmal pro Gerät nach dem Update. */
 const NEWS=[
+ {v:36,d:'2026-12-02',items:[
+  {ic:'mrg',t:{de:'Platz für Notizen neben Folien',en:'Room for notes next to slides',fr:'Place pour les notes à côté des diapositives',it:'Spazio per appunti accanto alle slide'},
+   h:{de:'Menü «…» › «Platz für Notizen …» (oder ⌘K): Wähle unten oder rechts, wie viel Platz und ob Linien, Karo, Punkte oder leer, für alle PDF-Seiten oder nur diese. Die Folie bleibt gleich gross, Text markieren, Links und Suche funktionieren weiter, und der Rand kommt auch ins PDF beim Teilen und Abgeben. Wenn du Vorlesungsfolien importierst, schlägt Heftli es dir gleich vor. «Rand entfernen» macht es wieder rückgängig, Seiten mit Notizen im Rand bleiben dabei unverändert.',
+      en:'“…” menu › “Room for notes …” (or ⌘K): choose below or right, how much space and lines, grid, dots or blank, for all PDF pages or only this one. The slide keeps its size, selecting text, links and search keep working, and the margin is part of the PDF when you share or submit. When you import lecture slides, Heftli suggests it right away. “Remove margin” undoes it; pages with notes in the margin stay as they are.',
+      fr:'Menu « … » › « Place pour les notes … » (ou ⌘K) : choisis en dessous ou à droite, combien de place et lignes, carreaux, points ou vide, pour toutes les pages PDF ou seulement celle-ci. La diapositive garde sa taille, la sélection de texte, les liens et la recherche fonctionnent toujours, et la marge apparaît aussi dans le PDF partagé ou rendu. À l’import de diapositives, Heftli le propose tout de suite. « Retirer la marge » l’annule ; les pages avec des notes dans la marge restent telles quelles.',
+      it:'Menu «…» › «Spazio per gli appunti …» (o ⌘K): scegli sotto o a destra, quanto spazio e righe, quadretti, puntini o vuoto, per tutte le pagine PDF o solo questa. La slide mantiene le sue dimensioni, selezione del testo, link e ricerca continuano a funzionare e il margine compare anche nel PDF condiviso o consegnato. Quando importi slide di lezione, Heftli te lo propone subito. «Rimuovi margine» lo annulla; le pagine con appunti nel margine restano come sono.'}}]},
  {v:35,d:'2026-12-02',items:[
   {ic:'sub',t:{de:'Abgabe-PDF für Serien',en:'Submission PDF for problem sets',fr:'PDF de rendu pour les séries',it:'PDF di consegna per le serie'},
    h:{de:'Menü «…» › «Abgabe-PDF …» (oder ⌘K): Name, Legi-Nr., Fach und Serie eintragen, Seiten wählen, fertig. Heftli setzt eine Kopfzeile mit deinem Namen und Seitenzahlen auf jede Seite, auf Wunsch mit Deckblatt und ohne Linien oder Karos, lässt leere Seiten weg und gibt der Datei einen sauberen Namen wie Analysis-I_Serie05_Pohl.pdf. Name und Legi-Nr. merkt sich Heftli, die nächste Serie zählt automatisch weiter und beginnt nach den zuletzt abgegebenen Seiten. Dein Heft selbst bleibt unverändert.',en:'“…” menu › “Submission PDF …” (or ⌘K): enter name, Legi number, course and set, pick the pages, done. Heftli puts a header with your name and page numbers on every page, optionally with a cover page and without lines or grid, leaves out empty pages and gives the file a clean name like Analysis-I_Set05_Pohl.pdf. Heftli remembers your name and Legi number, and the next set counts up and starts after the pages you handed in last. Your notebook itself stays unchanged.',fr:'Menu « … » › « PDF de rendu … » (ou ⌘K) : saisis nom, numéro Legi, cours et série, choisis les pages, c’est prêt. Heftli ajoute un en-tête avec ton nom et les numéros de page sur chaque page, au choix avec page de garde et sans lignes ni carreaux, omet les pages vides et donne au fichier un nom propre comme Analysis-I_Serie05_Pohl.pdf. Heftli retient ton nom et ton numéro Legi, la série suivante est comptée automatiquement et commence après les dernières pages rendues. Ton cahier reste inchangé.',it:'Menu «…» › «PDF di consegna …» (o ⌘K): inserisci nome, numero Legi, corso e serie, scegli le pagine, fatto. Heftli mette un’intestazione con il tuo nome e i numeri di pagina su ogni pagina, a scelta con copertina e senza righe né quadretti, omette le pagine vuote e dà al file un nome pulito come Analysis-I_Serie05_Pohl.pdf. Heftli ricorda nome e numero Legi, la serie successiva conta da sola e inizia dopo le ultime pagine consegnate. Il tuo quaderno resta invariato.'}}]},
@@ -4882,12 +4915,12 @@ async function sharpRun(){
       let pdfOk=pg.pdf==null;
       if(pg.pdf!=null){
         // bis das scharfe PDF da ist: vorhandenes Bild hochskaliert
-        const bm=pdfBmp(pg);if(bm){bx.imageSmoothingQuality='high';bx.drawImage(bm,0,0,pg.w*s,pg.h*s)}
+        const bm=pdfBmp(pg);if(bm){bx.imageSmoothingQuality='high';bx.drawImage(bm,0,0,(pg.pw||pg.w)*s,(pg.ph||pg.h)*s)}
         try{const rr=srcOf(E.nb,pg.pdf);const doc=rr&&await getPdfDoc(rr.s);if(doc&&E.nb&&E.ps.get(pid)===ps){const p=await doc.getPage(rr.i+1);
           const vp=p.getViewport({scale:s,offsetX:-u0*s,offsetY:-v0*s});const tc=document.createElement('canvas');tc.width=W;tc.height=H;
           await p.render({canvasContext:tc.getContext('2d'),viewport:vp}).promise;p.cleanup();
-          bx.setTransform(1,0,0,1,0,0);bx.fillStyle=PAPERS[pg.paper]||'#fff';bx.fillRect(0,0,W,H);bx.drawImage(tc,0,0);
-          if(pg.tpl&&pg.tpl!=='blank'){bx.translate(-u0*s,-v0*s);drawTplOnly(bx,pg,s)}
+          bx.setTransform(1,0,0,1,0,0);bx.fillStyle=PAPERS[pg.paper]||'#fff';bx.fillRect(0,0,W,H);if(pg.pw){bx.save();bx.beginPath();bx.rect(-u0*s,-v0*s,pg.pw*s,pg.ph*s);bx.clip();bx.drawImage(tc,0,0);bx.restore()}else bx.drawImage(tc,0,0);
+          if(pg.pw||pg.tpl&&pg.tpl!=='blank'){bx.translate(-u0*s,-v0*s);drawTplOnly(bx,pg,s)}
           tc.width=0;pdfOk=true}}catch(e){console.warn('sharp pdf',e)}
       }
       if(!E.nb||E.ps.get(pid)!==ps||E.z!==box._o.z)continue;
@@ -4896,7 +4929,7 @@ async function sharpRun(){
     }
   }finally{SH.busy=false;if(SH.again){SH.again=false;sharpSoon(60)}}
 }
-function drawTplOnly(x,pg,s){const o=tplOps(pg.tpl,pg.w,pg.h,pg.paper,pg.date);x.save();x.lineCap='butt';
+function drawTplOnly(x,pg,s){const o=mrgOps(pg);x.save();x.lineCap='butt';
   for(const [x1,y1,x2,y2,wd,c,a] of o.lines){x.globalAlpha=a;x.strokeStyle=c;x.lineWidth=Math.max(wd*s,.5);x.beginPath();x.moveTo(x1*s,y1*s);x.lineTo(x2*s,y2*s);x.stroke()}
   for(const [cx,cy,r,c,a] of o.dots){x.globalAlpha=a;x.fillStyle=c;x.beginPath();x.arc(cx*s,cy*s,Math.max(r*s,.6),0,7);x.fill()}x.restore()}
 function sharpInk(box,pg){
@@ -6868,9 +6901,9 @@ async function spkShot(pg,R){
   const out=mk(),x=out.getContext('2d');x.fillStyle=PAPERS[pg.paper]||'#fff';x.fillRect(0,0,W,H);
   if(pg.pdf!=null){let done=false;
     try{const r=srcOf(E.nb,pg.pdf),doc=r&&await getPdfDoc(r.s);if(doc){const p=await doc.getPage(r.i+1),v1=p.getViewport({scale:1});const pc=mk();
-      await p.render({canvasContext:pc.getContext('2d'),viewport:p.getViewport({scale:k*pg.w/v1.width}),transform:[1,0,0,1,-x0*k,-y0*k]}).promise;p.cleanup();
+      await p.render({canvasContext:pc.getContext('2d'),viewport:p.getViewport({scale:k*(pg.pw||pg.w)/v1.width}),transform:[1,0,0,1,-x0*k,-y0*k]}).promise;p.cleanup();
       x.save();if(pg.paper&&pg.paper!=='white')x.globalCompositeOperation='multiply';x.drawImage(pc,0,0);x.restore();done=true}}catch(e){console.warn(e)}
-    if(!done){const bm=pdfBmp(pg);if(bm){x.save();x.translate(-x0*k,-y0*k);x.drawImage(bm,0,0,pg.w*k,pg.h*k);x.restore()}}}
+    if(!done){const bm=pdfBmp(pg);if(bm){x.save();x.translate(-x0*k,-y0*k);x.drawImage(bm,0,0,(pg.pw||pg.w)*k,(pg.ph||pg.h)*k);x.restore()}}}
   const its=pg.items.filter(it=>{try{const b=itemBB(it);return b.x<x1&&b.x+b.w>x0&&b.y<y1&&b.y+b.h>y0}catch(e){return false}});
   const hc=mk(),ic=mk(),hx=hc.getContext('2d'),ix=ic.getContext('2d');hx.translate(-x0*k,-y0*k);ix.translate(-x0*k,-y0*k);
   try{drawItems(hx,ix,{...pg,items:its},k,null,()=>{},E.nb)}catch(e){console.warn(e)}
@@ -7231,6 +7264,102 @@ menu=function(a,items){
 };
 const _ckCommands35=ckCommands;
 ckCommands=function(){const c=_ckCommands35();if(E.nb&&!$('#vEd').hidden)c.push({g:'cmd',ic:'sub',label:t('subTitle'),fn:()=>subDialog(),kw:'abgabe serie übung submission problem set rendu série consegna serie legi moodle',b:1});return c};
+/* ===== Version 36: Platz für Notizen – Folien und Skripte bekommen einen Rand mit Linien, Karos oder Punkten ===== */
+Object.assign(ICONS,{mrg:'<rect x="3.5" y="3.5" width="11" height="8" rx="1.5"/><path d="M3.5 15h17M3.5 18.5h17M18 4v7.5"/>',
+  mrgb:'<rect x="5" y="3" width="14" height="8.5" rx="1.5"/><path d="M5 15h14M5 18.5h14"/>',
+  mrgr:'<rect x="3" y="5" width="10" height="14" rx="1.5"/><path d="M16 8.5h5M16 12h5M16 15.5h5"/>'});
+/* Seite mit Rand: pw/ph = Grösse der PDF-Seite (liegt oben links), w/h = ganze Seite */
+const MRG_F={b:[.5,1,1.6],r:[.3,.5,.8]},MRG_TPL=['lined','grid','dots','blank'];
+// Teile einer Strecke ausserhalb des Rechtecks [0,W]×[0,H] (Liang-Barsky)
+function mrgSeg(x1,y1,x2,y2,W,H){const dx=x2-x1,dy=y2-y1,p=[-dx,dx,-dy,dy],q=[x1,W-x1,y1,H-y1];let t0=0,t1=1;
+  for(let i=0;i<4;i++){if(p[i]===0){if(q[i]<0)return [[x1,y1,x2,y2]];continue}const r=q[i]/p[i];
+    if(p[i]<0){if(r>t1)return [[x1,y1,x2,y2]];if(r>t0)t0=r}else{if(r<t0)return [[x1,y1,x2,y2]];if(r<t1)t1=r}}
+  const o=[];if(t0>1e-6)o.push([x1,y1,x1+dx*t0,y1+dy*t0]);if(t1<1-1e-6)o.push([x1+dx*t1,y1+dy*t1,x2,y2]);return o}
+// Vorlage nur im Rand zeichnen, dazu eine feine Trennlinie zur Folie
+function mrgOps(pg){const o=tplOps(pg.tpl, pg.w, pg.h, pg.paper, pg.date);
+  if(!pg.pw||pg.pdf==null)return o;const W=pg.pw,H=pg.ph,lines=[];
+  for(const L of o.lines)for(const sg of mrgSeg(L[0],L[1],L[2],L[3],W,H))if(Math.hypot(sg[2]-sg[0],sg[3]-sg[1])>.5)lines.push([...sg,...L.slice(4)]);
+  const dc=pg.paper==='dark'?'#5a6072':'#c3cad8';
+  if(pg.w>W+.5)lines.push([W,0,W,Math.min(H,pg.h),.6,dc,.9]);
+  if(pg.h>H+.5)lines.push([0,H,Math.min(W,pg.w),H,.6,dc,.9]);
+  const out=a=>a[0]>W||a[1]>H;
+  return {...o,lines,dots:o.dots.filter(out),texts:o.texts.filter(out)}}
+function mrgExt(pg){let x=0,y=0;for(const it of pg.items||[]){try{const b=itemBB(it);x=Math.max(x,b.x+b.w);y=Math.max(y,b.y+b.h)}catch(e){}}return {x:Math.ceil(x),y:Math.ceil(y)}}
+function mrgDims(p,o){const pw=p.pw||p.w,ph=p.ph||p.h,F=MRG_F[o.side][o.size]??MRG_F[o.side][1];let w=pw,h=ph;
+  if(o.side==='r')w=r1(pw*(1+F));else h=r1(ph*(1+F));
+  const e=mrgExt(p);return {pw,ph,w:Math.max(w,e.x),h:Math.max(h,e.y)}}
+/* PDF-Export: Seite um den Rand vergrössern (Ecken der ganzen Seite über M ins PDF umrechnen) */
+function mrgBox(page,pg){const M=pg.M,P=[[0,0],[pg.w,0],[0,pg.h],[pg.w,pg.h]].map(([x,y])=>[M[0]*x+M[2]*y+M[4],M[1]*x+M[3]*y+M[5]]);
+  const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(...xs)-x0,h=Math.max(...ys)-y0;
+  page.setMediaBox(x0,y0,w,h);page.setCropBox(x0,y0,w,h);for(const f of ['setTrimBox','setBleedBox','setArtBox'])try{page[f](x0,y0,w,h)}catch(e){}}
+function mrgFill(page,pg){const color=hexRgb(PAPERS[pg.paper]||'#ffffff');
+  if(pg.w>pg.pw+.5)page.drawRectangle({x:pg.pw,y:-pg.h,width:pg.w-pg.pw,height:pg.h,color});
+  if(pg.h>pg.ph+.5)page.drawRectangle({x:0,y:-pg.h,width:Math.min(pg.pw,pg.w),height:pg.h-pg.ph,color})}
+function mrgMemAll(){try{return JSON.parse(localStorage.getItem('heftli.mrg')||'{}')||{}}catch(e){return {}}}
+function mrgMemSet(k,v){try{const m=mrgMemAll();m[k]=v;localStorage.setItem('heftli.mrg',JSON.stringify(m))}catch(e){}}
+async function mrgDialog(){
+  if(!E.nb||$('#vEd').hidden)return;finishText&&finishText();
+  const nb=E.nb,cur=curPageIdx(),pdfI=nb.pages.map((p,i)=>p.pdf!=null?i:-1).filter(i=>i>=0);
+  if(!pdfI.length){toast(t('mrgNoPdf'));return}
+  const pvI=nb.pages[cur]&&nb.pages[cur].pdf!=null?cur:pdfI[0],pv=nb.pages[pvI];
+  const land=(pv.pw||pv.w)>(pv.ph||pv.h),mk=land?'L':'P',mem=mrgMemAll()[mk]||{};
+  const o={side:mem.side||(land?'b':'r'),size:mem.size??1,tpl:MRG_TPL.includes(mem.tpl)?mem.tpl:'grid',all:pdfI.length>1};
+  if(pv.pw){const r=pv.w>pv.pw+.5,b=pv.h>pv.ph+.5;o.side=r&&!b?'r':'b';const F=o.side==='r'?pv.w/pv.pw-1:pv.h/pv.ph-1,fs=MRG_F[o.side];
+    o.size=fs.reduce((bi,v,i)=>Math.abs(v-F)<Math.abs(fs[bi]-F)?i:bi,0);if(MRG_TPL.includes(pv.tpl))o.tpl=pv.tpl}
+  const seg=(g,opts)=>`<div class="lsseg" data-g="${g}">${opts.map(([v,l,ic])=>`<button type="button" data-v="${v}">${ic?icon(ic):''}<span>${esc(l)}</span></button>`).join('')}</div>`;
+  const row=(lbl,h)=>`<div class="mrgrow"><span class="lslbl">${esc(t(lbl))}</span>${h}</div>`;
+  const html=`<h2 class="fxh">${icon('mrg')}<span>${esc(t('mrgTitle'))}</span></h2><p class="small muted mrgp">${esc(t('mrgP'))}</p>
+    <div class="mrgpv"><canvas></canvas></div>
+    <div class="mrgopts">${row('mrgWhere',seg('side',[['b',t('mrgBelow'),'mrgb'],['r',t('mrgRight'),'mrgr']]))}
+      ${row('mrgSize',seg('size',[[0,t('mrgS')],[1,t('mrgM')],[2,t('mrgL')]]))}
+      ${row('mrgPaper',seg('tpl',[['lined',t('mrgLined')],['grid',t('mrgGrid')],['dots',t('mrgDots')],['blank',t('mrgBlank')]]))}
+      ${pdfI.length>1?row('mrgFor',seg('all',[[1,t('mrgAll',{n:pdfI.length})],[0,t('mrgCur')]])):''}</div>`;
+  let act='apply';
+  const f=await dialog(html,{okLabel:t('mrgApply'),onOpen:f=>{f.classList.add('mrgdlg');
+    const sync=()=>f.querySelectorAll('.lsseg').forEach(g=>{const k=g.dataset.g,v=String(k==='all'?+o.all:o[k]);g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))});
+    let tries=0;
+    const paint=()=>{const box=f.querySelector('.mrgpv'),cv=box&&box.querySelector('canvas');if(!cv)return;
+      const tmp={...pv,...mrgDims(pv,o),tpl:o.tpl},BW=Math.max(120,box.clientWidth-28),BH=162,dp=Math.min(2,DPR()),s=Math.min(BW/tmp.w,BH/tmp.h);
+      cv.width=Math.round(tmp.w*s*dp);cv.height=Math.round(tmp.h*s*dp);cv.style.width=Math.round(tmp.w*s)+'px';cv.style.height=Math.round(tmp.h*s)+'px';
+      const x=cv.getContext('2d'),bm=pdfBmp(pv)||tbOf(pv);drawBg(x,tmp,s*dp,bm);try{drawItems(x,x,tmp,s*dp,null,()=>paint())}catch(e){}
+      if(!bm&&tries++<14){if(tries===1)try{thumbPdf(pv)}catch(e){}setTimeout(paint,350)}};
+    f.querySelectorAll('.lsseg button').forEach(b=>b.onclick=()=>{const k=b.closest('.lsseg').dataset.g,v=b.dataset.v;
+      if(k==='side')o.side=v;else if(k==='size')o.size=+v;else if(k==='tpl')o.tpl=v;else if(k==='all')o.all=v==='1';sync();paint()});
+    if(nb.pages.some(p=>p.pw)){const rm=document.createElement('button');rm.type='button';rm.className='ghost mrgrm';rm.textContent=t('mrgRemove');
+      rm.onclick=()=>{act='remove';f.querySelector('button[type=submit]').click()};f.querySelector('.acts').prepend(rm)}
+    sync();requestAnimationFrame(paint)}});
+  if(!f||E.nb!==nb)return;
+  const idx=o.all?pdfI:(nb.pages[cur]&&nb.pages[cur].pdf!=null?[cur]:[]);
+  if(!idx.length){toast(t('mrgNoPdf'));return}
+  const set=new Set(idx),b=snap();
+  if(act==='remove'){let n=0,kept=0;
+    const pages=E.nb.pages.map((p,i)=>{if(!set.has(i)||!p.pw)return p;const e=mrgExt(p);if(e.x>p.pw+6||e.y>p.ph+6){kept++;return p}
+      n++;const q={...p,w:p.pw,h:p.ph,tpl:'blank'};delete q.pw;delete q.ph;return q});
+    const msg=kept?t(kept===1?'mrgKept1':'mrgKept',{n:kept}):t('mrgRemoved');
+    if(n){E.nb.pages=pages;commit(b);rebuildAll();scrollToPage(cur,false)}toast(msg);return}
+  mrgMemSet(mk,{side:o.side,size:o.size,tpl:o.tpl});
+  E.nb.pages=E.nb.pages.map((p,i)=>set.has(i)?{...p,...mrgDims(p,o),tpl:o.tpl}:p);
+  commit(b);rebuildAll();scrollToPage(cur,false);toast(t(idx.length===1?'mrgDone1':'mrgDone',{n:idx.length}));
+}
+/* Nach dem Import von Folien (meist Querformat) einmal vorschlagen */
+function mrgHint(){if(!E.nb||$('#vEd').hidden||E.nb.pages.some(p=>p.pw))return;toast(t('mrgHint'));const e=$('.toast');if(!e)return;
+  const b=document.createElement('button');b.type='button';b.className='tact';b.textContent=t('mrgHintBtn');
+  b.onclick=()=>{e.hidden=true;mrgDialog()};e.append(b);clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,7000)}
+const MRG={hint:null};
+const _importPdfBytes36=importPdfBytes;
+importPdfBytes=async function(bytes,name,folder,title){const r=await _importPdfBytes36(bytes,name,folder,title);
+  try{const ps=r.nb.pages,land=ps.filter(p=>p.w>p.h*1.15).length;
+    if(ps.length>=3&&land>=ps.length*.6){MRG.hint=r.id;let n=0;const iv=setInterval(()=>{n++;
+      if(E.nb&&E.nb.id===r.id&&!$('#vEd').hidden){clearInterval(iv);setTimeout(()=>{if(MRG.hint===r.id){MRG.hint=null;mrgHint()}},1100)}else if(n>40)clearInterval(iv)},250)}}catch(e){}
+  return r};
+const _menu36=menu;
+menu=function(a,items){
+  const i=(items||[]).findIndex(x=>x&&x!=='-'&&x.label===t('exportPdf'));
+  if(i>=0&&E.nb&&!$('#vEd').hidden&&!_hfMenuId&&E.nb.pages.some(p=>p.pdf!=null))items=[...items.slice(0,i),{label:t('mrgTitle')+' …',fn:()=>mrgDialog()},...items.slice(i)];
+  return _menu36(a,items);
+};
+const _ckCommands36=ckCommands;
+ckCommands=function(){const c=_ckCommands36();if(E.nb&&!$('#vEd').hidden&&E.nb.pages.some(p=>p.pdf!=null))c.push({g:'cmd',ic:'mrg',label:t('mrgTitle'),fn:()=>mrgDialog(),kw:'rand notizrand platz notizen folien slides margin room notes marge notes diapositives margine appunti slide',b:1});return c};
 (async()=>{
   applyTheme();applyI18n();renderLib();nightApply();holoBoot();
   await initCloud();
