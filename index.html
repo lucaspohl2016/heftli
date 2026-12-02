@@ -358,6 +358,14 @@ body.mag.ref #refPane{bottom:min(36vh,330px)}
 .sharp{position:absolute;z-index:3;pointer-events:none}
 .sharp canvas{position:absolute;inset:0;width:100%;height:100%}
 
+
+body.focusw .etop,body.focusw #toolbar,body.focusw #thumbs,body.focusw #eTabs,body.focusw #right{display:none!important}
+body.focusw #vEd{grid-template-areas:"desk";grid-template-columns:1fr;grid-template-rows:1fr}
+body.ro #toolbar{display:none!important}
+#focusX,#roPill{position:fixed;top:calc(12px + env(safe-area-inset-top));right:14px;z-index:70;display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.16);font:inherit;font-size:13px;opacity:.85;cursor:pointer}
+#roPill{top:auto;bottom:calc(16px + env(safe-area-inset-bottom));right:16px}
+#focusX svg,#roPill svg{width:16px;height:16px}
+.radios{display:grid;gap:10px;margin-top:6px}.radios label{display:flex;gap:8px;align-items:center;font-size:15px}
 </style>
 </head>
 <body data-layout="classic">
@@ -944,12 +952,16 @@ Object.assign(L.fr,{newsT:'Nouveautés',newsP:'Version {v}. Toutes les nouveaut�
 Object.assign(L.it,{newsT:'Novità',newsP:'Versione {v}. Tutte le novità con una breve guida.',newsAll:'Mostra tutte le novità',newsOk:'Andiamo',newsVer:'Versione {v}',
  tmT:'Timer focus',tmFocus:'Focus',tmBreak:'Pausa',tmFocus25:'Focus 25 min',tmFocus50:'Focus 50 min',tmBreak5:'Pausa 5 min',tmBreak15:'Pausa 15 min',tmStop:'Ferma il timer',tmToday:'Oggi: {n} × focus · {m} min',
  tmDoneT:'Focus completato!',tmDoneP:'Era la tua sessione n. {n} di oggi, {m} minuti in tutto. Fai una breve pausa.',tmBreakDoneT:'Pausa finita',tmBreakDoneP:'Pronto per la prossima sessione?',laserT:'Puntatore laser'});
+Object.assign(L.de,{scribDone:'{n} Striche weggekritzelt',set_scribble:'Wegkritzeln: über Striche kritzeln löscht sie',set_erBack:'Radierer springt nach dem Radieren zurück zum Stift',set_magAdv:'Lupe rückt am rechten Rand automatisch weiter',focusOn:'Fokusmodus (vier Finger tippen)',focusExit:'Fokus beenden',roOn:'Nur lesen',roOff:'Bearbeiten',tmCustom:'Eigene Dauer …',tmCustomQ:'Wie viele Minuten Fokus?',clrT:'Seite leeren …',clrInk:'Nur Handschrift',clrHl:'Nur Marker',clrAll:'Alles (auch Text, Bilder, Notizen)',clrGo:'Leeren'});
+Object.assign(L.en,{scribDone:'{n} strokes scribbled away',set_scribble:'Scribble to erase: scribbling over strokes deletes them',set_erBack:'Eraser switches back to the pen after erasing',set_magAdv:'Magnifier moves on automatically at the right edge',focusOn:'Focus mode (four-finger tap)',focusExit:'Exit focus',roOn:'Read only',roOff:'Edit',tmCustom:'Custom length …',tmCustomQ:'How many minutes of focus?',clrT:'Clear page …',clrInk:'Handwriting only',clrHl:'Highlighter only',clrAll:'Everything (text, images, notes too)',clrGo:'Clear'});
+Object.assign(L.fr,{scribDone:'{n} traits effacés en gribouillant',set_scribble:'Gribouiller pour effacer : gribouiller sur des traits les supprime',set_erBack:'La gomme revient au stylo après avoir effacé',set_magAdv:'La loupe avance seule au bord droit',focusOn:'Mode focus (toucher à quatre doigts)',focusExit:'Quitter le focus',roOn:'Lecture seule',roOff:'Modifier',tmCustom:'Durée personnalisée …',tmCustomQ:'Combien de minutes de focus ?',clrT:'Vider la page …',clrInk:'Écriture seulement',clrHl:'Surligneur seulement',clrAll:'Tout (texte, images, notes aussi)',clrGo:'Vider'});
+Object.assign(L.it,{scribDone:'{n} tratti cancellati scarabocchiando',set_scribble:'Scarabocchia per cancellare: scarabocchiare sui tratti li elimina',set_erBack:'La gomma torna alla penna dopo aver cancellato',set_magAdv:'La lente avanza da sola al bordo destro',focusOn:'Modalità focus (tocco a quattro dita)',focusExit:'Esci dal focus',roOn:'Solo lettura',roOff:'Modifica',tmCustom:'Durata personalizzata …',tmCustomQ:'Quanti minuti di focus?',clrT:'Svuota pagina …',clrInk:'Solo scrittura',clrHl:'Solo evidenziatore',clrAll:'Tutto (anche testo, immagini, note)',clrGo:'Svuota'});
 function t(k,v){let s=(L[S.lang]||L.de)[k];if(s==null)s=L.de[k];if(s==null)s=k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s}
 
 /* =========================================================
    Einstellungen
    ========================================================= */
-const DEF={lang:'de',design:'tinte',mode:'auto',layout:'classic',libView:'grid',autoPdf:true,pdfMode:'overwrite',hold:true,straightHl:true,tapUndo:true,finger:'auto',smooth:1,
+const DEF={lang:'de',design:'tinte',mode:'auto',layout:'classic',libView:'grid',autoPdf:true,pdfMode:'overwrite',hold:true,straightHl:true,tapUndo:true,scribble:true,erBack:false,magAdv:true,finger:'auto',smooth:1,
  defTpl:'lined',defPaper:'white',defFmt:'a4',sort:'mod',
  tools:{pen:{c:'#1d2230',w:2},hl:{c:'#ffe066',w:14},shape:{c:'#2f55d4',w:2,kind:'auto'},text:{c:'#1d2230',size:14},eraser:{mode:'stroke',r:8,hlOnly:false}},
  custom:'#8a4fd8'};
@@ -1831,7 +1843,7 @@ async function closeEditor(keepView){
   for(const p of E.pdfs)p&&p.then(d=>d&&d.destroy()).catch(()=>{});
   E.nb=null;E.pdfs=[];E.srcCache=[];E.pdfCache=new Map();E.ps.forEach(p=>{p.io&&p.io.disconnect()});E.ps.clear();$('#pages').innerHTML='';$('#thumbs').innerHTML='';
   document.body.classList.remove('present','showThumbs');
-  refClose();laserToggle(false);if(MG.on)magToggle(false);if(RL.on)rulerToggle(false);
+  refClose();laserToggle(false);focusToggle(false);roToggle(false);if(MG.on)magToggle(false);if(RL.on)rulerToggle(false);
   if(!keepView){$('#vEd').hidden=true;$('#vLib').hidden=false;renderLib();learnEnd()}else learnEnd();
 }
 function getPdfDoc(s){
@@ -1931,7 +1943,7 @@ function buildToolbar(){
 }
 function setTool(k){
   if(k==='image'){$('#imgIn').click();return}
-  finishText();if(k!=='lasso')clearSel();E.tool=k;
+  finishText();if(k!=='lasso')clearSel();if(k==='eraser'&&E.tool!=='eraser')E.prevTool=E.tool;E.tool=k;
   $$('#toolbar [data-tool]').forEach(b=>b.classList.toggle('on',b.dataset.tool===k));buildOpts();
   hlPrefetchVisible();$('#desk').style.cursor=k==='text'?'text':k==='lasso'||k==='tape'||k==='note'?'crosshair':k==='eraser'?'none':'default';
 }
@@ -1982,19 +1994,19 @@ function pageOf(pid){return E.nb.pages.find(p=>p.id===pid)}
 function releasePage(ps){for(const c of [ps.bg,ps.hl,ps.ink]){c.width=0;c.height=0}ps.s=0;ps.rS=0;sharpDrop(ps)}
 function scaleFor(pg){return Math.min(E.z*DPR(),4096/Math.max(pg.w,pg.h),IOS?Math.sqrt(7e6/(pg.w*pg.h)):99)}
 function pdfBmp(pg){if(!pg||pg.pdf==null)return null;const c=E.pdfCache.get(pg.pdf);return c&&c.cv||null}
-function cachePdf(k,v){E.pdfCache.delete(k);E.pdfCache.set(k,v);const max=IOS?4:14;for(const [kk,vv] of E.pdfCache){if(E.pdfCache.size<=max)break;if(vv.cv)E.pdfCache.delete(kk);else break}}
+function cachePdf(k,v){E.pdfCache.delete(k);E.pdfCache.set(k,v);const max=IOS?6:14;if(E.pdfCache.size<=max)return;const vis=new Set();E.ps.forEach(ps=>{if(ps.vis){const pg=pageOf(ps.pid);if(pg&&pg.pdf!=null)vis.add(pg.pdf)}});for(const [kk,vv] of [...E.pdfCache]){if(E.pdfCache.size<=max)break;if(vv.cv&&kk!==k&&!vis.has(kk)){E.pdfCache.delete(kk)}}}
 const pdfQ=[];let pdfBusy=false;
 function needPdf(pg,s){
   if(!E.nb||pg.pdf==null)return;const r=srcOf(E.nb,pg.pdf);if(!r)return;const c=E.pdfCache.get(pg.pdf);
   if(c&&(c.s>=s*.95||c.pending===s))return;
   E.pdfCache.set(pg.pdf,{...(c||{}),pending:s});
-  pdfQ.push(async()=>{const nb=E.nb;try{const ps0=E.ps.get(pg.id);if(!ps0||(!ps0.vis&&s>1.3)){const cc=E.pdfCache.get(pg.pdf);if(cc&&cc.pending===s){delete cc.pending}return}
+  pdfQpush(pg,async()=>{const nb=E.nb;try{const ps0=E.ps.get(pg.id);if(!ps0||(!ps0.vis&&s>1.3)){const cc=E.pdfCache.get(pg.pdf);if(cc&&cc.pending===s){delete cc.pending}return}
     const doc=await getPdfDoc(r.s);if(!doc||E.nb!==nb)return;const p=await doc.getPage(r.i+1);const vp=p.getViewport({scale:s});const cv=document.createElement('canvas');cv.width=Math.ceil(vp.width);cv.height=Math.ceil(vp.height);
     await p.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;p.cleanup();if(E.nb!==nb)return;cachePdf(pg.pdf,{s,cv});
     const ps=E.ps.get(pg.id);if(ps&&ps.vis)renderPage(ps,'bg');thumbOne(pg)}catch(e){console.warn(e)}});
   runPdfQ();
 }
-async function runPdfQ(){if(pdfBusy)return;pdfBusy=true;while(pdfQ.length)await pdfQ.shift()();pdfBusy=false}
+async function runPdfQ(){if(pdfBusy)return;pdfBusy=true;try{while(pdfQ.length){let bi=0,bp=9;for(let i=0;i<pdfQ.length;i++){const p=pdfPrio(pdfQ[i]);if(p<bp){bp=p;bi=i}}const f=pdfQ.splice(bi,1)[0];await f()}}finally{pdfBusy=false}}
 function renderPage(ps,what='all'){
   const pg=pageOf(ps.pid);if(!pg)return;const s=scaleFor(pg);
   const W=Math.round(pg.w*s),H=Math.round(pg.h*s);
@@ -2003,7 +2015,7 @@ function renderPage(ps,what='all'){
   if(nh&&(ps.hl.width!==W||ps.hl.height!==H)){ps.hl.width=W;ps.hl.height=H;if(what==='bg')what='all'}
   else if(!nh&&ps.hl.width){ps.hl.width=0;ps.hl.height=0}
   ps.s=s;
-  if(what==='all'||what==='bg'){const x=ps.bg.getContext('2d');x.clearRect(0,0,W,H);drawBg(x,pg,s,pdfBmp(pg));needPdf(pg,s);if(E.tool==='hl')hlPrefetch(pg)}
+  if(what==='all'||what==='bg'){const x=ps.bg.getContext('2d');x.clearRect(0,0,W,H);drawBg(x,pg,s,pdfBmp(pg)||tbOf(pg));needPdf(pg,s);if(E.tool==='hl')hlPrefetch(pg)}
   if(what==='all'||what==='ink'){
     const k=ps.ink.getContext('2d');k.clearRect(0,0,W,H);let h=null;if(nh){h=ps.hl.getContext('2d');h.clearRect(0,0,W,H)}
     drawItems(h,k,pg,s,E.editing&&E.editing.pid===pg.id?new Set([E.editing.id]):null,()=>renderPage(ps,'ink'));
@@ -2054,7 +2066,7 @@ function buildThumbs(){
 function thumbOne(pg,cv){
   cv=cv||$(`#thumbs .th[data-pid="${pg.id}"] canvas`);if(!cv)return;
   const W=Math.round(140*DPR()),s=W/pg.w;cv.width=W;cv.height=Math.round(pg.h*s);cv.style.width='140px';
-  const x=cv.getContext('2d');drawBg(x,pg,s,pdfBmp(pg));if(!pdfBmp(pg)&&pg.pdf!=null)needPdf(pg,Math.min(1.2,scaleFor(pg)));drawItems(x,x,pg,s,null,()=>thumbOne(pg));
+  const x=cv.getContext('2d');const tb=pdfBmp(pg)||tbOf(pg);drawBg(x,pg,s,tb);if(!tb&&pg.pdf!=null)thumbPdf(pg);drawItems(x,x,pg,s,null,()=>thumbOne(pg));
 }
 let thT=0,thDirty=new Set();
 function scheduleThumbs(pid){if(pid)thDirty.add(pid);else E.nb&&E.sel&&thDirty.add(E.sel.pid);clearTimeout(thT);thT=setTimeout(function run(){if(!E.nb)return;if(D){thT=setTimeout(run,800);return}const ids=thDirty.size?[...thDirty]:E.nb.pages.map(p=>p.id);thDirty.clear();ids.forEach(id=>{const pg=pageOf(id);if(pg)thumbOne(pg)})},1200)}
@@ -2071,6 +2083,7 @@ function pageMenu(anchor,i){
     DATED[pg.tpl]?{label:t('setDate'),fn:()=>dateDialog(i)}:null,
     {label:t('sendPages'),fn:()=>sendPagesDialog(i)},
     {label:t('changeTpl'),fn:()=>tplDialog(i)},
+    pg.items.length?{label:t('clrT'),fn:()=>clearPage(i)}:null,
     i>0?{label:t('pageUp'),fn:()=>movePage(i,i-1)}:null,
     i<E.nb.pages.length-1?{label:t('pageDown'),fn:()=>movePage(i,i+2)}:null,
     '-',
@@ -2102,7 +2115,7 @@ function ptOf(e,ps){const r=ps.wrap.getBoundingClientRect();return [(e.clientX-r
 const desk=$('#desk');
 /* Finger: scrollen, mit Schwung, zwei Finger zoomen. Stift schreibt. Handballen wird ignoriert. */
 const T={pts:new Map(),pan:null,pinch:null,penAt:0,penDown:false,penSeen:(()=>{try{return localStorage.getItem('heftli.pen')==='1'}catch(e){return false}})(),raf:0};
-const fingersNavigate=()=>S.finger==='scroll'||(S.finger==='auto'&&T.penSeen);
+const fingersNavigate=()=>!!E.ro||S.finger==='scroll'||(S.finger==='auto'&&T.penSeen);
 function stopInertia(){if(T.raf){cancelAnimationFrame(T.raf);T.raf=0}}
 function startPan(){const [p]=[...T.pts.values()];T.pinch=null;T.pan={t0:performance.now(),x0:p.x,y0:p.y,sl:desk.scrollLeft,st:desk.scrollTop,hist:[[performance.now(),p.x,p.y]]}}
 function startPinch(){const [a,b]=[...T.pts.values()];T.pan=null;T.pinch={d0:Math.hypot(a.x-b.x,a.y-b.y)||1,zu0:E.zu,mx:(a.x+b.x)/2,my:(a.y+b.y)/2}}
@@ -2133,7 +2146,7 @@ function touchUp(e){
   if(!T.pts.has(e.pointerId))return false;T.pts.delete(e.pointerId);
   if(!T.pts.size&&T.tap){const tp=T.tap;T.tap=null;
     if(tp.n>=2&&!tp.moved&&e.type!=='pointercancel'&&performance.now()-tp.t0<420&&Math.abs(E.zu-tp.zu)<.03&&S.tapUndo!==false){
-      if(Math.abs(E.zu-tp.zu)>0)setZoom(tp.zu);T.pan=T.pinch=null;stopInertia();if(tp.n===2)undo();else redo();gestHint(tp.n===2?'undo':'redo');return true}}if(!T.pan&&!T.pinch)return false;
+      if(Math.abs(E.zu-tp.zu)>0)setZoom(tp.zu);T.pan=T.pinch=null;stopInertia();if(tp.n>=4){focusToggle();return true}if(tp.n===2)undo();else redo();gestHint(tp.n===2?'undo':'redo');return true}}if(!T.pan&&!T.pinch)return false;
   if(T.pinch){if(T.pts.size===1)startPan();else if(!T.pts.size)T.pinch=null;return true}
   if(T.pan&&!T.pts.size){const h=T.pan.hist;const tap=e.type!=='pointercancel'&&Math.hypot(e.clientX-T.pan.x0,e.clientY-T.pan.y0)<10&&performance.now()-T.pan.t0<350;T.pan=null;if(tap){fingerTap(e);return true}if(h.length>=2&&e.type!=='pointercancel'){const a=h[0],b=h.at(-1),dt=Math.max(16,b[0]-a[0]);let vx=(b[1]-a[1])/dt,vy=(b[2]-a[2])/dt;
       if(performance.now()-b[0]<80&&Math.hypot(vx,vy)>.15){let last=performance.now();const step=now=>{const dt2=now-last;last=now;desk.scrollLeft-=vx*dt2;desk.scrollTop-=vy*dt2;const k=Math.pow(.995,dt2);vx*=k;vy*=k;T.raf=Math.hypot(vx,vy)>.02?requestAnimationFrame(step):0};T.raf=requestAnimationFrame(step)}}}
@@ -2209,7 +2222,7 @@ function finishD(d){
   else if(d.kind==='shape'){finishShape(d)}
   else if(d.kind==='tape'){finishTape(d)}
   else if(d.kind==='lasso'){clearOv();lassoSelect(d)}
-  else if(d.kind==='erase'){if(d.changed){commit(d.before);scheduleThumbs(d.pg.id)}}
+  else if(d.kind==='erase'){if(d.changed){commit(d.before);scheduleThumbs(d.pg.id)}if(S.erBack&&d.pt==='pen'&&E.prevTool&&E.tool==='eraser')setTool(E.prevTool)}
   else if(d.kind==='laser'){d.ended=performance.now();laserFade(d)}
   else if(d.kind==='move'||d.kind==='scale'){if(d.moved){commit(d.before);scheduleThumbs(d.pg.id)}positionSel()}
 }
@@ -2255,6 +2268,7 @@ function finishInk(d){
   else if(d.pr&&d.tool==='pen'&&pts===d.pts&&d.pr.length*2===pts.length)it.pr=d.pr.slice();
   if(it.tool==='hl'&&!d.shaped)hlFinish(d,it);
   if(d.tool==='shape'&&!d.shaped){const r=recognize(pts);if(r){it.pts=r;it.sharp=true}}
+  if(tryScribble(d,it))return;
   const b=snap();d.pg.items.push(it);commit(b);inkAdd(d.ps,d.pg,it);scheduleThumbs(d.pg.id);
 }
 function finishShape(d){clearOv();if(!d.cur)return;const it=shapeFrom(S.tools.shape.kind,d.start,d.cur,d.c,d.w);if(pathLen(it.pts)<2)return;const b=snap();d.pg.items.push(it);commit(b);inkAdd(d.ps,d.pg,it);scheduleThumbs(d.pg.id)}
@@ -2468,6 +2482,9 @@ $('#eMore').onclick=e=>menu(e.currentTarget,[
   {label:t('tool_image'),fn:()=>$('#imgIn').click()},
   {label:t('photoPage'),fn:()=>$('#photoIn').click()},
   '-',
+  {label:t('focusOn'),fn:()=>focusToggle(true)},
+  {label:E.ro?t('roOff'):t('roOn'),fn:()=>roToggle()},
+  '-',
   macState()==='on'&&M.map[E.nb.id]?{label:t('reveal'),fn:async()=>{await flush();C.desk.shell.showItemInFolder(M.dir+'/'+M.map[E.nb.id].file).catch(e=>toast(e.message))}}:null,
   {label:t('exportPdf'),fn:async()=>{toast(t('preparing'));try{await download(await exportPdf(E.nb,E.srcCache),safeName(E.nb.title)+'.pdf')}catch(err){toast(String(err.message||err))}}},
   {label:t('present'),fn:()=>{document.body.classList.add('present');setTool('laser');document.documentElement.requestFullscreen?.().catch(()=>{});setTimeout(()=>setZoom(E.zu),300)}},
@@ -2555,7 +2572,7 @@ function renderSettings(){
     <div class="field"><span class="lab">${esc(t('set_lang'))}</span>${seg('lang',[['de','Deutsch'],['en','English'],['fr','Français'],['it','Italiano']])}</div>
   </section>
   <section class="card"><h2>${esc(t('set_write'))}</h2>
-    ${tg('tapUndo',t('set_tapUndo'))}${tg('hold',t('set_hold'))}${tg('straightHl',t('set_straight'))}${tg('snapHl',t('set_snap'))}${tg('pressure',t('set_pressure'))}
+    ${tg('tapUndo',t('set_tapUndo'))}${tg('scribble',t('set_scribble'))}${tg('erBack',t('set_erBack'))}${tg('magAdv',t('set_magAdv'))}${tg('hold',t('set_hold'))}${tg('straightHl',t('set_straight'))}${tg('snapHl',t('set_snap'))}${tg('pressure',t('set_pressure'))}
     <div class="field"><span class="lab">${esc(t('set_finger'))}</span>${seg('finger',[['auto',t('fg_auto')],['scroll',t('fg_scroll')],['draw',t('fg_draw')]])}<span class="muted small">${esc(t('fg_hint'))}</span></div>
     <div class="field"><span class="lab">${esc(t('set_smooth'))}</span>${seg('smooth',[[0,t('sm_0')],[1,t('sm_1')],[2,t('sm_2')]])}</div>
     <div class="field"><span class="lab">${esc(t('set_defaults'))}</span>
@@ -3778,7 +3795,7 @@ function magWire(pane){
     const it={t:'s',id:st.id,tool:st.tool,c:st.c,w:st.w,pts:st.pts};if(st.pr&&st.pr.length*2===st.pts.length)it.pr=st.pr;
     const b=snap();pg.items.push(it);commit(b);const ps=E.ps.get(pg.id);if(ps&&ps.vis)renderPage(ps,'ink');scheduleThumbs(pg.id);
     let mx=-1e9;for(let i=0;i<it.pts.length;i+=2)mx=Math.max(mx,it.pts[i]);
-    if(mx>MG.x+MG.w*.82){clearTimeout(MG.adv);MG.adv=setTimeout(()=>magCmd('right'),450)}else clearTimeout(MG.adv);
+    if(S.magAdv!==false&&mx>MG.x+MG.w*.82){clearTimeout(MG.adv);MG.adv=setTimeout(()=>magCmd('right'),450)}else clearTimeout(MG.adv);
     magDraw();
   };
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
@@ -3815,6 +3832,15 @@ Object.assign(ICONS,{
    Jedes Update hängt OBEN einen Eintrag an: {v:<Zahl>,d:'JJJJ-MM-TT',items:[{ic,t:{de,en,fr,it},h:{de,en,fr,it}}]}
    t = Titel, h = so benutzt man es. Die Meldung erscheint einmal pro Gerät nach dem Update. */
 const NEWS=[
+ {v:10,d:'2026-12-02',items:[
+  {ic:'eraser',t:{de:'Wegkritzeln',en:'Scribble to erase',fr:'Gribouiller pour effacer',it:'Scarabocchia per cancellare'},
+   h:{de:'Kritzle mit dem Stift im Zickzack über Striche, die weg sollen. Sie verschwinden sofort, ohne dass du zum Radierer wechselst. Rückgängig holt sie zurück. Ausschalten kannst du es in den Einstellungen.',en:'Scribble a zigzag over strokes you want gone. They disappear right away, no need to switch to the eraser. Undo brings them back. You can turn it off in Settings.',fr:'Gribouille en zigzag sur les traits à supprimer. Ils disparaissent tout de suite, sans passer à la gomme. Annuler les ramène. Désactivable dans les réglages.',it:'Scarabocchia a zigzag sui tratti da togliere. Spariscono subito, senza passare alla gomma. Annulla li riporta. Disattivabile nelle impostazioni.'}},
+  {ic:'focus',t:{de:'Fokusmodus und Nur lesen',en:'Focus mode and read only',fr:'Mode focus et lecture seule',it:'Modalità focus e solo lettura'},
+   h:{de:'Tippe mit vier Fingern aufs Blatt: Alle Leisten verschwinden und nur deine Seite bleibt. Nochmals vier Finger oder «Fokus beenden» holt sie zurück. Unter «…» findest du auch «Nur lesen»: Dann blättert der Stift nur und malt nichts aus Versehen, ideal auf dem Mac.',en:'Tap the page with four fingers: all bars disappear and only your page remains. Four fingers again or “Exit focus” brings them back. Under “…” you also find “Read only”: the pen then only scrolls and never draws by accident, ideal on the Mac.',fr:'Touche la page à quatre doigts : toutes les barres disparaissent. Encore quatre doigts ou « Quitter le focus » les ramène. Sous « … » se trouve aussi « Lecture seule » : le stylet ne fait que défiler, idéal sur Mac.',it:'Tocca la pagina con quattro dita: tutte le barre spariscono. Di nuovo quattro dita o «Esci dal focus» le riporta. Sotto «…» c’è anche «Solo lettura»: la penna scorre soltanto, ideale sul Mac.'}},
+  {ic:'pdf',t:{de:'Schärfere PDFs beim Blättern',en:'Sharper PDFs while scrolling',fr:'PDF plus nets en défilant',it:'PDF più nitidi scorrendo'},
+   h:{de:'Die Seite, die du gerade anschaust, wird jetzt immer zuerst scharf gezeichnet, vor den Miniaturen. Sichtbare Seiten werden nie mehr aus dem Speicher geworfen, darum bleibt auch der obere Rand scharf.',en:'The page you are looking at is now always sharpened first, before the thumbnails. Visible pages are never dropped from memory anymore, so the top edge stays sharp too.',fr:'La page que tu regardes est toujours rendue nette en premier, avant les miniatures. Les pages visibles ne sont plus jamais retirées de la mémoire, le haut reste donc net.',it:'La pagina che stai guardando viene resa nitida per prima, prima delle miniature. Le pagine visibili non vengono più tolte dalla memoria, quindi anche il bordo in alto resta nitido.'}},
+  {ic:'timer',t:{de:'Kleine Verbesserungen',en:'Small improvements',fr:'Petites améliorations',it:'Piccoli miglioramenti'},
+   h:{de:'Fokus-Timer mit eigener Dauer. «Seite leeren …» im Seitenmenü löscht nur Handschrift, nur Marker oder alles. In den Einstellungen: Radierer springt zurück zum Stift, und die Lupe rückt auf Wunsch nicht mehr automatisch weiter.',en:'Focus timer with a custom length. “Clear page …” in the page menu removes only handwriting, only highlighter or everything. In Settings: the eraser can switch back to the pen, and the magnifier can stop moving on by itself.',fr:'Minuteur focus avec durée libre. « Vider la page … » dans le menu de page supprime seulement l’écriture, le surligneur ou tout. Dans les réglages : la gomme peut revenir au stylo et la loupe peut ne plus avancer seule.',it:'Timer focus con durata libera. «Svuota pagina …» nel menu pagina toglie solo scrittura, solo evidenziatore o tutto. Nelle impostazioni: la gomma può tornare alla penna e la lente può non avanzare da sola.'}}]},
  {v:9,d:'2026-12-02',items:[
   {ic:'bolt',t:{de:'Schneller und schärfer',en:'Faster and sharper',fr:'Plus rapide et plus net',it:'Più veloce e più nitido'},
    h:{de:'Ein fertiger Strich erscheint jetzt fast dreimal schneller, und der Stift zeichnet ohne Bild-Verzögerung. Wenn du stark hineinzoomst, werden PDF-Text und Handschrift nach einem kurzen Moment gestochen scharf. Die Seiten-Miniaturen links sind ebenfalls schärfer. Du musst nichts einstellen.',
@@ -3889,6 +3915,7 @@ function tmMenu(a){
   const s=tmStats();
   menu(a,[TM.end?{label:t('tmStop'),fn:tmStop,danger:true}:null,TM.end?'-':null,
     {label:t('tmFocus25'),fn:()=>tmStart(25,'focus')},{label:t('tmFocus50'),fn:()=>tmStart(50,'focus')},'-',
+    {label:t('tmCustom'),fn:tmCustom},'-',
     {label:t('tmBreak5'),fn:()=>tmStart(5,'break')},{label:t('tmBreak15'),fn:()=>tmStart(15,'break')},'-',
     {label:t('tmToday',{n:s.n,m:s.min}),fn:()=>{}}]);
 }
@@ -4003,6 +4030,69 @@ function inkAdd(ps,pg,it){
   const k=ps.ink.getContext('2d');drawStroke(k,it,ps.s);ps.rItems=pg.items;ps.rLen=pg.items.length;
   if(ps.sh){const o=ps.sh._o;const x=ps.sh._c.ink.getContext('2d');x.save();x.setTransform(1,0,0,1,0,0);x.translate(-o.u0*o.s,-o.v0*o.s);drawStroke(x,it,o.s);x.restore();o.items=pg.items;o.len=pg.items.length}
 }
+Object.assign(ICONS,{xclose:'<path d="M6 6l12 12M18 6L6 18"/>',focus:'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>'});
+/* ===== Version 10 ===== */
+/* -- PDF: sichtbare Seiten zuerst, Miniaturen getrennt, sichtbare Bilder nie verwerfen -- */
+const TB=new Map(),TBP=new Set();
+const tbKey=pg=>(E.nb&&E.nb.id)+':'+pg.pdf;
+function pdfPrio(f){if(f._thumb)return 3;const pg=f._pg;const ps=pg&&E.ps.get(pg.id);if(ps&&ps.vis){const d=$('#desk');const c=ps.wrap.offsetTop+ps.wrap.offsetHeight/2;return Math.min(.99,Math.abs(c-(d.scrollTop+d.clientHeight/2))/1e6)}return 2}
+function pdfQpush(pg,fn){fn._pg=pg;pdfQ.push(fn)}
+function thumbPdf(pg){
+  const k=tbKey(pg);if(TB.has(k)||TBP.has(k)||!E.nb)return;TBP.add(k);const nb=E.nb;
+  const fn=async()=>{try{const r=srcOf(nb,pg.pdf);if(!r||E.nb!==nb)return;const doc=await getPdfDoc(r.s);if(!doc||E.nb!==nb)return;const p=await doc.getPage(r.i+1);
+    const s=Math.min(1,Math.round(150*DPR())/pg.w);const vp=p.getViewport({scale:s});const cv=document.createElement('canvas');cv.width=Math.ceil(vp.width);cv.height=Math.ceil(vp.height);
+    await p.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;p.cleanup();if(E.nb!==nb)return;
+    TB.set(k,cv);if(TB.size>90){const f=TB.keys().next().value;TB.delete(f)}
+    thumbOne(pg);const ps=E.ps.get(pg.id);if(ps&&ps.vis&&!pdfBmp(pg))renderPage(ps,'bg')}catch(e){console.warn(e)}finally{TBP.delete(k)}};
+  fn._thumb=true;pdfQ.push(fn);runPdfQ();
+}
+function tbOf(pg){return pg&&pg.pdf!=null?TB.get(tbKey(pg))||null:null}
+
+/* -- Wegkritzeln: über Striche kritzeln löscht sie (wie Goodnotes) -- */
+function isScribble(p){
+  const n=p.length/2;if(n<14)return false;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,L=0,rev=0,lastSign=0;
+  for(let i=0;i<n;i++){const x=p[i*2],y=p[i*2+1];x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);if(i){const dx=x-p[i*2-2];L+=Math.hypot(dx,y-p[i*2-1]);if(Math.abs(dx)>.8){const sg=Math.sign(dx);if(lastSign&&sg!==lastSign)rev++;lastSign=sg}}}
+  const w=x1-x0,h=y1-y0;return rev>=5&&w>8&&L>2.6*(w+h)&&{x0,y0,x1,y1};
+}
+function scribbleHits(pg,bb,p){
+  const pad=3,out=[];const near=(x,y)=>{for(let i=0;i<p.length;i+=2)if(Math.abs(p[i]-x)<7&&Math.abs(p[i+1]-y)<7)return true;return false};
+  for(const it of pg.items){if(it.t!=='s'||!it.pts)continue;let inn=0,hit=false;const m=it.pts.length/2;
+    for(let i=0;i<m;i++){const x=it.pts[i*2],y=it.pts[i*2+1];if(x>=bb.x0-pad&&x<=bb.x1+pad&&y>=bb.y0-pad&&y<=bb.y1+pad){inn++;if(!hit&&i%2===0&&near(x,y))hit=true}}
+    if(hit&&inn>=m*.6)out.push(it.id)}
+  return out;
+}
+function tryScribble(d,it){
+  if(S.scribble===false||d.tool!=='pen'||d.shaped||d.rl||it.tool!=='pen')return false;const bb=isScribble(it.pts);if(!bb)return false;
+  const ids=new Set(scribbleHits(d.pg,bb,it.pts));if(!ids.size)return false;
+  const b=snap();d.pg.items=d.pg.items.filter(x=>!ids.has(x.id));commit(b);renderPage(d.ps,'ink');scheduleThumbs(d.pg.id);gestHint2(t('scribDone',{n:ids.size}));return true;
+}
+function gestHint2(txt){let h=$('#gestHint');if(!h){h=document.createElement('div');h.id='gestHint';document.body.append(h)}h.innerHTML=icon('eraser')+'<span>'+esc(txt)+'</span>';h.classList.remove('on');void h.offsetWidth;h.classList.add('on')}
+
+/* -- Fokusmodus: alles ausser der Seite ausblenden (vier Finger tippen) -- */
+function focusToggle(on){const b=document.body;const v=on==null?!b.classList.contains('focusw'):on;b.classList.toggle('focusw',v);
+  let p=$('#focusX');if(v&&!p){p=document.createElement('button');p.id='focusX';p.type='button';p.innerHTML=icon('xclose')+'<span>'+esc(t('focusExit'))+'</span>';p.onclick=()=>focusToggle(false);document.body.append(p)}else if(!v)p?.remove();
+  setTimeout(()=>{if(E.nb){const zu=E.zu;E.zu=zu+1e-6;setZoom(zu)}},30)}
+
+/* -- Nur lesen: Stift und Maus blättern nur, nichts wird aus Versehen bemalt -- */
+function roToggle(on){E.ro=on==null?!E.ro:on;document.body.classList.toggle('ro',!!E.ro);let p=$('#roPill');
+  if(E.ro&&!p){p=document.createElement('button');p.id='roPill';p.type='button';p.onclick=()=>roToggle(false);document.body.append(p)}
+  if(p){if(E.ro)p.innerHTML=icon('pen')+'<span>'+esc(t('roOff'))+'</span>';else p.remove()}
+  setTimeout(()=>{if(E.nb){const zu=E.zu;E.zu=zu+1e-6;setZoom(zu)}},30)}
+const RO={id:null,x:0,y:0,sl:0,st:0};
+desk.addEventListener('pointerdown',e=>{if(!E.ro||!E.nb||e.pointerType==='touch'||e.button>0)return;if(e.target.closest('button,a,.tx'))return;e.stopImmediatePropagation();e.preventDefault();
+  Object.assign(RO,{id:e.pointerId,x:e.clientX,y:e.clientY,sl:desk.scrollLeft,st:desk.scrollTop});try{desk.setPointerCapture(e.pointerId)}catch(_){}},true);
+desk.addEventListener('pointermove',e=>{if(RO.id!==e.pointerId)return;e.stopImmediatePropagation();desk.scrollLeft=RO.sl-(e.clientX-RO.x);desk.scrollTop=RO.st-(e.clientY-RO.y)},true);
+['pointerup','pointercancel'].forEach(n=>desk.addEventListener(n,e=>{if(RO.id!==e.pointerId)return;e.stopImmediatePropagation();RO.id=null;if(n==='pointerup'&&Math.hypot(e.clientX-RO.x,e.clientY-RO.y)<6)fingerTap(e)},true));
+
+/* -- Seite leeren: nur Handschrift, nur Marker oder alles -- */
+async function clearPage(i){
+  const pg=E.nb.pages[i];if(!pg)return;
+  const f=await dialog(`<h2>${esc(t('clrT'))}</h2><div class="radios"><label><input type="radio" name="k" value="ink" checked> ${esc(t('clrInk'))}</label><label><input type="radio" name="k" value="hl"> ${esc(t('clrHl'))}</label><label><input type="radio" name="k" value="all"> ${esc(t('clrAll'))}</label></div>`,{okLabel:t('clrGo'),danger:true});
+  if(!f)return;const k=f.k.value;const b=snap();
+  pg.items=pg.items.filter(it=>k==='all'?false:k==='hl'?!(it.t==='s'&&it.tool==='hl'):!(it.t==='s'&&it.tool!=='hl'));
+  commit(b);const ps=E.ps.get(pg.id);if(ps&&ps.vis)renderPage(ps,'all');scheduleThumbs(pg.id);
+}
+async function tmCustom(){const v=await ask(t('tmCustomQ'),'30');const m=Math.round(parseFloat(String(v||'').replace(',','.')));if(m>0&&m<=240)tmStart(m,'focus')}
 (async()=>{
   applyTheme();applyI18n();renderLib();
   await initCloud();
