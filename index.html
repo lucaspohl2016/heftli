@@ -780,6 +780,49 @@ html.holo .aih,html.holo .aiq{border-color:var(--rim)}html.holo .aiqq{background
 .shdlg .acts{flex-wrap:wrap}
 html.holo .shopt{border-color:var(--rim)}html.holo .shopt>i,html.holo .shfile{background:var(--glass3)}
 html.holo .shopt:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+
+#ls{position:fixed;inset:0;z-index:105;display:grid;grid-template-rows:auto 1fr;background:var(--bg);color:var(--ink);animation:ckIn .2s ease-out;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.lsh{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
+.lsht{display:flex;align-items:baseline;gap:10px;min-width:0}.lsht svg{width:20px;height:20px;color:var(--accent);align-self:center}.lsht b{font-size:18px;font-weight:600}.lsht small{color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lsh button svg{width:18px;height:18px}
+.lsb{display:grid;grid-template-columns:300px 1fr;min-height:0}
+.lssrc{display:flex;flex-direction:column;gap:8px;padding:14px;border-right:1px solid var(--line);min-height:0;transition:background .3s}
+.lssrc.lsflash{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.lslbl{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.lslist{flex:1;overflow:auto;display:grid;gap:4px;align-content:start;margin:0 -4px;padding:0 4px}
+.lsit{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:10px;cursor:pointer;border:1px solid transparent}
+.lsit:hover{background:var(--soft)}.lsit.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.lsit input{width:16px;height:16px;accent-color:var(--accent);flex:none;margin:0}
+.lsit i{flex:none;width:26px;height:34px;border-radius:4px;display:grid;place-items:center;font:600 7.5px/1 var(--mono,ui-monospace,monospace);color:#fff;letter-spacing:.04em;box-shadow:inset -3px 0 0 rgba(0,0,0,.18)}
+.lsit span{display:grid;min-width:0}.lsit b{font-size:13.5px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lsit small{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lsinfo{margin:0}
+.lsmain{overflow:auto;padding:18px clamp(14px,3vw,36px) 28px;display:grid;gap:16px;align-content:start}
+.lsask{display:grid;gap:10px;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.lsin{width:100%;resize:vertical;min-height:72px;border:0!important;background:transparent!important;box-shadow:none!important;font-size:15.5px;line-height:1.5;padding:4px 6px;outline:none}
+.lsask:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.lsrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.lsseg{display:inline-flex;padding:3px;border-radius:11px;background:var(--soft);gap:2px}.lsseg button{display:inline-flex;align-items:center;gap:6px;border:0!important;background:transparent!important;box-shadow:none!important;padding:6px 11px;border-radius:8px;font-size:13px;color:var(--muted)}
+.lsseg button svg{width:15px;height:15px}.lsseg button.on{background:var(--surface)!important;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)!important}
+.lsgo{display:inline-flex;align-items:center;gap:7px;padding:9px 18px}.lsgo svg{width:16px;height:16px}
+#ls.busy .lsgo{opacity:.55;pointer-events:none}
+.lssug{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.lssug button{display:flex;align-items:flex-start;gap:10px;text-align:left;padding:10px 12px;border-radius:13px;min-height:0}
+.lssug button svg{width:17px;height:17px;color:var(--accent);flex:none;margin-top:1px}.lssug span{display:grid;gap:2px}.lssug b{font-size:13.5px;font-weight:600}.lssug small{font-size:12px;color:var(--muted);line-height:1.35}
+.lssug button.on{border-color:var(--accent)!important;background:color-mix(in srgb,var(--accent) 9%,transparent)!important}
+.lsout{display:grid;gap:12px}.lsout:empty{display:none}
+.lsdoc{padding:22px clamp(16px,3vw,34px);border-radius:16px;background:var(--surface);border:1px solid var(--line);line-height:1.6;font-size:14.5px;max-width:820px}
+.lsdoc h3{font-size:19px;margin:18px 0 6px;color:var(--accent)}.lsdoc h3:first-child{margin-top:0}.lsdoc h4{font-size:15.5px;margin:12px 0 4px}.lsdoc p{margin:0 0 6px}
+.lsdoc p.li{padding-left:calc(16px + var(--lv,0)*18px);text-indent:-16px}.lsdoc p.li::before{content:'•';display:inline-block;width:16px;text-indent:0;color:var(--accent)}
+.lsdoc p.note{border-left:3px solid var(--accent);padding:6px 12px;margin:8px 0 10px;background:color-mix(in srgb,var(--accent) 7%,transparent);border-radius:0 8px 8px 0}
+.lsacts{display:flex;gap:8px;flex-wrap:wrap}.lsacts button{display:inline-flex;align-items:center;gap:6px}.lsacts svg{width:15px;height:15px}
+.lscards{max-width:820px}
+#bStudio{display:inline-flex;align-items:center;gap:6px}#bStudio svg{width:17px;height:17px;color:var(--accent)}
+.lslink{display:flex;align-items:center;gap:7px;margin:0 12px 4px;padding:8px 10px;border-radius:10px;font-size:13px;border:1px dashed var(--line)!important;background:transparent!important;box-shadow:none!important;color:var(--muted)}.lslink svg{width:15px;height:15px;color:var(--accent)}.lslink:hover{color:var(--ink)}
+html.holo #ls{background:var(--bg)}
+html.holo .lsh,html.holo .lssrc{border-color:var(--rim)}
+html.holo .lsask,html.holo .lsdoc{background:var(--glass)!important;border-color:var(--rim2)!important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+html.holo .lsseg{background:var(--glass3)}html.holo .lsseg button.on{background:var(--glass)!important}
+@media (max-width:760px){.lsb{grid-template-columns:1fr;grid-template-rows:auto 1fr}.lssrc{border-right:0;border-bottom:1px solid var(--line);max-height:34vh}.lsht small{display:none}}
 </style>
 </head>
 <body data-layout="classic">
@@ -1446,6 +1489,42 @@ Object.assign(L.de,{tpl_tt:'Stundenplan',tpl_sem:'Semesterplan',tpl_study:'Lernp
 Object.assign(L.en,{tpl_tt:'Timetable',tpl_sem:'Semester plan',tpl_study:'Study plan',tpl_lect:'Lecture',tpl_habit:'Habits',ttSem:'Semester',semWeek:'Week',semSubj:'Course',semW:'Week {n}',semExam:'Exams',stExam:'Exam:',stDate:'Date:',stDay:'Day',stTopic:'Topic',stMat:'Material',stHours:'Hrs',lcSubj:'Course:',lcNo:'No.',lcTopic:'Topic:',lcKey:'KEYWORDS',lcNotes:'NOTES',lcSum:'SUMMARY',hbMonth:'Month:',hbHabit:'Habit',ofReading:'Converting file …',ofDone:'“{n}” imported ({p} pages)',ofBad:'This Word or PowerPoint file could not be read.'});
 Object.assign(L.fr,{tpl_tt:'Horaire',tpl_sem:'Plan du semestre',tpl_study:'Plan de révision',tpl_lect:'Cours',tpl_habit:'Habitudes',ttSem:'Semestre',semWeek:'Semaine',semSubj:'Cours',semW:'Semaine {n}',semExam:'Examens',stExam:'Examen :',stDate:'Date :',stDay:'Jour',stTopic:'Sujet',stMat:'Matériel',stHours:'H',lcSubj:'Cours :',lcNo:'N°',lcTopic:'Sujet :',lcKey:'MOTS-CLÉS',lcNotes:'NOTES',lcSum:'RÉSUMÉ',hbMonth:'Mois :',hbHabit:'Habitude',ofReading:'Conversion du fichier …',ofDone:'« {n} » importé ({p} pages)',ofBad:'Impossible de lire ce fichier Word ou PowerPoint.'});
 Object.assign(L.it,{tpl_tt:'Orario',tpl_sem:'Piano semestrale',tpl_study:'Piano di studio',tpl_lect:'Lezione',tpl_habit:'Abitudini',ttSem:'Semestre',semWeek:'Settimana',semSubj:'Corso',semW:'Settimana {n}',semExam:'Esami',stExam:'Esame:',stDate:'Data:',stDay:'Giorno',stTopic:'Argomento',stMat:'Materiale',stHours:'Ore',lcSubj:'Corso:',lcNo:'N.',lcTopic:'Argomento:',lcKey:'PAROLE CHIAVE',lcNotes:'APPUNTI',lcSum:'RIASSUNTO',hbMonth:'Mese:',hbHabit:'Abitudine',ofReading:'Conversione del file …',ofDone:'«{n}» importato ({p} pagine)',ofBad:'Impossibile leggere questo file Word o PowerPoint.'});
+Object.assign(L.de,{lsTitle:'Lernstudio',lsSub:'Aus deinen PDFs und Heften wird Lernmaterial',lsSources:'Quellen',lsFind:'Hefte und PDFs suchen …',lsPh:'Was soll Claude daraus machen? Zum Beispiel: «Fasse Kapitel 3 zusammen und erkläre die Beweise einfach»',lsOutDoc:'Dokument',lsOutCards:'Karteikarten',lsGo:'Erstellen',lsNone:'Nichts gefunden',lsPick:'Wähle links mindestens ein PDF oder Heft.',lsSel1:'1 Quelle gewählt',lsSel:'{n} Quellen gewählt',lsReading:'Quellen werden gelesen …',lsWriting:'Claude schreibt …',lsEmpty:'In den gewählten Quellen ist kein Text. Bei eingescannten PDFs zuerst die Handschrift- und Text-Suche laufen lassen.',lsNoAi:'Das Lernstudio braucht Claude und läuft darum auf dem Mac in der Claude-App. Was du dort erstellst, ist danach auch auf dem iPad.',lsSaveDoc:'Als Heft speichern',lsAgain:'Neu erstellen',lsDocPre:'Lernblatt',lsCardsPre:'Karten',lsDocSub:'Mit Claude erstellt am {d}',lsSaved:'Lernblatt gespeichert ({n} Seiten)',lsOpenFull:'Im Lernstudio öffnen',lsFromThis:'Lernmaterial erstellen …',
+ lsS_guide:'Lerndokument',lsS_guideP:'Definitionen, Sätze, Beispiele',lsS_guideQ:'Erstelle ein vollständiges Lerndokument: alle wichtigen Definitionen, Sätze und Methoden, je mit einem kurzen Beispiel. Schliesse jedes Kapitel mit einem «Merke:» ab.',
+ lsS_sum:'Zusammenfassung',lsS_sumP:'Das Wichtigste auf 1–2 Seiten',lsS_sumQ:'Fasse den Stoff kompakt auf ein bis zwei Seiten zusammen, gegliedert nach Kapiteln, mit den wichtigsten Aussagen als Punkte.',
+ lsS_cards:'Karteikarten',lsS_cardsP:'Fragen und Antworten zum Üben',lsS_cardsQ:'Mach Karteikarten zu allen prüfungsrelevanten Begriffen, Sätzen und Methoden.',
+ lsS_formulas:'Formelsammlung',lsS_formulasP:'Alle Formeln mit Bedeutung',lsS_formulasQ:'Erstelle eine Formelsammlung: jede wichtige Formel mit Name, Bedeutung der Variablen und wann man sie braucht, nach Themen geordnet.',
+ lsS_exam:'Prüfungsfragen',lsS_examP:'Typische Aufgaben mit Lösungen',lsS_examQ:'Stelle 8 typische Prüfungsaufgaben zu diesem Stoff, von leicht bis schwer, jeweils mit vollständiger Lösung Schritt für Schritt.',
+ lsS_gloss:'Glossar',lsS_glossP:'Begriffe von A bis Z',lsS_glossQ:'Erstelle ein alphabetisches Glossar aller Fachbegriffe, je mit einer kurzen, genauen Erklärung.',
+ lsS_simple:'Einfach erklärt',lsS_simpleP:'Schwierige Stellen verständlich',lsS_simpleQ:'Erkläre die schwierigsten Stellen dieses Stoffs so einfach wie möglich, mit Intuition und anschaulichen Beispielen.',
+ lsS_plan:'Lernplan',lsS_planP:'Stoff auf Tage verteilt',lsS_planQ:'Teile den Stoff in einen Lernplan für 7 Tage auf: was ich an jedem Tag lerne und wie ich mich am Ende selbst prüfe.'});
+Object.assign(L.en,{lsTitle:'Study studio',lsSub:'Turn your PDFs and notebooks into study material',lsSources:'Sources',lsFind:'Search notebooks and PDFs …',lsPh:'What should Claude make from this? For example: “Summarise chapter 3 and explain the proofs simply”',lsOutDoc:'Document',lsOutCards:'Flashcards',lsGo:'Create',lsNone:'Nothing found',lsPick:'Pick at least one PDF or notebook on the left.',lsSel1:'1 source selected',lsSel:'{n} sources selected',lsReading:'Reading sources …',lsWriting:'Claude is writing …',lsEmpty:'The selected sources contain no text. For scanned PDFs, run the handwriting and text search first.',lsNoAi:'The study studio needs Claude, so it runs on the Mac in the Claude app. Whatever you create there also shows up on the iPad.',lsSaveDoc:'Save as notebook',lsAgain:'Create again',lsDocPre:'Study sheet',lsCardsPre:'Cards',lsDocSub:'Created with Claude on {d}',lsSaved:'Study sheet saved ({n} pages)',lsOpenFull:'Open in study studio',lsFromThis:'Create study material …',
+ lsS_guide:'Study guide',lsS_guideP:'Definitions, theorems, examples',lsS_guideQ:'Write a complete study guide: all important definitions, theorems and methods, each with a short example. End each chapter with a “Key takeaway:”.',
+ lsS_sum:'Summary',lsS_sumP:'The essentials on 1–2 pages',lsS_sumQ:'Summarise the material compactly on one to two pages, organised by chapter, with the key statements as bullet points.',
+ lsS_cards:'Flashcards',lsS_cardsP:'Questions and answers to practise',lsS_cardsQ:'Make flashcards for all exam-relevant terms, theorems and methods.',
+ lsS_formulas:'Formula sheet',lsS_formulasP:'Every formula with its meaning',lsS_formulasQ:'Create a formula sheet: every important formula with its name, the meaning of the variables and when to use it, grouped by topic.',
+ lsS_exam:'Exam questions',lsS_examP:'Typical problems with solutions',lsS_examQ:'Write 8 typical exam problems on this material, from easy to hard, each with a full step-by-step solution.',
+ lsS_gloss:'Glossary',lsS_glossP:'Terms from A to Z',lsS_glossQ:'Create an alphabetical glossary of all technical terms, each with a short, precise explanation.',
+ lsS_simple:'Explained simply',lsS_simpleP:'Hard parts made clear',lsS_simpleQ:'Explain the hardest parts of this material as simply as possible, with intuition and concrete examples.',
+ lsS_plan:'Study plan',lsS_planP:'Material spread over days',lsS_planQ:'Split the material into a 7-day study plan: what I learn each day and how I test myself at the end.'});
+Object.assign(L.fr,{lsTitle:'Studio d’étude',lsSub:'Tes PDF et cahiers deviennent du matériel d’étude',lsSources:'Sources',lsFind:'Chercher cahiers et PDF …',lsPh:'Que doit en faire Claude ? Par exemple : « Résume le chapitre 3 et explique simplement les preuves »',lsOutDoc:'Document',lsOutCards:'Fiches',lsGo:'Créer',lsNone:'Rien trouvé',lsPick:'Choisis au moins un PDF ou cahier à gauche.',lsSel1:'1 source choisie',lsSel:'{n} sources choisies',lsReading:'Lecture des sources …',lsWriting:'Claude écrit …',lsEmpty:'Les sources choisies ne contiennent pas de texte. Pour les PDF scannés, lance d’abord la recherche d’écriture et de texte.',lsNoAi:'Le studio d’étude a besoin de Claude et fonctionne donc sur le Mac dans l’app Claude. Ce que tu y crées apparaît aussi sur l’iPad.',lsSaveDoc:'Enregistrer comme cahier',lsAgain:'Recréer',lsDocPre:'Fiche d’étude',lsCardsPre:'Fiches',lsDocSub:'Créé avec Claude le {d}',lsSaved:'Fiche d’étude enregistrée ({n} pages)',lsOpenFull:'Ouvrir dans le studio d’étude',lsFromThis:'Créer du matériel d’étude …',
+ lsS_guide:'Document d’étude',lsS_guideP:'Définitions, théorèmes, exemples',lsS_guideQ:'Rédige un document d’étude complet : toutes les définitions, théorèmes et méthodes importants, chacun avec un court exemple. Termine chaque chapitre par « À retenir : ».',
+ lsS_sum:'Résumé',lsS_sumP:'L’essentiel sur 1–2 pages',lsS_sumQ:'Résume la matière sur une à deux pages, par chapitre, avec les énoncés clés en puces.',
+ lsS_cards:'Fiches',lsS_cardsP:'Questions et réponses pour s’entraîner',lsS_cardsQ:'Crée des fiches pour tous les termes, théorèmes et méthodes importants pour l’examen.',
+ lsS_formulas:'Formulaire',lsS_formulasP:'Chaque formule et son sens',lsS_formulasQ:'Crée un formulaire : chaque formule importante avec son nom, le sens des variables et quand l’utiliser, par thème.',
+ lsS_exam:'Questions d’examen',lsS_examP:'Exercices types avec solutions',lsS_examQ:'Propose 8 exercices d’examen typiques sur cette matière, du facile au difficile, chacun avec une solution détaillée pas à pas.',
+ lsS_gloss:'Glossaire',lsS_glossP:'Termes de A à Z',lsS_glossQ:'Crée un glossaire alphabétique de tous les termes techniques, chacun avec une explication courte et précise.',
+ lsS_simple:'Expliqué simplement',lsS_simpleP:'Les passages difficiles, clairs',lsS_simpleQ:'Explique les passages les plus difficiles aussi simplement que possible, avec de l’intuition et des exemples concrets.',
+ lsS_plan:'Plan de révision',lsS_planP:'La matière répartie sur des jours',lsS_planQ:'Répartis la matière en un plan de révision sur 7 jours : ce que j’apprends chaque jour et comment je me teste à la fin.'});
+Object.assign(L.it,{lsTitle:'Studio di studio',lsSub:'I tuoi PDF e quaderni diventano materiale di studio',lsSources:'Fonti',lsFind:'Cerca quaderni e PDF …',lsPh:'Cosa deve farne Claude? Per esempio: «Riassumi il capitolo 3 e spiega le dimostrazioni in modo semplice»',lsOutDoc:'Documento',lsOutCards:'Flashcard',lsGo:'Crea',lsNone:'Niente trovato',lsPick:'Scegli a sinistra almeno un PDF o quaderno.',lsSel1:'1 fonte scelta',lsSel:'{n} fonti scelte',lsReading:'Lettura delle fonti …',lsWriting:'Claude sta scrivendo …',lsEmpty:'Le fonti scelte non contengono testo. Per i PDF scansionati avvia prima la ricerca di scrittura e testo.',lsNoAi:'Lo studio ha bisogno di Claude e quindi funziona sul Mac nell’app Claude. Ciò che crei lì appare anche sull’iPad.',lsSaveDoc:'Salva come quaderno',lsAgain:'Crea di nuovo',lsDocPre:'Scheda di studio',lsCardsPre:'Carte',lsDocSub:'Creato con Claude il {d}',lsSaved:'Scheda salvata ({n} pagine)',lsOpenFull:'Apri nello studio',lsFromThis:'Crea materiale di studio …',
+ lsS_guide:'Documento di studio',lsS_guideP:'Definizioni, teoremi, esempi',lsS_guideQ:'Scrivi un documento di studio completo: tutte le definizioni, i teoremi e i metodi importanti, ognuno con un breve esempio. Chiudi ogni capitolo con «Da ricordare:».',
+ lsS_sum:'Riassunto',lsS_sumP:'L’essenziale in 1–2 pagine',lsS_sumQ:'Riassumi la materia in una o due pagine, per capitolo, con i concetti chiave a punti.',
+ lsS_cards:'Flashcard',lsS_cardsP:'Domande e risposte per esercitarsi',lsS_cardsQ:'Crea flashcard per tutti i termini, teoremi e metodi rilevanti per l’esame.',
+ lsS_formulas:'Formulario',lsS_formulasP:'Ogni formula con il suo significato',lsS_formulasQ:'Crea un formulario: ogni formula importante con nome, significato delle variabili e quando usarla, per argomento.',
+ lsS_exam:'Domande d’esame',lsS_examP:'Esercizi tipici con soluzioni',lsS_examQ:'Proponi 8 esercizi d’esame tipici su questa materia, dal facile al difficile, ognuno con soluzione completa passo per passo.',
+ lsS_gloss:'Glossario',lsS_glossP:'Termini dalla A alla Z',lsS_glossQ:'Crea un glossario alfabetico di tutti i termini tecnici, ognuno con una spiegazione breve e precisa.',
+ lsS_simple:'Spiegato semplice',lsS_simpleP:'I passaggi difficili, chiari',lsS_simpleQ:'Spiega i passaggi più difficili nel modo più semplice possibile, con intuizione ed esempi concreti.',
+ lsS_plan:'Piano di studio',lsS_planP:'La materia divisa in giorni',lsS_planQ:'Dividi la materia in un piano di studio di 7 giorni: cosa imparo ogni giorno e come mi verifico alla fine.'});
 function t(k,v){let s=(L[S.lang]||L.de)[k];if(s==null)s=L.de[k];if(s==null)s=k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s}
 
 /* =========================================================
@@ -4338,6 +4417,10 @@ Object.assign(ICONS,{
    Jedes Update hängt OBEN einen Eintrag an: {v:<Zahl>,d:'JJJJ-MM-TT',items:[{ic,t:{de,en,fr,it},h:{de,en,fr,it}}]}
    t = Titel, h = so benutzt man es. Die Meldung erscheint einmal pro Gerät nach dem Update. */
 const NEWS=[
+ {v:30,d:'2026-12-02',items:[
+  {ic:'studio',t:{de:'Lernstudio',en:'Study studio',fr:'Studio d’étude',it:'Studio di studio'},
+   h:{de:'In der Bibliothek gibt es oben den neuen Knopf «Lernstudio» (auch über ⌘K oder im Menü «…» eines Hefts). Links wählst du ein oder mehrere PDFs und Hefte, rechts schreibst du, was Claude daraus machen soll, oder tippst auf einen Vorschlag: Lerndokument, Zusammenfassung, Karteikarten, Formelsammlung, Prüfungsfragen, Glossar, Einfach erklärt oder Lernplan. Das Ergebnis erscheint live und wird mit einem Tipp zum neuen Heft oder Karteikarten-Stapel. Läuft auf dem Mac in der Claude-App, die Ergebnisse sind danach auch auf dem iPad.',en:'The library has a new “Study studio” button at the top (also via ⌘K or a notebook’s “…” menu). On the left pick one or more PDFs and notebooks, on the right type what Claude should make from them or tap a suggestion: study guide, summary, flashcards, formula sheet, exam questions, glossary, explained simply or study plan. The result appears live and one tap turns it into a new notebook or flashcard deck. Runs on the Mac in the Claude app; the results then also show up on the iPad.',fr:'La bibliothèque a un nouveau bouton « Studio d’étude » en haut (aussi via ⌘K ou le menu « … » d’un cahier). À gauche choisis un ou plusieurs PDF et cahiers, à droite écris ce que Claude doit en faire ou touche une suggestion : document d’étude, résumé, fiches, formulaire, questions d’examen, glossaire, expliqué simplement ou plan de révision. Le résultat apparaît en direct et devient d’un toucher un nouveau cahier ou paquet de fiches. Fonctionne sur le Mac dans l’app Claude ; les résultats apparaissent ensuite aussi sur l’iPad.',it:'La libreria ha in alto il nuovo pulsante «Studio di studio» (anche con ⌘K o dal menu «…» di un quaderno). A sinistra scegli uno o più PDF e quaderni, a destra scrivi cosa deve farne Claude o tocca un suggerimento: documento di studio, riassunto, flashcard, formulario, domande d’esame, glossario, spiegato semplice o piano di studio. Il risultato appare dal vivo e con un tocco diventa un nuovo quaderno o mazzo di flashcard. Funziona sul Mac nell’app Claude; i risultati appaiono poi anche sull’iPad.'}},
+ ]},
  {v:29,d:'2026-12-02',items:[
   {ic:'office',t:{de:'Word und PowerPoint importieren',en:'Import Word and PowerPoint',fr:'Importer Word et PowerPoint',it:'Importare Word e PowerPoint'},
    h:{de:'«PDF importieren» in der Bibliothek nimmt jetzt auch .docx- und .pptx-Dateien. Folien werden zu Seiten im Folienformat, mit Titeln, Aufzählungen und Bildern an ihrem Platz, und du kannst direkt darauf schreiben. Word-Dokumente werden zu A4-Seiten mit Überschriften, Listen, Tabellen und Bildern als bearbeitbarer Text.',en:'“Import PDF” in the library now also takes .docx and .pptx files. Slides become pages in slide format, with titles, bullet points and images in place, ready to write on. Word documents become A4 pages with headings, lists, tables and images as editable text.',fr:'« Importer un PDF » dans la bibliothèque accepte aussi les fichiers .docx et .pptx. Les diapositives deviennent des pages au format diapo, avec titres, puces et images à leur place, prêtes à annoter. Les documents Word deviennent des pages A4 avec titres, listes, tableaux et images en texte modifiable.',it:'«Importa PDF» nella libreria ora accetta anche file .docx e .pptx. Le slide diventano pagine in formato slide, con titoli, elenchi puntati e immagini al loro posto, pronte per scriverci. I documenti Word diventano pagine A4 con titoli, elenchi, tabelle e immagini come testo modificabile.'}},
@@ -6046,6 +6129,155 @@ importPdfFiles=async function(files,path=Lib.path){
   if(last&&all.length===1)openNb(last,0);
 };
 {const pi=$('#pdfIn');if(pi&&!/docx/.test(pi.accept))pi.accept+=',.docx,.pptx,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation'}
+/* ===== Version 30: Lernstudio – aus PDFs und Heften Lerndokumente, Zusammenfassungen und Karteikarten machen ===== */
+ICONS.studio='<path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z"/><path d="M4 19h16"/><path d="M7 22h10"/>';
+const LS={sel:new Set(),out:'doc',busy:false,res:null,ctl:null};
+const LS_SUG=[
+  {k:'guide',out:'doc',ic:'book'},{k:'sum',out:'doc',ic:'pages'},{k:'cards',out:'cards',ic:'cards'},{k:'formulas',out:'doc',ic:'fx'},
+  {k:'exam',out:'doc',ic:'check'},{k:'gloss',out:'doc',ic:'search'},{k:'simple',out:'doc',ic:'spark'},{k:'plan',out:'doc',ic:'cal'}];
+const lsNbs=()=>[...Lib.nbs.entries()].filter(([,m])=>m&&!m.trash&&!m.quick).sort((a,b)=>((b[1].kind==='pdf')-(a[1].kind==='pdf'))||((b[1].modified||0)-(a[1].modified||0)));
+function lsOpen(pre){
+  $('#ls')?.remove();$('#aiPanel')?.remove();$('#eAi')?.classList.remove('on');
+  LS.sel=new Set(pre?[pre]:E.nb&&!$('#vEd').hidden?[E.nb.id]:[]);LS.res=null;
+  const el=document.createElement('div');el.id='ls';el.setAttribute('role','dialog');el.setAttribute('aria-label',t('lsTitle'));
+  el.innerHTML=`<header class="lsh"><span class="lsht">${icon('studio')}<b>${esc(t('lsTitle'))}</b><small>${esc(t('lsSub'))}</small></span><button type="button" class="ghost" data-a="x" aria-label="✕">${icon('xclose')}</button></header>
+   <div class="lsb">
+    <aside class="lssrc"><div class="lslbl">${esc(t('lsSources'))}</div><input type="search" class="lsq" placeholder="${esc(t('lsFind'))}"><div class="lslist"></div><p class="muted small lsinfo"></p></aside>
+    <section class="lsmain">
+     <div class="lsask"><textarea class="lsin" rows="3" placeholder="${esc(t('lsPh'))}"></textarea>
+      <div class="lsrow"><div class="lsseg" role="radiogroup"><button type="button" data-o="doc">${icon('pages')}<span>${esc(t('lsOutDoc'))}</span></button><button type="button" data-o="cards">${icon('cards')}<span>${esc(t('lsOutCards'))}</span></button></div>
+      <button type="button" class="primary lsgo">${icon('spark')}<span>${esc(t('lsGo'))}</span></button></div></div>
+     <div class="lssug">${LS_SUG.map(s=>`<button type="button" data-s="${s.k}">${icon(s.ic)}<span><b>${esc(t('lsS_'+s.k))}</b><small>${esc(t('lsS_'+s.k+'P'))}</small></span></button>`).join('')}</div>
+     <div class="lsout"></div>
+    </section>
+   </div>`;
+  document.body.append(el);
+  el.querySelector('[data-a=x]').onclick=lsClose;
+  el.querySelector('.lsq').oninput=()=>lsList();
+  el.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>lsSetOut(b.dataset.o));
+  el.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const s=LS_SUG.find(x=>x.k===b.dataset.s);el.querySelector('.lsin').value=t('lsS_'+s.k+'Q');lsSetOut(s.out);el.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('on',x===b));el.querySelector('.lsin').focus()});
+  el.querySelector('.lsin').oninput=()=>el.querySelectorAll('[data-s].on').forEach(x=>x.classList.remove('on'));
+  el.querySelector('.lsgo').onclick=()=>lsRun();
+  lsSetOut('doc');lsList();
+  if(!aiOk()){el.querySelector('.lsout').innerHTML=`<p class="aiwarn">${esc(t('lsNoAi'))}</p>`;el.querySelectorAll('.lsgo,.lsin,[data-s],[data-o]').forEach(b=>b.disabled=true)}
+  setTimeout(()=>el.querySelector('.lsin')?.focus({preventScroll:true}),60);
+}
+function lsClose(){LS.ctl&&LS.ctl.abort();$('#ls')?.remove()}
+function lsSetOut(o){LS.out=o;$$('#ls [data-o]').forEach(b=>{b.classList.toggle('on',b.dataset.o===o);b.setAttribute('aria-checked',b.dataset.o===o)})}
+function lsList(){
+  const el=$('#ls');if(!el)return;const q=el.querySelector('.lsq').value.trim();const all=lsNbs();
+  const rows=(q?all.filter(([,m])=>ckScore(q,(m.title||'')+' '+(m.folder||[]).join(' '))>0):all).slice(0,80);
+  const L=el.querySelector('.lslist');
+  L.innerHTML=rows.length?rows.map(([id,m])=>`<label class="lsit${LS.sel.has(id)?' on':''}"><input type="checkbox" value="${esc(id)}"${LS.sel.has(id)?' checked':''}><i style="background:${esc(m.cover||'#2f55d4')}">${m.kind==='pdf'?'PDF':''}</i><span><b>${esc(m.title||t('untitled'))}</b><small>${esc([(m.folder||[]).join(' › '),m.n===1?t('page1'):t('pages',{n:m.n||0})].filter(Boolean).join(' · '))}</small></span></label>`).join(''):`<p class="muted small">${esc(t('lsNone'))}</p>`;
+  L.querySelectorAll('input').forEach(i=>i.onchange=()=>{i.checked?LS.sel.add(i.value):LS.sel.delete(i.value);i.closest('.lsit').classList.toggle('on',i.checked);lsInfo()});
+  lsInfo();
+}
+function lsInfo(){const el=$('#ls');if(!el)return;const n=LS.sel.size;el.querySelector('.lsinfo').textContent=n?t(n===1?'lsSel1':'lsSel',{n}):t('lsPick')}
+async function lsContext(){
+  const ids=[...LS.sel],per=Math.floor(110000/Math.max(1,ids.length));let out='',pages=0;const titles=[];
+  for(const id of ids){const nb=E.nb&&E.nb.id===id?E.nb:await loadFullNb(id);const c=aiContext(nb,per);titles.push(nb.title||t('untitled'));
+    if(c.text){out+=`\n\n===== «${nb.title||t('untitled')}» =====\n`+c.text;pages+=c.pages}}
+  return {text:out.trim(),pages,titles};
+}
+async function lsRun(){
+  const el=$('#ls');if(!el||LS.busy)return;if(!aiOk()){toast(t('aiNoHere'));return}
+  const ask=el.querySelector('.lsin').value.trim()||t('lsS_guideQ');const o=el.querySelector('.lsout');
+  if(!LS.sel.size){o.innerHTML=`<p class="aiwarn">${esc(t('lsPick'))}</p>`;el.querySelector('.lssrc').classList.add('lsflash');setTimeout(()=>el.querySelector('.lssrc')?.classList.remove('lsflash'),900);return}
+  LS.busy=true;el.classList.add('busy');o.innerHTML=`<div class="aiload"><i class="aispin"></i><span>${esc(t('lsReading'))}</span></div>`;
+  try{
+    const ctx=await lsContext();if(!ctx.text){o.innerHTML=`<p class="aiwarn">${esc(t('lsEmpty'))}</p>`;return}
+    o.querySelector('.aiload span').textContent=t('lsWriting');
+    const base=`You are an excellent study coach for a university student (ETH Zürich). Below is the content of their course material (PDF text and notes), from ${ctx.titles.length} source(s). Answer in ${aiLang()}. No LaTeX; use Unicode math symbols (², √, ∫, ∑, ≤, →, α …) and plain fractions like a/b. When you use something from a page, cite it briefly as (${t('ckPage',{n:'N'})})${ctx.titles.length>1?' together with the source title':''}.\n\n${ctx.text}\n\n`;
+    let prompt;
+    if(LS.out==='cards')prompt=base+`Student's request: ${ask}\n\nCreate 10 to 30 flashcards that fit the request. Reply ONLY with JSON: an array of objects {"q": question, "a": short answer}. Questions specific, answers at most 3 short lines.`;
+    else prompt=base+`Student's request: ${ask}\n\nWrite the result as a well-structured study document. Formatting rules (strict): a line starting with "# " is a main heading, "## " a subheading, "• " a bullet point (indent sub-bullets with two spaces), a line starting with "Merke:" is a key takeaway. No other markdown: no **, no tables, no code blocks. Keep paragraphs short.`;
+    LS.ctl=new AbortController();
+    const r=await HW.s(prompt,{modelTier:'complex',cache:false,signal:LS.ctl.signal,onText:LS.out==='doc'?(({text})=>lsShowDoc(text,true)):undefined});
+    const text=(r&&r.text||'').trim();if(!$('#ls'))return;
+    if(LS.out==='cards'){const m=text.match(/\[[\s\S]*\]/);let cards=[];try{cards=JSON.parse(m?m[0]:text)}catch(e){}cards=(Array.isArray(cards)?cards:[]).filter(c=>c&&c.q&&c.a).slice(0,60);
+      if(!cards.length){o.innerHTML=`<p class="aiwarn">${esc(t('aiCardsFail'))}</p>`;return}LS.res={k:'cards',cards,ask,titles:ctx.titles};lsShowCards()}
+    else{if(!text){o.innerHTML=`<p class="aiwarn">${esc(t('aiNothing'))}</p>`;return}LS.res={k:'doc',text,ask,titles:ctx.titles};lsShowDoc(text,false)}
+  }catch(e){if(e&&e.name==='AbortError')return;const c=e&&(e.code||e.message)||String(e);o.innerHTML=`<p class="aiwarn">${esc(c==='not_granted'?t('aiDenied'):c==='rate_limited'?t('aiRate'):t('aiErr',{e:c}))}</p>`}
+  finally{LS.busy=false;LS.ctl=null;$('#ls')?.classList.remove('busy')}
+}
+/* einfache Auszeichnung: # Titel, ## Untertitel, • Punkt, Merke: */
+function lsParse(text){
+  return String(text).replace(/\*\*/g,'').split('\n').map(l=>{
+    if(/^#\s+/.test(l))return {k:'h1',t:l.replace(/^#\s+/,'')};if(/^#{2,}\s+/.test(l))return {k:'h2',t:l.replace(/^#+\s+/,'')};
+    const b=l.match(/^(\s*)[•\-\*]\s+(.*)$/);if(b)return {k:'li',t:b[2],lv:Math.min(3,Math.floor(b[1].length/2))};
+    if(/^(Merke|Key takeaway|Remember|À retenir|Da ricordare)\s*:/i.test(l))return {k:'note',t:l};
+    return l.trim()?{k:'p',t:l}:{k:'gap'}});
+}
+function lsShowDoc(text,live){
+  const o=$('#ls .lsout');if(!o)return;
+  const body=lsParse(text).map(b=>b.k==='gap'?'':b.k==='h1'?`<h3>${esc(b.t)}</h3>`:b.k==='h2'?`<h4>${esc(b.t)}</h4>`:b.k==='li'?`<p class="li" style="--lv:${b.lv}">${aiLinkify(b.t)}</p>`:b.k==='note'?`<p class="note">${aiLinkify(b.t)}</p>`:`<p>${aiLinkify(b.t)}</p>`).join('');
+  o.innerHTML=`<article class="lsdoc">${body}</article>`+(live?`<div class="aiload"><i class="aispin"></i><span>${esc(t('lsWriting'))}</span></div>`:`<div class="lsacts"><button type="button" class="primary" data-a="save">${icon('plus')}<span>${esc(t('lsSaveDoc'))}</span></button><button type="button" class="ghost" data-a="copy">${esc(t('txCopy'))}</button><button type="button" class="ghost" data-a="again">${esc(t('lsAgain'))}</button></div><p class="muted small" style="margin:0">${esc(t('mcHint'))}</p>`);
+  if(live)return;
+  o.querySelector('[data-a=save]').onclick=()=>lsSaveDoc();
+  o.querySelector('[data-a=copy]').onclick=async()=>{try{await navigator.clipboard.writeText(text);toast(t('copied'))}catch(e){toast(t('aiCopyFail'))}};
+  o.querySelector('[data-a=again]').onclick=()=>lsRun();
+}
+function lsShowCards(){
+  const o=$('#ls .lsout'),r=LS.res;if(!o||!r)return;
+  o.innerHTML=`<ol class="aicards lscards">${r.cards.map(c=>`<li><b>${esc(c.q)}</b><span>${esc(c.a)}</span></li>`).join('')}</ol><div class="lsacts"><button type="button" class="primary" data-a="save">${icon('cards')}<span>${esc(t('aiDeck',{n:r.cards.length}))}</span></button><button type="button" class="ghost" data-a="again">${esc(t('lsAgain'))}</button></div>`;
+  o.querySelector('[data-a=save]').onclick=()=>lsSaveCards();o.querySelector('[data-a=again]').onclick=()=>lsRun();
+}
+const lsTitle=pre=>{const r=LS.res;const s=r.titles.length===1?r.titles[0]:r.titles.slice(0,2).join(', ')+(r.titles.length>2?' …':'');return pre+': '+s};
+const lsFolder=()=>{const id=[...LS.sel][0];return (Lib.nbs.get(id)||{}).folder||[]};
+const lsCover=()=>{const id=[...LS.sel][0];return (Lib.nbs.get(id)||{}).cover||'#2f55d4'};
+/* Lerndokument als neues Heft: A4-Seiten mit Überschriften, Punkten und Merke-Kästen */
+async function lsSaveDoc(){
+  const r=LS.res;if(!r||r.k!=='doc')return;
+  const nb=newNb(lsTitle(t('lsDocPre')),lsCover(),'a4','blank',S.defPaper||'white','nb',lsFolder());nb.pages=[];
+  const W=595,H=842,M=52,cw=W-2*M,dark=S.defPaper==='dark',ink=dark?'#e8ecf4':'#1d2230',acc=dark?'#8fa8ff':'#2f55d4';let pg=null,y=0;
+  const np=()=>{pg=newPage('a4','blank',S.defPaper||'white');nb.pages.push(pg);y=M};np();
+  pg.items.push(...(()=>{const head=lsTitle(t('lsDocPre'));const it={t:'t',id:uid(),x:M,y:M,w:cw,size:22,c:ink,text:head};it.lines=wrapText(head,22,cw);y=M+textH(it)+4;
+    const sub=t('lsDocSub',{d:new Date().toLocaleDateString(loc(),{day:'numeric',month:'long',year:'numeric'})});const s2={t:'t',id:uid(),x:M,y:r1(y),w:cw,size:10,c:dark?'#9aa3b5':'#6b7385',text:sub};s2.lines=[sub];y+=22;return [it,s2]})());
+  pg.ttl=lsTitle(t('lsDocPre')).slice(0,80);
+  const add=(text,size,col,before,after,indent=0,box=false,bold=false)=>{
+    y+=before;let lines=wrapText(text,size,cw-indent-(box?20:0));const lh=size*1.3;
+    if(box&&y+lines.length*lh+16>H-M&&lines.length*lh<H/2)np();
+    while(lines.length){const room=Math.floor((H-M-y-(box?16:0))/lh);if(room<1||(room<2&&lines.length>1&&size>13)){np();continue}
+      const part=lines.slice(0,room);lines=lines.slice(room);const x=M+indent+(box?12:0);
+      if(box){const bx=M+indent+2;pg.items.push({t:'s',id:uid(),tool:'pen',c:acc,w:3,pts:[bx,r1(y+3),bx,r1(y+part.length*lh+11)],sharp:true})}
+      const it={t:'t',id:uid(),x:r1(x),y:r1(y+(box?7:0)),w:r1(cw-indent-(box?20:0)),size,c:col,text:part.join('\n'),...(bold?{bold:true}:{})};it.lines=part;pg.items.push(it);y+=part.length*lh+(box?14:0);if(lines.length)np()}
+    y+=after};
+  for(const b of lsParse(r.text)){
+    if(b.k==='gap'){y+=4;continue}
+    if(b.k==='h1'){if(y>H-M-90)np();add(b.t,17,acc,y>M+10?12:0,4,0,false,true);if(!pg.ttl)pg.ttl=b.t.slice(0,80)}
+    else if(b.k==='h2'){if(y>H-M-60)np();add(b.t,13.5,ink,8,3,0,false,true)}
+    else if(b.k==='li')add('•  '+b.t,11,ink,0,2,12+b.lv*14);
+    else if(b.k==='note')add(b.t,11,ink,4,6,0,true);
+    else add(b.t,11,ink,0,5);
+  }
+  const ok=await lsCreate(nb);if(ok)toast(t('lsSaved',{n:nb.pages.length}));
+}
+async function lsSaveCards(){
+  const r=LS.res;if(!r||r.k!=='cards')return;
+  const nb=newNb(lsTitle(t('lsCardsPre')),lsCover(),'card','card',S.defPaper||'white','nb',lsFolder());
+  nb.pages=r.cards.map(()=>newPage('card','card',S.defPaper||'white'));const col=S.defPaper==='dark'?'#e8ecf4':'#1d2230';
+  nb.pages.forEach((pg,i)=>{const mk=(txt,y,size)=>{const it={t:'t',id:uid(),x:28,y,w:pg.w-56,text:txt,size,c:col};it.lines=wrapText(txt,size,it.w);return it};pg.items.push(mk(String(r.cards[i].q),70,20),mk(String(r.cards[i].a),pg.h/2+50,17))});
+  const ok=await lsCreate(nb);if(ok)toast(t('aiDeckDone',{n:r.cards.length}));
+}
+async function lsCreate(nb){
+  try{const th=thumbData(nb);const id=await createNb(nb,th);Lib.nbs.set(id,nbMetaFull(nb,th));if(typeof libChanged==='function')libChanged();lsClose();await openNb(id,0);return true}
+  catch(e){toast(dbErr(e));return false}
+}
+/* Einstiege: Bibliothek, Claude-Panel im Heft, Schnellsuche, Heft-Menü */
+{const ref=$('#bImport');if(ref&&!$('#bStudio')){const b=document.createElement('button');b.id='bStudio';b.innerHTML=icon('studio')+`<span>${esc(t('lsTitle'))}</span>`;b.onclick=()=>lsOpen();ref.before(b)}}
+const _applyI18n30=applyI18n;
+applyI18n=function(...a){const r=_applyI18n30.apply(this,a);const b=$('#bStudio span');if(b)b.textContent=t('lsTitle');return r};
+const _aiPanel30=aiPanel;
+aiPanel=function(...a){const r=_aiPanel30.apply(this,a);const p=$('#aiPanel');if(p&&!p.querySelector('[data-a=studio]')){const b=document.createElement('button');b.type='button';b.dataset.a='studio';b.className='lslink';b.innerHTML=icon('studio')+`<span>${esc(t('lsOpenFull'))}</span>`;b.onclick=()=>lsOpen(E.nb&&E.nb.id);p.querySelector('.aiacts')?.after(b)}return r};
+const _ckCommands30=ckCommands;
+ckCommands=function(){const c=_ckCommands30();c.push({g:'cmd',ic:'studio',label:t('lsTitle'),fn:()=>lsOpen(),kw:'ki ai claude lernen study zusammenfassung lerndokument karteikarten flashcards pdf',b:2});return c};
+const _menu30=menu;
+menu=function(a,items){
+  const i=(items||[]).findIndex(x=>x&&x!=='-'&&x.label===t('exportPdf'));
+  if(i>=0&&aiOk()){const id=_hfMenuId||(E.nb&&!$('#vEd').hidden?E.nb.id:null);if(id)items=[...items.slice(0,i),{label:t('lsFromThis'),fn:()=>lsOpen(id)},...items.slice(i)]}
+  return _menu30(a,items);
+};
+document.addEventListener('keydown',e=>{if(!$('#ls')||$('.scrim'))return;if(e.key==='Escape'){e.stopPropagation();e.preventDefault();lsClose()}else if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();lsRun()}},true);
 (async()=>{
   applyTheme();applyI18n();renderLib();nightApply();holoBoot();
   await initCloud();
