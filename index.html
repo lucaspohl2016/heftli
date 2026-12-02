@@ -732,6 +732,12 @@ html.holo #refPane{background:transparent;border-left:1px solid var(--rim2)}
 .selmenu .elbtn{display:inline-flex;align-items:center;gap:5px}.selmenu .elbtn svg{width:15px;height:15px}
 html.holo #elPanel{background:var(--glass)!important;backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5);border:1px solid var(--rim2)!important;box-shadow:inset 0 1px 0 var(--hi),0 30px 90px rgba(0,0,0,.5)!important}
 html.holo .elhead{border-color:var(--rim)}html.holo .elseg{background:var(--glass3)}html.holo .elseg button.on{background:var(--glass)!important;box-shadow:inset 0 0 0 1px var(--rim2)!important}
+
+.page.bd-grow{animation:bdGrow .6s ease-out}@keyframes bdGrow{0%{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 55%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+#bdFit{position:absolute;left:50%;transform:translateX(-50%);bottom:22px;z-index:34;display:flex;align-items:center;gap:7px;padding:9px 15px 9px 12px;border-radius:999px;background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.16);font-weight:500;font-size:13.5px}
+#bdFit svg{width:16px;height:16px;color:var(--accent)}
+body.board #thumbs{display:none}body.board .page .pno{display:none}
+html.holo #bdFit{background:var(--glass)!important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--rim2)!important}
 </style>
 </head>
 <body data-layout="classic">
@@ -5489,6 +5495,69 @@ const _ckCommands24=ckCommands;
 ckCommands=function(){const c=_ckCommands24();if(E.nb&&!$('#vEd').hidden)c.push({g:'cmd',ic:'els',label:t('elTitle'),fn:()=>elPanel(),kw:'elemente sticker vorlage element',b:0});return c};
 const _closeEditor24=closeEditor;
 closeEditor=async function(...a){elClose();return _closeEditor24.apply(this,a)};
+/* ===== Version 25: Whiteboard – eine Fläche, die mitwächst ===== */
+Object.assign(ICONS,{board:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21l4-4 4 4"/><path d="M7 12l3-3 2 2 4-4"/>'});
+FORMATS.board=[2400,1600];
+TPLS.push('board');
+const BD={grow:600,edge:260,max:20000};
+const isBoard=pg=>pg&&pg.tpl==='board'&&pg.pdf==null;
+const boardNb=nb=>!!(nb&&nb.pages.length&&nb.pages.every(isBoard));
+const _tplOps25=tplOps;
+tplOps=function(tpl,w,h,paper,date){
+  if(tpl!=='board')return _tplOps25(tpl,w,h,paper,date);
+  const dark=paper==='dark',c=dark?'#ffffff':'#3c5a8a',o={lines:[],dots:[],texts:[]},g=24*Math.max(1,Math.ceil(Math.sqrt(w*h/576/40000)));
+  for(let y=g;y<h;y+=g)for(let x=g;x<w;x+=g){const big=(x%(g*5)===0&&y%(g*5)===0);o.dots.push([x,y,big?1.15:.75,c,big?(dark?.34:.4):(dark?.2:.26)])}
+  return o;
+};
+const _newNb25=newNb;
+newNb=function(title,cover,fmt,tpl,paper,kind,folder){if(tpl==='board')fmt='board';return _newNb25(title,cover,fmt,tpl,paper,kind,folder)};
+/* Zoom: 100 % heisst echte Grösse, nicht «Seite füllt die Breite» */
+const _calcZ25=calcZ;
+calcZ=function(){if(E.nb&&boardNb(E.nb))return Math.max(.15,.9*E.zu);return _calcZ25()};
+/* -- Wachsen: nahe am Rand kommt Fläche dazu, auch links und oben -- */
+function boardGrow(pg){
+  if(!isBoard(pg)||!pg.items.length)return false;const bb=unionBB(pg.items);let dx=0,dy=0,w=pg.w,h=pg.h;
+  if(bb.x<BD.edge&&w+BD.grow<=BD.max){dx=BD.grow;w+=BD.grow}
+  if(bb.y<BD.edge&&h+BD.grow<=BD.max){dy=BD.grow;h+=BD.grow}
+  if(bb.x+bb.w+dx>w-BD.edge&&w+BD.grow<=BD.max)w+=BD.grow;
+  if(bb.y+bb.h+dy>h-BD.edge&&h+BD.grow<=BD.max)h+=BD.grow;
+  if(w===pg.w&&h===pg.h)return false;
+  if(dx||dy)pg.items=pg.items.map(it=>xform(it,(x,y)=>[x+dx,y+dy],1));
+  pg.w=w;pg.h=h;pg.M=[1,0,0,-1,0,h];return {dx,dy};
+}
+const _commit25=commit;
+commit=function(before){_commit25(before);try{if(!E.nb)return;let ch=null,pid=null;for(const pg of E.nb.pages){const r=boardGrow(pg);if(r){ch=ch||{dx:0,dy:0};ch.dx+=r.dx;ch.dy+=r.dy;pid=pg.id}}
+  if(!ch)return;const d=$('#desk'),sl=d.scrollLeft,st=d.scrollTop,z=E.z;const sel=E.sel&&E.sel.pid===pid?E.sel.ids.slice():null;
+  buildPages();buildThumbs();d.scrollLeft=sl+ch.dx*z;d.scrollTop=st+ch.dy*z;if(sel)setSel(pid,sel);markDirty();
+  const ps=E.ps.get(pid);if(ps){ps.wrap.classList.add('bd-grow');setTimeout(()=>ps.wrap.classList.remove('bd-grow'),700)}}catch(e){console.warn(e)}};
+/* -- Öffnen: Inhalt in die Mitte -- */
+function boardCenter(){
+  if(!E.nb||!boardNb(E.nb))return;const pg=E.nb.pages[0],ps=E.ps.get(pg.id);if(!ps)return;const d=$('#desk');
+  let cx=pg.w/2,cy=pg.h/2;if(pg.items.length){const bb=unionBB(pg.items);cx=bb.x+Math.min(bb.w,d.clientWidth/E.z)/2;cy=bb.y+Math.min(bb.h,d.clientHeight/E.z)/2}
+  d.scrollLeft=ps.wrap.offsetLeft+cx*E.z-d.clientWidth/2;d.scrollTop=ps.wrap.offsetTop+cy*E.z-d.clientHeight/2;
+}
+const _openNb25=openNb;
+openNb=async function(...a){const r=await _openNb25.apply(this,a);try{if(E.nb&&boardNb(E.nb)){document.body.classList.add('board');requestAnimationFrame(()=>requestAnimationFrame(boardCenter));if(!$('#bdFit')){const b=document.createElement('button');b.id='bdFit';b.type='button';b.innerHTML=icon('focus')+'<span>'+esc(t('bdFit'))+'</span>';b.onclick=boardFit;$('#vEd').append(b)}}else{document.body.classList.remove('board');$('#bdFit')?.remove()}}catch(e){}return r};
+const _closeEditor25=closeEditor;
+closeEditor=async function(...a){const r=await _closeEditor25.apply(this,a);if($('#vEd').hidden){document.body.classList.remove('board');$('#bdFit')?.remove()}return r};
+/* «Alles zeigen»: Zoom so, dass der ganze Inhalt sichtbar ist */
+function boardFit(){
+  if(!E.nb||!boardNb(E.nb))return;const pg=E.nb.pages[0];const d=$('#desk');const bb=pg.items.length?unionBB(pg.items):{x:pg.w/2-400,y:pg.h/2-300,w:800,h:600};
+  const z=Math.min((d.clientWidth-80)/Math.max(200,bb.w),(d.clientHeight-80)/Math.max(150,bb.h));setZoom(clamp(z/.9,.3,5));
+  requestAnimationFrame(()=>{const ps=E.ps.get(pg.id);if(!ps)return;d.scrollLeft=ps.wrap.offsetLeft+(bb.x+bb.w/2)*E.z-d.clientWidth/2;d.scrollTop=ps.wrap.offsetTop+(bb.y+bb.h/2)*E.z-d.clientHeight/2});
+}
+/* Neues Heft: dritte Art «Whiteboard» */
+const _nbKindWire25=nbKindWire;
+nbKindWire=function(f){const seg=f.querySelector('.nbkind');
+  if(seg&&!seg.querySelector('[data-kind="board"]')){const b=document.createElement('button');b.type='button';b.dataset.kind='board';b.innerHTML=icon('board')+'<span>'+esc(t('bdKind'))+'</span>';seg.append(b);seg.style.gridTemplateColumns='1fr 1fr 1fr'}
+  _nbKindWire25(f);const fields=[f.querySelector('.tplg')?.closest('.field'),f.fmt?.closest('.field')].filter(Boolean);
+  seg&&seg.querySelectorAll('[data-kind]').forEach(b=>{const prev=b.onclick;b.onclick=()=>{const k=b.dataset.kind;
+    if(k==='board'){seg.querySelectorAll('[data-kind]').forEach(x=>x.classList.toggle('on',x===b));fields.forEach(x=>x.hidden=true);f.tpl.value='board';if(f.title.value===t('untitled')||f.title.value===t('csDeck'))f.title.value=t('bdTitle')}
+    else{if(f.title.value===t('bdTitle'))f.title.value=t('untitled');if(f.tpl.value==='board')f.tpl.value=S.defTpl||'lined';prev&&prev()}}});
+};
+/* Schnellsuche */
+const _ckCommands25=ckCommands;
+ckCommands=function(){const c=_ckCommands25();if(E.nb&&!$('#vEd').hidden&&boardNb(E.nb))c.push({g:'cmd',ic:'board',label:t('bdFit'),fn:()=>boardFit(),kw:'whiteboard alles zeigen fit übersicht overview',b:1});return c};
 (async()=>{
   applyTheme();applyI18n();renderLib();nightApply();holoBoot();
   await initCloud();
