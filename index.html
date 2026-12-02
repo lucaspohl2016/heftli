@@ -738,6 +738,16 @@ html.holo .elhead{border-color:var(--rim)}html.holo .elseg{background:var(--glas
 #bdFit svg{width:16px;height:16px;color:var(--accent)}
 body.board #thumbs{display:none}body.board .page .pno{display:none}
 html.holo #bdFit{background:var(--glass)!important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--rim2)!important}
+
+.selmenu{flex-wrap:wrap;max-width:min(94vw,660px)}
+.selmenu .aibtn{display:inline-flex;align-items:center;gap:5px}.selmenu .aibtn svg{width:15px;height:15px}
+#aiBusy{position:absolute;left:50%;top:150px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:var(--surface);border:1px solid var(--line);box-shadow:0 12px 34px rgba(0,0,0,.22);font-weight:500;font-size:14px;animation:lkIn .2s ease-out}
+.aispin{width:16px;height:16px;border-radius:50%;border:2px solid color-mix(in srgb,var(--accent) 25%,transparent);border-top-color:var(--accent);animation:aiSpin .8s linear infinite}@keyframes aiSpin{to{transform:rotate(360deg)}}
+.aidlg{width:min(560px,94vw)!important;gap:12px}.aitx{width:100%;min-height:120px;font:15px/1.5 var(--font,inherit);resize:vertical}
+.mchead{display:flex;align-items:center;gap:12px;font-size:17px}.mchead i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--accent);flex:none}.mchead i svg{width:18px;height:18px;stroke-width:2.4}
+.mchead.ok i{background:color-mix(in srgb,#30a46c 16%,transparent);color:#30a46c}.mchead.bad i{background:color-mix(in srgb,#e5484d 14%,transparent);color:#e5484d}
+.mcbody{display:grid;gap:8px;line-height:1.55}.mcbody p{margin:0}
+html.holo #aiBusy{background:var(--glass)!important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--rim2)!important}
 </style>
 </head>
 <body data-layout="classic">
@@ -1396,6 +1406,14 @@ Object.assign(L.de,{aiTitle:'Claude fragen',aiSum:'Zusammenfassen',aiCards:'Kart
 Object.assign(L.en,{aiTitle:'Ask Claude',aiSum:'Summarize',aiCards:'Create flashcards',aiIntro:'Claude knows this notebook: PDF text, typed text, notes and your recognised handwriting. Get a summary, turn it into flashcards or ask a question below.',aiAskPh:'Question about this notebook …',aiAsk:'Ask',aiNoHereLong:'Claude is only available when you open Heftli on the Mac in the Claude app. Your notebooks are the same there.',aiEmpty:'There is nothing in this notebook that Claude can read yet.',aiCardsFail:'Claude didn’t return any cards. Please try again.',aiDeck:'Save as deck ({n} cards)',aiDeckTitle:'Cards: {t}',aiDeckDone:'{n} flashcards created',aiAsPage:'Insert as page',aiPageTtl:'From Claude',aiPageDone:'Added at the end of the notebook'});
 Object.assign(L.fr,{aiTitle:'Demander à Claude',aiSum:'Résumer',aiCards:'Créer des fiches',aiIntro:'Claude connaît ce cahier : texte des PDF, texte tapé, notes et écriture reconnue. Résume, crée des fiches ou pose une question.',aiAskPh:'Question sur ce cahier …',aiAsk:'Demander',aiNoHereLong:'Claude n’est disponible que sur le Mac dans l’app Claude.',aiEmpty:'Ce cahier ne contient encore rien que Claude puisse lire.',aiCardsFail:'Claude n’a pas fourni de fiches. Réessaie.',aiDeck:'Enregistrer comme paquet ({n} fiches)',aiDeckTitle:'Fiches : {t}',aiDeckDone:'{n} fiches créées',aiAsPage:'Insérer comme page',aiPageTtl:'De Claude',aiPageDone:'Ajouté à la fin du cahier'});
 Object.assign(L.it,{aiTitle:'Chiedi a Claude',aiSum:'Riassumi',aiCards:'Crea flashcard',aiIntro:'Claude conosce questo quaderno: testo dei PDF, testo digitato, note e scrittura riconosciuta. Riassumi, crea flashcard o fai una domanda.',aiAskPh:'Domanda su questo quaderno …',aiAsk:'Chiedi',aiNoHereLong:'Claude è disponibile solo sul Mac nell’app Claude.',aiEmpty:'In questo quaderno non c’è ancora nulla che Claude possa leggere.',aiCardsFail:'Claude non ha fornito carte. Riprova.',aiDeck:'Salva come mazzo ({n} carte)',aiDeckTitle:'Carte: {t}',aiDeckDone:'{n} flashcard create',aiAsPage:'Inserisci come pagina',aiPageTtl:'Da Claude',aiPageDone:'Aggiunto alla fine del quaderno'});
+Object.assign(L.de,{hfShare:'Teilen …',hfTitle:'Teilen',hfPdf:'Als PDF',hfPdfP:'Zum Lesen und Drucken, auf jedem Gerät. Deine Notizen sind fest eingezeichnet.',hfFile:'Als Heftli-Datei',hfFileP:'Bearbeitbar. Wer Heftli hat, kann darin weiterschreiben und dir die Datei zurückschicken.',hfHow:'Gemeinsam schreiben: Schick die Heftli-Datei per AirDrop, Nachricht oder Mail. Kommt sie zurück, öffne sie mit «PDF importieren» in der Bibliothek. Heftli übernimmt alles Neue in dein Heft.',hfNext:'Weiter',hfPacking:'Datei wird erstellt …',hfReady:'Bereit zum Teilen',hfShareNow:'Teilen …',hfSave:'Sichern',hfBad:'Diese Datei konnte nicht gelesen werden.',hfReading:'Heftli-Datei wird gelesen …',hfMergeT:'Dieses Heft hast du schon',hfMergeP:'«{t}» ist bereits in deiner Bibliothek.',hfMergeA:'Ergänzungen übernehmen',hfMergeAP:'Alles Neue aus der Datei kommt in dein Heft. Was du selbst geschrieben oder gelöscht hast, bleibt so.',hfNew:'Als neues Heft',hfNewP:'Eine eigene Kopie. Dein Heft bleibt unverändert.',hfMerged:'{n} Ergänzungen übernommen, {p} neue Seiten',hfNothing:'Nichts Neues in dieser Datei'});
+Object.assign(L.en,{hfShare:'Share …',hfTitle:'Share',hfPdf:'As PDF',hfPdfP:'For reading and printing on any device. Your notes are drawn in permanently.',hfFile:'As Heftli file',hfFileP:'Editable. Anyone with Heftli can keep writing in it and send the file back to you.',hfHow:'Writing together: send the Heftli file via AirDrop, Messages or Mail. When it comes back, open it with “Import PDF” in the library. Heftli adds everything new to your notebook.',hfNext:'Next',hfPacking:'Creating file …',hfReady:'Ready to share',hfShareNow:'Share …',hfSave:'Save',hfBad:'This file could not be read.',hfReading:'Reading Heftli file …',hfMergeT:'You already have this notebook',hfMergeP:'“{t}” is already in your library.',hfMergeA:'Add the changes',hfMergeAP:'Everything new in the file goes into your notebook. What you wrote or deleted yourself stays as it is.',hfNew:'As a new notebook',hfNewP:'A separate copy. Your notebook stays unchanged.',hfMerged:'{n} additions merged, {p} new pages',hfNothing:'Nothing new in this file'});
+Object.assign(L.fr,{hfShare:'Partager …',hfTitle:'Partager',hfPdf:'En PDF',hfPdfP:'Pour lire et imprimer sur tout appareil. Tes notes sont fixées dans le PDF.',hfFile:'En fichier Heftli',hfFileP:'Modifiable. Avec Heftli, on peut continuer à écrire dedans et te renvoyer le fichier.',hfHow:'Écrire ensemble : envoie le fichier Heftli par AirDrop, Messages ou Mail. Quand il revient, ouvre-le avec « Importer un PDF » dans la bibliothèque. Heftli ajoute tout ce qui est nouveau à ton cahier.',hfNext:'Suivant',hfPacking:'Création du fichier …',hfReady:'Prêt à partager',hfShareNow:'Partager …',hfSave:'Enregistrer',hfBad:'Impossible de lire ce fichier.',hfReading:'Lecture du fichier Heftli …',hfMergeT:'Tu as déjà ce cahier',hfMergeP:'« {t} » est déjà dans ta bibliothèque.',hfMergeA:'Ajouter les nouveautés',hfMergeAP:'Tout ce qui est nouveau va dans ton cahier. Ce que tu as écrit ou effacé toi-même reste tel quel.',hfNew:'Comme nouveau cahier',hfNewP:'Une copie séparée. Ton cahier ne change pas.',hfMerged:'{n} ajouts repris, {p} nouvelles pages',hfNothing:'Rien de nouveau dans ce fichier'});
+Object.assign(L.it,{hfShare:'Condividi …',hfTitle:'Condividi',hfPdf:'Come PDF',hfPdfP:'Da leggere e stampare su ogni dispositivo. Le tue note sono fissate nel PDF.',hfFile:'Come file Heftli',hfFileP:'Modificabile. Chi ha Heftli può continuare a scriverci e rimandarti il file.',hfHow:'Scrivere insieme: invia il file Heftli via AirDrop, Messaggi o Mail. Quando torna, aprilo con «Importa PDF» nella libreria. Heftli aggiunge tutto il nuovo al tuo quaderno.',hfNext:'Avanti',hfPacking:'Creazione del file …',hfReady:'Pronto da condividere',hfShareNow:'Condividi …',hfSave:'Salva',hfBad:'Impossibile leggere questo file.',hfReading:'Lettura del file Heftli …',hfMergeT:'Hai già questo quaderno',hfMergeP:'«{t}» è già nella tua libreria.',hfMergeA:'Aggiungi le novità',hfMergeAP:'Tutto il nuovo del file va nel tuo quaderno. Ciò che hai scritto o cancellato tu resta com’è.',hfNew:'Come nuovo quaderno',hfNewP:'Una copia separata. Il tuo quaderno non cambia.',hfMerged:'{n} aggiunte riprese, {p} nuove pagine',hfNothing:'Niente di nuovo in questo file'});
+Object.assign(L.de,{tpl_tt:'Stundenplan',tpl_sem:'Semesterplan',tpl_study:'Lernplan',tpl_lect:'Vorlesung',tpl_habit:'Gewohnheiten',ttSem:'Semester',semWeek:'Woche',semSubj:'Fach',semW:'Woche {n}',semExam:'Prüfungen',stExam:'Prüfung:',stDate:'Datum:',stDay:'Tag',stTopic:'Thema',stMat:'Material',stHours:'Std.',lcSubj:'Fach:',lcNo:'Nr.',lcTopic:'Thema:',lcKey:'STICHWORTE',lcNotes:'NOTIZEN',lcSum:'ZUSAMMENFASSUNG',hbMonth:'Monat:',hbHabit:'Gewohnheit',ofReading:'Datei wird umgewandelt …',ofDone:'«{n}» importiert ({p} Seiten)',ofBad:'Diese Word- oder PowerPoint-Datei konnte nicht gelesen werden.'});
+Object.assign(L.en,{tpl_tt:'Timetable',tpl_sem:'Semester plan',tpl_study:'Study plan',tpl_lect:'Lecture',tpl_habit:'Habits',ttSem:'Semester',semWeek:'Week',semSubj:'Course',semW:'Week {n}',semExam:'Exams',stExam:'Exam:',stDate:'Date:',stDay:'Day',stTopic:'Topic',stMat:'Material',stHours:'Hrs',lcSubj:'Course:',lcNo:'No.',lcTopic:'Topic:',lcKey:'KEYWORDS',lcNotes:'NOTES',lcSum:'SUMMARY',hbMonth:'Month:',hbHabit:'Habit',ofReading:'Converting file …',ofDone:'“{n}” imported ({p} pages)',ofBad:'This Word or PowerPoint file could not be read.'});
+Object.assign(L.fr,{tpl_tt:'Horaire',tpl_sem:'Plan du semestre',tpl_study:'Plan de révision',tpl_lect:'Cours',tpl_habit:'Habitudes',ttSem:'Semestre',semWeek:'Semaine',semSubj:'Cours',semW:'Semaine {n}',semExam:'Examens',stExam:'Examen :',stDate:'Date :',stDay:'Jour',stTopic:'Sujet',stMat:'Matériel',stHours:'H',lcSubj:'Cours :',lcNo:'N°',lcTopic:'Sujet :',lcKey:'MOTS-CLÉS',lcNotes:'NOTES',lcSum:'RÉSUMÉ',hbMonth:'Mois :',hbHabit:'Habitude',ofReading:'Conversion du fichier …',ofDone:'« {n} » importé ({p} pages)',ofBad:'Impossible de lire ce fichier Word ou PowerPoint.'});
+Object.assign(L.it,{tpl_tt:'Orario',tpl_sem:'Piano semestrale',tpl_study:'Piano di studio',tpl_lect:'Lezione',tpl_habit:'Abitudini',ttSem:'Semestre',semWeek:'Settimana',semSubj:'Corso',semW:'Settimana {n}',semExam:'Esami',stExam:'Esame:',stDate:'Data:',stDay:'Giorno',stTopic:'Argomento',stMat:'Materiale',stHours:'Ore',lcSubj:'Corso:',lcNo:'N.',lcTopic:'Argomento:',lcKey:'PAROLE CHIAVE',lcNotes:'APPUNTI',lcSum:'RIASSUNTO',hbMonth:'Mese:',hbHabit:'Abitudine',ofReading:'Conversione del file …',ofDone:'«{n}» importato ({p} pagine)',ofBad:'Impossibile leggere questo file Word o PowerPoint.'});
 function t(k,v){let s=(L[S.lang]||L.de)[k];if(s==null)s=L.de[k];if(s==null)s=k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s}
 
 /* =========================================================
@@ -4288,10 +4306,6 @@ Object.assign(ICONS,{
    Jedes Update hängt OBEN einen Eintrag an: {v:<Zahl>,d:'JJJJ-MM-TT',items:[{ic,t:{de,en,fr,it},h:{de,en,fr,it}}]}
    t = Titel, h = so benutzt man es. Die Meldung erscheint einmal pro Gerät nach dem Update. */
 const NEWS=[
- {v:27,d:'2026-12-02',items:[
-  {ic:'spark',t:{de:'Claude im Heft',en:'Claude in your notebook',fr:'Claude dans ton cahier',it:'Claude nel quaderno'},
-   h:{de:'Auf dem Mac (Heftli in der Claude-App) gibt es oben ein neues Funken-Symbol «Claude fragen». Claude kennt das ganze Heft: PDF-Text, getippten Text, Notizen und deine erkannte Handschrift. «Zusammenfassen» liefert die wichtigsten Punkte mit Seitenangaben, ein Tipp auf «Seite 3» springt hin. «Karteikarten erzeugen» macht daraus einen Lernstapel, den du sofort mit «Lernen» üben kannst. Unten kannst du jede Frage zum Stoff stellen. Antworten lassen sich als Seite ins Heft einfügen.',en:'On the Mac (Heftli in the Claude app) there is a new spark icon “Ask Claude” at the top. Claude knows the whole notebook: PDF text, typed text, notes and your recognised handwriting. “Summarize” lists the key points with page references; tap “Page 3” to jump there. “Create flashcards” turns it into a deck you can study right away. Ask any question about the material at the bottom. Answers can be inserted into the notebook as a page.',fr:'Sur le Mac : nouvelle icône « Demander à Claude ». Résumé avec renvois aux pages, création de fiches à réviser, et questions libres sur le contenu du cahier.',it:'Sul Mac: nuova icona «Chiedi a Claude». Riassunto con rimandi alle pagine, flashcard da studiare e domande libere sul contenuto del quaderno.'}},
- ]},
  {v:26,d:'2026-12-02',items:[
   {ic:'aa',t:{de:'Handschrift wird Text',en:'Handwriting becomes text',fr:'L’écriture devient texte',it:'La scrittura diventa testo'},
    h:{de:'Auf dem Mac (Heftli in der Claude-App): Wähle Handschrift mit dem Lasso aus und tippe auf «Text». Claude liest deine Schrift, du kannst den Text noch korrigieren und dann die Schrift ersetzen oder nur kopieren. Formeln werden mit Zeichen wie ², √ und ∫ geschrieben.',en:'On the Mac (Heftli in the Claude app): select handwriting with the lasso and tap “Text”. Claude reads your writing; you can correct the text and then replace the writing or just copy it. Formulas use symbols like ², √ and ∫.',fr:'Sur le Mac : sélectionne ton écriture au lasso et touche « Texte ». Claude la lit, tu corriges puis remplaces ou copies.',it:'Sul Mac: seleziona la scrittura con il lazo e tocca «Testo». Claude la legge, la correggi e poi la sostituisci o la copi.'}},
@@ -5558,6 +5572,58 @@ nbKindWire=function(f){const seg=f.querySelector('.nbkind');
 /* Schnellsuche */
 const _ckCommands25=ckCommands;
 ckCommands=function(){const c=_ckCommands25();if(E.nb&&!$('#vEd').hidden&&boardNb(E.nb))c.push({g:'cmd',ic:'board',label:t('bdFit'),fn:()=>boardFit(),kw:'whiteboard alles zeigen fit übersicht overview',b:1});return c};
+/* ===== Version 26: Handschrift in Text umwandeln und Rechnungen prüfen (Mac, über Claude) ===== */
+Object.assign(ICONS,{aa:'<path d="M3 19l5-14 5 14"/><path d="M5 14h6"/><path d="M15 12.5a3 3 0 0 1 6 0V19"/><path d="M21 15.5c-1-1-6-1.2-6 1.6 0 2.6 4.6 2.6 6 0"/>',check:'<path d="M4 12.5l5 5L20 6.5"/>',spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>'});
+const aiOk=()=>!!HW.s;
+const LANGN={de:'Deutsch',en:'English',fr:'français',it:'italiano'};
+const TX_PROMPT='Transcribe the handwritten notes in the image exactly, in their original language. Output only the transcribed text, no comments, no quotation marks, no markdown. Keep the line breaks. Write mathematics with Unicode symbols (², ³, √, ∫, ∑, ≤, ≥, ≠, →, ⇒, α, β, π …) and plain fractions like a/b, never LaTeX. If nothing is legible, output only: -';
+const mathPrompt=()=>`You are a careful, friendly mathematics tutor for a university student (ETH Zürich). The image shows the student's handwritten calculation, proof step or derivation. Check it step by step.
+Answer in ${LANGN[S.lang]||'Deutsch'}. Plain text only: no markdown, no LaTeX, use Unicode math symbols.
+First line: either "✓" followed by a very short verdict, or "✗" followed by where the first error is.
+Then at most 6 short sentences: what is wrong and what the correct step or result is. If everything is correct, briefly confirm the result and mention one useful check (for example a sanity check or special case).`;
+const strokesOf=its=>its.filter(i=>i.t==='s'&&i.tool!=='hl'&&i.pts&&i.pts.length>=4);
+async function aiAsk(prompt,img,tier){
+  if(!aiOk())throw new Error(t('aiNoHere'));
+  const r=await HW.s(prompt,{images:img?[img]:undefined,modelTier:tier||'default',cache:false});return (r&&r.text||'').trim();
+}
+function aiBusy(on,label){let b=$('#aiBusy');if(!on){b&&b.remove();return}if(!b){b=document.createElement('div');b.id='aiBusy';$('#vEd').append(b)}b.innerHTML=`<i class="aispin"></i><span>${esc(label||t('aiThinking'))}</span>`}
+function aiErr(e){const c=e&&(e.code||e.message)||String(e);toast(c==='not_granted'?t('aiDenied'):c==='rate_limited'?t('aiRate'):t('aiErr',{e:c}))}
+/* -- Handschrift → Text -- */
+async function hwToText(){
+  if(!E.sel)return;const pid=E.sel.pid,pg=pageOf(pid);const its=selItems(),st=strokesOf(its);if(!st.length){toast(t('aiNoInk'));return}
+  aiBusy(true,t('aiReading'));let txt='';
+  try{const img=await hwImage(pg,st);txt=await aiAsk(TX_PROMPT,img,'default')}catch(e){aiBusy(false);aiErr(e);return}
+  aiBusy(false);if(!txt||txt==='-'){toast(t('aiNothing'));return}
+  const f=await dialog(`<h2 class="fxh">${icon('aa')}<span>${esc(t('txTitle'))}</span></h2><p class="small" style="margin:0">${esc(t('txP'))}</p><textarea name="tx" rows="6" class="aitx">${esc(txt)}</textarea><div class="row"><button type="button" class="ghost" id="txCopy">${esc(t('txCopy'))}</button></div>`,{okLabel:t('txReplace'),onOpen:f=>{f.classList.add('aidlg');f.querySelector('#txCopy').onclick=async()=>{try{await navigator.clipboard.writeText(f.tx.value);toast(t('copied'))}catch(e){toast(t('aiCopyFail'))}}}});
+  if(!f)return;const text=f.tx.value.replace(/\s+$/,'');if(!text)return;
+  const bb=unionBB(st),lines=text.split('\n').length;const size=clamp(Math.round(bb.h/Math.max(1,lines)*.62),10,40);
+  const cols={};for(const s of st)cols[s.c]=(cols[s.c]||0)+(s.pts.length);const c=Object.entries(cols).sort((a,b)=>b[1]-a[1])[0][0];
+  const it={t:'t',id:uid(),x:r1(bb.x),y:r1(bb.y),w:r1(Math.max(140,Math.min(pg.w-bb.x-10,bb.w*1.15))),size,c,text};it.lines=wrapText(text,size,it.w);
+  const ids=new Set(st.map(s=>s.id));const b=snap();pg.items=[...pg.items.filter(i=>!ids.has(i.id)),it];commit(b);renderPage(E.ps.get(pid),'ink');setSel(pid,[it.id]);scheduleThumbs(pid);toast(t('txDone'));
+}
+/* -- Rechnung prüfen -- */
+async function mathCheck(){
+  if(!E.sel)return;const pid=E.sel.pid,pg=pageOf(pid);const its=selItems(),st=strokesOf(its);if(!st.length){toast(t('aiNoInk'));return}
+  aiBusy(true,t('mcBusy'));let ans='';
+  try{const img=await hwImage(pg,st);ans=await aiAsk(mathPrompt(),img,'complex')}catch(e){aiBusy(false);aiErr(e);return}
+  aiBusy(false);if(!ans){toast(t('aiNothing'));return}
+  const ok=/^\s*✓/.test(ans),bad=/^\s*✗/.test(ans);const [head,...rest]=ans.split('\n');
+  const f=await dialog(`<div class="mchead ${ok?'ok':bad?'bad':''}"><i>${icon(ok?'check':bad?'xclose':'spark')}</i><b>${esc(head.replace(/^\s*[✓✗]\s*/,''))}</b></div><div class="mcbody">${rest.join('\n').trim().split(/\n+/).map(p=>`<p>${esc(p)}</p>`).join('')}</div><p class="muted small" style="margin:0">${esc(t('mcHint'))}</p>`,{okLabel:t('mcNote'),onOpen:f=>f.classList.add('aidlg','mcdlg')});
+  if(!f)return;
+  const bb=unionBB(st),w=220;const x=bb.x+bb.w+12+w<pg.w?bb.x+bb.w+12:Math.max(4,pg.w-w-8),y=Math.max(4,bb.y);
+  const n={t:'n',id:uid(),x:r1(x),y:r1(Math.min(y,pg.h-60)),w,h:60,c:ok?'#c8f0d2':'#ffe1a8',text:ans.slice(0,900),open:true};
+  const b=snap();pg.items=[...pg.items,n];commit(b);renderPage(E.ps.get(pid),'ink');scheduleThumbs(pid);
+}
+/* -- Lasso-Menü -- */
+const _positionSel26=positionSel;
+positionSel=function(){_positionSel26();const m=$('.selmenu');if(!m||!E.sel||!aiOk())return;const st=strokesOf(selItems());if(!st.length)return;
+  const mk=(cls,ic,l,title,fn)=>{const b=document.createElement('button');b.className=cls;b.innerHTML=icon(ic)+'<span>'+esc(l)+'</span>';b.title=title;b.onclick=fn;return b};
+  const ref=m.querySelector('[data-a="copy"]');const a=mk('aibtn','aa',t('txShort'),t('txTitle'),hwToText),c=mk('aibtn','check',t('mcShort'),t('mcTitle'),mathCheck);
+  if(ref){m.insertBefore(a,ref);m.insertBefore(c,ref)}else m.append(a,c)};
+/* Menü über der Auswahl: Höhe messen, damit es auch zweizeilig nichts verdeckt */
+const _positionSel26b=positionSel;
+positionSel=function(){_positionSel26b();const m=$('.selmenu');if(!m||!E.sel||!E.sel.bb)return;const bb=E.sel.bb,z=E.z,h=m.offsetHeight||40;
+  const above=bb.y*z-h-12;m.style.top=(above>=0?above:(bb.y+bb.h)*z+40)+'px'};
 (async()=>{
   applyTheme();applyI18n();renderLib();nightApply();holoBoot();
   await initCloud();
