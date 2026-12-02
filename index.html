@@ -340,6 +340,20 @@ body.ref #desk{margin-right:min(46%,600px)}
 body.mag #desk{margin-bottom:min(36vh,330px)}
 body.mag.ref #refPane{bottom:min(36vh,330px)}
 .magbox{position:absolute;border:2px solid var(--accent);border-radius:6px;background:color-mix(in srgb,var(--accent) 7%,transparent);pointer-events:none;z-index:3}
+
+.nwh{display:flex;align-items:center;gap:10px}.nwh svg{width:26px;height:26px;color:var(--accent)}
+.nwl{display:grid;gap:18px;max-height:min(62vh,560px);overflow:auto;margin:4px -4px 0;padding:0 4px}
+.nwd{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.nwi{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.nwi:first-of-type{border-top:0}
+.nwic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--accent)}.nwic svg{width:22px;height:22px}
+.nwi b{font-size:16px}.nwi p{margin:4px 0 0;font-size:14px;line-height:1.45;color:var(--ink)}
+#newsAll{display:inline-flex;align-items:center;gap:8px}#newsAll svg{width:18px;height:18px}
+.tmpill{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:linear-gradient(90deg,var(--soft) var(--pp),var(--surface) var(--pp));color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.16);font:inherit;font-size:14px;cursor:pointer}
+.tmpill svg{width:18px;height:18px;color:var(--accent)}.tmpill.b svg{color:#1f8a55}.tmpill b{font-variant-numeric:tabular-nums;font-size:15px}
+#eTimer.on,#libTimer.on{background:var(--soft);color:var(--accent)}
+#toolbar .laserb{color:#d2362f}#toolbar .laserb.on{background:#d2362f;color:#fff}
+#laserCv{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:55}
 </style>
 </head>
 <body data-layout="classic">
@@ -351,6 +365,7 @@ body.mag.ref #refPane{bottom:min(36vh,330px)}
       <div class="logo"><div class="mark"></div><h1>Heftli</h1></div>
       <button class="chip" id="syncChip"><span class="dot"></span><span id="syncTxt"></span></button>
       <div class="spacer"></div>
+      <button class="ghost" id="libTimer" data-it="tmT"><span class="ic" data-icon="timer"></span></button>
       <button class="ghost" id="libSet" data-it="settings"><span class="ic" data-icon="gear"></span><span data-i="settings"></span></button>
     </header>
     <div id="libNotes"></div>
@@ -383,6 +398,7 @@ body.mag.ref #refPane{bottom:min(36vh,330px)}
     <button class="tb" id="eMark" data-it="bookmark"><span data-icon="bookmark"></span></button>
     <button class="tb" id="eRec" data-it="audio"><span data-icon="mic"></span><span id="recT"></span></button>
     <button class="tb" id="eAdd" data-it="addPage"><span data-icon="plus"></span></button>
+    <button class="tb" id="eTimer" data-it="tmT"><span data-icon="timer"></span></button>
     <button class="tb" id="eRef" data-it="refT"><span data-icon="split"></span></button>
     <button class="tb" id="eMag" data-it="magT"><span data-icon="mag"></span></button>
     <button class="tb" id="eMore"><span data-icon="more"></span></button>
@@ -912,6 +928,18 @@ Object.assign(L.it,{hwTitle:'Ricerca nella scrittura',hwIntro:'L’app Mac legge
  planT:'Orario',planP:'Assegna un quaderno a ogni lezione. La biblioteca mostra poi cosa c’è adesso.',planAdd:'Aggiungi lezione',planLbl:'Materia (facoltativo)',planAutoL:'Apri subito il quaderno della lezione in corso',planNow:'Ora:',planNext:'Tra poco:',planUntil:'fino alle {b}',planAt:'alle {a}',planNoNb:'Crea prima un quaderno.',
  refT:'Affiancati',refP:'Quale quaderno vuoi vedere a destra? Può essere lo stesso per vedere un altro punto.',refSame:'questo quaderno',
  magT:'Lente',magNl:'Nuova riga',magHere:'Porta qui la lente',rulerT:'Righello',selThin:'Più sottile',selThick:'Più spesso'});
+Object.assign(L.de,{newsT:'Neu in Heftli',newsP:'Version {v}. Hier siehst du alle neuen Funktionen mit einer kurzen Anleitung.',newsAll:'Alle Neuigkeiten anzeigen',newsOk:'Los geht’s',newsVer:'Version {v}',
+ tmT:'Fokus-Timer',tmFocus:'Fokus',tmBreak:'Pause',tmFocus25:'Fokus 25 Min.',tmFocus50:'Fokus 50 Min.',tmBreak5:'Pause 5 Min.',tmBreak15:'Pause 15 Min.',tmStop:'Timer stoppen',tmToday:'Heute: {n} × Fokus · {m} Min.',
+ tmDoneT:'Fokus geschafft!',tmDoneP:'Das war deine {n}. Runde heute, zusammen {m} Minuten. Gönn dir eine kurze Pause.',tmBreakDoneT:'Pause vorbei',tmBreakDoneP:'Bereit für die nächste Fokus-Runde?',laserT:'Laserpointer'});
+Object.assign(L.en,{newsT:'What’s new',newsP:'Version {v}. See all new features with a short how-to.',newsAll:'Show all news',newsOk:'Let’s go',newsVer:'Version {v}',
+ tmT:'Focus timer',tmFocus:'Focus',tmBreak:'Break',tmFocus25:'Focus 25 min',tmFocus50:'Focus 50 min',tmBreak5:'Break 5 min',tmBreak15:'Break 15 min',tmStop:'Stop timer',tmToday:'Today: {n} × focus · {m} min',
+ tmDoneT:'Focus done!',tmDoneP:'That was round {n} today, {m} minutes in total. Take a short break.',tmBreakDoneT:'Break over',tmBreakDoneP:'Ready for the next focus round?',laserT:'Laser pointer'});
+Object.assign(L.fr,{newsT:'Nouveautés',newsP:'Version {v}. Toutes les nouveautés avec un court mode d’emploi.',newsAll:'Afficher toutes les nouveautés',newsOk:'C’est parti',newsVer:'Version {v}',
+ tmT:'Minuteur focus',tmFocus:'Focus',tmBreak:'Pause',tmFocus25:'Focus 25 min',tmFocus50:'Focus 50 min',tmBreak5:'Pause 5 min',tmBreak15:'Pause 15 min',tmStop:'Arrêter le minuteur',tmToday:'Aujourd’hui : {n} × focus · {m} min',
+ tmDoneT:'Focus terminé !',tmDoneP:'C’était ta séance n° {n} aujourd’hui, {m} minutes au total. Fais une petite pause.',tmBreakDoneT:'Fin de la pause',tmBreakDoneP:'Prêt pour la prochaine séance ?',laserT:'Pointeur laser'});
+Object.assign(L.it,{newsT:'Novità',newsP:'Versione {v}. Tutte le novità con una breve guida.',newsAll:'Mostra tutte le novità',newsOk:'Andiamo',newsVer:'Versione {v}',
+ tmT:'Timer focus',tmFocus:'Focus',tmBreak:'Pausa',tmFocus25:'Focus 25 min',tmFocus50:'Focus 50 min',tmBreak5:'Pausa 5 min',tmBreak15:'Pausa 15 min',tmStop:'Ferma il timer',tmToday:'Oggi: {n} × focus · {m} min',
+ tmDoneT:'Focus completato!',tmDoneP:'Era la tua sessione n. {n} di oggi, {m} minuti in tutto. Fai una breve pausa.',tmBreakDoneT:'Pausa finita',tmBreakDoneP:'Pronto per la prossima sessione?',laserT:'Puntatore laser'});
 function t(k,v){let s=(L[S.lang]||L.de)[k];if(s==null)s=L.de[k];if(s==null)s=k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s}
 
 /* =========================================================
@@ -1799,7 +1827,7 @@ async function closeEditor(keepView){
   for(const p of E.pdfs)p&&p.then(d=>d&&d.destroy()).catch(()=>{});
   E.nb=null;E.pdfs=[];E.srcCache=[];E.pdfCache=new Map();E.ps.forEach(p=>{p.io&&p.io.disconnect()});E.ps.clear();$('#pages').innerHTML='';$('#thumbs').innerHTML='';
   document.body.classList.remove('present','showThumbs');
-  refClose();if(MG.on)magToggle(false);if(RL.on)rulerToggle(false);
+  refClose();laserToggle(false);if(MG.on)magToggle(false);if(RL.on)rulerToggle(false);
   if(!keepView){$('#vEd').hidden=true;$('#vLib').hidden=false;renderLib();learnEnd()}else learnEnd();
 }
 function getPdfDoc(s){
@@ -1892,9 +1920,9 @@ function rebuildAll(){const sc=$('#desk').scrollTop;buildPages();buildThumbs();$
 /* ---- Toolbar ---- */
 function buildToolbar(){
   const tb=$('#toolbar');const tools=['pen','hl','eraser','lasso','shape','text','note','tape','image','laser'];
-  tb.innerHTML=tools.map(k=>`<button class="tb ${E.tool===k?'on':''}" data-tool="${k}" data-it="tool_${k}">${icon(k)}</button>`).join('')+`<button class="tb${RL.on?' on':''}" id="tRuler" data-it="rulerT">${icon('ruler')}</button>`+'<span class="vsep"></span><span id="tfavs"></span><span id="topts"></span>';
+  tb.innerHTML=tools.map(k=>`<button class="tb ${E.tool===k?'on':''}" data-tool="${k}" data-it="tool_${k}">${icon(k)}</button>`).join('')+`<button class="tb${RL.on?' on':''}" id="tRuler" data-it="rulerT">${icon('ruler')}</button><button class="tb laserb${LZ.on?' on':''}" id="tLaser" data-it="laserT">${icon('laser')}</button>`+'<span class="vsep"></span><span id="tfavs"></span><span id="topts"></span>';
   tb.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
-  $('#tRuler').onclick=()=>rulerToggle();
+  $('#tRuler').onclick=()=>rulerToggle();$('#tLaser').onclick=()=>laserToggle();
   buildOpts();applyI18n();
 }
 function setTool(k){
@@ -2418,7 +2446,7 @@ function toggleFind(){
 $('#eBack').onclick=()=>closeEditor();
 $('#eUndo').onclick=undo;$('#eRedo').onclick=redo;
 $('#zIn').onclick=()=>setZoom(E.zu*1.2);$('#zOut').onclick=()=>setZoom(E.zu/1.2);$('#zVal').onclick=()=>setZoom(1);
-$('#eFind').onclick=toggleFind;$('#eRef').onclick=()=>{if(RF.id)refClose();else refPick()};$('#eMag').onclick=()=>magToggle();
+$('#eFind').onclick=toggleFind;$('#eTimer').onclick=e=>tmMenu(e.currentTarget);$('#libTimer').onclick=e=>tmMenu(e.currentTarget);$('#eRef').onclick=()=>{if(RF.id)refClose();else refPick()};$('#eMag').onclick=()=>magToggle();
 $('#eMark').onclick=toggleMarkCur;$('#eRec').onclick=toggleAudio;
 $('#auIn').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';auAddFile(f)});
 $('#eAdd').onclick=()=>addPage(curPageIdx());
@@ -2508,6 +2536,7 @@ function renderSettings(){
   ${ghCard()}
   ${planCard()}
   ${hwCard()}
+  ${newsCard()}
   <section class="card"><h2>${esc(t('set_storage'))}</h2>
     ${C.gh?'':`<div class="field"><span class="lab">${esc(t('set_sync'))}</span>${sync}</div>`}
     <div class="field"><span class="lab">${esc(t('set_mac'))}</span>${mac}</div>
@@ -2535,7 +2564,7 @@ function renderSettings(){
     <kbd>⌫</kbd><span>${esc(t('k_del'))}</span><kbd>⌘C · ⌘V</kbd><span>${esc(t('k_copy'))}</span><kbd>⌘F</kbd><span>${esc(t('k_find'))}</span><kbd>Esc</kbd><span>${esc(t('k_esc'))}</span></div>
     <p class="muted small" style="margin:0">${esc(t('pasteHint'))}</p></section>`;
   $('#sBack').onclick=leaveSettings;
-  ghWire();planWire();hwWire();
+  ghWire();planWire();hwWire();newsWire();
   $('#mConn')?.addEventListener('click',connectMac);
   $('#mInst')?.addEventListener('click',installApp);
   $('#mPerm')?.addEventListener('click',async()=>{try{await C.desk.permissions.manage();M.perm=await C.desk.permissions.state('full-access')}catch(e){toast(e.message)}renderSettings()});
@@ -3770,12 +3799,115 @@ let v7z=0,v7sig='';
 setInterval(()=>{if(!E.nb)return;if(E.z!==v7z){v7z=E.z;if(MG.on)magFrame();if(RL.on)rulerDraw()}
   if(MG.on){const pg=pageOf(MG.pid);const sig=pg?pg.items.length+':'+(pg.items.at(-1)||{}).id:'';if(sig!==v7sig){v7sig=sig;magDraw()}}},400);
 window.addEventListener('resize',()=>{if(RL.on)rulerDraw();if(MG.on&&E.nb)magPlace(pageOf(MG.pid),{x:MG.x,y:MG.y});const rp=$('#refPane');if(rp)rp.style.top=$('#desk').offsetTop+'px'});
+/* ===== Version 8: Neuigkeiten, Fokus-Timer, Laserpointer ===== */
+Object.assign(ICONS,{
+ gift:'<rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M3 13h18M12 9v12M12 9c-2-4-6-4-6-1.5S10 9 12 9zm0 0c2-4 6-4 6-1.5S14 9 12 9z"/>',
+ timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>',
+ laser:'<path d="M3.5 20.5l8-8"/><circle cx="15" cy="9" r="2.6"/><path d="M15 2.5v2.2M21.5 9h-2.2M19.7 4.3l-1.6 1.6M19.7 13.7l-1.6-1.6"/>'});
+
+/* ---- Neuigkeiten ----
+   Jedes Update hängt OBEN einen Eintrag an: {v:<Zahl>,d:'JJJJ-MM-TT',items:[{ic,t:{de,en,fr,it},h:{de,en,fr,it}}]}
+   t = Titel, h = so benutzt man es. Die Meldung erscheint einmal pro Gerät nach dem Update. */
+const NEWS=[
+ {v:8,d:'2026-12-02',items:[
+  {ic:'timer',t:{de:'Fokus-Timer',en:'Focus timer',fr:'Minuteur focus',it:'Timer focus'},
+   h:{de:'Tippe oben auf die Uhr (in der Bibliothek oder im Heft) und wähle 25 oder 50 Minuten Fokus. Unten läuft die Zeit mit, auch wenn du Hefte wechselst. Am Ende klingelt es kurz und Heftli schlägt eine Pause vor. Wie viele Runden du heute geschafft hast, siehst du im Timer-Menü.',
+      en:'Tap the clock at the top (library or notebook) and pick 25 or 50 minutes of focus. The time runs at the bottom, even when you switch notebooks. At the end it chimes and Heftli suggests a break. The timer menu shows how many rounds you did today.',
+      fr:'Touche l’horloge en haut (bibliothèque ou cahier) et choisis 25 ou 50 minutes de focus. Le temps s’affiche en bas, même si tu changes de cahier. À la fin, un petit son et Heftli propose une pause. Le menu du minuteur montre tes séances du jour.',
+      it:'Tocca l’orologio in alto (libreria o quaderno) e scegli 25 o 50 minuti di focus. Il tempo scorre in basso anche se cambi quaderno. Alla fine suona e Heftli propone una pausa. Nel menu del timer vedi quante sessioni hai fatto oggi.'}},
+  {ic:'laser',t:{de:'Laserpointer',en:'Laser pointer',fr:'Pointeur laser',it:'Puntatore laser'},
+   h:{de:'Zum Erklären oder Präsentieren: Tippe in der Werkzeugleiste auf den roten Laser-Knopf rechts neben dem Lineal. Was du jetzt mit dem Pencil zeichnest, leuchtet rot und verschwindet nach einer Sekunde wieder. Nochmals antippen schaltet ihn aus.',
+      en:'For explaining or presenting: tap the red laser button right of the ruler in the toolbar. What you draw with the Pencil now glows red and fades after a second. Tap again to turn it off.',
+      fr:'Pour expliquer ou présenter : touche le bouton laser rouge à droite de la règle dans la barre d’outils. Ce que tu dessines au Pencil brille en rouge puis disparaît après une seconde. Touche à nouveau pour l’éteindre.',
+      it:'Per spiegare o presentare: tocca il pulsante laser rosso a destra del righello nella barra degli strumenti. Ciò che disegni con la Pencil si illumina di rosso e sparisce dopo un secondo. Tocca di nuovo per spegnerlo.'}},
+  {ic:'gift',t:{de:'Neu in Heftli',en:'What’s new',fr:'Nouveautés',it:'Novità'},
+   h:{de:'Nach jedem Update erscheint diese Meldung einmal. Du findest sie jederzeit wieder in den Einstellungen unter «Neu in Heftli».',
+      en:'After every update this message appears once. You can open it again any time in Settings under “What’s new”.',
+      fr:'Après chaque mise à jour, ce message s’affiche une fois. Tu le retrouves dans les réglages sous « Nouveautés ».',
+      it:'Dopo ogni aggiornamento questo messaggio appare una volta. Lo ritrovi nelle impostazioni sotto «Novità».'}}]},
+ {v:7,d:'2026-12-01',items:[
+  {ic:'search',t:{de:'Handschrift-Suche',en:'Handwriting search',fr:'Recherche d’écriture',it:'Ricerca nella scrittura'},
+   h:{de:'Öffne Heftli auf dem Mac, geh in die Einstellungen und tippe einmal auf «Jetzt Handschrift lesen». Danach findet die Suche auch deine handgeschriebenen Wörter, auch auf dem iPad.',en:'Open Heftli on the Mac, go to Settings and tap “Read handwriting now” once. Search then also finds handwritten words, on the iPad too.',fr:'Ouvre Heftli sur le Mac, va dans les réglages et touche une fois « Lire l’écriture ». La recherche trouve ensuite aussi tes mots manuscrits, aussi sur l’iPad.',it:'Apri Heftli sul Mac, vai nelle impostazioni e tocca una volta «Leggi la scrittura». Poi la ricerca trova anche le parole scritte a mano, anche sull’iPad.'}},
+  {ic:'ruler',t:{de:'Lineal und Lupe',en:'Ruler and magnifier',fr:'Règle et loupe',it:'Righello e lente'},
+   h:{de:'Lineal: Symbol in der Werkzeugleiste, mit einem Finger verschieben, mit zwei Fingern drehen, mit dem Pencil der Kante entlang ziehen. Lupe: Lupen-Symbol oben, unten gross schreiben, am rechten Rand rückt sie automatisch weiter.',en:'Ruler: toolbar icon, move with one finger, rotate with two, draw along the edge with the Pencil. Magnifier: magnifier icon at the top, write large below, it moves on at the right edge.',fr:'Règle : icône de la barre d’outils, déplacer à un doigt, tourner à deux, tracer le long du bord au Pencil. Loupe : icône en haut, écris en grand en bas, elle avance toute seule au bord droit.',it:'Righello: icona nella barra, sposta con un dito, ruota con due, traccia lungo il bordo con la Pencil. Lente: icona in alto, scrivi in grande sotto, al bordo destro avanza da sola.'}},
+  {ic:'tag',t:{de:'Tags, Stundenplan, Foto-Seite',en:'Tags, timetable, photo page',fr:'Tags, horaire, page photo',it:'Tag, orario, pagina da foto'},
+   h:{de:'Tags: «…» an einem Heft, dann «Tags». Stundenplan: in den Einstellungen Lektionen eintragen. Foto: im Heft «…» → «Seite aus Foto», vier Ecken auf das Blatt ziehen.',en:'Tags: “…” on a notebook, then “Tags”. Timetable: add lessons in Settings. Photo: in a notebook “…” → “Page from photo”, drag the four corners onto the sheet.',fr:'Tags : « … » sur un cahier, puis « Tags ». Horaire : ajoute tes cours dans les réglages. Photo : dans un cahier « … » → « Page depuis photo », place les quatre coins.',it:'Tag: «…» su un quaderno, poi «Tag». Orario: aggiungi le lezioni nelle impostazioni. Foto: nel quaderno «…» → «Pagina da foto», trascina i quattro angoli.'}}]},
+];
+const NEWS_V=NEWS[0].v;
+const nx=o=>o?(o[S.lang]||o.de||''):'';
+function newsSeen(){try{return +localStorage.getItem('heftli.newsSeen')||0}catch(e){return NEWS_V}}
+function newsHtml(list){
+  return list.map(n=>`<div class="nwv"><div class="nwd">${esc(t('newsVer',{v:n.v}))} · ${esc(new Date(n.d+'T12:00').toLocaleDateString(loc(),{day:'numeric',month:'long'}))}</div>${n.items.map(it=>`<div class="nwi"><span class="nwic">${icon(it.ic)}</span><div><b>${esc(nx(it.t))}</b><p>${esc(nx(it.h))}</p></div></div>`).join('')}</div>`).join('');
+}
+async function newsShow(all){
+  const seen=newsSeen();let list=all?NEWS:NEWS.filter(n=>n.v>seen).slice(0,2);if(!list.length)list=NEWS.slice(0,1);
+  try{localStorage.setItem('heftli.newsSeen',String(NEWS_V))}catch(e){}
+  await dialog(`<h2 class="nwh">${icon('gift')}<span>${esc(t('newsT'))}</span></h2><div class="nwl">${newsHtml(list)}</div>`,{okLabel:t('newsOk'),noCancel:true});
+}
+function newsAuto(){if(newsSeen()<NEWS_V&&!$('.scrim'))newsShow(false);else if(newsSeen()<NEWS_V)setTimeout(newsAuto,3000)}
+function newsCard(){return `<section class="card" id="newsCard"><h2>${esc(t('newsT'))}</h2><p class="small" style="margin:0">${esc(t('newsP',{v:NEWS_V}))}</p><div class="row"><button id="newsAll">${icon('gift')}<span>${esc(t('newsAll'))}</span></button></div></section>`}
+function newsWire(){$('#newsAll')?.addEventListener('click',()=>newsShow(true))}
+
+/* ---- Fokus-Timer ---- */
+const TM=(()=>{let o={};try{o=JSON.parse(localStorage.getItem('heftli.timer')||'{}')}catch(e){}return {end:o.end||0,dur:o.dur||0,kind:o.kind||'focus',iv:null}})();
+function tmSave(){try{localStorage.setItem('heftli.timer',JSON.stringify({end:TM.end,dur:TM.dur,kind:TM.kind}))}catch(e){}}
+function tmStats(){let s={};try{s=JSON.parse(localStorage.getItem('heftli.focus')||'{}')}catch(e){}const d=new Date().toDateString();return s.d===d?s:{d,n:0,min:0}}
+function tmStart(min,kind){tmAudio();TM.end=Date.now()+min*60000;TM.dur=min;TM.kind=kind||'focus';tmSave();tmTick()}
+function tmStop(){TM.end=0;tmSave();tmTick()}
+let tmAC=null;function tmAudio(){try{tmAC=tmAC||new (window.AudioContext||window.webkitAudioContext)();if(tmAC.state==='suspended')tmAC.resume()}catch(e){}}
+function tmBeep(){try{tmAudio();if(!tmAC)return;[0,.28,.56].forEach((d,i)=>{const o=tmAC.createOscillator(),g=tmAC.createGain();o.type='sine';o.frequency.value=[784,988,1175][i];g.gain.setValueAtTime(0,tmAC.currentTime+d);g.gain.linearRampToValueAtTime(.22,tmAC.currentTime+d+.02);g.gain.exponentialRampToValueAtTime(.001,tmAC.currentTime+d+.5);o.connect(g).connect(tmAC.destination);o.start(tmAC.currentTime+d);o.stop(tmAC.currentTime+d+.55)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([120,80,120])}catch(e){}}
+const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function tmTick(){
+  let p=$('#tmPill');const left=TM.end-Date.now();
+  $$('#eTimer,#libTimer').forEach(b=>b.classList.toggle('on',TM.end>0));
+  if(!TM.end){p?.remove();clearInterval(TM.iv);TM.iv=null;return}
+  if(left<=0){const k=TM.kind,d=TM.dur;TM.end=0;tmSave();p?.remove();clearInterval(TM.iv);TM.iv=null;$$('#eTimer,#libTimer').forEach(b=>b.classList.remove('on'));tmDone(k,d);return}
+  if(!p){p=document.createElement('button');p.id='tmPill';p.type='button';p.onclick=e=>tmMenu(p);document.body.append(p)}
+  p.className='tmpill '+(TM.kind==='focus'?'f':'b');p.style.setProperty('--pp',(1-left/(TM.dur*60000))*100+'%');
+  p.innerHTML=`${icon('timer')}<span>${esc(TM.kind==='focus'?t('tmFocus'):t('tmBreak'))}</span><b>${mmss(left)}</b>`;
+  if(!TM.iv)TM.iv=setInterval(tmTick,1000);
+}
+async function tmDone(kind,dur){
+  tmBeep();
+  if(kind==='focus'){const s=tmStats();s.n++;s.min+=dur;try{localStorage.setItem('heftli.focus',JSON.stringify(s))}catch(e){}
+    const f=await dialog(`<h2>${esc(t('tmDoneT'))}</h2><p style="margin:0">${esc(t('tmDoneP',{n:s.n,m:s.min}))}</p>`,{okLabel:t('tmBreak5')});if(f)tmStart(5,'break')}
+  else{const f=await dialog(`<h2>${esc(t('tmBreakDoneT'))}</h2><p style="margin:0">${esc(t('tmBreakDoneP'))}</p>`,{okLabel:t('tmFocus25')});if(f)tmStart(25,'focus')}
+}
+function tmMenu(a){
+  const s=tmStats();
+  menu(a,[TM.end?{label:t('tmStop'),fn:tmStop,danger:true}:null,TM.end?'-':null,
+    {label:t('tmFocus25'),fn:()=>tmStart(25,'focus')},{label:t('tmFocus50'),fn:()=>tmStart(50,'focus')},'-',
+    {label:t('tmBreak5'),fn:()=>tmStart(5,'break')},{label:t('tmBreak15'),fn:()=>tmStart(15,'break')},'-',
+    {label:t('tmToday',{n:s.n,m:s.min}),fn:()=>{}}]);
+}
+
+/* ---- Laserpointer ---- */
+const LZ={on:false,segs:[],cur:null,raf:0,cv:null};
+function laserToggle(on){LZ.on=on==null?!LZ.on:on;$('#tLaser')?.classList.toggle('on',LZ.on);if(!LZ.on){LZ.segs=[];LZ.cur=null;laserDraw()}}
+function laserCv(){if(!LZ.cv){const c=document.createElement('canvas');c.id='laserCv';document.body.append(c);LZ.cv=c}const c=LZ.cv,dp=DPR();if(c.width!==Math.round(innerWidth*dp)||c.height!==Math.round(innerHeight*dp)){c.width=Math.round(innerWidth*dp);c.height=Math.round(innerHeight*dp)}return c}
+function laserDraw(){
+  LZ.raf=0;const c=laserCv(),x=c.getContext('2d'),dp=DPR(),now=performance.now();x.setTransform(dp,0,0,dp,0,0);x.clearRect(0,0,innerWidth,innerHeight);
+  LZ.segs=LZ.segs.filter(s=>!s.end||now-s.end<1100);
+  for(const s of LZ.segs){const a=s.end?Math.max(0,1-(now-s.end)/1100):1;if(s.p.length<2)continue;
+    x.lineCap=x.lineJoin='round';x.beginPath();x.moveTo(s.p[0],s.p[1]);for(let i=2;i<s.p.length;i+=2)x.lineTo(s.p[i],s.p[i+1]);
+    x.strokeStyle=`rgba(255,40,40,${.28*a})`;x.lineWidth=14;x.shadowColor=`rgba(255,0,0,${.9*a})`;x.shadowBlur=16;x.stroke();
+    x.shadowBlur=0;x.strokeStyle=`rgba(255,110,110,${a})`;x.lineWidth=3.2;x.stroke()}
+  if(LZ.cur){const p=LZ.cur.p;const n=p.length;if(n>=2){x.fillStyle='rgba(255,40,40,.9)';x.shadowColor='red';x.shadowBlur=18;x.beginPath();x.arc(p[n-2],p[n-1],5,0,7);x.fill();x.shadowBlur=0}}
+  if(LZ.segs.length||LZ.cur)LZ.raf=requestAnimationFrame(laserDraw);
+}
+const laserKick=()=>{if(!LZ.raf)LZ.raf=requestAnimationFrame(laserDraw)};
+function laserOk(e){return LZ.on&&E.nb&&(e.pointerType==='pen'||e.pointerType==='mouse'||(e.pointerType==='touch'&&!fingersNavigate()))&&!e.target.closest('.selmenu,.tx,#ruler')}
+desk.addEventListener('pointerdown',e=>{if(!laserOk(e)||e.button>0)return;e.stopImmediatePropagation();e.preventDefault();try{desk.setPointerCapture(e.pointerId)}catch(_){}
+  if(e.pointerType==='pen'){T.penAt=performance.now()}
+  LZ.segs.forEach(x=>{x.end=0});LZ.cur={id:e.pointerId,p:[e.clientX,e.clientY],end:0};LZ.segs.push(LZ.cur);laserKick()},true);
+desk.addEventListener('pointermove',e=>{const s=LZ.cur;if(!s||s.id!==e.pointerId)return;e.stopImmediatePropagation();for(const ev of (e.getCoalescedEvents?e.getCoalescedEvents():[e]))s.p.push(ev.clientX,ev.clientY);laserKick()},true);
+['pointerup','pointercancel'].forEach(n=>desk.addEventListener(n,e=>{const s=LZ.cur;if(!s||s.id!==e.pointerId)return;e.stopImmediatePropagation();s.end=performance.now();LZ.cur=null;LZ.segs.forEach(x=>{if(!x.end)x.end=s.end});laserKick()},true));
 (async()=>{
   applyTheme();applyI18n();renderLib();
   await initCloud();
   if(C.desk){try{C.installState=await C.desk.install.state()}catch(e){}
     if(C.desk.fs){try{M.perm=await C.desk.permissions.state('full-access')}catch(e){}setupDesktop()}}
-  libCacheLoad();subscribeLib();renderLib();mirrorSoon(2500);setTimeout(trashPurgeOld,15000);hwInit();setTimeout(planAuto,2500);setTimeout(offSyncAll,4000);ghUpd();
+  libCacheLoad();subscribeLib();renderLib();mirrorSoon(2500);setTimeout(trashPurgeOld,15000);hwInit();setTimeout(planAuto,2500);if(!navigator.webdriver)setTimeout(newsAuto,1800);tmTick();setTimeout(offSyncAll,4000);ghUpd();
 })();
 </script>
 </body>
