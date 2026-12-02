@@ -4338,6 +4338,12 @@ Object.assign(ICONS,{
    Jedes Update hängt OBEN einen Eintrag an: {v:<Zahl>,d:'JJJJ-MM-TT',items:[{ic,t:{de,en,fr,it},h:{de,en,fr,it}}]}
    t = Titel, h = so benutzt man es. Die Meldung erscheint einmal pro Gerät nach dem Update. */
 const NEWS=[
+ {v:29,d:'2026-12-02',items:[
+  {ic:'office',t:{de:'Word und PowerPoint importieren',en:'Import Word and PowerPoint',fr:'Importer Word et PowerPoint',it:'Importare Word e PowerPoint'},
+   h:{de:'«PDF importieren» in der Bibliothek nimmt jetzt auch .docx- und .pptx-Dateien. Folien werden zu Seiten im Folienformat, mit Titeln, Aufzählungen und Bildern an ihrem Platz, und du kannst direkt darauf schreiben. Word-Dokumente werden zu A4-Seiten mit Überschriften, Listen, Tabellen und Bildern als bearbeitbarer Text.',en:'“Import PDF” in the library now also takes .docx and .pptx files. Slides become pages in slide format, with titles, bullet points and images in place, ready to write on. Word documents become A4 pages with headings, lists, tables and images as editable text.',fr:'« Importer un PDF » dans la bibliothèque accepte aussi les fichiers .docx et .pptx. Les diapositives deviennent des pages au format diapo, avec titres, puces et images à leur place, prêtes à annoter. Les documents Word deviennent des pages A4 avec titres, listes, tableaux et images en texte modifiable.',it:'«Importa PDF» nella libreria ora accetta anche file .docx e .pptx. Le slide diventano pagine in formato slide, con titoli, elenchi puntati e immagini al loro posto, pronte per scriverci. I documenti Word diventano pagine A4 con titoli, elenchi, tabelle e immagini come testo modificabile.'}},
+  {ic:'cal',t:{de:'Neue Vorlagen fürs Studium',en:'New templates for your studies',fr:'Nouveaux modèles pour tes études',it:'Nuovi modelli per lo studio'},
+   h:{de:'Bei «Vorlage ändern» und beim neuen Heft gibt es fünf neue Seiten: Stundenplan (Mo–Fr, 08:15–19:15), Semesterplan (14 Wochen × 5 Fächer zum Abhaken), Lernplan für eine Prüfung, Vorlesung (Kopfzeile, Stichworte, Notizen, Zusammenfassung) und Gewohnheiten für einen Monat.',en:'“Change template” and new notebooks have five new pages: timetable (Mon–Fri, 08:15–19:15), semester plan (14 weeks × 5 courses to tick off), study plan for an exam, lecture (header, keywords, notes, summary) and a monthly habit tracker.',fr:'« Changer de modèle » et les nouveaux cahiers proposent cinq nouvelles pages : horaire (lun–ven, 08:15–19:15), plan du semestre (14 semaines × 5 cours à cocher), plan de révision pour un examen, cours (en-tête, mots-clés, notes, résumé) et suivi des habitudes sur un mois.',it:'«Cambia modello» e i nuovi quaderni hanno cinque nuove pagine: orario (lun–ven, 08:15–19:15), piano semestrale (14 settimane × 5 corsi da spuntare), piano di studio per un esame, lezione (intestazione, parole chiave, appunti, riassunto) e abitudini di un mese.'}},
+ ]},
  {v:28,d:'2026-12-02',items:[
   {ic:'share',t:{de:'Teilen',en:'Sharing',fr:'Partager',it:'Condividere'},
    h:{de:'Im Menü «…» eines Hefts und im Heft-Menü der Bibliothek gibt es jetzt «Teilen …». Wähle «Als PDF» zum Lesen oder «Als Heftli-Datei», wenn jemand darin weiterschreiben soll. Auf dem iPad öffnet sich danach das Teilen-Fenster mit AirDrop, Nachrichten und Mail.',en:'The “…” menu of a notebook and the notebook menu in the library now have “Share …”. Pick “As PDF” for reading or “As Heftli file” if someone should keep writing in it. On the iPad the share sheet with AirDrop, Messages and Mail opens next.',fr:'Le menu « … » d’un cahier et le menu du cahier dans la bibliothèque proposent « Partager … ». Choisis « En PDF » pour la lecture ou « En fichier Heftli » si quelqu’un doit continuer à écrire dedans. Sur l’iPad, la feuille de partage avec AirDrop, Messages et Mail s’ouvre ensuite.',it:'Il menu «…» di un quaderno e il menu del quaderno nella libreria ora hanno «Condividi …». Scegli «Come PDF» per leggere o «Come file Heftli» se qualcuno deve continuare a scriverci. Sull’iPad si apre poi il foglio di condivisione con AirDrop, Messaggi e Mail.'}},
@@ -5875,6 +5881,171 @@ menu=function(a,items){
 };
 const _ckCommands28=ckCommands;
 ckCommands=function(){const c=_ckCommands28();if(E.nb&&!$('#vEd').hidden)c.push({g:'cmd',ic:'share',label:t('hfShare'),fn:()=>shareDialog(E.nb.id),kw:'teilen share airdrop senden export heftli gemeinsam',b:1});return c};
+/* ===== Version 29: Word- und PowerPoint-Dateien importieren, Studien-Planer-Vorlagen ===== */
+ICONS.office='<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>';
+/* ---- Planer-Vorlagen für das Studium ---- */
+TPLS.push('tt','sem','study','lect','habit');
+const _tplOps29=tplOps;
+tplOps=function(tpl,w,h,paper,date){
+  if(!['tt','sem','study','lect','habit'].includes(tpl))return _tplOps29(tpl,w,h,paper,date);
+  const dark=paper==='dark',c=dark?'#ffffff':'#3c5a8a',a=dark?.16:.22,mm=2.8346,o={lines:[],dots:[],texts:[]};
+  const L=(x1,y1,x2,y2,wd=.6,col=c,al=a)=>o.lines.push([x1,y1,x2,y2,wd,col,al]);
+  const T=(x,y,s,sz,al=dark?.6:.72)=>o.texts.push([x,y,s,sz,c,al]);
+  const H=(s)=>T(pad,44,s,17,dark?.85:.9);
+  const box=(x,y,s,wd=.8)=>{L(x,y,x+s,y,wd);L(x+s,y,x+s,y+s,wd);L(x+s,y+s,x,y+s,wd);L(x,y+s,x,y,wd)};
+  const wd=i=>new Date(2024,0,1+i).toLocaleDateString(loc(),{weekday:'short'});
+  const pad=30;
+  if(tpl==='tt'){/* Stundenplan Mo–Fr, 08–19 Uhr */
+    H(t('tpl_tt'));T(w-pad-150,44,t('ttSem')+' ________',10);
+    const top=70,tc=40,cols=5,cw=(w-2*pad-tc)/cols,hours=12,rh=(h-top-24-pad)/hours;
+    for(let k=0;k<cols;k++)T(pad+tc+k*cw+6,top+15,wd(k),10,dark?.7:.8);
+    const gy=top+24;L(pad,gy,w-pad,gy,1.1);
+    for(let i=0;i<=hours;i++){const y=gy+i*rh;L(pad,y,w-pad,y,i===hours?1.1:.5);if(i<hours){T(pad+2,y+12,String(8+i).padStart(2,'0')+':15',8,dark?.45:.55);L(pad+tc,y+rh/2,w-pad,y+rh/2,.25,c,a*.5)}}
+    for(let k=0;k<=cols;k++)L(pad+tc+k*cw,top,pad+tc+k*cw,gy+hours*rh,k===0?1:.5);
+  }else if(tpl==='sem'){/* Semesterübersicht: 14 Wochen × Fächer */
+    H(t('tpl_sem'));
+    const top=66,wc=62,cols=5,cw=(w-2*pad-wc)/cols,rows=15,hh=30,rh=(h-top-hh-pad)/rows;
+    T(pad+4,top+19,t('semWeek'),9,dark?.55:.65);for(let k=0;k<cols;k++)T(pad+wc+k*cw+6,top+19,t('semSubj')+' '+(k+1)+' ______',8,dark?.35:.42);
+    L(pad,top,w-pad,top,1.1);L(pad,top+hh,w-pad,top+hh,1.1);
+    for(let r=0;r<rows;r++){const y=top+hh+r*rh;L(pad,y+rh,w-pad,y+rh,r===rows-1?1.1:.5);T(pad+4,y+rh/2+4,r<14?t('semW',{n:r+1}):t('semExam'),9,dark?.6:.7);
+      for(let k=0;k<cols;k++){const x=pad+wc+k*cw;box(x+cw-14,y+5,8,.6)}}
+    for(let k=0;k<=cols;k++)L(pad+wc+k*cw,top,pad+wc+k*cw,top+hh+rows*rh,.6);L(pad,top,pad,top+hh+rows*rh,.6);L(w-pad,top,w-pad,top+hh+rows*rh,.6);
+  }else if(tpl==='study'){/* Lernplan für eine Prüfung */
+    H(t('tpl_study'));T(pad,66,t('stExam')+' ______________________',10);T(w*.58,66,t('stDate')+' ____________',10);
+    const top=86,cx=[0,.15,.58,.84,.93,1].map(f=>pad+f*(w-2*pad)),hh=24,rows=26,rh=(h-top-hh-pad)/rows;
+    [t('stDay'),t('stTopic'),t('stMat'),t('stHours'),'✓'].forEach((s,i)=>T(cx[i]+5,top+16,s,9,dark?.6:.7));
+    L(pad,top,w-pad,top,1.1);L(pad,top+hh,w-pad,top+hh,1.1);
+    for(let r=1;r<=rows;r++)L(pad,top+hh+r*rh,w-pad,top+hh+r*rh,r===rows?1.1:.45);
+    cx.forEach((x,i)=>L(x,top,x,top+hh+rows*rh,i===0||i===5?.8:.45));
+    for(let r=0;r<rows;r++)box(cx[4]+(cx[5]-cx[4])/2-4,top+hh+r*rh+rh/2-4,8,.6);
+  }else if(tpl==='lect'){/* Vorlesungsnotiz mit Kopfzeile, Stichwort-Spalte und Zusammenfassung */
+    const fy=40;T(pad,fy,t('lcSubj')+' ____________________',10);T(w*.52,fy,t('stDate')+' ________',10);T(w*.76,fy,t('lcNo')+' ____',10);
+    T(pad,fy+22,t('lcTopic')+' ___________________________________________',10);
+    const top=80,bot=h-h*.17,cx=w*.27;L(pad,top,w-pad,top,1.1);L(cx,top,cx,bot,.9);L(pad,bot,w-pad,bot,1.1);
+    T(pad+2,top+14,t('lcKey'),8,dark?.45:.55);T(cx+8,top+14,t('lcNotes'),8,dark?.45:.55);
+    for(let y=top+8*mm;y<bot-4;y+=8*mm)L(cx+6,y,w-pad,y);
+    T(pad+2,bot+14,t('lcSum'),8,dark?.45:.55);for(let y=bot+8*mm;y<h-pad;y+=8*mm)L(pad,y,w-pad,y,.45);
+  }else if(tpl==='habit'){/* Gewohnheiten über einen Monat */
+    H(t('tpl_habit'));T(w-pad-150,44,t('hbMonth')+' ____________',10);
+    const top=70,nc=Math.min(w*.3,150),days=31,cw=(w-2*pad-nc)/days,rows=16,rh=Math.min(28,(h-top-20-pad)/rows);
+    for(let d=0;d<days;d++)T(pad+nc+d*cw+(d<9?cw*.32:cw*.12),top+12,String(d+1),6.5,dark?.5:.6);
+    const gy=top+20;T(pad+2,top+12,t('hbHabit'),8,dark?.55:.65);
+    for(let r=0;r<=rows;r++)L(pad,gy+r*rh,w-pad,gy+r*rh,r===0||r===rows?1:.45);
+    L(pad,gy,pad,gy+rows*rh,.8);L(pad+nc,top,pad+nc,gy+rows*rh,.9);for(let d=1;d<=days;d++)L(pad+nc+d*cw,top+2,pad+nc+d*cw,gy+rows*rh,d%7===0?.6:.3);
+    const ny=gy+rows*rh+30;if(ny<h-80){T(pad,ny,t('notes'),9,dark?.55:.65);for(let y=ny+8*mm;y<h-pad;y+=8*mm)L(pad,y,w-pad,y,.4)}
+  }
+  return o;
+};
+/* ---- ZIP lesen (für .docx und .pptx), ohne Bibliothek ---- */
+async function zipRead(u8){
+  const dv=new DataView(u8.buffer,u8.byteOffset,u8.byteLength);let e=-1;
+  for(let i=u8.length-22;i>=Math.max(0,u8.length-66000);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}
+  if(e<0)throw new Error('zip');const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const files=new Map();
+  for(let k=0;k<n;k++){if(dv.getUint32(p,true)!==0x02014b50)break;const m=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),off=dv.getUint32(p+42,true);
+    const name=dec.decode(u8.subarray(p+46,p+46+nl));files.set(name,{m,cs,off});p+=46+nl+xl+cl}
+  const get=async name=>{const f=files.get(name);if(!f)return null;const lo=f.off,nl=dv.getUint16(lo+26,true),xl=dv.getUint16(lo+28,true);const raw=u8.subarray(lo+30+nl+xl,lo+30+nl+xl+f.cs);
+    if(f.m===0)return raw.slice();if(f.m!==8)throw new Error('zip method');
+    const s=new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return new Uint8Array(await new Response(s).arrayBuffer())};
+  const text=async name=>{const b=await get(name);return b?dec.decode(b):null};
+  return {names:[...files.keys()],get,text};
+}
+const xmlDoc=s=>new DOMParser().parseFromString(s,'application/xml');
+const xq=(el,tag)=>[...el.getElementsByTagName(tag)];
+const xkids=(el,tag)=>[...el.children].filter(c=>c.tagName===tag);
+const relPath=(base,target)=>{if(target.startsWith('/'))return target.slice(1);const p=base.split('/');p.pop();for(const s of target.split('/')){if(s==='..')p.pop();else if(s&&s!=='.')p.push(s)}return p.join('/')};
+async function zipRels(z,part){const i=part.lastIndexOf('/');const r=await z.text(part.slice(0,i)+'/_rels/'+part.slice(i+1)+'.rels');const m={};if(r)for(const el of xq(xmlDoc(r),'Relationship'))m[el.getAttribute('Id')]={t:relPath(part,el.getAttribute('Target')||''),ext:el.getAttribute('TargetMode')==='External'};return m}
+const OFF_IMG=/\.(png|jpe?g|gif|webp|bmp)$/i;
+async function offImage(nb,z,path,cache){
+  if(cache.has(path))return cache.get(path);let r=null;
+  try{if(OFF_IMG.test(path)){const u=await z.get(path);if(u){const type=/png$/i.test(path)?'image/png':/gif$/i.test(path)?'image/gif':/webp$/i.test(path)?'image/webp':/bmp$/i.test(path)?'image/bmp':'image/jpeg';
+    const bm=await createImageBitmap(new Blob([u],{type}));const key='img'+uid();nb.images[key]=await upload(u,type);r={key,w:bm.width,h:bm.height};bm.close&&bm.close()}}}catch(e){console.warn('office img',path,e)}
+  cache.set(path,r);return r;
+}
+/* ---- Word: Absätze, Überschriften, Listen, Tabellen und Bilder ---- */
+async function docxToNb(z,nb){
+  const part='word/document.xml',xml=await z.text(part);if(!xml)throw new Error('docx');const doc=xmlDoc(xml),rels=await zipRels(z,part),cache=new Map();
+  const body=doc.getElementsByTagName('w:body')[0];const W=595,H=842,M=56,cw=W-2*M;let pg=null,y=0;
+  const newPg=()=>{pg=newPage('a4','blank',S.defPaper||'white');nb.pages.push(pg);y=M};newPg();
+  const ink=S.defPaper==='dark'?'#e8ecf4':'#1d2230';
+  const addText=(text,size,col,gap,indent=0)=>{if(!text.trim()){y+=size*.8;return}
+    let lines=wrapText(text,size,cw-indent);const lh=size*1.3;
+    while(lines.length){const room=Math.floor((H-M-y)/lh);if(room<1){newPg();continue}const part=lines.slice(0,room);lines=lines.slice(room);
+      const it={t:'t',id:uid(),x:M+indent,y:r1(y),w:cw-indent,size,c:col,text:part.join('\n')};it.lines=part;pg.items.push(it);y+=part.length*lh;if(lines.length)newPg()}
+    y+=gap};
+  const runText=p=>{let s='';for(const el of p.getElementsByTagName('*')){if(el.tagName==='w:t')s+=el.textContent;else if(el.tagName==='w:tab')s+='  ';else if(el.tagName==='w:br'||el.tagName==='w:cr')s+='\n'}return s};
+  const addImgs=async p=>{for(const bl of xq(p,'a:blip')){const dr=xq(p,'w:drawing').find(d=>d.contains(bl))||p;const rid=bl.getAttribute('r:embed');const rel=rid&&rels[rid];if(!rel)continue;const im=await offImage(nb,z,rel.t,cache);if(!im)continue;
+    const ext=dr.getElementsByTagName('wp:extent')[0];let iw=Math.min(cw,ext?+ext.getAttribute('cx')/12700:im.w*.75),ih=im.h*iw/im.w;if(ih>H-2*M){ih=H-2*M;iw=im.w*ih/im.h}if(y+ih>H-M)newPg();pg.items.push({t:'i',id:uid(),src:im.key,x:r1(M+(cw-iw)/2),y:r1(y),w:r1(iw),h:r1(ih)});y+=ih+10}};
+  for(const el of body.children){
+    if(el.tagName==='w:p'){
+      const st=(el.getElementsByTagName('w:pStyle')[0]||{getAttribute:()=>''}).getAttribute('w:val')||'';const num=el.getElementsByTagName('w:numPr').length>0||/^(List|Liste|Aufz|Listenabsatz)/i.test(st);
+      const lvl=+((el.getElementsByTagName('w:ilvl')[0]||{getAttribute:()=>0}).getAttribute('w:val')||0);
+      const txt=runText(el);const hm=st.match(/^(?:Heading|berschrift|Titre|Titolo)\s*(\d)/i)||st.match(/^heading(\d)$/i);
+      if(/^Title$|^Titel$/i.test(st))addText(txt,24,ink,10);
+      else if(hm){const n=+hm[1];addText(txt,n===1?19:n===2?16:14,n<=2?'#2f55d4':ink,n===1?8:5)}
+      else if(num)addText('•  '+txt,12,ink,3,14+lvl*16);
+      else addText(txt,12,ink,6);
+      if(el.getElementsByTagName('a:blip').length)await addImgs(el);
+    }else if(el.tagName==='w:tbl'){
+      for(const tr of xq(el,'w:tr')){const cells=xkids(tr,'w:tc').map(tc=>xq(tc,'w:p').map(runText).join(' ').trim());addText(cells.join('   |   '),11,ink,2)}
+      y+=8;
+    }
+  }
+  nb.pages=nb.pages.filter((p,i)=>p.items.length||i===0);
+}
+/* ---- PowerPoint: Folien mit Textfeldern und Bildern an ihrer Stelle ---- */
+async function pptxToNb(z,nb){
+  const pres=xmlDoc(await z.text('ppt/presentation.xml')||'');const sz=pres.getElementsByTagName('p:sldSz')[0];
+  const EMU=12700,SW=sz?+sz.getAttribute('cx'):12192000,SH=sz?+sz.getAttribute('cy'):6858000;const pw=SW/EMU,ph=SH/EMU;
+  const prels=await zipRels(z,'ppt/presentation.xml');const ids=xq(pres,'p:sldId').map(s=>prels[s.getAttribute('r:id')]?.t).filter(Boolean);
+  const cache=new Map(),mcache=new Map();const ink=S.defPaper==='dark'?'#e8ecf4':'#1d2230';
+  const xfrm=sp=>{const x=sp.getElementsByTagName('a:xfrm')[0];if(!x)return null;const off=x.getElementsByTagName('a:off')[0],ext=x.getElementsByTagName('a:ext')[0];if(!off||!ext)return null;return {x:+off.getAttribute('x')/EMU,y:+off.getAttribute('y')/EMU,w:+ext.getAttribute('cx')/EMU,h:+ext.getAttribute('cy')/EMU}};
+  const phOf=sp=>{const p=sp.getElementsByTagName('p:ph')[0];return p?{type:p.getAttribute('type')||'body',idx:p.getAttribute('idx')||''}:null};
+  for(const part of ids){
+    const sx=await z.text(part);if(!sx)continue;const sd=xmlDoc(sx),rels=await zipRels(z,part);
+    const lay=Object.values(rels).find(r=>/slideLayout/.test(r.t));let lph=[];
+    const phList=async part=>{const lx=await z.text(part);return lx?xq(xmlDoc(lx),'p:sp').map(sp=>({ph:phOf(sp),f:xfrm(sp)})).filter(o=>o.ph&&o.f):[]};
+    if(lay){lph=await phList(lay.t);const mr=Object.values(await zipRels(z,lay.t)).find(r=>/slideMaster/.test(r.t));if(mr){if(!mcache.has(mr.t))mcache.set(mr.t,await phList(mr.t));lph=[...lph,...mcache.get(mr.t)]}}
+    const pg=newPage('a4','blank',S.defPaper||'white');pg.w=r1(pw);pg.h=r1(ph);pg.M=null;fixM(pg);nb.pages.push(pg);
+    const tree=sd.getElementsByTagName('p:spTree')[0];if(!tree)continue;let first=true;
+    for(const sp of xq(tree,'p:sp')){
+      const pho=phOf(sp);let f=xfrm(sp);
+      if(!f&&pho){const tt=x=>x==='ctrTitle'?'title':x;const m=lph.find(o=>o.ph.idx&&o.ph.idx===pho.idx&&tt(o.ph.type)===tt(pho.type))||lph.find(o=>o.ph.type===pho.type)||lph.find(o=>tt(o.ph.type)===tt(pho.type))||lph.find(o=>o.ph.idx&&o.ph.idx===pho.idx);f=m&&m.f}
+      const isT=pho&&/title/i.test(pho.type);
+      if(!f)f=isT?{x:pw*.06,y:ph*.05,w:pw*.88,h:ph*.16}:{x:pw*.06,y:ph*.25,w:pw*.88,h:ph*.65};
+      const paras=xq(sp,'a:p').map(p=>{const runs=xq(p,'a:t').map(t=>t.textContent).join('');const rp=p.getElementsByTagName('a:rPr')[0]||p.getElementsByTagName('a:endParaRPr')[0];
+        const lvl=+((p.getElementsByTagName('a:pPr')[0]||{getAttribute:()=>0}).getAttribute('lvl')||0);const s=rp&&rp.getAttribute('sz')?+rp.getAttribute('sz')/100:0;
+        const nob=p.getElementsByTagName('a:buNone').length>0,bu=p.getElementsByTagName('a:buChar').length>0||(pho&&!isT&&!/subTitle|ctrTitle/i.test(pho.type)&&!nob&&runs.trim());
+        return {t:runs,s,lvl,bu}}).filter(p=>p.t.trim());
+      if(!paras.length)continue;
+      let size=paras.find(p=>p.s)?.s||(isT?(pho.type==='ctrTitle'?40:32):pho&&/subTitle/.test(pho.type)?22:18);size=clamp(Math.round(size),8,72);
+      const text=paras.map(p=>(p.bu?'  '.repeat(p.lvl)+'•  ':'')+p.t).join('\n');
+      let lines=wrapText(text,size,f.w);const maxL=Math.max(1,Math.floor((ph-f.y-6)/(size*1.3)));if(lines.length>maxL){const k=Math.max(.45,maxL/lines.length);size=Math.max(8,Math.round(size*Math.sqrt(k)));lines=wrapText(text,size,f.w)}
+      const it={t:'t',id:uid(),x:r1(f.x),y:r1(f.y),w:r1(f.w),size,c:isT?(S.defPaper==='dark'?'#ffffff':'#13182a'):ink,text};it.lines=lines;pg.items.push(it);
+      if(isT&&first&&!pg.ttl){pg.ttl=paras[0].t.slice(0,80);first=false}
+    }
+    for(const pic of xq(tree,'p:pic')){const bl=pic.getElementsByTagName('a:blip')[0];const rid=bl&&bl.getAttribute('r:embed');const rel=rid&&rels[rid];if(!rel)continue;
+      const im=await offImage(nb,z,rel.t,cache);if(!im)continue;const f=xfrm(pic)||{x:pw*.2,y:ph*.2,w:pw*.6,h:pw*.6*im.h/im.w};
+      pg.items.unshift({t:'i',id:uid(),src:im.key,x:r1(f.x),y:r1(f.y),w:r1(f.w),h:r1(f.h)})}
+  }
+  if(!nb.pages.length)throw new Error('pptx');
+}
+async function officeImport(file,path=Lib.path){
+  const name=file.name||'';const isP=/\.pptx$/i.test(name);toast(t('ofReading'));
+  try{const z=await zipRead(new Uint8Array(await file.arrayBuffer()));
+    const nb=newNb(safeName(name.replace(/\.(docx|pptx)$/i,''))||t('untitled'),isP?'#d0632f':'#2f55d4',null,null,null,'nb',path.slice());nb.fmt=isP?null:'a4';
+    if(isP)await pptxToNb(z,nb);else await docxToNb(z,nb);
+    nb.pages.forEach(fixM);const th=thumbData(nb);const id=await createNb(nb,th);Lib.nbs.set(id,nbMetaFull(nb,th));if(typeof libChanged==='function')libChanged();
+    toast(t('ofDone',{n:nb.title,p:nb.pages.length}));return id}
+  catch(e){console.warn(e);toast(t('ofBad'));return null}
+}
+const _importPdfFiles29=importPdfFiles;
+importPdfFiles=async function(files,path=Lib.path){
+  const all=[...files],of=all.filter(f=>/\.(docx|pptx)$/i.test(f.name||'')),rest=all.filter(f=>!of.includes(f));let last=null;
+  for(const f of of)last=await officeImport(f,path)||last;
+  if(rest.length)await _importPdfFiles29(rest,path);
+  if(last&&all.length===1)openNb(last,0);
+};
+{const pi=$('#pdfIn');if(pi&&!/docx/.test(pi.accept))pi.accept+=',.docx,.pptx,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation'}
 (async()=>{
   applyTheme();applyI18n();renderLib();nightApply();holoBoot();
   await initCloud();
