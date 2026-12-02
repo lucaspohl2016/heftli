@@ -589,6 +589,19 @@ html.holo-still *{animation:none!important}
 
 #penHover{position:fixed;z-index:56;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 1.5px rgba(255,255,255,.95),0 0 0 2.5px rgba(0,0,0,.18),0 2px 8px rgba(0,0,0,.18);opacity:.85;transition:width .12s,height .12s}
 #penHover.hl{border-radius:3px;opacity:.7}
+
+.fxdlg{width:min(580px,94vw)!important;gap:12px}
+.fxh{display:flex;align-items:center;gap:10px}.fxh svg{width:22px;height:22px;color:var(--accent)}
+.fxprev{min-height:92px;max-height:230px;overflow:auto;display:grid;place-items:center;background:#fff;border-radius:12px;padding:14px;box-shadow:inset 0 0 0 1px var(--line);font-size:21px;color:#1d2230}
+.fxprev mjx-container{margin:0!important}.fxprev svg{max-width:100%}.fxprev.bad{box-shadow:inset 0 0 0 1.5px #e5484d}
+.fxprev .muted{color:#7a8090}
+#fxTex{width:100%;font-family:'Geist Mono',ui-monospace,Menlo,monospace;font-size:14px;resize:vertical;min-height:58px;line-height:1.45}
+.fxtabs{display:flex;flex-wrap:wrap}
+.fxpal{display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));gap:5px;max-height:168px;overflow:auto;padding:1px}
+.fxpal button{height:40px;padding:0 4px;font-size:16px;font-family:'STIX Two Math','Cambria Math','Times New Roman',serif;border-radius:9px}
+.fxopt{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.fxcols{display:flex;gap:8px}.fxcols .sw{width:26px;height:26px}
+.selmenu .fxedit{display:flex;align-items:center;gap:5px;font-weight:600}.selmenu .fxedit svg{width:16px;height:16px}
 </style>
 </head>
 <body data-layout="classic">
@@ -1207,6 +1220,10 @@ Object.assign(L.de,{set_hover:'Vorschau, wenn der Pencil über der Seite schwebt
 Object.assign(L.en,{set_hover:'Preview while the Pencil hovers over the page'});
 Object.assign(L.fr,{set_hover:'Aperçu quand le Pencil survole la page'});
 Object.assign(L.it,{set_hover:'Anteprima quando la Pencil è sospesa sulla pagina'});
+Object.assign(L.de,{tool_fx:'Formel',fxTitle:'Formel einfügen',fxEdit:'Formel bearbeiten',fxEditShort:'Formel',fxInsert:'Einfügen',fxSave:'Übernehmen',fxPh:'LaTeX oder Knöpfe unten, z. B. \\int_0^1 x^2\\,dx = \\frac{1}{3}',fxLoading:'Formel-Werkzeug wird geladen …',fxEmpty:'Hier erscheint die Vorschau',fxOffline:'Für Formeln braucht Heftli beim ersten Mal Internet.',fxErr:'Diese Formel lässt sich nicht setzen. Prüfe die Klammern.',fxStruct:'Aufbau',fxCalc:'Analysis',fxGreek:'Griechisch',fxRel:'Zeichen'});
+Object.assign(L.en,{tool_fx:'Formula',fxTitle:'Insert formula',fxEdit:'Edit formula',fxEditShort:'Formula',fxInsert:'Insert',fxSave:'Apply',fxPh:'LaTeX or the buttons below, e.g. \\int_0^1 x^2\\,dx = \\frac{1}{3}',fxLoading:'Loading the formula tool …',fxEmpty:'The preview appears here',fxOffline:'Formulas need an internet connection the first time.',fxErr:'This formula cannot be typeset. Check the braces.',fxStruct:'Structure',fxCalc:'Calculus',fxGreek:'Greek',fxRel:'Symbols'});
+Object.assign(L.fr,{tool_fx:'Formule',fxTitle:'Insérer une formule',fxEdit:'Modifier la formule',fxEditShort:'Formule',fxInsert:'Insérer',fxSave:'Appliquer',fxPh:'LaTeX ou les boutons ci-dessous, p. ex. \\int_0^1 x^2\\,dx = \\frac{1}{3}',fxLoading:'Chargement de l’outil formules …',fxEmpty:'L’aperçu s’affiche ici',fxOffline:'Les formules nécessitent Internet la première fois.',fxErr:'Impossible de composer cette formule. Vérifie les accolades.',fxStruct:'Structure',fxCalc:'Analyse',fxGreek:'Grec',fxRel:'Symboles'});
+Object.assign(L.it,{tool_fx:'Formula',fxTitle:'Inserisci formula',fxEdit:'Modifica formula',fxEditShort:'Formula',fxInsert:'Inserisci',fxSave:'Applica',fxPh:'LaTeX o i pulsanti qui sotto, es. \\int_0^1 x^2\\,dx = \\frac{1}{3}',fxLoading:'Caricamento dello strumento formule …',fxEmpty:'Qui appare l’anteprima',fxOffline:'Le formule richiedono Internet la prima volta.',fxErr:'Impossibile comporre questa formula. Controlla le parentesi.',fxStruct:'Struttura',fxCalc:'Analisi',fxGreek:'Greco',fxRel:'Simboli'});
 function t(k,v){let s=(L[S.lang]||L.de)[k];if(s==null)s=L.de[k];if(s==null)s=k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s}
 
 /* =========================================================
@@ -1504,7 +1521,7 @@ function wrapText(text,size,w){
 }
 function textH(it){return Math.max(1,(it.lines||[]).length)*it.size*1.3}
 const imgCache=new Map();
-function getImg(src,cb){let e=imgCache.get(src);if(e)return e.complete&&e.naturalWidth?e:null;e=new Image();e.onload=()=>cb&&cb();e.src=src;imgCache.set(src,e);return null}
+function getImg(src,cb){let e=imgCache.get(src);if(e){if(e.complete&&e.naturalWidth)return e;if(cb){e._cb=cb;if(!e._w){e._w=1;e.addEventListener('load',()=>{e._cb&&e._cb()},{once:true})}}return null}e=new Image();e.onload=()=>cb&&cb();e.src=src;imgCache.set(src,e);return null}
 function drawBg(ctx,pg,s,pdfBmp){
   ctx.fillStyle=PAPERS[pg.paper]||'#fff';ctx.fillRect(0,0,pg.w*s,pg.h*s);
   if(pdfBmp)ctx.drawImage(pdfBmp,0,0,pg.w*s,pg.h*s);
@@ -2190,7 +2207,7 @@ function rebuildAll(){const sc=$('#desk').scrollTop;buildPages();buildThumbs();$
 
 /* ---- Toolbar ---- */
 function buildToolbar(){
-  const tb=$('#toolbar');const tools=['pen','hl','eraser','lasso','shape','text','note','tape','image','laser'];
+  const tb=$('#toolbar');const tools=['pen','hl','eraser','lasso','shape','text','note','tape','image','fx','laser'];
   tb.innerHTML=tools.map(k=>`<button class="tb ${E.tool===k?'on':''}" data-tool="${k}" data-it="tool_${k}">${icon(k)}</button>`).join('')+`<button class="tb${RL.on?' on':''}" id="tRuler" data-it="rulerT">${icon('ruler')}</button><button class="tb laserb${LZ.on?' on':''}" id="tLaser" data-it="laserT">${icon('laser')}</button>`+'<span class="vsep"></span><span id="tfavs"></span><span id="topts"></span>';
   tb.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
   $('#tRuler').onclick=()=>rulerToggle();$('#tLaser').onclick=()=>laserToggle();
@@ -2198,6 +2215,7 @@ function buildToolbar(){
 }
 function setTool(k){
   if(k==='image'){$('#imgIn').click();return}
+  if(k==='fx'){fxDialog();return}
   finishText();if(k!=='lasso')clearSel();if(k==='eraser'&&E.tool!=='eraser')E.prevTool=E.tool;E.tool=k;
   $$('#toolbar [data-tool]').forEach(b=>b.classList.toggle('on',b.dataset.tool===k));buildOpts();
   hlPrefetchVisible();$('#desk').style.cursor=k==='text'?'text':k==='lasso'||k==='tape'||k==='note'?'crosshair':k==='eraser'?'none':'default';
@@ -4093,6 +4111,10 @@ Object.assign(ICONS,{
    Jedes Update hängt OBEN einen Eintrag an: {v:<Zahl>,d:'JJJJ-MM-TT',items:[{ic,t:{de,en,fr,it},h:{de,en,fr,it}}]}
    t = Titel, h = so benutzt man es. Die Meldung erscheint einmal pro Gerät nach dem Update. */
 const NEWS=[
+ {v:18,d:'2026-12-02',items:[
+  {ic:'fx',t:{de:'Formeln wie gedruckt',en:'Print-quality formulas',fr:'Formules comme imprimées',it:'Formule come stampate'},
+   h:{de:'Tippe in der Werkzeugleiste auf Σ. Schreib die Formel in LaTeX oder setz sie mit den Knöpfen zusammen: Bruch, Wurzel, Integral, Summe, Grenzwert, Matrix, griechische Buchstaben und Zeichen wie ℝ oder ⇒. Die Vorschau zeigt sofort, wie es aussieht. Mit «Einfügen» landet die Formel auf der Seite, du kannst sie verschieben und grösser ziehen. Tippe sie mit dem Lasso an und wähle «Formel», um sie zu ändern, oder tippe eine Farbe, um sie umzufärben. Im PDF bleibt sie gestochen scharf.',en:'Tap Σ in the toolbar. Type the formula in LaTeX or build it with the buttons: fraction, root, integral, sum, limit, matrix, Greek letters and symbols such as ℝ or ⇒. The preview shows the result right away. “Insert” puts it on the page, where you can move and resize it. Select it with the lasso and choose “Formula” to edit it, or tap a colour to recolour it. It stays crisp in the PDF.',fr:'Touche Σ dans la barre d’outils. Écris la formule en LaTeX ou compose-la avec les boutons : fraction, racine, intégrale, somme, limite, matrice, lettres grecques. L’aperçu s’affiche aussitôt. Avec le lasso, choisis « Formule » pour la modifier.',it:'Tocca Σ nella barra degli strumenti. Scrivi la formula in LaTeX o componila con i pulsanti: frazione, radice, integrale, somma, limite, matrice, lettere greche. L’anteprima appare subito. Con il lazo scegli «Formula» per modificarla.'}},
+ ]},
  {v:17,d:'2026-12-02',items:[
   {ic:'book',t:{de:'Fliessende Übergänge',en:'Smooth transitions',fr:'Transitions fluides',it:'Transizioni fluide'},
    h:{de:'Öffnest du ein Heft, wächst es aus seinem Umschlag direkt zur Seite, und beim Schliessen kehrt es dorthin zurück. Auch die Einstellungen blenden weich ein. Die Hefte in der Bibliothek schweben nur noch beim Hineingehen ein und nicht mehr bei jedem Abgleich. Abschalten kannst du die Animationen unter Einstellungen › Farb-Design.',en:'When you open a notebook it grows from its cover straight into the page, and it returns there when you close it. Settings fade in softly too. Notebooks in the library only glide in when you enter it, not on every sync. You can turn animations off under Settings › Colour design.',fr:'Un cahier ouvert grandit depuis sa couverture jusqu’à la page et y retourne à la fermeture. Les réglages apparaissent en douceur. Désactivable dans Réglages › Design.',it:'Aprendo un quaderno, la copertina si espande fino alla pagina e ci ritorna alla chiusura. Anche le impostazioni appaiono dolcemente. Disattivabile in Impostazioni › Design.'}},
@@ -4631,6 +4653,103 @@ desk.addEventListener('pointermove',e=>{
   hvShow(e);
 },{passive:true});
 ['pointerdown','pointerleave','pointercancel'].forEach(n=>desk.addEventListener(n,hvHide,{passive:true}));
+/* ===== Version 18: Formeln (LaTeX oder Symbol-Leiste, gesetzt mit MathJax) ===== */
+const FX_BASE=new URL('mathjax',location.href).href;
+Object.assign(ICONS,{fx:'<path d="M17 5H7l6 7-6 7h10"/>'});
+const FX={p:null};
+function fxLoad(){
+  if(window.MathJax&&MathJax.tex2svgPromise)return Promise.resolve();
+  if(FX.p)return FX.p;
+  FX.p=new Promise((res,rej)=>{
+    window.MathJax={loader:{paths:{mathjax:FX_BASE}},svg:{fontCache:'local'},options:{enableMenu:false},
+      startup:{typeset:false,ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(res,rej)}}};
+    const s=document.createElement('script');s.src=FX_BASE+'/tex-svg.js';s.async=true;
+    s.onerror=()=>{FX.p=null;s.remove();rej(new Error('offline'))};document.head.append(s);
+    setTimeout(()=>rej(new Error('timeout')),25000);
+  });
+  return FX.p;
+}
+const FX_GR=[['α','alpha'],['β','beta'],['γ','gamma'],['δ','delta'],['ε','varepsilon'],['ζ','zeta'],['η','eta'],['θ','theta'],['κ','kappa'],['λ','lambda'],['μ','mu'],['ν','nu'],['ξ','xi'],['π','pi'],['ρ','rho'],['σ','sigma'],['τ','tau'],['φ','varphi'],['χ','chi'],['ψ','psi'],['ω','omega'],['Γ','Gamma'],['Δ','Delta'],['Θ','Theta'],['Λ','Lambda'],['Π','Pi'],['Σ','Sigma'],['Φ','Phi'],['Ψ','Psi'],['Ω','Omega']];
+const FX_PAL=[
+  ['fxStruct',[['a⁄b','\\frac{|}{}'],['√x','\\sqrt{|}'],['ⁿ√x','\\sqrt[|]{}'],['xⁿ','^{|}'],['xᵢ','_{|}'],['( )','\\left( | \\right)'],['[ ]','\\left[ | \\right]'],['|x|','\\left| | \\right|'],['‖x‖','\\left\\| | \\right\\|'],['v⃗','\\vec{|}'],['x̄','\\overline{|}'],['x̂','\\hat{|}'],['2×2','\\begin{pmatrix} | & \\\\  & \\end{pmatrix}'],['3×3','\\begin{pmatrix} | & & \\\\  & & \\\\  & & \\end{pmatrix}'],['det','\\begin{vmatrix} | & \\\\  & \\end{vmatrix}'],['{ …','\\begin{cases} | & \\text{falls } \\\\  & \\text{sonst} \\end{cases}'],['Abc','\\text{|}'],['␣','\\,']]],
+  ['fxCalc',[['∫','\\int '],['∫ₐᵇ','\\int_{|}^{} '],['∬','\\iint '],['∮','\\oint '],['dx','\\,d|x'],['Σ','\\sum_{|}^{} '],['Π','\\prod_{|}^{} '],['lim','\\lim_{| \\to } '],['d/dx','\\frac{d}{dx}'],['∂/∂x','\\frac{\\partial |}{\\partial x}'],['f′','f\'(|)'],['∞','\\infty '],['∇','\\nabla '],['eˣ','e^{|}'],['ln','\\ln '],['log','\\log '],['sin','\\sin '],['cos','\\cos '],['tan','\\tan '],['→0','\\to 0']]],
+  ['fxGreek',FX_GR.map(([c,n])=>[c,'\\'+n+' '])],
+  ['fxRel',[['=','= '],['≠','\\neq '],['≈','\\approx '],['≡','\\equiv '],['≤','\\leq '],['≥','\\geq '],['±','\\pm '],['·','\\cdot '],['×','\\times '],['÷','\\div '],['∈','\\in '],['∉','\\notin '],['⊂','\\subset '],['⊆','\\subseteq '],['∪','\\cup '],['∩','\\cap '],['∅','\\emptyset '],['∀','\\forall '],['∃','\\exists '],['¬','\\neg '],['∧','\\land '],['∨','\\lor '],['→','\\to '],['⇒','\\Rightarrow '],['⇔','\\Leftrightarrow '],['↦','\\mapsto '],['ℝ','\\mathbb{R}'],['ℕ','\\mathbb{N}'],['ℤ','\\mathbb{Z}'],['ℚ','\\mathbb{Q}'],['ℂ','\\mathbb{C}'],['°','^\\circ ']]],
+];
+function fxIns(ta,snip){
+  const a=ta.selectionStart,b=ta.selectionEnd,sel=ta.value.slice(a,b),k=snip.indexOf('|');
+  let s=snip,caret;if(k>=0){s=snip.slice(0,k)+sel+snip.slice(k+1);caret=a+k+sel.length}else caret=a+s.length;
+  ta.setRangeText(s,a,b,'end');ta.setSelectionRange(caret,caret);ta.focus({preventScroll:true});ta.dispatchEvent(new Event('input'));
+}
+async function fxSvg(tex){const node=await MathJax.tex2svgPromise(tex,{display:true});const svg=node.querySelector('svg');if(!svg)throw new Error('fx');return {node,svg,bad:!!svg.querySelector('[data-mml-node="merror"]')}}
+async function fxRender(tex,col,fs){
+  const {svg,bad}=await fxSvg(tex);if(bad)throw new Error('tex');
+  const vb=(svg.getAttribute('viewBox')||'').split(/[\s,]+/).map(Number);if(vb.length<4||!(vb[2]>0))throw new Error('fx');
+  const w=vb[2]/1000*fs,h=vb[3]/1000*fs;
+  const s=svg.cloneNode(true);s.setAttribute('width',w.toFixed(2));s.setAttribute('height',h.toFixed(2));s.removeAttribute('style');s.setAttribute('xmlns','http://www.w3.org/2000/svg');
+  const str=new XMLSerializer().serializeToString(s).replace(/currentColor/g,col);
+  const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(str);await im.decode();
+  const K=5,c=document.createElement('canvas');c.width=Math.max(1,Math.ceil(w*K));c.height=Math.max(1,Math.ceil(h*K));c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  return {png:c.toDataURL('image/png'),w,h};
+}
+async function fxPlace(tex,col,fs,edit){
+  let r;try{await fxLoad();r=await fxRender(tex,col,fs)}catch(e){toast(t(String(e.message)==='tex'?'fxErr':'fxOffline'));return false}
+  if(!E.nb)return false;
+  let aid;try{aid=await upload(unb64(r.png.split(',')[1]),'image/png')}catch(e){toast(String(e.message||e));return false}
+  if(!E.nb)return false;const key='img'+uid();E.nb.images[key]=aid;{const im=new Image();im.src=r.png;try{await im.decode()}catch(e){}imgCache.set(assetUrl(aid),im)}
+  if(!E.nb)return false;
+  const b=snap();
+  if(edit){const pg=pageOf(edit.pid);if(!pg)return false;const old=pg.items.find(i=>i.id===edit.it.id);if(!old)return false;
+    const k=Math.min(1,pg.w*.92/r.w),w=r.w*k,h=r.h*k;
+    pg.items=pg.items.map(it=>it.id===old.id?{...it,src:key,w:r1(w),h:r1(h),tex,fc:col,fs}:it);commit(b);renderPage(E.ps.get(pg.id),'ink');setSel(pg.id,[old.id]);scheduleThumbs(pg.id);return true}
+  const pg=E.nb.pages[curPageIdx()];const desk=$('#desk'),wrap=E.ps.get(pg.id).wrap;
+  const k=Math.min(1,pg.w*.92/r.w),w=r.w*k,h=r.h*k;
+  const visTop=Math.max(0,(desk.scrollTop-wrap.offsetTop)/E.z),visH=desk.clientHeight/E.z;
+  const it={t:'i',id:uid(),src:key,x:r1((pg.w-w)/2),y:r1(clamp(visTop+Math.min(visH*.3,220),20,Math.max(20,pg.h-h-20))),w:r1(w),h:r1(h),tex,fc:col,fs};
+  pg.items=[...pg.items,it];commit(b);renderPage(E.ps.get(pg.id),'ink');setSel(pg.id,[it.id]);scheduleThumbs(pg.id);return true;
+}
+async function fxDialog(edit){
+  if(!E.nb||E.ro)return;finishText();
+  const cur=edit?edit.it:null,cols=PEN_COLORS.slice(0,5),pc=(S.tools.pen&&S.tools.pen.c)||cols[0];
+  let col=cur&&cur.fc?cur.fc:(cols.includes(pc)?pc:cols[0]),fs=cur&&cur.fs?cur.fs:(S.fxSize||16),grp=S.fxGrp||0;
+  const html=`<h2 class="fxh">${icon('fx')}<span>${esc(t(cur?'fxEdit':'fxTitle'))}</span></h2>
+    <div class="fxprev" id="fxPrev"><span class="small muted">${esc(t('fxLoading'))}</span></div>
+    <textarea id="fxTex" rows="2" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" placeholder="${esc(t('fxPh'))}">${esc(cur?cur.tex:'')}</textarea>
+    <div class="seg fxtabs">${FX_PAL.map((g,i)=>`<button type="button" data-fxg="${i}" class="${i===grp?'on':''}">${esc(t(g[0]))}</button>`).join('')}</div>
+    <div class="fxpal" id="fxPal"></div>
+    <div class="fxopt"><div class="fxcols">${cols.map(c=>`<button type="button" class="sw${c===col?' on':''}" data-fxc="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')}</div><div class="seg">${[[12,'S'],[16,'M'],[22,'L']].map(([v,l])=>`<button type="button" data-fxs="${v}" class="${v===fs?'on':''}">${l}</button>`).join('')}</div></div>`;
+  let ok=false,tm=0,seq=0;
+  const f=await dialog(html,{okLabel:t(cur?'fxSave':'fxInsert'),onOpen:f=>{
+    f.classList.add('fxdlg');const ta=f.querySelector('#fxTex'),pv=f.querySelector('#fxPrev'),pal=f.querySelector('#fxPal'),sub=f.querySelector('button[type=submit]');
+    const paint=()=>{pal.innerHTML=FX_PAL[grp][1].map(([l,s],i)=>`<button type="button" data-fxi="${i}" title="${esc(s.replace('|','…'))}">${esc(l)}</button>`).join('');
+      pal.querySelectorAll('[data-fxi]').forEach(b=>{b.onpointerdown=e=>e.preventDefault();b.onclick=()=>fxIns(ta,FX_PAL[grp][1][+b.dataset.fxi][1])})};
+    paint();
+    f.querySelectorAll('[data-fxg]').forEach(b=>b.onclick=()=>{grp=+b.dataset.fxg;S.fxGrp=grp;f.querySelectorAll('[data-fxg]').forEach(x=>x.classList.toggle('on',x===b));paint()});
+    f.querySelectorAll('[data-fxc]').forEach(b=>b.onclick=()=>{col=b.dataset.fxc;f.querySelectorAll('[data-fxc]').forEach(x=>x.classList.toggle('on',x===b));pv.style.color=col});
+    f.querySelectorAll('[data-fxs]').forEach(b=>b.onclick=()=>{fs=+b.dataset.fxs;f.querySelectorAll('[data-fxs]').forEach(x=>x.classList.toggle('on',x===b))});
+    pv.style.color=col;
+    const draw=async()=>{const my=++seq,tex=ta.value.trim();
+      if(!tex){pv.innerHTML=`<span class="small muted">${esc(t('fxEmpty'))}</span>`;ok=false;fxLoad().catch(()=>{});return}
+      try{await fxLoad();const r=await fxSvg(tex);if(my!==seq)return;pv.replaceChildren(r.svg);ok=!r.bad;pv.classList.toggle('bad',r.bad)}
+      catch(e){if(my!==seq)return;pv.innerHTML=`<span class="small muted">${esc(t('fxOffline'))}</span>`;ok=false}};
+    ta.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(draw,140)});
+    ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();sub.click()}});
+    draw();setTimeout(()=>{ta.focus({preventScroll:true});ta.setSelectionRange(ta.value.length,ta.value.length)},40);
+  }});
+  if(!f)return;
+  const tex=f.querySelector('#fxTex').value.trim();S.fxSize=fs;saveS();if(!tex)return;
+  await fxPlace(tex,col,fs,cur?{pid:edit.pid,it:cur}:null);
+}
+/* Auswahl: «Formel bearbeiten» und Farbe ändern setzt die Formel neu */
+const _positionSel=positionSel;
+positionSel=function(){_positionSel();const m=$('.selmenu');if(!m||!E.sel)return;const its=selItems();
+  if(its.length&&its.every(i=>i.t==='i'))m.querySelectorAll('[data-a="thin"],[data-a="thick"]').forEach(x=>x.remove());
+  requestAnimationFrame(()=>{const W=m.parentElement?m.parentElement.clientWidth:0,L=parseFloat(m.style.left)||0;if(W&&L+m.offsetWidth>W)m.style.left=Math.max(0,W-m.offsetWidth)+'px'});
+  if(its.length===1&&its[0].t==='i'&&its[0].tex){const b=document.createElement('button');b.className='fxedit';b.innerHTML=icon('fx')+'<span>'+esc(t('fxEditShort'))+'</span>';b.title=t('fxEdit');const pid=E.sel.pid,it=its[0];b.onclick=()=>fxDialog({pid,it});m.prepend(b)}};
+const _recolorSel=recolorSel;
+recolorSel=function(c){const its=E.sel?selItems():[];const fx=its.filter(i=>i.t==='i'&&i.tex);
+  if(fx.length===1&&its.length===1){if(fx[0].fc!==c)fxPlace(fx[0].tex,c,fx[0].fs||16,{pid:E.sel.pid,it:fx[0]});return}
+  _recolorSel(c)};
 (async()=>{
   applyTheme();applyI18n();renderLib();nightApply();holoBoot();
   await initCloud();
