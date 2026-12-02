@@ -844,6 +844,24 @@ html.holo .lsseg{background:var(--glass3)}html.holo .lsseg button.on{background:
 html.holo #mkPanel{background:var(--glass)!important;backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5);border:1px solid var(--rim2)!important;box-shadow:inset 0 1px 0 var(--hi),0 30px 90px rgba(0,0,0,.5)!important}
 html.holo .mkit{background:var(--glass3)}html.holo .mkex{background:var(--glass2)}html.holo .mkfoot,html.holo #mkPanel .aih{border-color:var(--rim)}
 @media (max-width:640px){#mkPanel{top:auto;height:70vh;right:8px;left:8px;width:auto}}
+
+.pldlg{max-width:min(600px,96vw)!important;width:600px}
+.plfs{display:grid;gap:6px}
+.plf{display:flex;align-items:center;gap:8px}.plf>i{width:10px;height:10px;border-radius:50%;flex:none}.pln{font-family:var(--mono,ui-monospace,monospace);font-size:13px;color:var(--muted);white-space:nowrap}
+.plf input{flex:1;min-width:0;font-family:var(--mono,ui-monospace,monospace);font-size:15px}.plf.bad input{border-color:#d6452f!important;box-shadow:0 0 0 3px rgba(214,69,47,.15)!important}
+.plf button{padding:4px;min-height:0}.plf button svg{width:14px;height:14px}
+.pladd{justify-self:start;display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:5px 10px}.pladd svg{width:14px;height:14px}
+.plkeys{display:flex;gap:4px;flex-wrap:wrap}.plkeys button{min-width:34px;padding:5px 8px;font-family:var(--mono,ui-monospace,monospace);font-size:13px;min-height:0}
+.plex{display:flex;gap:5px;flex-wrap:wrap;align-items:center}.plex button{padding:3px 9px;border-radius:999px;font-size:12px;font-family:var(--mono,ui-monospace,monospace);min-height:0}
+.plrg{display:flex;gap:14px;flex-wrap:wrap}.plrg label{display:flex;align-items:center;gap:6px;font-size:13px}.plrg label>span:first-child{font-family:var(--mono,ui-monospace,monospace);font-weight:600}
+.plrg input{width:76px;font-family:var(--mono,ui-monospace,monospace);text-align:center}
+.plopts{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.plck{display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer}.plck input{width:16px;height:16px;accent-color:var(--accent);margin:0}
+.plsz{margin-left:auto}
+.plpv{border:1px solid var(--line);border-radius:12px;background:#fff;height:250px;position:relative;overflow:hidden}.plpv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+html[data-paper-dark] .plpv{background:#1c1f26}
+.plmsg{margin:0;min-height:1.3em}.plmsg.err{color:#d6452f}
+.fxmode{display:flex;margin:-4px 0 2px}.fxmode button{display:inline-flex;align-items:center;gap:6px}.fxmode svg{width:15px;height:15px}
+html.holo .plpv{border-color:var(--rim2)}
 </style>
 </head>
 <body data-layout="classic">
@@ -4474,6 +4492,10 @@ Object.assign(ICONS,{
    Jedes Update hängt OBEN einen Eintrag an: {v:<Zahl>,d:'JJJJ-MM-TT',items:[{ic,t:{de,en,fr,it},h:{de,en,fr,it}}]}
    t = Titel, h = so benutzt man es. Die Meldung erscheint einmal pro Gerät nach dem Update. */
 const NEWS=[
+ {v:32,d:'2026-12-02',items:[
+  {ic:'graph',t:{de:'Funktionsgraph',en:'Function graph',fr:'Graphe de fonction',it:'Grafico di funzione'},
+   h:{de:'Tippe auf Σ und oben auf «Funktionsgraph» (oder ⌘K «Graph»). Schreib eine oder mehrere Funktionen wie sin(x), x^2−2 oder e^(−x^2), wähl den Bereich (auch mit π, z. B. −2π bis 2π) und Heftli zeichnet Achsen, Gitter und Kurven direkt ins Heft. Nullstellen und Extrema werden mit ihren Koordinaten markiert. Später: Graph mit dem Lasso wählen und «Graph» tippen, um ihn zu ändern.',en:'Tap Σ and then “Function graph” at the top (or ⌘K “graph”). Type one or more functions like sin(x), x^2−2 or e^(−x^2), pick the range (π works too, e.g. −2π to 2π) and Heftli draws axes, grid and curves right into the notebook. Roots and extrema are marked with their coordinates. Later: select the graph with the lasso and tap “Graph” to change it.',fr:'Touche Σ puis « Graphe de fonction » en haut (ou ⌘K « graphe »). Écris une ou plusieurs fonctions comme sin(x), x^2−2 ou e^(−x^2), choisis l’intervalle (π marche aussi, p. ex. −2π à 2π) et Heftli dessine axes, grille et courbes dans le cahier. Les zéros et extrema sont marqués avec leurs coordonnées. Plus tard : sélectionne le graphe au lasso et touche « Graphe » pour le modifier.',it:'Tocca Σ e poi «Grafico di funzione» in alto (o ⌘K «grafico»). Scrivi una o più funzioni come sin(x), x^2−2 o e^(−x^2), scegli l’intervallo (funziona anche π, p. es. −2π a 2π) e Heftli disegna assi, griglia e curve nel quaderno. Zeri ed estremi vengono segnati con le coordinate. Dopo: seleziona il grafico con il lazo e tocca «Grafico» per cambiarlo.'}},
+ ]},
  {v:31,d:'2026-12-02',items:[
   {ic:'mk',t:{de:'Markierungen sammeln',en:'Collect highlights',fr:'Rassembler les surlignages',it:'Raccogliere le evidenziazioni'},
    h:{de:'Wähl den Textmarker und tippe in seiner Leiste auf «Sammeln» (oder Menü «…» › Markierungen). Alle markierten Stellen des Hefts stehen dann als Liste da: der markierte PDF-Text im Wortlaut, markierte Handschrift als Bild, nach Farbe filterbar. Ein Tipp springt zur Stelle. «Als Seite» legt eine Übersicht am Ende des Hefts an, in der jede Stelle zurück verlinkt ist. Die Liste wächst mit, während du markierst.',en:'Pick the highlighter and tap “Collect” in its bar (or “…” menu › Highlights). Every highlighted passage of the notebook appears as a list: highlighted PDF text word for word, highlighted handwriting as a picture, filterable by colour. A tap jumps to the passage. “As page” adds an overview at the end of the notebook with every passage linked back. The list grows while you highlight.',fr:'Choisis le surligneur et touche « Rassembler » dans sa barre (ou menu « … » › Surlignages). Tous les passages surlignés du cahier apparaissent en liste : le texte du PDF mot pour mot, l’écriture surlignée en image, filtrable par couleur. Un toucher mène au passage. « En page » ajoute un récapitulatif à la fin du cahier, chaque passage y est relié. La liste grandit pendant que tu surlignes.',it:'Scegli l’evidenziatore e tocca «Raccogli» nella sua barra (o menu «…» › Evidenziazioni). Tutti i passaggi evidenziati del quaderno appaiono in un elenco: il testo del PDF parola per parola, la scrittura evidenziata come immagine, filtrabile per colore. Un tocco porta al passaggio. «Come pagina» aggiunge un riepilogo alla fine del quaderno con ogni passaggio collegato. L’elenco cresce mentre evidenzi.'}},
@@ -6530,6 +6552,188 @@ menu=function(a,items){
 };
 const _ckCommands31=ckCommands;
 ckCommands=function(){const c=_ckCommands31();if(E.nb&&!$('#vEd').hidden)c.push({g:'cmd',ic:'mk',label:t('mkTitle'),fn:()=>{if(!$('#mkPanel'))mkOpen()},kw:'markierungen highlights textmarker marker auszüge excerpts surligné evidenziazioni',b:1});return c};
+/* ===== Version 32: Funktionsgraph – Funktionen zeichnen lassen und als Zeichnung einfügen ===== */
+Object.assign(ICONS,{graph:'<path d="M3 3v18h18"/><path d="M6.5 16.5c2.2-6.5 4-8.5 5.6-4.6 1.4 3.4 3.3 2 5.9-5.4"/>'});
+const PL_COLS=['#2f55d4','#d6452f','#1f8a4c','#c47a00','#7a3fd0'],PL_COLS_DK=['#8fa8ff','#ff8f7a','#62d394','#ffc35e','#c8a2ff'];
+function plDark(){try{const p=E.nb&&E.nb.pages[curPageIdx()];if(p)return p.paper==='dark'}catch(e){}return S.defPaper==='dark'}
+function plCols(){return plDark()?PL_COLS_DK:PL_COLS}
+const PL_FN={sin:Math.sin,cos:Math.cos,tan:Math.tan,cot:x=>1/Math.tan(x),sec:x=>1/Math.cos(x),csc:x=>1/Math.sin(x),arcsin:Math.asin,arccos:Math.acos,arctan:Math.atan,asin:Math.asin,acos:Math.acos,atan:Math.atan,
+  sinh:Math.sinh,cosh:Math.cosh,tanh:Math.tanh,arsinh:Math.asinh,arcosh:Math.acosh,artanh:Math.atanh,exp:Math.exp,ln:Math.log,log:Math.log10,lg:Math.log10,ld:Math.log2,sqrt:Math.sqrt,cbrt:Math.cbrt,abs:Math.abs,floor:Math.floor,ceil:Math.ceil,round:Math.round,sign:Math.sign,sgn:Math.sign};
+const PL_NAMES=[...Object.keys(PL_FN),'pi','x','e'].sort((a,b)=>b.length-a.length);
+/* -- Ausdruck → Funktion, ohne eval: + − · / ^, Klammern, |x|, 2x, sin x, π, e, √ -- */
+function plLex(src){
+  let s=String(src).toLowerCase().replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/[·×∙⋅]/g,'*').replace(/÷/g,'/').replace(/²/g,'^2').replace(/³/g,'^3').replace(/π/g,'pi').replace(/√/g,'sqrt').replace(/,/g,'.').replace(/\*\*/g,'^');
+  s=s.replace(/^(?:[a-z][₀-₉0-9]*\(x\)|y)=/,'');if(!s)throw new Error('empty');
+  const T=[];let i=0;
+  while(i<s.length){const ch=s[i];
+    if(/[0-9.]/.test(ch)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;const v=parseFloat(s.slice(i,j));if(!isFinite(v))throw new Error('num');T.push({k:'n',v});i=j;continue}
+    if(/[a-z]/.test(ch)){const nm=PL_NAMES.find(n=>s.startsWith(n,i));if(!nm)throw new Error('name');T.push({k:'id',v:nm});i+=nm.length;continue}
+    if('+-*/^()|'.includes(ch)){T.push({k:ch});i++;continue}
+    if(ch==='['||ch==='{'){T.push({k:'('});i++;continue}if(ch===']'||ch==='}'){T.push({k:')'});i++;continue}
+    throw new Error('char')}
+  return T;
+}
+function plParse(src){
+  const T=plLex(src);let p=0;const peek=()=>T[p],eat=k=>{if(T[p]&&T[p].k===k){p++;return true}return false};
+  const starts=tk=>tk&&(tk.k==='n'||tk.k==='id'||tk.k==='(');
+  const expr=()=>{let a=term();for(;;){if(eat('+')){const l=a,r=term();a=x=>l(x)+r(x)}else if(eat('-')){const l=a,r=term();a=x=>l(x)-r(x)}else return a}};
+  const term=()=>{let a=unary();for(;;){if(eat('*')){const l=a,r=unary();a=x=>l(x)*r(x)}else if(eat('/')){const l=a,r=unary();a=x=>l(x)/r(x)}else if(starts(peek())){const l=a,r=power();a=x=>l(x)*r(x)}else return a}};
+  const unary=()=>{if(eat('-')){const u=unary();return x=>-u(x)}if(eat('+'))return unary();return power()};
+  const power=()=>{const b=atom();if(eat('^')){const e=unary();return x=>Math.pow(b(x),e(x))}return b};
+  const atom=()=>{const tk=T[p];if(!tk)throw new Error('end');
+    if(tk.k==='n'){p++;const v=tk.v;return ()=>v}
+    if(tk.k==='('){p++;const e=expr();if(!eat(')'))throw new Error('paren');return e}
+    if(tk.k==='|'){p++;const e=expr();if(!eat('|'))throw new Error('bar');return x=>Math.abs(e(x))}
+    if(tk.k==='id'){p++;const v=tk.v;if(v==='x')return x=>x;if(v==='pi')return ()=>Math.PI;if(v==='e')return ()=>Math.E;
+      const f=PL_FN[v];let pw=null;if(peek()&&peek().k==='^'){p++;pw=atom()}
+      if(!peek())throw new Error('arg');
+      /* «sin 2x» = sin(2x), «sin x cos x» = sin(x)·cos(x): ohne Klammer reicht das Argument über Zahlen und x, aber nicht über die nächste Funktion */
+      let arg;if(peek().k==='(')arg=atom();else{arg=power();const simple=tk=>tk&&(tk.k==='n'||(tk.k==='id'&&(tk.v==='x'||tk.v==='pi'||tk.v==='e')));while(simple(peek())){const l=arg,r=power();arg=x=>l(x)*r(x)}}
+      return pw?x=>Math.pow(f(arg(x)),pw(x)):x=>f(arg(x))}
+    throw new Error('tok')};
+  const f=expr();if(p<T.length)throw new Error('rest');return f;
+}
+function plNum(s,def){if(s==null||!String(s).trim())return def;const v=plParse(s)(0);if(!isFinite(v))throw new Error('range');return v}
+/* -- Zahlen schön schreiben -- */
+const plDec=()=>S.lang==='en'?'.':',';
+function plFmt(v,step){if(Math.abs(v)<Math.abs(step)*1e-6)v=0;const d=Math.max(0,Math.min(6,-Math.floor(Math.log10(Math.abs(step))+1e-9)));return v.toFixed(d).replace('.',plDec()).replace('-','−')}
+function plR(v){if(Math.abs(v)<1e-9)v=0;const a=Math.abs(v);const d=a>=100?0:a>=10?1:2;return (+v.toFixed(d)).toString().replace('.',plDec()).replace('-','−')}
+function plPi(k){/* k Vielfache von π/2 */ if(k===0)return '0';const neg=k<0;k=Math.abs(k);let s;if(k%2===0){const m=k/2;s=(m===1?'':m)+'π'}else s=(k===1?'':k)+'π/2';return (neg?'−':'')+s}
+function plNice(span,target){const raw=span/target,p=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/p;return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p}
+function plRdp(P,eps){if(P.length<=4)return P;const n=P.length/2,keep=new Uint8Array(n);keep[0]=keep[n-1]=1;const st=[[0,n-1]];
+  while(st.length){const [a,b]=st.pop();const ax=P[a*2],ay=P[a*2+1],dx=P[b*2]-ax,dy=P[b*2+1]-ay,L=Math.hypot(dx,dy)||1;let mx=-1,mi=-1;
+    for(let i=a+1;i<b;i++){const d=Math.abs((P[i*2]-ax)*dy-(P[i*2+1]-ay)*dx)/L;if(d>mx){mx=d;mi=i}}if(mx>eps){keep[mi]=1;st.push([a,mi],[mi,b])}}
+  const out=[];for(let i=0;i<n;i++)if(keep[i])out.push(P[i*2],P[i*2+1]);return out}
+/* -- Graph als Striche und Texte erzeugen -- */
+function plBuild(spec){
+  const W=spec.W||320,H=spec.H||210,dk=plDark(),ink=dk?'#e8ecf4':'#1d2230',mut=dk?'#9aa3b5':'#5b6475',gridC=dk?'#4a5266':'#cdd3e0';
+  const errs=[],fs=[];(spec.fs||[]).forEach((f,i)=>{if(!f.e||!f.e.trim())return;try{fs.push({fn:plParse(f.e),e:f.e.trim(),c:f.c||plCols()[i%5],i})}catch(x){errs.push(i)}});
+  let x0,x1,y0,y1;try{x0=plNum(spec.x0,-5);x1=plNum(spec.x1,5)}catch(x){return {items:[],errs,rangeErr:true}}if(!(x1>x0))return {items:[],errs,rangeErr:true};
+  const N=720,xs=[],Y=fs.map(()=>[]);for(let k=0;k<=N;k++)xs.push(x0+(x1-x0)*k/N);
+  fs.forEach((f,j)=>{for(const x of xs){let v;try{v=f.fn(x)}catch(e){v=NaN}Y[j].push(isFinite(v)?v:NaN)}});
+  let ya=null,yb=null;try{ya=spec.y0&&String(spec.y0).trim()?plNum(spec.y0):null;yb=spec.y1&&String(spec.y1).trim()?plNum(spec.y1):null}catch(x){return {items:[],errs,rangeErr:true}}
+  if(ya==null||yb==null){const vals=Y.flat().filter(v=>isFinite(v)).sort((a,b)=>a-b);let lo=-1,hi=1;
+    if(vals.length){lo=vals[Math.floor(vals.length*.02)];hi=vals[Math.min(vals.length-1,Math.ceil(vals.length*.98)-1)];if(hi-lo<1e-9){lo-=1;hi+=1}const pad=(hi-lo)*.1;lo-=pad;hi+=pad;if(lo>0&&lo<(hi-lo)*.35)lo=-(hi-lo)*.04;if(hi<0&&-hi<(hi-lo)*.35)hi=(hi-lo)*.04}
+    if(ya==null)ya=lo;if(yb==null)yb=hi}
+  y0=Math.min(ya,yb);y1=Math.max(ya,yb);if(!(y1>y0)){y0-=1;y1+=1}
+  const X=x=>(x-x0)/(x1-x0)*W,Yp=y=>H-(y-y0)/(y1-y0)*H,items=[],g='pl'+uid(),sp={...spec,W,H};
+  const S_=(pts,c,w,extra)=>items.push({t:'s',id:uid(),tool:'pen',c,w,pts:pts.map(r1),sharp:true,plg:g,...(extra||{})});
+  const T_=(x,y,text,size,c)=>{mctx.font=`${size}px ${FONT}`;const w=Math.ceil(mctx.measureText(text).width)+2;const it={t:'t',id:uid(),x:r1(x),y:r1(y),w,size,c,text,plg:g};it.lines=[text];items.push(it);return w};
+  const ax=x0<=0&&x1>=0?X(0):0,ay=y0<=0&&y1>=0?Yp(0):H;
+  /* Teilung */
+  const piX=/pi|π/i.test(String(spec.x0)+String(spec.x1));let xt=[];
+  if(piX){let st=1;const span=(x1-x0)/(Math.PI/2);while(span/st>10)st*=2;for(let k=Math.ceil(x0/(Math.PI/2)/st)*st;k*Math.PI/2<=x1+1e-9;k+=st)xt.push({v:k*Math.PI/2,l:plPi(k)})}
+  else{const st=plNice(x1-x0,Math.max(4,Math.round(W/55)));for(let v=Math.ceil(x0/st)*st;v<=x1+st*1e-6;v+=st)xt.push({v,l:plFmt(v,st)})}
+  const yst=plNice(y1-y0,Math.max(3,Math.round(H/40)));const yt=[];for(let v=Math.ceil(y0/yst)*yst;v<=y1+yst*1e-6;v+=yst)yt.push({v,l:plFmt(v,yst)});
+  if(spec.grid!==false){for(const t of xt)S_([X(t.v),0,X(t.v),H],gridC,.35);for(const t of yt)S_([0,Yp(t.v),W,Yp(t.v)],gridC,.35);S_([0,0,W,0,W,H,0,H,0,0],gridC,.5)}
+  /* Achsen mit Pfeilen */
+  const A=7;S_([0,ay,W+10,ay],ink,1,{plot:sp});S_([W+10-A,ay-A*.45,W+10,ay,W+10-A,ay+A*.45],ink,1);T_(W+8,ay+3,'x',9,ink);
+  S_([ax,H,ax,-10],ink,1,{plot:sp});S_([ax-A*.45,-10+A,ax,-10,ax+A*.45,-10+A],ink,1);T_(ax+5,-18,'y',9,ink);
+  const occ=[];const addOcc=(x,y,w,h)=>occ.push({x,y,w,h});
+  for(const t of xt){const px=X(t.v);if(Math.abs(t.v)<1e-12&&ax>0&&ax<W)continue;S_([px,ay-2.5,px,ay+2.5],ink,.8);mctx.font=`7.5px ${FONT}`;const tw=mctx.measureText(t.l).width;T_(px-tw/2-1,ay+4,t.l,7.5,mut);addOcc(px-tw/2-1,ay+4,tw+2,9)}
+  for(const t of yt){const py=Yp(t.v);if(Math.abs(t.v)<1e-12&&ay>0&&ay<H)continue;S_([ax-2.5,py,ax+2.5,py],ink,.8);mctx.font=`7.5px ${FONT}`;const tw=mctx.measureText(t.l).width;T_(ax-tw-6,py-5,t.l,7.5,mut);addOcc(ax-tw-6,py-5,tw+2,9)}
+  if(ax>0&&ax<W&&ay>0&&ay<H){T_(ax-9,ay+3,'0',7.5,mut);addOcc(ax-9,ay+3,7,9)}
+  /* Kurven, an der Höhe abgeschnitten, Sprünge (Polstellen) getrennt */
+  const marks=[];
+  fs.forEach((f,j)=>{const ys=Y[j];let seg=[];const flush=()=>{if(seg.length>=4)S_(plRdp(seg,.12),f.c,1.6,{plot:sp});seg=[]};
+    const inR=y=>y>=y0&&y<=y1;
+    for(let k=0;k<=N;k++){const y=ys[k];if(!isFinite(y)){flush();continue}
+      if(k>0&&isFinite(ys[k-1])){const yp=ys[k-1];if(Math.abs(y-yp)>(y1-y0)*1.5&&Math.sign(y-y0)!==Math.sign(yp-y0)){flush()}
+        else if(!inR(y)||!inR(yp)){/* Rand schneiden */const xa=xs[k-1],xb=xs[k];const lim=v=>v>y1?y1:v<y0?y0:v;
+          if(inR(yp)&&!inR(y)){const yc=lim(y),u=(yc-yp)/(y-yp);seg.push(X(xa+(xb-xa)*u),Yp(yc));flush();continue}
+          if(!inR(yp)&&inR(y)){const yc=lim(yp),u=(yc-yp)/(y-yp);flush();seg.push(X(xa+(xb-xa)*u),Yp(yc))}
+          else if(!inR(yp)&&!inR(y))continue}}
+      if(inR(y))seg.push(X(xs[k]),Yp(y))}
+    flush();
+    /* Nullstellen und Extrema */
+    if(spec.marks!==false){const found=[];const fx=x=>{try{const v=f.fn(x);return isFinite(v)?v:NaN}catch(e){return NaN}};
+      for(let k=1;k<=N&&found.length<8;k++){const a=ys[k-1],b=ys[k];if(!isFinite(a)||!isFinite(b))continue;
+        if(a===0||a*b<0){let lo=xs[k-1],hi=xs[k],fl=a;if(a===0){found.push({x:lo,y:0,k:'z'});continue}for(let it=0;it<50;it++){const m=(lo+hi)/2,fm=fx(m);if(!isFinite(fm))break;if(fl*fm<=0)hi=m;else{lo=m;fl=fm}}
+          const r=(lo+hi)/2;if(Math.abs(fx(r))<(y1-y0)*1e-3)found.push({x:r,y:0,k:'z'})}}
+      for(let k=1;k<N&&found.length<14;k++){const a=ys[k-1],b=ys[k],c=ys[k+1];if(![a,b,c].every(isFinite))continue;const d1=b-a,d2=c-b;if(d1*d2>=0||Math.abs(d1)+Math.abs(d2)<(y1-y0)*1e-7)continue;
+        let lo=xs[k-1],hi=xs[k+1];const mx=d1>0,g2=(1+Math.sqrt(5))/2;for(let it=0;it<60;it++){const m1=hi-(hi-lo)/g2,m2=lo+(hi-lo)/g2;const f1=fx(m1),f2=fx(m2);if(mx?f1<f2:f1>f2)lo=m1;else hi=m2}
+        const xm=(lo+hi)/2,ym=fx(xm);if(isFinite(ym)&&ym>=y0&&ym<=y1&&!found.some(q=>Math.abs(q.x-xm)<(x1-x0)*1e-3))found.push({x:xm,y:ym,k:mx?'max':'min'})}
+      for(const q of found){if(q.y<y0||q.y>y1)continue;marks.push({...q,c:f.c})}}
+  });
+  const sep=S.lang==='en'?', ':' | ';
+  /* Punkte zuerst, dann Beschriftungen dort, wo sie weder andere Texte noch Punkte verdecken und möglichst wenig Kurve */
+  const cp=[];fs.forEach((f,j)=>{for(let k=0;k<=N;k+=2){const y=Y[j][k];if(isFinite(y)&&y>=y0&&y<=y1)cp.push(X(xs[k]),Yp(y))}});
+  for(const m of marks){const px=X(m.x),py=Yp(m.y);S_([px,py],m.c,4.4);addOcc(px-3,py-3,6,6)}
+  const score=r=>{if(r.x<-2||r.x+r.w>W+4||r.y<-4||r.y+r.h>H+2)return 1e9;if(occ.some(b=>r.x<b.x+b.w&&r.x+r.w>b.x&&r.y<b.y+b.h&&r.y+r.h>b.y))return 1e9;
+    let n=0;for(let i=0;i<cp.length;i+=2){const x=cp[i],y=cp[i+1];if(x>=r.x-1&&x<=r.x+r.w+1&&y>=r.y-1&&y<=r.y+r.h+1)n++}return n};
+  let shown=0;
+  for(const m of marks){const px=X(m.x),py=Yp(m.y);const lbl=`(${plR(m.x)}${sep}${plR(m.y)})`;mctx.font=`7px ${FONT}`;const tw=Math.ceil(mctx.measureText(lbl).width)+2,th=9;
+    const ar={x:px+4,y:py-th-2},br={x:px+4,y:py+3},al={x:px-tw-4,y:py-th-2},bl={x:px-tw-4,y:py+3};
+    const cand=m.k==='min'?[br,bl,ar,al]:m.k==='max'?[ar,al,br,bl]:[ar,br,al,bl];let best=null,bs=1e9;
+    for(const c of cand){const sc=score({x:c.x,y:c.y,w:tw,h:th});if(sc<bs){bs=sc;best=c}if(sc===0)break}
+    if(!best)continue;T_(best.x,best.y,lbl,7,m.c);addOcc(best.x,best.y,tw,th);shown++}
+  /* Legende */
+  let lx=0,ly=H+20;fs.forEach((f,j)=>{const lbl=`${fs.length>1?'f'+'₁₂₃₄₅'[f.i]:'f'}(x) = ${f.e.replace(/\*/g,'·').replace(/-/g,'−').replace(/pi/gi,'π').replace(/sqrt/gi,'√')}`;mctx.font=`8.5px ${FONT}`;const tw=mctx.measureText(lbl).width+26;
+    if(lx>0&&lx+tw>W+10){lx=0;ly+=14}S_([lx,ly+5,lx+14,ly+5],f.c,1.8);T_(lx+18,ly-1,lbl,8.5,f.c);lx+=tw+12});
+  return {items,errs,fs:fs.length,marks:marks.length,y0,y1,x0,x1};
+}
+/* -- Dialog -- */
+const PL_EX=['sin(x)','x^2−2','e^(−x^2)','1/x','ln(x)','|x|−1','x^3−3x'];
+const PL_KEYS=['x','^','²','√','π','e','(',')','sin','cos','ln','|x|'];
+async function plDialog(edit){
+  if(!E.nb||E.ro)return;finishText&&finishText();
+  const sp=edit?structuredClone(edit.spec):{fs:[{e:'',c:plCols()[0]}],x0:'−5',x1:'5',y0:'',y1:'',grid:true,marks:true,sz:'M'};
+  if(!sp.fs||!sp.fs.length)sp.fs=[{e:'',c:plCols()[0]}];
+  const SZ={S:[240,160],M:[320,210],L:[440,290]};let lastIn=null,tm=0,ok=false;
+  const row=(f,i)=>`<div class="plf" data-r="${i}"><i style="background:${esc(f.c||plCols()[i%5])}"></i><span class="pln">${sp.fs.length>1?'f'+'₁₂₃₄₅'[i]:'f'}(x) =</span><input type="text" value="${esc(f.e||'')}" placeholder="${esc(i?'cos(x)':'sin(x)')}" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" inputmode="text">${sp.fs.length>1?`<button type="button" class="ghost" data-del="${i}" aria-label="✕">${icon('xclose')}</button>`:''}</div>`;
+  const html=`<h2 class="fxh">${icon('graph')}<span>${esc(t(edit?'plEdit':'plTitle'))}</span></h2>
+    <div class="plfs"></div>
+    <div class="plkeys">${PL_KEYS.map(k=>`<button type="button" data-k="${esc(k)}">${esc(k)}</button>`).join('')}</div>
+    <div class="plex"><span class="muted small">${esc(t('plEx'))}</span>${PL_EX.map(e=>`<button type="button" data-ex="${esc(e)}">${esc(e)}</button>`).join('')}</div>
+    <div class="plrg"><label><span>x</span><input name="x0" value="${esc(sp.x0)}"><span>${esc(t('plTo'))}</span><input name="x1" value="${esc(sp.x1)}"></label><label><span>y</span><input name="y0" value="${esc(sp.y0||'')}" placeholder="${esc(t('plAuto'))}"><span>${esc(t('plTo'))}</span><input name="y1" value="${esc(sp.y1||'')}" placeholder="${esc(t('plAuto'))}"></label></div>
+    <div class="plopts"><label class="plck"><input type="checkbox" name="grid" ${sp.grid!==false?'checked':''}><span>${esc(t('plGrid'))}</span></label><label class="plck"><input type="checkbox" name="marks" ${sp.marks!==false?'checked':''}><span>${esc(t('plMarks'))}</span></label>
+      <div class="seg plsz">${['S','M','L'].map(s=>`<button type="button" data-sz="${s}" class="${(sp.sz||'M')===s?'on':''}">${s}</button>`).join('')}</div></div>
+    <div class="plpv"><canvas></canvas></div><p class="plmsg small muted"></p>`;
+  const f=await dialog(html,{okLabel:t(edit?'plSave':'plInsert'),onOpen:f=>{
+    f.classList.add('pldlg');const box=f.querySelector('.plfs'),cv=f.querySelector('.plpv canvas'),msg=f.querySelector('.plmsg'),sub=f.querySelector('button[type=submit]');
+    const read=()=>{box.querySelectorAll('.plf').forEach(r=>{const i=+r.dataset.r;sp.fs[i].e=r.querySelector('input').value});['x0','x1','y0','y1'].forEach(k=>sp[k]=f[k].value);sp.grid=f.grid.checked;sp.marks=f.marks.checked};
+    const paintRows=()=>{box.innerHTML=sp.fs.map(row).join('')+(sp.fs.length<5?`<button type="button" class="ghost pladd">${icon('plus')}<span>${esc(t('plAdd'))}</span></button>`:'');
+      box.querySelectorAll('input').forEach(inp=>{inp.addEventListener('focus',()=>lastIn=inp);inp.addEventListener('input',later);inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sub.click()}})});
+      box.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{read();sp.fs.splice(+b.dataset.del,1);paintRows();draw()});
+      box.querySelector('.pladd')?.addEventListener('click',()=>{read();sp.fs.push({e:'',c:plCols()[sp.fs.length%5]});paintRows();const ins=box.querySelectorAll('input');ins[ins.length-1].focus()})};
+    const draw=()=>{read();const [W,H]=SZ[sp.sz||'M'];sp.W=W;sp.H=H;const r=plBuild(sp);ok=r.fs>0&&!r.rangeErr;
+      try{elPaint(cv,r.items,{})}catch(e){console.warn(e)}
+      const bad=r.errs.map(i=>(sp.fs.length>1?'f'+'₁₂₃₄₅'[i]:'f')).join(', ');
+      msg.textContent=r.rangeErr?t('plBadRange'):bad?t('plBad',{f:bad}):r.fs?t('plInfo',{y0:plR(r.y0),y1:plR(r.y1),n:r.marks}):t('plEmpty');msg.classList.toggle('err',!!(r.rangeErr||bad));
+      box.querySelectorAll('.plf').forEach(rw=>rw.classList.toggle("bad",r.errs.includes(+rw.dataset.r)))};
+    function later(){clearTimeout(tm);tm=setTimeout(draw,140)}
+    const ins=(txt)=>{const inp=lastIn&&lastIn.isConnected?lastIn:box.querySelector('input');if(!inp)return;const a=inp.selectionStart??inp.value.length,b=inp.selectionEnd??a;
+      let add=txt,back=0;if(/^(sin|cos|ln|√)$/.test(txt)){add=(txt==='√'?'sqrt':txt)+'()';back=1}else if(txt==='|x|'){add='||';back=1}else if(txt==='²')add='^2';
+      inp.value=inp.value.slice(0,a)+add+inp.value.slice(b);const c=a+add.length-back;inp.focus({preventScroll:true});inp.setSelectionRange(c,c);later()};
+    f.querySelectorAll('[data-k]').forEach(b=>{b.onpointerdown=e=>e.preventDefault();b.onclick=()=>ins(b.dataset.k)});
+    f.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{read();const v=b.dataset.ex;const empty=sp.fs.findIndex(x=>!x.e.trim());if(empty>=0)sp.fs[empty].e=v;else if(sp.fs.length<5)sp.fs.push({e:v,c:plCols()[sp.fs.length%5]});else sp.fs[sp.fs.length-1].e=v;paintRows();draw()});
+    f.querySelectorAll('[data-sz]').forEach(b=>b.onclick=()=>{sp.sz=b.dataset.sz;f.querySelectorAll('[data-sz]').forEach(x=>x.classList.toggle('on',x===b));draw()});
+    ['x0','x1','y0','y1'].forEach(k=>f[k].addEventListener('input',later));f.grid.onchange=draw;f.marks.onchange=draw;
+    paintRows();setTimeout(draw,30);setTimeout(()=>{const i=box.querySelector('input');i&&i.focus({preventScroll:true});lastIn=i},60);
+  }});
+  if(!f)return;
+  const [W,H]=SZ[sp.sz||'M'];sp.W=W;sp.H=H;sp.fs=sp.fs.filter(x=>x.e&&x.e.trim());const r=plBuild(sp);
+  if(!r.fs||r.rangeErr){toast(t(r.rangeErr?'plBadRange':'plEmpty'));return}
+  if(!edit){elInsert({items:r.items});return}
+  const pg=pageOf(edit.pid);if(!pg)return;const old=pg.items.filter(i=>i.plg===edit.plg);const ob=unionBB(old),n=elNorm(r.items);const k=ob.w/Math.max(1,n.w);
+  const items=n.items.map(it=>xform({...it,id:uid()},(x,y)=>[r1(ob.x+x*k),r1(ob.y+y*k)],k));const b=snap();
+  pg.items=[...pg.items.filter(i=>i.plg!==edit.plg),...items];commit(b);renderPage(E.ps.get(pg.id),'ink');setSel(pg.id,items.map(i=>i.id));scheduleThumbs(pg.id);
+}
+/* «Graph bearbeiten» im Lasso-Menü */
+const _positionSel32=positionSel;
+positionSel=function(){_positionSel32();const m=$('.selmenu');if(!m||!E.sel)return;const its=selItems();const src=its.find(i=>i.plot&&i.plg);if(!src)return;
+  const b=document.createElement('button');b.className='plbtn';b.innerHTML=icon('graph')+'<span>'+esc(t('plShort'))+'</span>';b.title=t('plEdit');
+  b.onclick=()=>{const pid=E.sel.pid;clearSel();plDialog({pid,plg:src.plg,spec:src.plot})};const ref=m.querySelector('[data-a="copy"]');ref?m.insertBefore(b,ref):m.append(b)};
+/* Im Formel-Dialog (Σ) oben umschalten: Formel | Funktionsgraph */
+const _dialog32=dialog;
+dialog=function(html,opts={}){
+  if(typeof html==='string'&&html.includes('id="fxTex"')&&opts&&opts.okLabel===t('fxInsert')){
+    html=`<div class="seg fxmode"><button type="button" class="on">${icon('fx')}<span>${esc(t('fxTitle'))}</span></button><button type="button" data-plgo="1">${icon('graph')}<span>${esc(t('plTitle'))}</span></button></div>`+html;
+    const oo=opts.onOpen;opts={...opts,onOpen:f=>{oo&&oo(f);f.querySelector('[data-plgo]')?.addEventListener('click',()=>{f.querySelector('[data-x]')?.click();setTimeout(()=>plDialog(),30)})}}}
+  return _dialog32(html,opts);
+};
+const _ckCommands32=ckCommands;
+ckCommands=function(){const c=_ckCommands32();if(E.nb&&!$('#vEd').hidden&&!E.ro)c.push({g:'cmd',ic:'graph',label:t('plTitle'),fn:()=>plDialog(),kw:'graph plot funktion function fonction funzione kurve curve sinus parabel',b:1});return c};
 (async()=>{
   applyTheme();applyI18n();renderLib();nightApply();holoBoot();
   await initCloud();
