@@ -15,7 +15,7 @@
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(e=>console.warn('sw',e));try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}});</script>
 <script type="application/json" id="claude-artifacts-manifest">{"permissions":["full-access"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Instrument+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
 <script src="pdf.min.js"></script>
 <script src="pdf-lib.min.js"></script>
 <style>
@@ -421,6 +421,100 @@ body.ro #toolbar{display:none!important}
 body.two #pages{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:flex-start;align-content:flex-start;min-width:0;margin:0 auto}
 body.nightpg .page{filter:invert(.9) hue-rotate(180deg);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.4)}
 body.nightpg #desk{background:#15171c}
+/* ===== Heftli Holo: futuristisches Design mit Animationen (aktiv mit html.holo) ===== */
+@property --hang{syntax:'<angle>';inherits:false;initial-value:0deg}
+html.holo{--bg:#060814!important;--surface:rgba(18,24,48,.62)!important;--ink:#eaf3ff!important;--muted:#8d9bc4!important;--line:rgba(120,200,255,.16)!important;--accent:#4df3ff!important;--accent-ink:#031018!important;--soft:rgba(77,243,255,.10)!important;--desk:transparent!important;--red:#ff5b7a!important;
+  --h1:#4df3ff;--h2:#a970ff;--h3:#ff5bd8;--glass:rgba(16,22,46,.55);--rim:rgba(140,220,255,.22);--glow:rgba(77,243,255,.55);
+  --f-display:'Space Grotesk',system-ui,sans-serif!important;--f-body:'Space Grotesk',system-ui,sans-serif!important;--shadow:0 10px 40px rgba(0,0,0,.45)!important;color-scheme:dark}
+html.holo.holo-light{--bg:#eef2ff!important;--surface:rgba(255,255,255,.55)!important;--ink:#141a33!important;--muted:#5d6890!important;--line:rgba(80,90,200,.16)!important;--accent:#5b5bff!important;--accent-ink:#fff!important;--soft:rgba(91,91,255,.10)!important;--glass:rgba(255,255,255,.5);--rim:rgba(120,120,255,.25);--glow:rgba(91,91,255,.45);--h1:#00c8ff;--h2:#7b5bff;--h3:#ff4fb8;--shadow:0 10px 40px rgba(60,60,160,.18)!important;color-scheme:light}
+/* Bühne: bewegtes Polarlicht + Sterne + Raster */
+html.holo body,html.holo #vLib,html.holo #vEd,html.holo #vSet{background:transparent!important;color:var(--ink)}
+html.holo body{background:var(--bg)!important}
+#holoBg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--bg)}
+#holoBg i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(80px);opacity:.55;mix-blend-mode:screen;animation:hblob 22s ease-in-out infinite alternate}
+html.holo-light #holoBg i{mix-blend-mode:multiply;opacity:.35}
+#holoBg i:nth-child(1){background:radial-gradient(circle,var(--h1),transparent 60%);left:-20vmax;top:-30vmax}
+#holoBg i:nth-child(2){background:radial-gradient(circle,var(--h2),transparent 60%);right:-25vmax;top:-10vmax;animation-duration:28s;animation-delay:-6s}
+#holoBg i:nth-child(3){background:radial-gradient(circle,var(--h3),transparent 60%);left:20vmax;bottom:-45vmax;animation-duration:32s;animation-delay:-12s;opacity:.35}
+@keyframes hblob{0%{transform:translate(0,0) scale(1)}50%{transform:translate(8vmax,6vmax) scale(1.15)}100%{transform:translate(-6vmax,10vmax) scale(.95)}}
+#holoBg canvas{position:absolute;inset:0;width:100%;height:100%}
+#holoBg b{position:absolute;left:-50%;right:-50%;bottom:-10%;height:55%;background-image:linear-gradient(var(--rim) 1px,transparent 1px),linear-gradient(90deg,var(--rim) 1px,transparent 1px);background-size:60px 60px;transform:perspective(500px) rotateX(62deg);transform-origin:50% 100%;opacity:.35;mask-image:linear-gradient(to top,#000,transparent 85%);-webkit-mask-image:linear-gradient(to top,#000,transparent 85%);animation:hgrid 6s linear infinite}
+@keyframes hgrid{to{background-position:0 60px,0 0}}
+html.holo #vEd #holoBg b{display:none}
+/* Glas mit leuchtendem, umlaufendem Rand */
+html.holo .etop,html.holo #toolbar,html.holo #thumbs,html.holo .ccard,html.holo .note,html.holo .findbox,html.holo .card,html.holo .menu,html.holo .dlg,html.holo #rpBar,html.holo .tmpill{background:var(--glass)!important;backdrop-filter:blur(26px) saturate(1.7);-webkit-backdrop-filter:blur(26px) saturate(1.7);border:1px solid var(--rim)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 14px 44px rgba(0,0,0,.35)!important}
+html.holo-light .etop,html.holo-light #toolbar,html.holo-light #thumbs,html.holo-light .ccard,html.holo-light .card,html.holo-light .menu,html.holo-light .dlg{box-shadow:inset 0 1px 0 #fff,0 14px 44px rgba(60,60,160,.14)!important}
+html.holo .etop{margin:10px 12px 0;border-radius:22px}
+html.holo #toolbar{margin:10px auto 6px;border-radius:26px;justify-self:center;max-width:calc(100% - 24px);position:relative}
+html.holo #thumbs{margin:4px 0 12px 12px;border-radius:22px}
+html.holo #thumbs .th-h{background:transparent!important}
+html.holo .rim{position:relative;isolation:isolate}
+html.holo .rim::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--hang),transparent 0 55%,var(--h1) 70%,var(--h2) 80%,var(--h3) 88%,transparent 95%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:hspin 6s linear infinite;pointer-events:none;z-index:-1}
+@keyframes hspin{to{--hang:360deg}}
+/* Knöpfe: Federn, Leuchten */
+html.holo button{transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s,background .25s,color .25s}
+html.holo button:active{transform:scale(.92)}
+html.holo button:not(.primary):not(.tile):not(.ccard):not(.th):not(.tb):not(.sw):not(.wd):not(.opt){background:rgba(255,255,255,.05);border-color:var(--rim);color:var(--ink)}
+html.holo-light button:not(.primary):not(.tile):not(.ccard):not(.th):not(.tb):not(.sw):not(.wd):not(.opt){background:rgba(255,255,255,.6)}
+html.holo button.primary{background:linear-gradient(110deg,var(--h1),var(--h2) 50%,var(--h3))!important;background-size:200% 100%!important;color:#02040c!important;border:0!important;box-shadow:0 0 24px var(--glow);animation:hflow 6s ease-in-out infinite}
+html.holo-light button.primary{color:#fff!important}
+@keyframes hflow{50%{background-position:100% 0}}
+html.holo .tb{color:var(--ink);border-radius:14px}
+html.holo .tb:hover{background:rgba(255,255,255,.07)!important;transform:translateY(-2px)}
+html.holo .tb.on{background:linear-gradient(135deg,rgba(77,243,255,.22),rgba(169,112,255,.22))!important;color:var(--ink)!important;box-shadow:0 0 0 1px var(--h1),0 0 18px var(--glow),inset 0 0 12px rgba(77,243,255,.25);animation:hpop .45s cubic-bezier(.3,1.7,.5,1)}
+@keyframes hpop{0%{transform:scale(.8)}100%{transform:scale(1)}}
+html.holo .sw.on,html.holo .wd.on,html.holo .opt.on{box-shadow:0 0 0 2px var(--h1),0 0 14px var(--glow)!important}
+html.holo .lbar .search input,html.holo input,html.holo select{background:rgba(255,255,255,.05);border-color:var(--rim);color:var(--ink)}
+html.holo .lbar button,html.holo .lbar .search input,html.holo .chip{border-radius:14px}
+/* Schrift */
+html.holo .logo h1,html.holo .hgreet h2{background:linear-gradient(90deg,var(--ink) 0%,var(--h1) 35%,var(--h2) 55%,var(--h3) 70%,var(--ink) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hshine 7s linear infinite}
+@keyframes hshine{to{background-position:-250% 0}}
+html.holo .hgreet h2{font-size:44px;letter-spacing:-.03em}
+html.holo .logo .mark{background:linear-gradient(135deg,var(--h1),var(--h2));box-shadow:0 0 22px var(--glow);animation:hbreath 4s ease-in-out infinite}
+@keyframes hbreath{50%{box-shadow:0 0 36px var(--glow),0 0 60px rgba(169,112,255,.35)}}
+html.holo .home h3,html.holo .sect h3{color:var(--h1);letter-spacing:.22em}
+html.holo #pgInd,html.holo .zoom span,html.holo .tile .meta span,html.holo .cmeta small,html.holo #recT,html.holo .rpt{font-family:'JetBrains Mono',ui-monospace,monospace}
+/* Kacheln: Einflug, 3D-Neigung, Holo-Glanz */
+html.holo .tile,html.holo .ccard{animation:hin .7s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(var(--i,0)*55ms)}
+@keyframes hin{from{opacity:0;transform:translateY(26px) scale(.96);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+html.holo .tile .cv{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s ease-out,box-shadow .3s;box-shadow:0 0 0 1px var(--rim),0 18px 40px rgba(0,0,0,.45)}
+html.holo .tile:hover .cv{box-shadow:0 0 0 1px var(--h1),0 0 30px var(--glow),0 24px 50px rgba(0,0,0,.5)}
+html.holo .tile .cv::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.0) 38%,rgba(77,243,255,.35) 45%,rgba(255,91,216,.3) 52%,rgba(255,255,255,0) 60%,transparent 70%);background-size:300% 100%;background-position:var(--sx,120%) 0;mix-blend-mode:screen;pointer-events:none;transition:background-position .2s}
+html.holo .ccard{border-radius:24px}
+html.holo .cbar{background:rgba(255,255,255,.08)}
+html.holo .cbar i{background:linear-gradient(90deg,var(--h1),var(--h2),var(--h3),var(--h1));background-size:300% 100%;box-shadow:0 0 12px var(--glow);animation:hflow 3s linear infinite}
+/* Editor: Seiten schweben ein */
+html.holo .page{box-shadow:0 0 0 1px var(--rim),0 30px 80px rgba(0,0,0,.55)!important;border-radius:6px}
+html.holo-light .page{box-shadow:0 0 0 1px var(--rim),0 30px 80px rgba(60,60,160,.2)!important}
+html.holo .page.hin{animation:hpage .8s cubic-bezier(.2,.9,.2,1) both}
+@keyframes hpage{from{opacity:0;transform:perspective(1200px) translateY(40px) rotateX(8deg) scale(.97)}to{opacity:1;transform:none}}
+#holoTip{position:fixed;inset:0;pointer-events:none;z-index:58}
+/* Start-Animation */
+#holoBoot{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:var(--bg);animation:hbootOut .6s ease 1.5s forwards;pointer-events:none}
+#holoBoot div{display:flex;align-items:center;gap:16px;font:700 54px 'Space Grotesk',system-ui;color:var(--ink);letter-spacing:-.03em}
+#holoBoot i{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--h1),var(--h2));box-shadow:0 0 40px var(--glow);animation:hbootMark 1.2s cubic-bezier(.3,1.6,.5,1) both}
+#holoBoot span{background:linear-gradient(90deg,transparent,var(--ink) 30%,var(--h1) 50%,var(--ink) 70%,transparent);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hbootTxt 1.4s ease both}
+@keyframes hbootMark{from{transform:scale(0) rotate(-90deg);opacity:0}}
+@keyframes hbootTxt{from{background-position:100% 0;opacity:0;letter-spacing:.3em}to{background-position:0 0;opacity:1}}
+@keyframes hbootOut{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){html.holo *{animation:none!important;transition:none!important}}
+html.holo-still *{animation:none!important}html.holo-still #holoBg canvas{display:none}
+html.holo .sw{box-shadow:0 0 0 1px rgba(255,255,255,.35),0 0 0 3px rgba(0,0,0,.15)}
+html.holo-light .sw{box-shadow:0 0 0 1px rgba(20,30,80,.25)}
+html.holo #vEd .etop,html.holo #vEd #toolbar,html.holo #vEd #thumbs{backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5)}
+html.holo #vEd ~ #holoBg i,html.holo body:has(#vLib[hidden]) #holoBg i{animation-play-state:paused}
+html.holo #holoBg b{display:block}html.holo body:has(#vLib[hidden]) #holoBg b{display:none}
+html.holo .page .pno{color:var(--muted)}
+html.holo .scrim{background:rgba(2,4,12,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+html.holo .dlg{animation:hdlg .35s cubic-bezier(.2,1.2,.4,1)}
+@keyframes hdlg{from{opacity:0;transform:translateY(16px) scale(.96)}}
+html.holo .menu{animation:hdlg .22s ease-out}
+html.holo .toast{background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--rim);color:var(--ink);box-shadow:0 0 24px var(--glow)}
+html.holo .th canvas{box-shadow:0 0 0 1px var(--rim)}html.holo .th.on canvas{box-shadow:0 0 0 2px var(--h1),0 0 16px var(--glow)}
+html.holo .ftile .cv{background:var(--glass);border-color:var(--rim);color:var(--h1)}
+html.holo .badge{background:linear-gradient(90deg,var(--h3),var(--h2))}
+html.holo .dsw button.on,html.holo .lay button.on,html.holo .seg button.on{box-shadow:0 0 0 1px var(--h1),0 0 16px var(--glow)!important;border-color:var(--h1)!important}
+
 </style>
 </head>
 <body data-layout="classic">
@@ -1027,12 +1121,16 @@ Object.assign(L.de,{twoUp:'Zwei Seiten nebeneinander',nightPg:'Seiten dunkel (Na
 Object.assign(L.en,{twoUp:'Two pages side by side',nightPg:'Dark pages (night)',set_twoUp:'Show two pages side by side',set_nightPg:'Show pages dark (night mode)'});
 Object.assign(L.fr,{twoUp:'Deux pages côte à côte',nightPg:'Pages sombres (nuit)',set_twoUp:'Afficher deux pages côte à côte',set_nightPg:'Afficher les pages en sombre (mode nuit)'});
 Object.assign(L.it,{twoUp:'Due pagine affiancate',nightPg:'Pagine scure (notte)',set_twoUp:'Mostra due pagine affiancate',set_nightPg:'Mostra le pagine scure (modalità notte)'});
+Object.assign(L.de,{d_holo:'Holo',set_holoFx:'Holo: Animationen und bewegter Hintergrund',set_holoSpark:'Holo: Funken an der Stiftspitze'});
+Object.assign(L.en,{d_holo:'Holo',set_holoFx:'Holo: animations and moving background',set_holoSpark:'Holo: sparks at the pen tip'});
+Object.assign(L.fr,{d_holo:'Holo',set_holoFx:'Holo : animations et fond animé',set_holoSpark:'Holo : étincelles au bout du stylet'});
+Object.assign(L.it,{d_holo:'Holo',set_holoFx:'Holo: animazioni e sfondo animato',set_holoSpark:'Holo: scintille sulla punta della penna'});
 function t(k,v){let s=(L[S.lang]||L.de)[k];if(s==null)s=L.de[k];if(s==null)s=k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s}
 
 /* =========================================================
    Einstellungen
    ========================================================= */
-const DEF={lang:'de',design:'tinte',mode:'auto',layout:'classic',libView:'grid',autoPdf:true,pdfMode:'overwrite',hold:true,straightHl:true,tapUndo:true,scribble:true,erBack:false,magAdv:true,finger:'auto',smooth:1,
+const DEF={lang:'de',design:'holo',mode:'auto',layout:'classic',libView:'grid',autoPdf:true,pdfMode:'overwrite',hold:true,straightHl:true,tapUndo:true,holoFx:true,holoSpark:true,scribble:true,erBack:false,magAdv:true,finger:'auto',smooth:1,
  defTpl:'lined',defPaper:'white',defFmt:'a4',sort:'mod',
  tools:{pen:{c:'#1d2230',w:2},hl:{c:'#ffe066',w:14},shape:{c:'#2f55d4',w:2,kind:'auto'},text:{c:'#1d2230',size:14},eraser:{mode:'stroke',r:8,hlOnly:false}},
  custom:'#8a4fd8'};
@@ -1044,6 +1142,7 @@ const DESIGNS={
  tinte:{l:{accent:'#2f55d4',soft:'#e7ecfb',bg:'#f5f4ef',desk:'#e7e5dd'},d:{accent:'#8ca6ff',soft:'#1f2742',bg:'#12151c',desk:'#0b0d12'}},
  salbei:{l:{accent:'#2b7a57',soft:'#e2f1e8',bg:'#f2f4ef',desk:'#e3e8e0'},d:{accent:'#72d3a4',soft:'#173126',bg:'#111814',desk:'#0a0f0c'}},
  koralle:{l:{accent:'#d6452f',soft:'#fbe6e0',bg:'#faf3ee',desk:'#eee3db'},d:{accent:'#ff8e78',soft:'#3a1f1a',bg:'#1a1312',desk:'#100b0a'}},
+ holo:{l:{accent:'#5b5bff',soft:'rgba(91,91,255,.10)',bg:'#eef2ff',desk:'transparent'},d:{accent:'#4df3ff',soft:'rgba(77,243,255,.10)',bg:'#060814',desk:'transparent','accent-ink':'#031018'}},
  graphit:{l:{accent:'#24262b',soft:'#ebebea',bg:'#f3f3f1',desk:'#e4e4e1','accent-ink':'#fff'},d:{accent:'#f0f0ee',soft:'#2a2b2e','accent-ink':'#141414',bg:'#141517',desk:'#0b0b0c'}},
 };
 const BASE={l:{surface:'#ffffff',ink:'#1d2230',muted:'#6a7083',line:'#e2e0d8','accent-ink':'#ffffff',red:'#d2362f',shadow:'0 1px 2px rgba(20,25,40,.08),0 8px 24px rgba(20,25,40,.08)'},
@@ -1057,6 +1156,7 @@ function applyTheme(){
   document.documentElement.dataset.theme=dark?'dark':'light';
   document.body.dataset.layout=S.layout;
   $('#libWrap').classList.toggle('libList',S.libView==='list');
+  try{holoSet(S.design==='holo',!dark)}catch(e){}
 }
 mq.addEventListener('change',applyTheme);
 function applyI18n(){
@@ -1511,7 +1611,7 @@ function syncLabel(){
   if(M.on&&M.dir)return t('syncMac',{n:M.dir.split('/').filter(Boolean).pop()||M.dir});
   return t('syncOn');
 }
-function renderLib(){
+function renderLib0(){
   applyI18n();
   const chip=$('#syncChip');chip.classList.toggle('on',C.gh?!GH.err&&navigator.onLine:C.mode==='cloud'&&!Lib.stale&&!Lib.err);
   $('#syncTxt').textContent=syncLabel();
@@ -2011,7 +2111,7 @@ function buildToolbar(){
   tb.innerHTML=tools.map(k=>`<button class="tb ${E.tool===k?'on':''}" data-tool="${k}" data-it="tool_${k}">${icon(k)}</button>`).join('')+`<button class="tb${RL.on?' on':''}" id="tRuler" data-it="rulerT">${icon('ruler')}</button><button class="tb laserb${LZ.on?' on':''}" id="tLaser" data-it="laserT">${icon('laser')}</button>`+'<span class="vsep"></span><span id="tfavs"></span><span id="topts"></span>';
   tb.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
   $('#tRuler').onclick=()=>rulerToggle();$('#tLaser').onclick=()=>laserToggle();
-  buildOpts();applyI18n();
+  buildOpts();applyI18n();try{holoRims()}catch(e){}
 }
 function setTool(k){
   if(k==='image'){$('#imgIn').click();return}
@@ -2051,7 +2151,7 @@ function calcZ(){const desk=$('#desk');const maxW=Math.max(...E.nb.pages.map(p=>
 function buildPages(){
   const host=$('#pages');E.ps.forEach(p=>p.io&&p.io.disconnect());E.ps.clear();host.innerHTML='';
   E.z=calcZ();updZoomLbl();twoFit();
-  const io=new IntersectionObserver(ents=>{for(const en of ents){const ps=E.ps.get(en.target.dataset.pid);if(!ps)continue;ps.vis=en.isIntersecting;if(ps.vis)rqAdd(ps);else{RQ.set.delete(ps);releasePage(ps)}}},{root:$('#desk'),rootMargin:IOS?'30% 0px':'120% 0px'});
+  const io=new IntersectionObserver(ents=>{for(const en of ents){const ps=E.ps.get(en.target.dataset.pid);if(!ps)continue;ps.vis=en.isIntersecting;if(ps.vis){rqAdd(ps);holoPageIn(ps)}else{RQ.set.delete(ps);releasePage(ps)}}},{root:$('#desk'),rootMargin:IOS?'30% 0px':'120% 0px'});
   E.nb.pages.forEach((pg,i)=>{
     const w=document.createElement('div');w.className='page'+(pg.paper==='dark'?' darkp':'');w.dataset.pid=pg.id;
     w.style.width=pg.w*E.z+'px';w.style.height=pg.h*E.z+'px';
@@ -2650,7 +2750,7 @@ function renderSettings(){
     <div class="field"><span class="lab">${esc(t('set_lang'))}</span>${seg('lang',[['de','Deutsch'],['en','English'],['fr','Français'],['it','Italiano']])}</div>
   </section>
   <section class="card"><h2>${esc(t('set_write'))}</h2>
-    ${tg('tapUndo',t('set_tapUndo'))}${tg('twoUp',t('set_twoUp'))}${tg('nightPg',t('set_nightPg'))}${tg('scribble',t('set_scribble'))}${tg('erBack',t('set_erBack'))}${tg('magAdv',t('set_magAdv'))}${tg('hold',t('set_hold'))}${tg('straightHl',t('set_straight'))}${tg('snapHl',t('set_snap'))}${tg('pressure',t('set_pressure'))}
+    ${tg('tapUndo',t('set_tapUndo'))}${S.design==='holo'?tg('holoFx',t('set_holoFx'))+tg('holoSpark',t('set_holoSpark')):''}${tg('twoUp',t('set_twoUp'))}${tg('nightPg',t('set_nightPg'))}${tg('scribble',t('set_scribble'))}${tg('erBack',t('set_erBack'))}${tg('magAdv',t('set_magAdv'))}${tg('hold',t('set_hold'))}${tg('straightHl',t('set_straight'))}${tg('snapHl',t('set_snap'))}${tg('pressure',t('set_pressure'))}
     <div class="field"><span class="lab">${esc(t('set_finger'))}</span>${seg('finger',[['auto',t('fg_auto')],['scroll',t('fg_scroll')],['draw',t('fg_draw')]])}<span class="muted small">${esc(t('fg_hint'))}</span></div>
     <div class="field"><span class="lab">${esc(t('set_smooth'))}</span>${seg('smooth',[[0,t('sm_0')],[1,t('sm_1')],[2,t('sm_2')]])}</div>
     <div class="field"><span class="lab">${esc(t('set_defaults'))}</span>
@@ -2674,7 +2774,7 @@ function renderSettings(){
   $('#mChange')?.addEventListener('click',async()=>{const d=await askFolder();if(d){setMirrorDir(d);mirrorSoon(10)}renderSettings()});
   $('#mOff')?.addEventListener('click',()=>{M.on=false;saveM();renderSettings()});
   w.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{const k=b.dataset.set;let v=b.dataset.v;if(k==='smooth')v=+v;S[k]=v;saveS();applyTheme();renderSettings()});
-  w.querySelectorAll('[data-tg]').forEach(i=>i.onchange=()=>{S[i.dataset.tg]=i.checked;saveS()});
+  w.querySelectorAll('[data-tg]').forEach(i=>i.onchange=()=>{S[i.dataset.tg]=i.checked;saveS();if(i.dataset.tg==='holoFx')applyTheme()});
   w.querySelectorAll('[data-sel]').forEach(i=>i.onchange=()=>{S[i.dataset.sel]=i.value;saveS()});
 }
 
@@ -3910,6 +4010,10 @@ Object.assign(ICONS,{
    Jedes Update hängt OBEN einen Eintrag an: {v:<Zahl>,d:'JJJJ-MM-TT',items:[{ic,t:{de,en,fr,it},h:{de,en,fr,it}}]}
    t = Titel, h = so benutzt man es. Die Meldung erscheint einmal pro Gerät nach dem Update. */
 const NEWS=[
+ {v:15,d:'2026-12-02',items:[
+  {ic:'bolt',t:{de:'Neues Design: Holo',en:'New design: Holo',fr:'Nouveau design : Holo',it:'Nuovo design: Holo'},
+   h:{de:'Heftli sieht jetzt futuristisch aus: Polarlicht und Sterne im Hintergrund, Leisten aus Glas mit leuchtendem Rand, Hefte, die sich in 3D neigen und einschweben, und Funken an der Stiftspitze. Hell oder dunkel stellst du unter Einstellungen › Hell / Dunkel ein. Die alten Designs findest du unter Farb-Design, und Animationen oder Funken kannst du dort abschalten.',en:'Heftli now looks futuristic: aurora and stars in the background, glass bars with glowing edges, notebooks that tilt in 3D and float in, and sparks at the pen tip. Choose light or dark under Settings › Light / dark. The old designs are under Colour design, where you can also turn off animations or sparks.',fr:'Heftli a maintenant un look futuriste : aurore et étoiles, barres en verre aux bords lumineux, cahiers en 3D et étincelles au bout du stylet. Clair ou sombre dans Réglages. Les anciens designs et l’arrêt des animations se trouvent sous Design de couleurs.',it:'Heftli ora ha un look futuristico: aurora e stelle, barre di vetro con bordi luminosi, quaderni in 3D e scintille sulla punta della penna. Chiaro o scuro nelle Impostazioni. I vecchi design e lo stop alle animazioni sono in Design dei colori.'}},
+ ]},
  {v:14,d:'2026-12-02',items:[
   {ic:'book',t:{de:'Zwei Seiten nebeneinander',en:'Two pages side by side',fr:'Deux pages côte à côte',it:'Due pagine affiancate'},
    h:{de:'Tippe oben auf «⋯» und dann auf «Zwei Seiten nebeneinander». Ideal für das iPad quer oder den Mac: Du siehst zwei Seiten wie in einem offenen Buch und kannst auf beiden schreiben. Ausschalten geht gleich.',en:'Tap “⋯” at the top, then “Two pages side by side”. Great for iPad in landscape or the Mac: you see two pages like an open book and can write on both.',fr:'Touche « ⋯ » en haut puis « Deux pages côte à côte ». Idéal pour l’iPad à l’horizontale ou le Mac : deux pages comme un livre ouvert.',it:'Tocca «⋯» in alto e poi «Due pagine affiancate». Ideale per iPad in orizzontale o Mac: vedi due pagine come un libro aperto.'}},
@@ -4306,8 +4410,55 @@ function twoToggle(on){S.twoUp=on==null?!S.twoUp:on;saveS();if(!E.nb)return;cons
 function nightApply(){document.body.classList.toggle('nightpg',!!S.nightPg)}
 function nightToggle(on){S.nightPg=on==null?!S.nightPg:on;saveS();nightApply()}
 const pgStep=()=>twoOn()?2:1;
+/* ===== Heftli Holo: Animationen (Sterne, 3D-Neigung, Einflug, Funken an der Stiftspitze) ===== */
+const HO={on:false,raf:0,stars:[],tip:null,parts:[],cv:null,tcv:null,io:null};
+function holoSet(on,light){
+  HO.on=!!on;const h=document.documentElement;h.classList.toggle('holo',HO.on);h.classList.toggle('holo-light',HO.on&&!!light);
+  let bg=$('#holoBg');
+  if(HO.on&&!bg){bg=document.createElement('div');bg.id='holoBg';bg.innerHTML='<i></i><i></i><i></i><canvas></canvas><b></b>';document.body.prepend(bg);HO.cv=bg.querySelector('canvas');holoStars()}
+  if(!HO.on&&bg){bg.remove();HO.cv=null}
+  h.classList.toggle('holo-still',HO.on&&S.holoFx===false);holoRims();if(HO.on&&!HO.raf)HO.raf=requestAnimationFrame(holoTick);
+}
+function holoRims(){['.etop','#toolbar','.ccard.big'].forEach(s=>$$(s).forEach(e=>e.classList.toggle('rim',HO.on)))}
+function holoStars(){const n=Math.round(innerWidth*innerHeight/9000);HO.stars=[...Array(n)].map(()=>({x:Math.random(),y:Math.random(),z:Math.random()*.8+.2,p:Math.random()*6.28}))}
+function holoTick(t){
+  HO.raf=0;if(!HO.on)return;
+  const lib=!$('#vLib').hidden&&S.holoFx!==false;const c=HO.cv;if(c&&!document.hidden&&lib){const dp=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;if(c.width!==Math.round(W*dp)){c.width=Math.round(W*dp);c.height=Math.round(H*dp);holoStars()}
+    const x=c.getContext('2d');x.setTransform(dp,0,0,dp,0,0);x.clearRect(0,0,W,H);const lt=document.documentElement.classList.contains('holo-light');
+    for(const s of HO.stars){s.y-=.00004*s.z*16;if(s.y<0)s.y=1;const a=(.35+.65*Math.abs(Math.sin(t/1400*s.z+s.p)))*s.z;x.fillStyle=lt?`rgba(90,90,200,${a*.5})`:`rgba(200,235,255,${a})`;x.fillRect(s.x*W,s.y*H,1.3*s.z,1.3*s.z)}}
+  holoTipDraw();
+  if(lib||HO.tip||HO.parts.length)HO.raf=requestAnimationFrame(holoTick);
+}
+/* Funken an der Stiftspitze beim Schreiben */
+function holoTipCv(){if(!HO.tcv){const c=document.createElement('canvas');c.id='holoTip';document.body.append(c);HO.tcv=c}const c=HO.tcv,dp=Math.min(2,devicePixelRatio||1);if(c.width!==Math.round(innerWidth*dp)){c.width=Math.round(innerWidth*dp);c.height=Math.round(innerHeight*dp);c.style.width=innerWidth+'px';c.style.height=innerHeight+'px'}return c}
+function holoTipDraw(){
+  if(!HO.tip&&!HO.parts.length){if(HO.tcv&&HO.tcv._dirty){HO.tcv.getContext('2d').clearRect(0,0,HO.tcv.width,HO.tcv.height);HO.tcv._dirty=false}return}
+  const c=holoTipCv(),dp=Math.min(2,devicePixelRatio||1),x=c.getContext('2d');x.setTransform(dp,0,0,dp,0,0);x.clearRect(0,0,innerWidth,innerHeight);c._dirty=true;
+  const col=getComputedStyle(document.documentElement).getPropertyValue('--h1').trim()||'#4df3ff';
+  if(HO.tip){const g=x.createRadialGradient(HO.tip.x,HO.tip.y,0,HO.tip.x,HO.tip.y,26);g.addColorStop(0,col+'aa');g.addColorStop(1,col+'00');x.fillStyle=g;x.beginPath();x.arc(HO.tip.x,HO.tip.y,26,0,7);x.fill()}
+  HO.parts=HO.parts.filter(p=>(p.l-=.035)>0);
+  for(const p of HO.parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.04;x.globalAlpha=p.l;x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,1.6*p.l+.4,0,7);x.fill()}x.globalAlpha=1;
+}
+function holoTipMove(e){if(!HO.on||S.holoSpark===false||S.holoFx===false)return;HO.tip={x:e.clientX,y:e.clientY};const cs=['#4df3ff','#a970ff','#ff5bd8','#ffffff'];
+  if(HO.parts.length<90&&Math.random()<.6)HO.parts.push({x:e.clientX,y:e.clientY,vx:(Math.random()-.5)*1.6,vy:(Math.random()-.8)*1.4,l:1,c:cs[Math.random()*4|0]});if(!HO.raf)HO.raf=requestAnimationFrame(holoTick)}
+desk.addEventListener('pointerdown',e=>{if(HO.on&&e.pointerType!=='touch'&&(E.tool==='pen'||E.tool==='hl'))holoTipMove(e)});
+desk.addEventListener('pointermove',e=>{if(HO.on&&HO.tip&&e.buttons)holoTipMove(e)});
+window.addEventListener('pointerup',()=>{HO.tip=null});
+/* Kacheln folgen dem Finger/der Maus in 3D */
+document.addEventListener('pointermove',e=>{if(!HO.on||e.pointerType==='touch')return;const cv=e.target.closest&&e.target.closest('.tile .cv');
+  if(HO.lastCv&&HO.lastCv!==cv){HO.lastCv.style.removeProperty('--rx');HO.lastCv.style.removeProperty('--ry');HO.lastCv.style.removeProperty('--sx');HO.lastCv=null}
+  if(!cv)return;const r=cv.getBoundingClientRect();const u=(e.clientX-r.left)/r.width,v=(e.clientY-r.top)/r.height;cv.style.setProperty('--ry',((u-.5)*16).toFixed(1)+'deg');cv.style.setProperty('--rx',((.5-v)*12).toFixed(1)+'deg');cv.style.setProperty('--sx',(140-u*160).toFixed(0)+'%');HO.lastCv=cv},{passive:true});
+/* Einflug-Reihenfolge für Kacheln, Seiten schweben ein */
+function holoStagger(){if(!HO.on)return;if(!HO.raf)HO.raf=requestAnimationFrame(holoTick);$$('#libBody .tile,#libBody .ccard').forEach((el,i)=>el.style.setProperty('--i',Math.min(i,14)))}
+function holoPageIn(ps){if(HO.on&&S.holoFx!==false&&ps&&ps.wrap&&!ps._hin){ps._hin=1;ps.wrap.classList.add('hin')}}
+function holoBoot(){if(!HO.on||S.holoFx===false||navigator.webdriver&&!window.__holoDemo)return;const b=document.createElement('div');b.id='holoBoot';b.innerHTML='<div><i></i><span>Heftli</span></div>';document.body.append(b);setTimeout(()=>b.remove(),2300)}
+
+/* Einbau: Design «Holo», einmalig als neuer Standard */
+try{if(!localStorage.getItem('heftli.holoMig')){localStorage.setItem('heftli.holoMig','1');S.design='holo';saveS()}}catch(e){}
+function renderLib(){renderLib0();holoStagger();holoRims()}
+let holoBooted=false;
 (async()=>{
-  applyTheme();applyI18n();renderLib();nightApply();
+  applyTheme();applyI18n();renderLib();nightApply();holoBoot();
   await initCloud();
   if(C.desk){try{C.installState=await C.desk.install.state()}catch(e){}
     if(C.desk.fs){try{M.perm=await C.desk.permissions.state('full-access')}catch(e){}setupDesktop()}}
