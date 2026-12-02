@@ -823,6 +823,27 @@ html.holo .lsh,html.holo .lssrc{border-color:var(--rim)}
 html.holo .lsask,html.holo .lsdoc{background:var(--glass)!important;border-color:var(--rim2)!important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
 html.holo .lsseg{background:var(--glass3)}html.holo .lsseg button.on{background:var(--glass)!important}
 @media (max-width:760px){.lsb{grid-template-columns:1fr;grid-template-rows:auto 1fr}.lssrc{border-right:0;border-bottom:1px solid var(--line);max-height:34vh}.lsht small{display:none}}
+
+#mkPanel{position:absolute;right:12px;top:170px;bottom:12px;width:min(400px,calc(100vw - 24px));z-index:44;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.25);overflow:hidden;animation:aiIn .25s cubic-bezier(.2,.8,.2,1)}
+#mkPanel .aih small{color:var(--muted);font-size:12px;font-weight:500;margin-left:2px}
+.mkf{display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px 0}.mkf:empty{display:none}
+.mkf button{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12.5px;min-height:0}
+.mkf button.on{border-color:var(--accent)!important;color:var(--accent)}.mkdot i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.mklist{flex:1;overflow:auto;padding:8px 12px 12px;display:grid;gap:8px;align-content:start}
+.mkpg{justify-self:start;border:0!important;background:transparent!important;box-shadow:none!important;padding:6px 2px 0;font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);min-height:0}
+.mkpg:hover{color:var(--accent)}
+.mkit{position:relative;display:grid;gap:4px;padding:8px 10px 6px 14px;border-radius:12px;background:var(--soft)}
+.mkit::before{content:'';position:absolute;left:5px;top:9px;bottom:9px;width:4px;border-radius:4px;background:var(--c)}
+.mktx{display:block;text-align:left;border:0!important;background:transparent!important;box-shadow:none!important;padding:0;font:inherit;font-size:13.5px;line-height:1.5;color:var(--ink);white-space:normal;min-height:0;cursor:pointer}
+.mktx:hover{color:var(--accent)}.mktx img{max-width:100%;max-height:120px;border-radius:6px;display:block;background:#fff}
+.mka{display:flex;gap:4px;flex-wrap:wrap}.mka button{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;font-size:12px;min-height:0;color:var(--muted)}.mka svg{width:13px;height:13px;color:var(--accent)}
+.mkex:empty{display:none}.mkex{display:grid;gap:6px;padding:8px 10px;border-radius:10px;background:var(--surface);font-size:13px;line-height:1.5}.mkans p{margin:0 0 4px}
+.mkex .row{display:flex;gap:6px}.mkex .row button{display:inline-flex;align-items:center;gap:5px;font-size:12.5px}.mkex svg{width:14px;height:14px}
+.mkempty{display:grid;justify-items:center;gap:8px;padding:34px 18px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.5}.mkempty svg{width:30px;height:30px;opacity:.5}
+.mkfoot{display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px;border-top:1px solid var(--line)}.mkfoot button{display:inline-flex;align-items:center;gap:6px;font-size:13px}.mkfoot svg{width:15px;height:15px}
+html.holo #mkPanel{background:var(--glass)!important;backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5);border:1px solid var(--rim2)!important;box-shadow:inset 0 1px 0 var(--hi),0 30px 90px rgba(0,0,0,.5)!important}
+html.holo .mkit{background:var(--glass3)}html.holo .mkex{background:var(--glass2)}html.holo .mkfoot,html.holo #mkPanel .aih{border-color:var(--rim)}
+@media (max-width:640px){#mkPanel{top:auto;height:70vh;right:8px;left:8px;width:auto}}
 </style>
 </head>
 <body data-layout="classic">
@@ -1525,6 +1546,42 @@ Object.assign(L.it,{lsTitle:'Studio di studio',lsSub:'I tuoi PDF e quaderni dive
  lsS_gloss:'Glossario',lsS_glossP:'Termini dalla A alla Z',lsS_glossQ:'Crea un glossario alfabetico di tutti i termini tecnici, ognuno con una spiegazione breve e precisa.',
  lsS_simple:'Spiegato semplice',lsS_simpleP:'I passaggi difficili, chiari',lsS_simpleQ:'Spiega i passaggi più difficili nel modo più semplice possibile, con intuizione ed esempi concreti.',
  lsS_plan:'Piano di studio',lsS_planP:'La materia divisa in giorni',lsS_planQ:'Dividi la materia in un piano di studio di 7 giorni: cosa imparo ogni giorno e come mi verifico alla fine.'});
+Object.assign(L.de,{mkTitle:'Markierungen',mkShort:'Sammeln',mkReading:'Markierungen werden gelesen …',mkAll:'Alle',mkEmpty:'Noch keine Markierungen in diesem Heft. Markiere mit dem Textmarker Stellen im PDF oder in deinen Notizen, dann erscheinen sie hier.',mkInk:'Handschrift',mkExplain:'Erklären',mkPin:'Als Notiz anheften',mkPinned:'Notiz neben der Stelle angeheftet',mkAsPage:'Als Seite',mkCopyAll:'Alles kopieren',mkPageTtl:'Markierungen · {t}',mkPageSub:'{n} markierte Stellen. Ein Tipp auf eine Stelle springt zur Seite.',mkPageDone:'Am Ende des Hefts eingefügt',mkNoText:'Keine markierten Textstellen',
+ plTitle:'Funktionsgraph',plEdit:'Graph bearbeiten',plShort:'Graph',plInsert:'Einfügen',plSave:'Übernehmen',plEx:'Beispiele:',plTo:'bis',plAuto:'auto',plGrid:'Gitter',plMarks:'Nullstellen und Extrema',plAdd:'Funktion hinzufügen',plBad:'Nicht verstanden: {f}. Schreib zum Beispiel 2x^2 − sin(x).',plBadRange:'Der Bereich stimmt nicht: «von» muss kleiner sein als «bis».',plInfo:'y von {y0} bis {y1} · {n} Punkte markiert',plEmpty:'Gib oben eine Funktion ein, zum Beispiel sin(x).'});
+Object.assign(L.en,{mkTitle:'Highlights',mkShort:'Collect',mkReading:'Reading highlights …',mkAll:'All',mkEmpty:'No highlights in this notebook yet. Mark passages in the PDF or your notes with the highlighter and they show up here.',mkInk:'Handwriting',mkExplain:'Explain',mkPin:'Pin as note',mkPinned:'Note pinned next to the passage',mkAsPage:'As page',mkCopyAll:'Copy all',mkPageTtl:'Highlights · {t}',mkPageSub:'{n} highlighted passages. Tap one to jump to its page.',mkPageDone:'Added at the end of the notebook',mkNoText:'No highlighted text',
+ plTitle:'Function graph',plEdit:'Edit graph',plShort:'Graph',plInsert:'Insert',plSave:'Apply',plEx:'Examples:',plTo:'to',plAuto:'auto',plGrid:'Grid',plMarks:'Roots and extrema',plAdd:'Add function',plBad:'Not understood: {f}. Write for example 2x^2 − sin(x).',plBadRange:'The range is wrong: “from” must be smaller than “to”.',plInfo:'y from {y0} to {y1} · {n} points marked',plEmpty:'Type a function above, for example sin(x).'});
+Object.assign(L.fr,{mkTitle:'Surlignages',mkShort:'Rassembler',mkReading:'Lecture des surlignages …',mkAll:'Tous',mkEmpty:'Pas encore de surlignages dans ce cahier. Surligne des passages du PDF ou de tes notes, ils apparaîtront ici.',mkInk:'Écriture',mkExplain:'Expliquer',mkPin:'Épingler en note',mkPinned:'Note épinglée à côté du passage',mkAsPage:'En page',mkCopyAll:'Tout copier',mkPageTtl:'Surlignages · {t}',mkPageSub:'{n} passages surlignés. Touche un passage pour aller à sa page.',mkPageDone:'Ajouté à la fin du cahier',mkNoText:'Aucun texte surligné',
+ plTitle:'Graphe de fonction',plEdit:'Modifier le graphe',plShort:'Graphe',plInsert:'Insérer',plSave:'Appliquer',plEx:'Exemples :',plTo:'à',plAuto:'auto',plGrid:'Grille',plMarks:'Zéros et extrema',plAdd:'Ajouter une fonction',plBad:'Pas compris : {f}. Écris par exemple 2x^2 − sin(x).',plBadRange:'L’intervalle est faux : « de » doit être plus petit que « à ».',plInfo:'y de {y0} à {y1} · {n} points marqués',plEmpty:'Tape une fonction en haut, par exemple sin(x).'});
+Object.assign(L.it,{mkTitle:'Evidenziazioni',mkShort:'Raccogli',mkReading:'Lettura delle evidenziazioni …',mkAll:'Tutte',mkEmpty:'Ancora nessuna evidenziazione in questo quaderno. Evidenzia passaggi nel PDF o nelle note, appariranno qui.',mkInk:'Scrittura',mkExplain:'Spiega',mkPin:'Appunta come nota',mkPinned:'Nota appuntata accanto al passaggio',mkAsPage:'Come pagina',mkCopyAll:'Copia tutto',mkPageTtl:'Evidenziazioni · {t}',mkPageSub:'{n} passaggi evidenziati. Tocca un passaggio per andare alla sua pagina.',mkPageDone:'Aggiunto alla fine del quaderno',mkNoText:'Nessun testo evidenziato',
+ plTitle:'Grafico di funzione',plEdit:'Modifica grafico',plShort:'Grafico',plInsert:'Inserisci',plSave:'Applica',plEx:'Esempi:',plTo:'a',plAuto:'auto',plGrid:'Griglia',plMarks:'Zeri ed estremi',plAdd:'Aggiungi funzione',plBad:'Non capito: {f}. Scrivi per esempio 2x^2 − sin(x).',plBadRange:'L’intervallo non va: «da» deve essere minore di «a».',plInfo:'y da {y0} a {y1} · {n} punti segnati',plEmpty:'Scrivi una funzione sopra, per esempio sin(x).'});
+Object.assign(L.de,{spkTitle:'Spickzettel',spkSub:'Ausschnitte aus allen Heften, dicht auf A4 gepackt',spkDefName:'Mein Spickzettel',spkBusy:'Ausschnitt wird gespeichert …',spkFail:'Der Ausschnitt konnte nicht erstellt werden.',
+ spkAdded:'Auf dem Spickzettel «{n}»: {c} Ausschnitte',spkAdded1:'Auf dem Spickzettel «{n}»: 1 Ausschnitt',spkShow:'Ansehen',spkGrab:'Spick',spkGrabLong:'Auf den Spickzettel',spkCopyText:'Text kopieren',spkNoText:'Hier ist kein Text zum Kopieren.',
+ spkFrom:'S. {p}',spkUpdated:'Spickzettel aktualisiert',spkNbTitle:'Spickzettel: {n}',spkMade:'Spickzettel ist als Heft da. Drucken oder als PDF teilen geht über «…».',spkName:'Name des Spickzettels',spkRename:'Umbenennen',spkDelete:'Spickzettel löschen',
+ spkDelQ:'Spickzettel «{n}» mit {c} Ausschnitten löschen? Deine Hefte bleiben, wie sie sind.',spkNew:'Neuer Spickzettel …',spkCount:'{c} Ausschnitte',spkCount1:'1 Ausschnitt',
+ spkEmpty:'Noch leer. Kreise in einem Heft mit dem Lasso etwas ein, auch PDF-Text oder eine Formel, und tippe «Spick». So sammelst du aus allen Heften, und hier wird daraus ein Blatt.',
+ spkJump:'Zur Stelle im Heft',spkUp:'Nach oben',spkDown:'Nach unten',spkRemove:'Entfernen',spkPages:'Umfang',spkP1:'1 Seite',spkP2:'1 Blatt beidseitig',spkP4:'2 Blätter beidseitig',spkCols:'Spalten',spkSrc:'Quelle zeigen',spkFrame:'Rahmen',
+ spkMake:'Als Heft erstellen',spkUpdate:'Heft aktualisieren',spkInfo:'{c} Ausschnitte auf {n} Seiten · Schrift etwa {p} % so gross wie im Original.',spkOver:'Passt nicht ganz auf {n} Seiten, es werden {m}.',spkTiny:'Das wird sehr klein: lieber mehr Seiten oder weniger Ausschnitte.'});
+Object.assign(L.en,{spkTitle:'Cheat sheet',spkSub:'Clips from all notebooks, packed tightly onto A4',spkDefName:'My cheat sheet',spkBusy:'Saving the clip …',spkFail:'The clip could not be created.',
+ spkAdded:'On cheat sheet “{n}”: {c} clips',spkAdded1:'On cheat sheet “{n}”: 1 clip',spkShow:'View',spkGrab:'Clip',spkGrabLong:'Add to cheat sheet',spkCopyText:'Copy text',spkNoText:'There is no text to copy here.',
+ spkFrom:'p. {p}',spkUpdated:'Cheat sheet updated',spkNbTitle:'Cheat sheet: {n}',spkMade:'Your cheat sheet is now a notebook. Print it or share it as PDF via “…”.',spkName:'Name of the cheat sheet',spkRename:'Rename',spkDelete:'Delete cheat sheet',
+ spkDelQ:'Delete cheat sheet “{n}” with {c} clips? Your notebooks stay as they are.',spkNew:'New cheat sheet …',spkCount:'{c} clips',spkCount1:'1 clip',
+ spkEmpty:'Still empty. Circle something in a notebook with the lasso, PDF text or a formula too, and tap “Clip”. That way you collect from all notebooks, and here it becomes one sheet.',
+ spkJump:'Go to the spot in the notebook',spkUp:'Move up',spkDown:'Move down',spkRemove:'Remove',spkPages:'Length',spkP1:'1 page',spkP2:'1 sheet, both sides',spkP4:'2 sheets, both sides',spkCols:'Columns',spkSrc:'Show source',spkFrame:'Frames',
+ spkMake:'Create notebook',spkUpdate:'Update notebook',spkInfo:'{c} clips on {n} pages · text about {p} % of its original size.',spkOver:'Does not quite fit on {n} pages, it becomes {m}.',spkTiny:'That gets very small: better more pages or fewer clips.'});
+Object.assign(L.fr,{spkTitle:'Antisèche',spkSub:'Extraits de tous les cahiers, serrés sur un A4',spkDefName:'Mon antisèche',spkBusy:'Enregistrement de l’extrait …',spkFail:'L’extrait n’a pas pu être créé.',
+ spkAdded:'Sur l’antisèche « {n} » : {c} extraits',spkAdded1:'Sur l’antisèche « {n} » : 1 extrait',spkShow:'Voir',spkGrab:'Antisèche',spkGrabLong:'Ajouter à l’antisèche',spkCopyText:'Copier le texte',spkNoText:'Il n’y a pas de texte à copier ici.',
+ spkFrom:'p. {p}',spkUpdated:'Antisèche mise à jour',spkNbTitle:'Antisèche : {n}',spkMade:'Ton antisèche est maintenant un cahier. Imprime-la ou partage-la en PDF via « … ».',spkName:'Nom de l’antisèche',spkRename:'Renommer',spkDelete:'Supprimer l’antisèche',
+ spkDelQ:'Supprimer l’antisèche « {n} » avec {c} extraits ? Tes cahiers restent tels quels.',spkNew:'Nouvelle antisèche …',spkCount:'{c} extraits',spkCount1:'1 extrait',
+ spkEmpty:'Encore vide. Entoure quelque chose au lasso dans un cahier, aussi du texte PDF ou une formule, et touche « Antisèche ». Tu rassembles ainsi depuis tous les cahiers, et ici cela devient une feuille.',
+ spkJump:'Aller à l’endroit dans le cahier',spkUp:'Monter',spkDown:'Descendre',spkRemove:'Retirer',spkPages:'Taille',spkP1:'1 page',spkP2:'1 feuille recto verso',spkP4:'2 feuilles recto verso',spkCols:'Colonnes',spkSrc:'Afficher la source',spkFrame:'Cadres',
+ spkMake:'Créer le cahier',spkUpdate:'Mettre à jour le cahier',spkInfo:'{c} extraits sur {n} pages · texte à environ {p} % de sa taille d’origine.',spkOver:'Ne tient pas tout à fait sur {n} pages, cela en fera {m}.',spkTiny:'Ça devient très petit : plutôt plus de pages ou moins d’extraits.'});
+Object.assign(L.it,{spkTitle:'Bigino',spkSub:'Ritagli da tutti i quaderni, compattati su un A4',spkDefName:'Il mio bigino',spkBusy:'Salvataggio del ritaglio …',spkFail:'Non è stato possibile creare il ritaglio.',
+ spkAdded:'Sul bigino «{n}»: {c} ritagli',spkAdded1:'Sul bigino «{n}»: 1 ritaglio',spkShow:'Vedi',spkGrab:'Bigino',spkGrabLong:'Aggiungi al bigino',spkCopyText:'Copia testo',spkNoText:'Qui non c’è testo da copiare.',
+ spkFrom:'p. {p}',spkUpdated:'Bigino aggiornato',spkNbTitle:'Bigino: {n}',spkMade:'Il tuo bigino ora è un quaderno. Stampalo o condividilo come PDF da «…».',spkName:'Nome del bigino',spkRename:'Rinomina',spkDelete:'Elimina bigino',
+ spkDelQ:'Eliminare il bigino «{n}» con {c} ritagli? I tuoi quaderni restano come sono.',spkNew:'Nuovo bigino …',spkCount:'{c} ritagli',spkCount1:'1 ritaglio',
+ spkEmpty:'Ancora vuoto. Cerchia qualcosa con il lazo in un quaderno, anche testo del PDF o una formula, e tocca «Bigino». Così raccogli da tutti i quaderni, e qui diventa un foglio.',
+ spkJump:'Vai al punto nel quaderno',spkUp:'Sposta su',spkDown:'Sposta giù',spkRemove:'Rimuovi',spkPages:'Lunghezza',spkP1:'1 pagina',spkP2:'1 foglio fronte retro',spkP4:'2 fogli fronte retro',spkCols:'Colonne',spkSrc:'Mostra fonte',spkFrame:'Cornici',
+ spkMake:'Crea quaderno',spkUpdate:'Aggiorna quaderno',spkInfo:'{c} ritagli su {n} pagine · testo a circa il {p} % della dimensione originale.',spkOver:'Non sta del tutto su {n} pagine, diventano {m}.',spkTiny:'Diventa molto piccolo: meglio più pagine o meno ritagli.'});
 function t(k,v){let s=(L[S.lang]||L.de)[k];if(s==null)s=L.de[k];if(s==null)s=k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s}
 
 /* =========================================================
@@ -2557,7 +2614,7 @@ function calcZ(){const desk=$('#desk');const maxW=Math.max(...E.nb.pages.map(p=>
 function buildPages(){
   const host=$('#pages');E.ps.forEach(p=>p.io&&p.io.disconnect());E.ps.clear();host.innerHTML='';
   E.z=calcZ();updZoomLbl();twoFit();
-  const io=new IntersectionObserver(ents=>{for(const en of ents){const ps=E.ps.get(en.target.dataset.pid);if(!ps)continue;ps.vis=en.isIntersecting;if(ps.vis){rqAdd(ps);holoPageIn(ps)}else{RQ.set.delete(ps);releasePage(ps)}}},{root:$('#desk'),rootMargin:IOS?'30% 0px':'120% 0px'});
+  E.io&&E.io.disconnect();const io=new IntersectionObserver(ents=>{for(const en of ents){const ps=E.ps.get(en.target.dataset.pid);if(!ps||ps.wrap!==en.target)continue;ps.vis=en.isIntersecting;if(ps.vis){rqAdd(ps);holoPageIn(ps)}else{RQ.set.delete(ps);releasePage(ps)}}},{root:$('#desk'),rootMargin:IOS?'30% 0px':'120% 0px'});
   E.nb.pages.forEach((pg,i)=>{
     const w=document.createElement('div');w.className='page'+(pg.paper==='dark'?' darkp':'');w.dataset.pid=pg.id;
     w.style.width=pg.w*E.z+'px';w.style.height=pg.h*E.z+'px';
@@ -4417,6 +4474,14 @@ Object.assign(ICONS,{
    Jedes Update hängt OBEN einen Eintrag an: {v:<Zahl>,d:'JJJJ-MM-TT',items:[{ic,t:{de,en,fr,it},h:{de,en,fr,it}}]}
    t = Titel, h = so benutzt man es. Die Meldung erscheint einmal pro Gerät nach dem Update. */
 const NEWS=[
+ {v:31,d:'2026-12-02',items:[
+  {ic:'mk',t:{de:'Markierungen sammeln',en:'Collect highlights',fr:'Rassembler les surlignages',it:'Raccogliere le evidenziazioni'},
+   h:{de:'Wähl den Textmarker und tippe in seiner Leiste auf «Sammeln» (oder Menü «…» › Markierungen). Alle markierten Stellen des Hefts stehen dann als Liste da: der markierte PDF-Text im Wortlaut, markierte Handschrift als Bild, nach Farbe filterbar. Ein Tipp springt zur Stelle. «Als Seite» legt eine Übersicht am Ende des Hefts an, in der jede Stelle zurück verlinkt ist. Die Liste wächst mit, während du markierst.',en:'Pick the highlighter and tap “Collect” in its bar (or “…” menu › Highlights). Every highlighted passage of the notebook appears as a list: highlighted PDF text word for word, highlighted handwriting as a picture, filterable by colour. A tap jumps to the passage. “As page” adds an overview at the end of the notebook with every passage linked back. The list grows while you highlight.',fr:'Choisis le surligneur et touche « Rassembler » dans sa barre (ou menu « … » › Surlignages). Tous les passages surlignés du cahier apparaissent en liste : le texte du PDF mot pour mot, l’écriture surlignée en image, filtrable par couleur. Un toucher mène au passage. « En page » ajoute un récapitulatif à la fin du cahier, chaque passage y est relié. La liste grandit pendant que tu surlignes.',it:'Scegli l’evidenziatore e tocca «Raccogli» nella sua barra (o menu «…» › Evidenziazioni). Tutti i passaggi evidenziati del quaderno appaiono in un elenco: il testo del PDF parola per parola, la scrittura evidenziata come immagine, filtrabile per colore. Un tocco porta al passaggio. «Come pagina» aggiunge un riepilogo alla fine del quaderno con ogni passaggio collegato. L’elenco cresce mentre evidenzi.'}},
+  {ic:'spark',t:{de:'Markierte Stellen erklären lassen',en:'Get highlighted passages explained',fr:'Faire expliquer les passages surlignés',it:'Farsi spiegare i passaggi evidenziati'},
+   h:{de:'Auf dem Mac steht bei jeder Markierung «Erklären»: Claude erklärt die Stelle einfach, mit Beispiel, und kennt dabei die ganze Seite. Mit «Als Notiz anheften» klebt die Erklärung als Notiz direkt daneben. Unten macht «Karteikarten» aus allen markierten Stellen einen Lernstapel.',en:'On the Mac every highlight has “Explain”: Claude explains the passage simply, with an example, knowing the whole page. “Pin as note” sticks the explanation right next to it. At the bottom, “Flashcards” turns all highlighted passages into a study deck.',fr:'Sur le Mac, chaque surlignage a « Expliquer » : Claude explique le passage simplement, avec un exemple, en connaissant toute la page. « Épingler en note » colle l’explication juste à côté. En bas, « Fiches » transforme tous les passages surlignés en paquet de révision.',it:'Sul Mac ogni evidenziazione ha «Spiega»: Claude spiega il passaggio in modo semplice, con un esempio, conoscendo tutta la pagina. «Appunta come nota» incolla la spiegazione proprio accanto. In basso, «Flashcard» trasforma tutti i passaggi evidenziati in un mazzo di studio.'}},
+ ,
+  {ic:'bolt',t:{de:'Behoben: leere Seite nach «Rückgängig»',en:'Fixed: blank page after “Undo”',fr:'Corrigé : page vide après « Annuler »',it:'Corretto: pagina vuota dopo «Annulla»'},
+   h:{de:'Wenn du eine Seite hinzugefügt oder gelöscht und das rückgängig gemacht hast, blieb die sichtbare Seite manchmal weiss, bis du gescrollt hast. Jetzt erscheint sie sofort wieder.',en:'After adding or deleting a page and undoing it, the visible page sometimes stayed white until you scrolled. Now it shows up again right away.',fr:'Après avoir ajouté ou supprimé une page puis annulé, la page visible restait parfois blanche jusqu’au défilement. Elle réapparaît maintenant tout de suite.',it:'Dopo aver aggiunto o eliminato una pagina e annullato, la pagina visibile a volte restava bianca finché non scorrevi. Ora ricompare subito.'}}]},
  {v:30,d:'2026-12-02',items:[
   {ic:'studio',t:{de:'Lernstudio',en:'Study studio',fr:'Studio d’étude',it:'Studio di studio'},
    h:{de:'In der Bibliothek gibt es oben den neuen Knopf «Lernstudio» (auch über ⌘K oder im Menü «…» eines Hefts). Links wählst du ein oder mehrere PDFs und Hefte, rechts schreibst du, was Claude daraus machen soll, oder tippst auf einen Vorschlag: Lerndokument, Zusammenfassung, Karteikarten, Formelsammlung, Prüfungsfragen, Glossar, Einfach erklärt oder Lernplan. Das Ergebnis erscheint live und wird mit einem Tipp zum neuen Heft oder Karteikarten-Stapel. Läuft auf dem Mac in der Claude-App, die Ergebnisse sind danach auch auf dem iPad.',en:'The library has a new “Study studio” button at the top (also via ⌘K or a notebook’s “…” menu). On the left pick one or more PDFs and notebooks, on the right type what Claude should make from them or tap a suggestion: study guide, summary, flashcards, formula sheet, exam questions, glossary, explained simply or study plan. The result appears live and one tap turns it into a new notebook or flashcard deck. Runs on the Mac in the Claude app; the results then also show up on the iPad.',fr:'La bibliothèque a un nouveau bouton « Studio d’étude » en haut (aussi via ⌘K ou le menu « … » d’un cahier). À gauche choisis un ou plusieurs PDF et cahiers, à droite écris ce que Claude doit en faire ou touche une suggestion : document d’étude, résumé, fiches, formulaire, questions d’examen, glossaire, expliqué simplement ou plan de révision. Le résultat apparaît en direct et devient d’un toucher un nouveau cahier ou paquet de fiches. Fonctionne sur le Mac dans l’app Claude ; les résultats apparaissent ensuite aussi sur l’iPad.',it:'La libreria ha in alto il nuovo pulsante «Studio di studio» (anche con ⌘K o dal menu «…» di un quaderno). A sinistra scegli uno o più PDF e quaderni, a destra scrivi cosa deve farne Claude o tocca un suggerimento: documento di studio, riassunto, flashcard, formulario, domande d’esame, glossario, spiegato semplice o piano di studio. Il risultato appare dal vivo e con un tocco diventa un nuovo quaderno o mazzo di flashcard. Funziona sul Mac nell’app Claude; i risultati appaiono poi anche sull’iPad.'}},
@@ -6278,6 +6343,193 @@ menu=function(a,items){
   return _menu30(a,items);
 };
 document.addEventListener('keydown',e=>{if(!$('#ls')||$('.scrim'))return;if(e.key==='Escape'){e.stopPropagation();e.preventDefault();lsClose()}else if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();lsRun()}},true);
+/* ===== Version 31: Markierungen sammeln – alle Textmarker-Stellen eines Hefts als Liste ===== */
+Object.assign(ICONS,{mk:'<path d="M15.5 4.5l4 4L10 18H6v-4z"/><path d="M13 7l4 4"/><path d="M4 21h9"/>'});
+const MK={boxes:new Map(),filter:null,list:[],img:new Map(),t:0,seq:0};
+/* Text-Kästchen einer PDF-Seite (wie beim Einrasten des Textmarkers, aber unabhängig von der Einstellung) */
+function mkPdfBoxes(pg){
+  if(!E.nb||pg.pdf==null)return Promise.resolve([]);
+  const have=txtBoxes.get(pg.id);if(have)return have.v?Promise.resolve(have.v):have;
+  if(MK.boxes.has(pg.id))return MK.boxes.get(pg.id);
+  const r=srcOf(E.nb,pg.pdf);if(!r)return Promise.resolve([]);
+  const pr=(async()=>{const doc=await getPdfDoc(r.s);if(!doc)return [];const p=await doc.getPage(r.i+1);const tc=await p.getTextContent();const inv=invM(pg.M||[1,0,0,-1,0,pg.h]);
+    const ap=(x,y)=>[inv[0]*x+inv[2]*y+inv[4],inv[1]*x+inv[3]*y+inv[5]];const out=[];
+    for(const it of tc.items){if(!it.str||!it.str.trim())continue;const [a,b,c,d,e,f]=it.transform;const fh=Math.hypot(c,d)||it.height||10;if(Math.abs(b)>.01*Math.abs(a))continue;
+      const P1=ap(e,f-fh*.22),P2=ap(e+(it.width||0),f+fh*.9);const bx={x0:Math.min(P1[0],P2[0]),x1:Math.max(P1[0],P2[0]),y0:Math.min(P1[1],P2[1]),y1:Math.max(P1[1],P2[1]),str:it.str};
+      mctx.font='100px '+FONT;const str=it.str,W=bx.x1-bx.x0,tw=mctx.measureText(str).width||1,nat=tw*fh/100,ns=(str.match(/ /g)||[]).length;
+      const just=ns>0&&W>nat*1.01&&W<nat*1.8,k=just?fh/100:W/tw,ex=just?(W-nat)/ns:0;bx.cx=[];let sp=0;
+      for(let q=0;q<=str.length;q++){bx.cx.push(bx.x0+mctx.measureText(str.slice(0,q)).width*k+sp*ex);if(str[q]===' ')sp++}out.push(bx)}
+    return out})().catch(e=>{console.warn(e);return []});
+  MK.boxes.set(pg.id,pr);return pr;
+}
+/* getippter Text als Kästchen pro Zeile */
+function mkTxtBoxes(pg){
+  const out=[];for(const it of pg.items){if(it.t!=='t'||!it.lines)continue;const lh=it.size*1.3;mctx.font=`${it.size}px ${FONT}`;
+    it.lines.forEach((ln,i)=>{if(!ln)return;const y0=it.y+i*lh,cx=[];for(let q=0;q<=ln.length;q++)cx.push(it.x+mctx.measureText(ln.slice(0,q)).width);out.push({x0:it.x,x1:cx[cx.length-1],y0:y0+it.size*.12,y1:y0+it.size*1.22,str:ln,cx})})}
+  return out;
+}
+function mkDist(px,py,p){
+  const n=p.length/2;if(n===1)return Math.hypot(px-p[0],py-p[1]);let best=1e9;
+  for(let i=0;i<n-1;i++){const ax=p[i*2],ay=p[i*2+1],dx=p[i*2+2]-ax,dy=p[i*2+3]-ay,L=dx*dx+dy*dy;let u=L?((px-ax)*dx+(py-ay)*dy)/L:0;u=u<0?0:u>1?1:u;const d=Math.hypot(px-ax-u*dx,py-ay-u*dy);if(d<best)best=d}
+  return best;
+}
+function mkBB(st,pad=0){const p=st.pts;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<p.length;i+=2){x0=Math.min(x0,p[i]);x1=Math.max(x1,p[i]);y0=Math.min(y0,p[i+1]);y1=Math.max(y1,p[i+1])}const r=(st.w||0)/2+pad;return {x:x0-r,y:y0-r,w:x1-x0+2*r,h:y1-y0+2*r}}
+const mkU=(a,b)=>{const x=Math.min(a.x,b.x),y=Math.min(a.y,b.y);return {x,y,w:Math.max(a.x+a.w,b.x+b.w)-x,h:Math.max(a.y+a.h,b.y+b.h)-y}};
+function mkHits(boxes,st){
+  const p=st.pts,r=Math.max(2,(st.w||0)/2)+1,bb=mkBB(st,1),out=[];
+  for(const b of boxes){if(b.x1<bb.x||b.x0>bb.x+bb.w||b.y1<bb.y||b.y0>bb.y+bb.h)continue;const yc=(b.y0+b.y1)/2,tol=r+(b.y1-b.y0)*.15;let lo=-1,hi=-1;
+    for(let k=0;k<b.str.length;k++){if(/\s/.test(b.str[k]))continue;const xc=(b.cx[k]+b.cx[k+1])/2;if(xc<bb.x||xc>bb.x+bb.w)continue;if(mkDist(xc,yc,p)<=tol){if(lo<0)lo=k;hi=k}}
+    if(lo>=0)out.push({y:yc,h:b.y1-b.y0,x:b.cx[lo],xe:b.cx[hi+1],s:b.str.slice(lo,hi+1)})}
+  return out;
+}
+function mkJoin(hits){
+  const H=hits.slice().sort((a,b)=>Math.abs(a.y-b.y)<Math.min(a.h,b.h)*.5?a.x-b.x:a.y-b.y);let s='',prev=null;
+  for(const h of H){
+    if(!prev)s=h.s;
+    else if(Math.abs(h.y-prev.y)<Math.min(h.h,prev.h)*.5){if(h.x<prev.xe-1)continue;s+=(h.x-prev.xe>h.h*.18?' ':'')+h.s}
+    else if(/[A-Za-zÀ-ÿ]-$/.test(s)&&/^[a-zà-ÿ]/.test(h.s))s=s.slice(0,-1)+h.s;else s+=' '+h.s;
+    prev=h}
+  return s.replace(/\s+/g,' ').trim();
+}
+function mkInk(pg,st){
+  const p=st.pts,r=(st.w||0)/2+2,bb=mkBB(st,2);
+  return pg.items.filter(it=>{if(it.t!=='s'||it.tool==='hl'||!it.pts)return false;const q=it.pts;let hit=0,n=0;
+    for(let i=0;i<q.length;i+=4){n++;const x=q[i],y=q[i+1];if(x<bb.x||x>bb.x+bb.w||y<bb.y||y>bb.y+bb.h)continue;if(mkDist(x,y,p)<=r)hit++}
+    return n&&hit/n>=.3});
+}
+async function mkCollect(){
+  const nb=E.nb,out=[];if(!nb)return out;
+  for(let i=0;i<nb.pages.length;i++){const pg=nb.pages[i];const hls=pg.items.filter(it=>it.t==='s'&&it.tool==='hl'&&it.pts&&it.pts.length>=2);if(!hls.length)continue;
+    const pb=pg.pdf!=null?await mkPdfBoxes(pg):[],tb=mkTxtBoxes(pg),ex=[];if(E.nb!==nb)return [];
+    for(const st of hls){const hits=[...mkHits(pb,st),...mkHits(tb,st)];const e={pid:pg.id,pi:i,c:st.c,ids:[st.id],bb:mkBB(st),lh:st.w||10};
+      if(hits.length){e.k='t';e.hits=hits}else{const ink=mkInk(pg,st);if(!ink.length)continue;e.k='h';e.ink=ink}ex.push(e)}
+    ex.sort((a,b)=>a.bb.y-b.bb.y||a.bb.x-b.bb.x);const mg=[];
+    for(const e of ex){const q=mg[mg.length-1];
+      if(q&&q.c===e.c&&q.k===e.k&&e.bb.y-(q.bb.y+q.bb.h)<Math.max(q.lh,e.lh)*.9){q.ids.push(...e.ids);q.bb=mkU(q.bb,e.bb);if(e.k==='t')q.hits.push(...e.hits);else q.ink=[...new Set([...q.ink,...e.ink])];continue}
+      mg.push(e)}
+    for(const e of mg){if(e.k==='t'){e.text=mkJoin(e.hits);delete e.hits;if(!e.text)continue}out.push(e)}
+  }
+  return out;
+}
+/* ---- Panel ---- */
+const mkShown=()=>MK.list.filter(e=>!MK.filter||e.c===MK.filter);
+function mkOpen(){
+  if(!E.nb)return;if($('#mkPanel')){mkClose();return}
+  $('#aiPanel')?.remove();$('#eAi')?.classList.remove('on');typeof elClose==='function'&&elClose();
+  const p=document.createElement('aside');p.id='mkPanel';$('#vEd').append(p);MK.filter=null;
+  p.innerHTML=`<div class="aih"><span class="aihl">${icon('mk')}<b>${esc(t('mkTitle'))}</b><small class="mkn"></small></span><button type="button" class="ghost" data-a="x" aria-label="✕">${icon('xclose')}</button></div>
+    <div class="mkf"></div><div class="mklist"><div class="aiload"><i class="aispin"></i><span>${esc(t('mkReading'))}</span></div></div>
+    <div class="mkfoot"><button type="button" data-a="page">${icon('plus')}<span>${esc(t('mkAsPage'))}</span></button><button type="button" data-a="copy">${esc(t('mkCopyAll'))}</button>${aiOk()?`<button type="button" data-a="cards">${icon('cards')}<span>${esc(t('aiCards'))}</span></button>`:''}</div>`;
+  p.querySelector('[data-a=x]').onclick=mkClose;
+  p.querySelector('[data-a=page]').onclick=()=>mkAsPage();
+  p.querySelector('[data-a=copy]').onclick=()=>mkCopyAll();
+  p.querySelector('[data-a=cards]')?.addEventListener('click',()=>mkCards());
+  mkRefresh();
+}
+function mkClose(){$('#mkPanel')?.remove();for(const u of MK.img.values())u&&URL.revokeObjectURL(u);MK.img.clear()}
+async function mkRefresh(){const my=++MK.seq;const L=await mkCollect();if(my!==MK.seq||!$('#mkPanel'))return;MK.list=L;mkRender()}
+function mkRender(){
+  const p=$('#mkPanel');if(!p)return;const all=MK.list,cols=[...new Set(all.map(e=>e.c))];if(MK.filter&&!cols.includes(MK.filter))MK.filter=null;
+  p.querySelector('.mkn').textContent=all.length?String(all.length):'';
+  p.querySelector('.mkf').innerHTML=cols.length>1?`<button type="button" class="${MK.filter?'':'on'}" data-c="">${esc(t('mkAll'))}</button>`+cols.map(c=>`<button type="button" class="mkdot${MK.filter===c?' on':''}" data-c="${esc(c)}" aria-label="${esc(c)}"><i style="background:${esc(c)}"></i>${all.filter(e=>e.c===c).length}</button>`).join(''):'';
+  p.querySelectorAll('.mkf [data-c]').forEach(b=>b.onclick=()=>{MK.filter=b.dataset.c||null;mkRender()});
+  const L=mkShown(),box=p.querySelector('.mklist');p.querySelectorAll('.mkfoot button').forEach(b=>b.disabled=!L.length);
+  if(!L.length){box.innerHTML=`<div class="mkempty">${icon('mk')}<p>${esc(t('mkEmpty'))}</p></div>`;return}
+  let h='',last=-1;
+  L.forEach((e,j)=>{
+    if(e.pi!==last){last=e.pi;const pg=E.nb.pages[e.pi];h+=`<button type="button" class="mkpg" data-pg="${e.pi}">${esc(t('ckPage',{n:e.pi+1}))}${pg&&pg.ttl?` · ${esc(pg.ttl)}`:''}</button>`}
+    h+=`<div class="mkit" data-j="${j}" style="--c:${esc(e.c)}"><button type="button" class="mktx" data-a="go">${e.k==='t'?esc(e.text):`<img alt="${esc(t('mkInk'))}" data-img="${j}">`}</button>
+      <div class="mka">${aiOk()?`<button type="button" class="ghost" data-a="ex">${icon('spark')}<span>${esc(t('mkExplain'))}</span></button>`:''}${e.k==='t'?`<button type="button" class="ghost" data-a="cp">${esc(t('txCopy'))}</button>`:''}</div><div class="mkex"></div></div>`});
+  box.innerHTML=h;
+  box.querySelectorAll('.mkpg').forEach(b=>b.onclick=()=>lkGo(+b.dataset.pg,null));
+  box.querySelectorAll('.mkit').forEach(el=>{const e=L[+el.dataset.j];
+    el.querySelector('[data-a=go]').onclick=()=>lkGo(e.pi,e.bb.y+e.bb.h/2);
+    el.querySelector('[data-a=cp]')?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(e.text);toast(t('copied'))}catch(x){toast(t('aiCopyFail'))}});
+    el.querySelector('[data-a=ex]')?.addEventListener('click',()=>mkExplain(e,el.querySelector('.mkex')))});
+  box.querySelectorAll('img[data-img]').forEach(async im=>{const e=L[+im.dataset.img];const key=e.pid+':'+e.ids.join(',');let u=MK.img.get(key);
+    if(!u){try{const bl=await hwImage(E.nb.pages[e.pi],e.ink);u=URL.createObjectURL(bl);MK.img.set(key,u)}catch(x){return}}im.src=u});
+}
+async function mkExplain(e,box){
+  if(!aiOk()||!box)return;if(box.dataset.busy)return;box.dataset.busy='1';box.innerHTML=`<div class="aiload"><i class="aispin"></i><span>${esc(t('aiThinking'))}</span></div>`;
+  const pg=E.nb.pages[e.pi];
+  try{const imgs=e.k==='h'?[await hwImage(pg,e.ink)]:undefined;
+    const prompt=`You help a university student (ETH Zürich) understand their course material. Explain the highlighted passage below clearly and simply in ${aiLang()}: what it means, why it matters, and a short concrete example if it helps. At most 6 sentences. Plain text, no markdown, no LaTeX; Unicode math symbols are fine.\n\nHighlighted passage: ${e.k==='t'?'«'+e.text+'»':'(see the image of the handwriting)'}\n\nText of the same page, for context:\n${(pg.txt||mkTxtBoxes(pg).map(b=>b.str).join(' ')).slice(0,5000)}`;
+    const r=await HW.s(prompt,{images:imgs,modelTier:'default',cache:false});const text=(r&&r.text||'').trim();
+    if(!text){box.innerHTML=`<p class="aiwarn">${esc(t('aiNothing'))}</p>`;return}
+    box.innerHTML=`<div class="mkans">${text.split(/\n+/).map(l=>`<p>${esc(l)}</p>`).join('')}</div><div class="row"><button type="button" class="ghost" data-a="pin">${icon('note')}<span>${esc(t('mkPin'))}</span></button></div>`;
+    box.querySelector('[data-a=pin]').onclick=()=>mkPin(e,text)}
+  catch(x){const c=x&&(x.code||x.message)||String(x);box.innerHTML=`<p class="aiwarn">${esc(c==='not_granted'?t('aiDenied'):c==='rate_limited'?t('aiRate'):t('aiErr',{e:c}))}</p>`}
+  finally{delete box.dataset.busy}
+}
+function mkPin(e,text){
+  const pg=E.nb.pages.find(p=>p.id===e.pid);if(!pg)return;const w=220,bb=e.bb;
+  const x=bb.x+bb.w+10+w<pg.w?bb.x+bb.w+10:Math.max(4,Math.min(pg.w-w-8,bb.x));const y=bb.x+bb.w+10+w<pg.w?bb.y:Math.min(pg.h-70,bb.y+bb.h+8);
+  const n={t:'n',id:uid(),x:r1(x),y:r1(Math.max(4,Math.min(y,pg.h-70))),w,h:60,c:'#cfe3ff',text:text.slice(0,900),open:true};
+  const b=snap();pg.items=[...pg.items,n];commit(b);const ps=E.ps.get(pg.id);ps&&renderPage(ps,'ink');scheduleThumbs(pg.id);lkGo(e.pi,n.y+20);toast(t('mkPinned'));
+}
+function mkCopyAll(){
+  const L=mkShown();if(!L.length)return;const txt=L.map(e=>`• ${e.k==='t'?e.text:'['+t('mkInk')+']'} (${t('ckPage',{n:e.pi+1})})`).join('\n');
+  navigator.clipboard.writeText(txt).then(()=>toast(t('copied')),()=>toast(t('aiCopyFail')));
+}
+/* Als Seite(n) am Ende: markierter Text wieder markiert, Handschrift als Kopie, jede Stelle verlinkt */
+function mkAsPage(){
+  const L=mkShown();if(!L.length||!E.nb)return;const nb=E.nb,b=snap();
+  const W=595,H=842,M=48,cw=W-2*M,dark=S.defPaper==='dark',ink=dark?'#e8ecf4':'#1d2230',mut=dark?'#9aa3b5':'#6b7385',acc=dark?'#8fa8ff':'#2f55d4';
+  const pages=[];let pg=null,y=0;const np=()=>{pg=newPage('a4','blank',S.defPaper||'white');pg.items=[];pages.push(pg);y=M};np();
+  const T=(text,size,c,x,w,extra)=>{const it={t:'t',id:uid(),x:r1(x),y:r1(y),w:r1(w),size,c,text,...(extra||{})};it.lines=wrapText(text,size,w);return it};
+  {const head=T(t('mkPageTtl',{t:nb.title||t('untitled')}),18,ink,M,cw);pg.items.push(head);y+=textH(head)+4;const sub=T(t('mkPageSub',{n:L.length}),10,mut,M,cw);pg.items.push(sub);y+=20}
+  pg.ttl=t('mkTitle');pg.mark=true;let last=-1;
+  for(const e of L){
+    if(e.pi!==last){last=e.pi;if(y>H-M-70)np();y+=6;const src=nb.pages[e.pi];const hd=T(t('ckPage',{n:e.pi+1})+(src&&src.ttl?' · '+src.ttl:'')+'  →',10,acc,M,cw,{ln:{k:'p',p:e.pid}});pg.items.push(hd);y+=18}
+    if(e.k==='t'){const size=11,lh=size*1.3;let lines=wrapText(e.text,size,cw-8);
+      while(lines.length){const room=Math.floor((H-M-y)/lh);if(room<1){np();continue}const part=lines.slice(0,room);lines=lines.slice(room);mctx.font=`${size}px ${FONT}`;
+        part.forEach((ln,i)=>{const wd=mctx.measureText(ln).width;const yy=r1(y+i*lh+size*.72);pg.items.push({t:'s',id:uid(),tool:'hl',c:e.c,w:r1(lh*.92),pts:[r1(M+2),yy,r1(M+6+wd),yy],sharp:true})});
+        const it={t:'t',id:uid(),x:M+4,y:r1(y),w:cw-8,size,c:ink,text:part.join('\n'),ln:{k:'p',p:e.pid}};it.lines=part;pg.items.push(it);y+=part.length*lh;if(lines.length)np()}
+      y+=8}
+    else{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const s of e.ink){const q=mkBB(s);x0=Math.min(x0,q.x);y0=Math.min(y0,q.y);x1=Math.max(x1,q.x+q.w);y1=Math.max(y1,q.y+q.h)}
+      const k=Math.min(1,(cw-14)/Math.max(1,x1-x0),150/Math.max(1,y1-y0)),h=(y1-y0)*k;if(y+h>H-M)np();
+      pg.items.push({t:'s',id:uid(),tool:'hl',c:e.c,w:5,pts:[M+3,r1(y+2),M+3,r1(y+h-2)],sharp:true});
+      for(const s of e.ink)pg.items.push(xform({...s,id:uid()},(x,yy)=>[r1(M+12+(x-x0)*k),r1(y+(yy-y0)*k)],k));y+=h+12}
+  }
+  nb.pages.push(...pages);commit(b);rebuildAll();const at=nb.pages.length-pages.length;setTimeout(()=>scrollToPage(at),80);toast(t('mkPageDone',{n:pages.length}));
+}
+/* Karteikarten aus den Markierungen (Mac, Claude) */
+async function deckCreate(title,cover,folder,cards){
+  const nb=newNb(title,cover||'#2f55d4','card','card',S.defPaper||'white','nb',folder||[]);nb.pages=cards.map(()=>newPage('card','card',S.defPaper||'white'));const col=S.defPaper==='dark'?'#e8ecf4':'#1d2230';
+  nb.pages.forEach((pg,i)=>{const mk=(txt,y,size)=>{const it={t:'t',id:uid(),x:28,y,w:pg.w-56,text:txt,size,c:col};it.lines=wrapText(txt,size,it.w);return it};pg.items.push(mk(String(cards[i].q),70,20),mk(String(cards[i].a),pg.h/2+50,17))});
+  const th=thumbData(nb);const id=await createNb(nb,th);Lib.nbs.set(id,nbMetaFull(nb,th));if(typeof libChanged==='function')libChanged();return id;
+}
+async function mkCards(){
+  const L=mkShown().filter(e=>e.k==='t');const p=$('#mkPanel');if(!p)return;if(!L.length){toast(t('mkNoText'));return}if(!aiOk()){toast(t('aiNoHere'));return}
+  const btn=p.querySelector('[data-a=cards]');if(btn.disabled)return;btn.disabled=true;const old=btn.innerHTML;btn.innerHTML=`<i class="aispin"></i><span>${esc(t('aiThinking'))}</span>`;
+  try{const prompt=`You help a university student (ETH Zürich) prepare for exams. Below are passages they highlighted in their course material «${E.nb.title||''}». Create one or two flashcards per passage that test the key idea (not trivia). Answer in ${aiLang()}. No LaTeX; Unicode math symbols are fine. Reply ONLY with JSON: an array of objects {"q": question, "a": short answer}.\n\n`+L.map((e,i)=>`${i+1}. (${t('ckPage',{n:e.pi+1})}) ${e.text}`).join('\n');
+    const r=await HW.s(prompt,{modelTier:'default',cache:false});const text=(r&&r.text||'').trim();const m=text.match(/\[[\s\S]*\]/);let cards=[];try{cards=JSON.parse(m?m[0]:text)}catch(x){}
+    cards=(Array.isArray(cards)?cards:[]).filter(c=>c&&c.q&&c.a).slice(0,80);if(!cards.length){toast(t('aiCardsFail'));return}
+    const meta=Lib.nbs.get(E.nb.id)||{};const id=await deckCreate(t('aiDeckTitle',{t:E.nb.title||t('untitled')}),E.nb.cover,meta.folder||E.nb.folder||[],cards);mkClose();await openNb(id,0);toast(t('aiDeckDone',{n:cards.length}))}
+  catch(x){const c=x&&(x.code||x.message)||String(x);toast(c==='not_granted'?t('aiDenied'):c==='rate_limited'?t('aiRate'):t('aiErr',{e:c}))}
+  finally{if(btn.isConnected){btn.disabled=false;btn.innerHTML=old}}
+}
+/* Einstiege: Textmarker-Optionen, Menü «…», Schnellsuche; Liste aktualisiert sich beim Markieren */
+const _extraOpts31=extraOpts;
+extraOpts=function(k,ts){let h=_extraOpts31(k,ts);if(k==='hl')h+=`<button class="opt" data-mk="1" title="${esc(t('mkTitle'))}">${esc(t('mkShort'))}</button>`;return h};
+const _wireExtraOpts31=wireExtraOpts;
+wireExtraOpts=function(o,k,ts){_wireExtraOpts31(o,k,ts);o.querySelector('[data-mk]')?.addEventListener('click',()=>mkOpen())};
+const _commit31=commit;
+commit=function(...a){const r=_commit31.apply(this,a);if($('#mkPanel')){clearTimeout(MK.t);MK.t=setTimeout(mkRefresh,500)}return r};
+const _openNb31=openNb;
+openNb=async function(...a){mkClose();MK.boxes.clear();return _openNb31.apply(this,a)};
+const _closeEditor31=closeEditor;
+closeEditor=function(...a){mkClose();return _closeEditor31.apply(this,a)};
+const _aiPanel31=aiPanel;
+aiPanel=function(...a){mkClose();return _aiPanel31.apply(this,a)};
+const _menu31=menu;
+menu=function(a,items){
+  const i=(items||[]).findIndex(x=>x&&x!=='-'&&x.label===t('exportPdf'));
+  if(i>=0&&E.nb&&!$('#vEd').hidden&&!_hfMenuId)items=[...items.slice(0,i),{label:t('mkTitle'),fn:()=>{if(!$('#mkPanel'))mkOpen()}},...items.slice(i)];
+  return _menu31(a,items);
+};
+const _ckCommands31=ckCommands;
+ckCommands=function(){const c=_ckCommands31();if(E.nb&&!$('#vEd').hidden)c.push({g:'cmd',ic:'mk',label:t('mkTitle'),fn:()=>{if(!$('#mkPanel'))mkOpen()},kw:'markierungen highlights textmarker marker auszüge excerpts surligné evidenziazioni',b:1});return c};
 (async()=>{
   applyTheme();applyI18n();renderLib();nightApply();holoBoot();
   await initCloud();
