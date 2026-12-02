@@ -15,7 +15,7 @@
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(e=>console.warn('sw',e));try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}});</script>
 <script type="application/json" id="claude-artifacts-manifest">{"permissions":["full-access"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Instrument+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Instrument+Sans:wght@400;500;600;700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
 <script src="pdf.min.js"></script>
 <script src="pdf-lib.min.js"></script>
 <style>
@@ -421,100 +421,160 @@ body.ro #toolbar{display:none!important}
 body.two #pages{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:flex-start;align-content:flex-start;min-width:0;margin:0 auto}
 body.nightpg .page{filter:invert(.9) hue-rotate(180deg);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.4)}
 body.nightpg #desk{background:#15171c}
-/* ===== Heftli Holo: futuristisches Design mit Animationen (aktiv mit html.holo) ===== */
+/* ===== Heftli Holo (Profi): ruhig, präzise, futuristisch (aktiv mit html.holo) ===== */
 @property --hang{syntax:'<angle>';inherits:false;initial-value:0deg}
-html.holo{--bg:#060814!important;--surface:rgba(18,24,48,.62)!important;--ink:#eaf3ff!important;--muted:#8d9bc4!important;--line:rgba(120,200,255,.16)!important;--accent:#4df3ff!important;--accent-ink:#031018!important;--soft:rgba(77,243,255,.10)!important;--desk:transparent!important;--red:#ff5b7a!important;
-  --h1:#4df3ff;--h2:#a970ff;--h3:#ff5bd8;--glass:rgba(16,22,46,.55);--rim:rgba(140,220,255,.22);--glow:rgba(77,243,255,.55);
-  --f-display:'Space Grotesk',system-ui,sans-serif!important;--f-body:'Space Grotesk',system-ui,sans-serif!important;--shadow:0 10px 40px rgba(0,0,0,.45)!important;color-scheme:dark}
-html.holo.holo-light{--bg:#eef2ff!important;--surface:rgba(255,255,255,.55)!important;--ink:#141a33!important;--muted:#5d6890!important;--line:rgba(80,90,200,.16)!important;--accent:#5b5bff!important;--accent-ink:#fff!important;--soft:rgba(91,91,255,.10)!important;--glass:rgba(255,255,255,.5);--rim:rgba(120,120,255,.25);--glow:rgba(91,91,255,.45);--h1:#00c8ff;--h2:#7b5bff;--h3:#ff4fb8;--shadow:0 10px 40px rgba(60,60,160,.18)!important;color-scheme:light}
-/* Bühne: bewegtes Polarlicht + Sterne + Raster */
+html.holo{--bg:#08090d!important;--surface:rgba(18,20,27,.78)!important;--ink:#ececf1!important;--muted:#8b909e!important;--line:rgba(255,255,255,.08)!important;--accent:#7c9cff!important;--accent-ink:#0a0e1c!important;--soft:rgba(124,156,255,.12)!important;--desk:transparent!important;--red:#ff6b6b!important;
+  --glass:rgba(16,18,25,.72);--glass2:rgba(255,255,255,.04);--glass3:rgba(255,255,255,.07);--rim:rgba(255,255,255,.08);--rim2:rgba(255,255,255,.16);--glow:rgba(124,156,255,.32);--g1:#7c9cff;--g2:#9b7bff;--dot:rgba(255,255,255,.055);--hi:rgba(255,255,255,.06);
+  --f-display:'Geist','Inter',system-ui,-apple-system,sans-serif!important;--f-body:'Geist','Inter',system-ui,-apple-system,sans-serif!important;--f-mono:'Geist Mono',ui-monospace,Menlo,monospace;
+  --shadow:0 1px 0 rgba(255,255,255,.04) inset,0 12px 36px rgba(0,0,0,.42)!important;color-scheme:dark}
+html.holo.holo-light{--bg:#f5f6f8!important;--surface:rgba(255,255,255,.82)!important;--ink:#0e1118!important;--muted:#606779!important;--line:rgba(14,17,24,.08)!important;--accent:#3b5bfd!important;--accent-ink:#fff!important;--soft:rgba(59,91,253,.08)!important;--red:#e5484d!important;
+  --glass:rgba(255,255,255,.72);--glass2:rgba(14,17,24,.025);--glass3:rgba(14,17,24,.05);--rim:rgba(14,17,24,.08);--rim2:rgba(14,17,24,.15);--glow:rgba(59,91,253,.2);--g1:#3b5bfd;--g2:#8b5cf6;--dot:rgba(14,17,24,.06);--hi:#fff;
+  --shadow:0 1px 0 #fff inset,0 10px 30px rgba(20,25,45,.07)!important;color-scheme:light}
 html.holo body,html.holo #vLib,html.holo #vEd,html.holo #vSet{background:transparent!important;color:var(--ink)}
-html.holo body{background:var(--bg)!important}
+html.holo body{background:var(--bg)!important;font-feature-settings:"ss01","cv11";letter-spacing:-.005em}
+/* Hintergrund: zwei weiche Lichtfelder, feines Punktraster, Körnung */
 #holoBg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--bg)}
-#holoBg i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(80px);opacity:.55;mix-blend-mode:screen;animation:hblob 22s ease-in-out infinite alternate}
-html.holo-light #holoBg i{mix-blend-mode:multiply;opacity:.35}
-#holoBg i:nth-child(1){background:radial-gradient(circle,var(--h1),transparent 60%);left:-20vmax;top:-30vmax}
-#holoBg i:nth-child(2){background:radial-gradient(circle,var(--h2),transparent 60%);right:-25vmax;top:-10vmax;animation-duration:28s;animation-delay:-6s}
-#holoBg i:nth-child(3){background:radial-gradient(circle,var(--h3),transparent 60%);left:20vmax;bottom:-45vmax;animation-duration:32s;animation-delay:-12s;opacity:.35}
-@keyframes hblob{0%{transform:translate(0,0) scale(1)}50%{transform:translate(8vmax,6vmax) scale(1.15)}100%{transform:translate(-6vmax,10vmax) scale(.95)}}
-#holoBg canvas{position:absolute;inset:0;width:100%;height:100%}
-#holoBg b{position:absolute;left:-50%;right:-50%;bottom:-10%;height:55%;background-image:linear-gradient(var(--rim) 1px,transparent 1px),linear-gradient(90deg,var(--rim) 1px,transparent 1px);background-size:60px 60px;transform:perspective(500px) rotateX(62deg);transform-origin:50% 100%;opacity:.35;mask-image:linear-gradient(to top,#000,transparent 85%);-webkit-mask-image:linear-gradient(to top,#000,transparent 85%);animation:hgrid 6s linear infinite}
-@keyframes hgrid{to{background-position:0 60px,0 0}}
-html.holo #vEd #holoBg b{display:none}
-/* Glas mit leuchtendem, umlaufendem Rand */
-html.holo .etop,html.holo #toolbar,html.holo #thumbs,html.holo .ccard,html.holo .note,html.holo .findbox,html.holo .card,html.holo .menu,html.holo .dlg,html.holo #rpBar,html.holo .tmpill{background:var(--glass)!important;backdrop-filter:blur(26px) saturate(1.7);-webkit-backdrop-filter:blur(26px) saturate(1.7);border:1px solid var(--rim)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 14px 44px rgba(0,0,0,.35)!important}
-html.holo-light .etop,html.holo-light #toolbar,html.holo-light #thumbs,html.holo-light .ccard,html.holo-light .card,html.holo-light .menu,html.holo-light .dlg{box-shadow:inset 0 1px 0 #fff,0 14px 44px rgba(60,60,160,.14)!important}
-html.holo .etop{margin:10px 12px 0;border-radius:22px}
-html.holo #toolbar{margin:10px auto 6px;border-radius:26px;justify-self:center;max-width:calc(100% - 24px);position:relative}
-html.holo #thumbs{margin:4px 0 12px 12px;border-radius:22px}
-html.holo #thumbs .th-h{background:transparent!important}
-html.holo .rim{position:relative;isolation:isolate}
-html.holo .rim::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--hang),transparent 0 55%,var(--h1) 70%,var(--h2) 80%,var(--h3) 88%,transparent 95%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:hspin 6s linear infinite;pointer-events:none;z-index:-1}
+#holoBg i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(90px);opacity:.16;animation:hdrift 40s ease-in-out infinite alternate}
+#holoBg i:nth-child(1){background:var(--g1);left:-18vmax;top:-34vmax}
+#holoBg i:nth-child(2){background:var(--g2);right:-22vmax;top:-26vmax;opacity:.1;animation-duration:52s;animation-delay:-14s}
+html.holo-light #holoBg i{opacity:.09}html.holo-light #holoBg i:nth-child(2){opacity:.06}
+@keyframes hdrift{to{transform:translate(6vmax,5vmax) scale(1.08)}}
+#holoBg u{position:absolute;inset:0;background:radial-gradient(var(--dot) 1px,transparent 1.3px) 0 0/22px 22px;-webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 80%)}
+#holoBg s{position:absolute;inset:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+html.holo-light #holoBg s{opacity:.035}
+html.holo body:has(#vLib[hidden]) #holoBg i{animation-play-state:paused}
+html.holo body:has(#vLib[hidden]) #holoBg u{opacity:.5}
+/* Glasflächen mit Haarlinie und Lichtkante oben */
+html.holo .etop,html.holo #toolbar,html.holo #thumbs,html.holo .ccard,html.holo .card,html.holo .menu,html.holo .dlg,html.holo .findbox,html.holo #rpBar,html.holo .tmpill,html.holo .hero,html.holo #eTabs,html.holo .selmenu,html.holo #lrnBar{background:var(--glass)!important;backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--rim)!important;box-shadow:inset 0 1px 0 var(--hi),0 10px 30px rgba(0,0,0,.28)!important;color:var(--ink)}
+html.holo-light .etop,html.holo-light #toolbar,html.holo-light #thumbs,html.holo-light .ccard,html.holo-light .card,html.holo-light .menu,html.holo-light .dlg,html.holo-light .findbox,html.holo-light .hero{box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(20,25,45,.04),0 10px 30px rgba(20,25,45,.06)!important}
+html.holo #vEd .etop,html.holo #vEd #toolbar,html.holo #vEd #thumbs{backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3)}
+html.holo .etop{margin:8px 10px 0;border-radius:14px;padding:6px 8px}
+html.holo #toolbar{margin:8px auto 4px;border-radius:14px;justify-self:center;max-width:calc(100% - 20px);position:relative;padding:5px 8px}
+html.holo #thumbs{margin:4px 0 10px 10px;border-radius:14px}
+html.holo #thumbs .th-h{flex-wrap:nowrap;gap:2px;padding:3px;margin:0 0 8px;border-radius:10px;background:var(--glass)!important;box-shadow:inset 0 0 0 1px var(--rim);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+html.holo #thumbs .th-h button{flex:1 1 auto;min-width:0;font-size:11px;font-weight:500;padding:5px 4px;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:7px;color:var(--muted)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.holo #thumbs .th-h button.primary{background:var(--soft)!important;color:var(--accent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 40%,transparent)!important;filter:none}
+html.holo .vsep{background:var(--rim)}
+html.holo .note{background:var(--glass2)!important;border:1px solid var(--rim);color:var(--ink)}
+/* Licht folgt dem Zeiger am Kartenrand */
+html.holo .spot{position:relative}
+html.holo .spot::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--g1) 75%,transparent),transparent 60%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s;pointer-events:none}
+html.holo .spot.lit::after{opacity:1}
+/* Ein langsamer Lichtlauf um die wichtigste Karte */
+html.holo .rim::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--hang),transparent 0 70%,color-mix(in srgb,var(--g1) 85%,transparent) 82%,transparent 94%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:hspin 9s linear infinite;pointer-events:none}
 @keyframes hspin{to{--hang:360deg}}
-/* Knöpfe: Federn, Leuchten */
-html.holo button{transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s,background .25s,color .25s}
-html.holo button:active{transform:scale(.92)}
-html.holo button:not(.primary):not(.tile):not(.ccard):not(.th):not(.tb):not(.sw):not(.wd):not(.opt){background:rgba(255,255,255,.05);border-color:var(--rim);color:var(--ink)}
-html.holo-light button:not(.primary):not(.tile):not(.ccard):not(.th):not(.tb):not(.sw):not(.wd):not(.opt){background:rgba(255,255,255,.6)}
-html.holo button.primary{background:linear-gradient(110deg,var(--h1),var(--h2) 50%,var(--h3))!important;background-size:200% 100%!important;color:#02040c!important;border:0!important;box-shadow:0 0 24px var(--glow);animation:hflow 6s ease-in-out infinite}
-html.holo-light button.primary{color:#fff!important}
-@keyframes hflow{50%{background-position:100% 0}}
-html.holo .tb{color:var(--ink);border-radius:14px}
-html.holo .tb:hover{background:rgba(255,255,255,.07)!important;transform:translateY(-2px)}
-html.holo .tb.on{background:linear-gradient(135deg,rgba(77,243,255,.22),rgba(169,112,255,.22))!important;color:var(--ink)!important;box-shadow:0 0 0 1px var(--h1),0 0 18px var(--glow),inset 0 0 12px rgba(77,243,255,.25);animation:hpop .45s cubic-bezier(.3,1.7,.5,1)}
-@keyframes hpop{0%{transform:scale(.8)}100%{transform:scale(1)}}
-html.holo .sw.on,html.holo .wd.on,html.holo .opt.on{box-shadow:0 0 0 2px var(--h1),0 0 14px var(--glow)!important}
-html.holo .lbar .search input,html.holo input,html.holo select{background:rgba(255,255,255,.05);border-color:var(--rim);color:var(--ink)}
-html.holo .lbar button,html.holo .lbar .search input,html.holo .chip{border-radius:14px}
+/* Knöpfe */
+html.holo button{transition:background-color .15s ease,border-color .15s ease,color .15s ease,box-shadow .2s ease,transform .12s ease}
+html.holo button:active{transform:scale(.97)}
+html.holo button:not(.primary):not(.tile):not(.ccard):not(.th):not(.tb):not(.sw):not(.wd):not(.opt):not(.fav):not(.toc-go):not(.tab):not(.res):not(.hrow){background:var(--glass2);border-color:var(--rim);color:var(--ink)}
+html.holo button:not(.primary):not(.tile):not(.ccard):not(.th):not(.sw):hover{border-color:var(--rim2);background:var(--glass3)}
+html.holo button.ghost{background:transparent!important;border-color:transparent!important}
+html.holo button.ghost:hover{background:var(--glass3)!important}
+html.holo button.primary{background:var(--accent)!important;color:var(--accent-ink)!important;border:1px solid color-mix(in srgb,var(--accent) 70%,#fff)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 1px 2px rgba(0,0,0,.2),0 6px 18px var(--glow)}
+html.holo button.primary:hover{filter:brightness(1.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 26px var(--glow)}
+html.holo button.danger{color:var(--red)}
+html.holo .tb{color:var(--muted);border-radius:9px}
+html.holo .tb:hover{color:var(--ink);background:var(--glass3)!important}
+html.holo .tb.on{background:var(--soft)!important;color:var(--accent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent),0 0 16px color-mix(in srgb,var(--accent) 22%,transparent)}
+html.holo #toolbar .tb.on .tcol{box-shadow:0 0 0 1.5px var(--bg)}
+html.holo .sw{box-shadow:0 0 0 1px var(--rim2)}
+html.holo .sw.on{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--accent)!important}
+html.holo .wd.on,html.holo .opt.on,html.holo .fav.on{background:var(--soft)!important;color:var(--accent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent)!important;border-color:transparent!important}
+html.holo .opt{color:var(--muted)}
+html.holo input,html.holo select,html.holo textarea{background:var(--glass2);border-color:var(--rim);color:var(--ink)}
+html.holo input:focus-visible,html.holo select:focus-visible,html.holo textarea:focus-visible,html.holo button:focus-visible{outline:1.5px solid color-mix(in srgb,var(--accent) 60%,transparent);outline-offset:2px}
+html.holo a{color:var(--accent);text-decoration-color:color-mix(in srgb,var(--accent) 35%,transparent);text-underline-offset:3px}
+html.holo .lbar .search input{background:var(--glass2);height:40px}
+html.holo .lbar button,html.holo .lbar .search input,html.holo .chip{border-radius:10px}
+html.holo .chip{background:var(--glass2);border-color:var(--rim);color:var(--muted);font-weight:500}
 /* Schrift */
-html.holo .logo h1,html.holo .hgreet h2{background:linear-gradient(90deg,var(--ink) 0%,var(--h1) 35%,var(--h2) 55%,var(--h3) 70%,var(--ink) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hshine 7s linear infinite}
-@keyframes hshine{to{background-position:-250% 0}}
-html.holo .hgreet h2{font-size:44px;letter-spacing:-.03em}
-html.holo .logo .mark{background:linear-gradient(135deg,var(--h1),var(--h2));box-shadow:0 0 22px var(--glow);animation:hbreath 4s ease-in-out infinite}
-@keyframes hbreath{50%{box-shadow:0 0 36px var(--glow),0 0 60px rgba(169,112,255,.35)}}
-html.holo .home h3,html.holo .sect h3{color:var(--h1);letter-spacing:.22em}
-html.holo #pgInd,html.holo .zoom span,html.holo .tile .meta span,html.holo .cmeta small,html.holo #recT,html.holo .rpt{font-family:'JetBrains Mono',ui-monospace,monospace}
-/* Kacheln: Einflug, 3D-Neigung, Holo-Glanz */
-html.holo .tile,html.holo .ccard{animation:hin .7s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(var(--i,0)*55ms)}
-@keyframes hin{from{opacity:0;transform:translateY(26px) scale(.96);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
-html.holo .tile .cv{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s ease-out,box-shadow .3s;box-shadow:0 0 0 1px var(--rim),0 18px 40px rgba(0,0,0,.45)}
-html.holo .tile:hover .cv{box-shadow:0 0 0 1px var(--h1),0 0 30px var(--glow),0 24px 50px rgba(0,0,0,.5)}
-html.holo .tile .cv::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.0) 38%,rgba(77,243,255,.35) 45%,rgba(255,91,216,.3) 52%,rgba(255,255,255,0) 60%,transparent 70%);background-size:300% 100%;background-position:var(--sx,120%) 0;mix-blend-mode:screen;pointer-events:none;transition:background-position .2s}
-html.holo .ccard{border-radius:24px}
-html.holo .cbar{background:rgba(255,255,255,.08)}
-html.holo .cbar i{background:linear-gradient(90deg,var(--h1),var(--h2),var(--h3),var(--h1));background-size:300% 100%;box-shadow:0 0 12px var(--glow);animation:hflow 3s linear infinite}
-/* Editor: Seiten schweben ein */
-html.holo .page{box-shadow:0 0 0 1px var(--rim),0 30px 80px rgba(0,0,0,.55)!important;border-radius:6px}
-html.holo-light .page{box-shadow:0 0 0 1px var(--rim),0 30px 80px rgba(60,60,160,.2)!important}
-html.holo .page.hin{animation:hpage .8s cubic-bezier(.2,.9,.2,1) both}
-@keyframes hpage{from{opacity:0;transform:perspective(1200px) translateY(40px) rotateX(8deg) scale(.97)}to{opacity:1;transform:none}}
-#holoTip{position:fixed;inset:0;pointer-events:none;z-index:58}
-/* Start-Animation */
-#holoBoot{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:var(--bg);animation:hbootOut .6s ease 1.5s forwards;pointer-events:none}
-#holoBoot div{display:flex;align-items:center;gap:16px;font:700 54px 'Space Grotesk',system-ui;color:var(--ink);letter-spacing:-.03em}
-#holoBoot i{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--h1),var(--h2));box-shadow:0 0 40px var(--glow);animation:hbootMark 1.2s cubic-bezier(.3,1.6,.5,1) both}
-#holoBoot span{background:linear-gradient(90deg,transparent,var(--ink) 30%,var(--h1) 50%,var(--ink) 70%,transparent);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hbootTxt 1.4s ease both}
-@keyframes hbootMark{from{transform:scale(0) rotate(-90deg);opacity:0}}
-@keyframes hbootTxt{from{background-position:100% 0;opacity:0;letter-spacing:.3em}to{background-position:0 0;opacity:1}}
-@keyframes hbootOut{to{opacity:0;visibility:hidden}}
-@media (prefers-reduced-motion:reduce){html.holo *{animation:none!important;transition:none!important}}
-html.holo-still *{animation:none!important}html.holo-still #holoBg canvas{display:none}
-html.holo .sw{box-shadow:0 0 0 1px rgba(255,255,255,.35),0 0 0 3px rgba(0,0,0,.15)}
-html.holo-light .sw{box-shadow:0 0 0 1px rgba(20,30,80,.25)}
-html.holo #vEd .etop,html.holo #vEd #toolbar,html.holo #vEd #thumbs{backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5)}
-html.holo #vEd ~ #holoBg i,html.holo body:has(#vLib[hidden]) #holoBg i{animation-play-state:paused}
-html.holo #holoBg b{display:block}html.holo body:has(#vLib[hidden]) #holoBg b{display:none}
+html.holo .logo h1{font-family:var(--f-display);font-weight:600;letter-spacing:-.04em;font-size:30px}
+html.holo .logo .mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(160deg,color-mix(in srgb,var(--g1) 85%,#fff),var(--g1) 55%,color-mix(in srgb,var(--g1) 70%,#000));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 1px color-mix(in srgb,var(--g1) 60%,transparent),0 6px 18px var(--glow)}
+html.holo .logo .mark::after{left:7px;right:11px;top:11px;height:9px;border-radius:2.5px}
+html.holo .hgreet h2{font-size:36px;font-weight:600;letter-spacing:-.04em;background:linear-gradient(180deg,var(--ink) 30%,color-mix(in srgb,var(--ink) 55%,transparent));-webkit-background-clip:text;background-clip:text;color:transparent}
+html.holo .hgreet .muted{font-family:var(--f-mono);font-size:12px;letter-spacing:.02em;text-transform:uppercase}
+html.holo .home h3,html.holo .sect h3,html.holo .toc-h{color:var(--muted);letter-spacing:.09em;font-size:11px;font-weight:600}
+html.holo #pgInd,html.holo .zoom span,html.holo .tile .meta span,html.holo .cmeta small,html.holo #recT,html.holo .rpt,html.holo .th span,html.holo .pno,html.holo .status{font-family:var(--f-mono);font-size:11px;letter-spacing:.01em}
+html.holo .etop .ttl{font-family:var(--f-display);font-weight:600;letter-spacing:-.02em;font-size:16px}
+html.holo .crumbs{font-family:var(--f-display);font-weight:600;letter-spacing:-.03em}
+html.holo h1,html.holo h2{font-family:var(--f-display);letter-spacing:-.03em;font-weight:600}
+html.holo .zoom{border-color:var(--rim);border-radius:9px;background:var(--glass2)}
+/* Hefte: sanft geneigt, Licht folgt dem Zeiger */
+html.holo .tile,html.holo .ccard{animation:hin .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*28ms)}
+@keyframes hin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+html.holo .tile .cv{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .3s;box-shadow:0 0 0 1px var(--rim),0 1px 2px rgba(0,0,0,.2),0 12px 28px rgba(0,0,0,.32);border-radius:5px 9px 9px 5px}
+html.holo-light .tile .cv{box-shadow:0 0 0 1px var(--rim),0 1px 2px rgba(20,25,45,.06),0 12px 28px rgba(20,25,45,.12)}
+html.holo .tile:hover .cv{box-shadow:0 0 0 1px var(--rim2),0 2px 4px rgba(0,0,0,.2),0 20px 40px rgba(0,0,0,.4)}
+html.holo .tile .cv::after{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.2),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none;z-index:1}
+html.holo .tile .cv.lit::after{opacity:1}
+html.holo .tile .meta b{font-weight:500;letter-spacing:-.01em}
+html.holo .cover .label{font-family:var(--f-display);letter-spacing:-.01em;font-weight:600}
+html.holo .badge{background:var(--glass);backdrop-filter:blur(6px);color:var(--ink);border:1px solid var(--rim2);font-family:var(--f-mono);font-weight:500;letter-spacing:.04em}
+html.holo .ftile .cv{background:var(--glass2);border-color:var(--rim);color:var(--accent)}
+/* Weitermachen */
+html.holo .ccard{border-radius:16px}
+html.holo .ccard.big .cmeta b{font-weight:600;letter-spacing:-.03em}
+html.holo .cbar{background:var(--glass3);height:4px}
+html.holo .cbar i{background:linear-gradient(90deg,var(--g1),color-mix(in srgb,var(--g1) 60%,#fff),var(--g1));background-size:200% 100%;animation:hsheen 2.8s linear infinite}
+@keyframes hsheen{to{background-position:-200% 0}}
+html.holo .cgo{color:var(--accent);font-weight:600}
+/* Editor */
+html.holo .page{box-shadow:0 0 0 1px rgba(255,255,255,.06),0 2px 6px rgba(0,0,0,.25),0 24px 60px rgba(0,0,0,.45)!important;border-radius:3px}
+html.holo-light .page{box-shadow:0 0 0 1px var(--rim),0 2px 6px rgba(20,25,45,.05),0 24px 60px rgba(20,25,45,.1)!important}
+html.holo .page.hin{animation:hpage .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes hpage{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 html.holo .page .pno{color:var(--muted)}
-html.holo .scrim{background:rgba(2,4,12,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-html.holo .dlg{animation:hdlg .35s cubic-bezier(.2,1.2,.4,1)}
-@keyframes hdlg{from{opacity:0;transform:translateY(16px) scale(.96)}}
-html.holo .menu{animation:hdlg .22s ease-out}
-html.holo .toast{background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--rim);color:var(--ink);box-shadow:0 0 24px var(--glow)}
-html.holo .th canvas{box-shadow:0 0 0 1px var(--rim)}html.holo .th.on canvas{box-shadow:0 0 0 2px var(--h1),0 0 16px var(--glow)}
-html.holo .ftile .cv{background:var(--glass);border-color:var(--rim);color:var(--h1)}
-html.holo .badge{background:linear-gradient(90deg,var(--h3),var(--h2))}
-html.holo .dsw button.on,html.holo .lay button.on,html.holo .seg button.on{box-shadow:0 0 0 1px var(--h1),0 0 16px var(--glow)!important;border-color:var(--h1)!important}
+html.holo .th canvas{box-shadow:0 0 0 1px var(--rim);border-radius:3px}
+html.holo .th.on canvas{box-shadow:0 0 0 2px var(--accent),0 0 14px var(--glow)}
+html.holo .th-h button.primary{box-shadow:none}
+html.holo #eTabs .tab{background:var(--glass2);border-color:var(--rim)}html.holo #eTabs .tab.on{background:var(--soft);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+#holoTip{position:fixed;inset:0;pointer-events:none;z-index:58}
+/* Dialoge, Menüs, Meldungen */
+html.holo .scrim{background:rgba(4,6,12,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+html.holo-light .scrim{background:rgba(20,25,45,.18)}
+html.holo .dlg{border-radius:16px;animation:hdlg .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes hdlg{from{opacity:0;transform:translateY(6px) scale(.985)}}
+html.holo .menu{border-radius:12px;animation:hdlg .16s ease-out}
+html.holo .menu button:hover{background:var(--glass3)!important}
+html.holo .toast{background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--rim2);color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.35);border-radius:10px;font-weight:500}
+html.holo .card{border-radius:16px}
+html.holo .dsw button.on,html.holo .lay button.on,html.holo .seg button.on,html.holo .tplg button.on{box-shadow:0 0 0 1px var(--accent)!important;border-color:var(--accent)!important;background:var(--soft)!important}
+html.holo .tgl input{accent-color:var(--accent)}
+html.holo .kbd kbd{background:var(--glass2);border-color:var(--rim);font-family:var(--f-mono)}
+html.holo .nwic{background:var(--soft);color:var(--accent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 30%,transparent)}
+html.holo .nwd{font-family:var(--f-mono);font-weight:500}
+html.holo .tmpill{border-radius:999px}
+/* Start: Logo erscheint mit Lichtlinie */
+#holoBoot{position:fixed;inset:0;z-index:300;display:grid;place-items:center;align-content:center;gap:18px;background:var(--bg);animation:hbootOut .45s ease 1.25s forwards;pointer-events:none}
+#holoBoot div{display:flex;align-items:center;gap:14px;font:600 40px 'Geist',system-ui;color:var(--ink);letter-spacing:-.045em}
+#holoBoot i{width:42px;height:42px;border-radius:11px;background:linear-gradient(160deg,color-mix(in srgb,var(--g1) 85%,#fff),var(--g1) 55%,color-mix(in srgb,var(--g1) 70%,#000));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 30px var(--glow);animation:hbootMark .7s cubic-bezier(.2,.8,.2,1) both}
+#holoBoot span{animation:hbootTxt .7s cubic-bezier(.2,.8,.2,1) .12s both}
+#holoBoot em{display:block;width:180px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--g1),transparent);transform-origin:center;animation:hbootLine .9s cubic-bezier(.2,.8,.2,1) .2s both}
+@keyframes hbootMark{from{opacity:0;transform:scale(.85)}}
+@keyframes hbootTxt{from{opacity:0;transform:translateY(6px);filter:blur(4px)}}
+@keyframes hbootLine{from{transform:scaleX(0);opacity:0}}
+@keyframes hbootOut{to{opacity:0;visibility:hidden}}
+/* Telefon: Knöpfe nur mit Symbol, Kopfzeile in einer Reihe */
+@media (max-width:640px){
+  html.holo .lhead{gap:8px;flex-wrap:nowrap}
+  html.holo .lhead .logo h1{font-size:26px}
+  html.holo .lhead .spacer{flex:1;min-width:0}
+  html.holo #syncChip{min-width:0;max-width:44vw;overflow:hidden}
+  html.holo #syncTxt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html.holo #libSet span[data-i],html.holo .lbar>button:not(.primary) span[data-i]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  html.holo .lbar{display:grid;grid-template-columns:auto auto auto 1fr;gap:8px}
+  html.holo .lbar .search{grid-column:1/-1;min-width:0}
+  html.holo .lbar>button:not(.primary){width:44px;height:40px;padding:0;justify-content:center}
+  html.holo .lbar>button.primary{justify-self:end}
+  html.holo .hgreet h2{font-size:30px}
+}
+/* Weniger Bewegung */
+@media (prefers-reduced-motion:reduce){html.holo *{animation:none!important;transition:none!important}}
+html.holo-still *{animation:none!important}
 
+
+#inkPred{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:57}
+.nibb svg{width:21px;height:21px}
 </style>
 </head>
 <body data-layout="classic">
@@ -1125,12 +1185,16 @@ Object.assign(L.de,{d_holo:'Holo',set_holoFx:'Holo: Animationen und bewegter Hin
 Object.assign(L.en,{d_holo:'Holo',set_holoFx:'Holo: animations and moving background',set_holoSpark:'Holo: sparks at the pen tip'});
 Object.assign(L.fr,{d_holo:'Holo',set_holoFx:'Holo : animations et fond animé',set_holoSpark:'Holo : étincelles au bout du stylet'});
 Object.assign(L.it,{d_holo:'Holo',set_holoFx:'Holo: animazioni e sfondo animato',set_holoSpark:'Holo: scintille sulla punta della penna'});
+Object.assign(L.de,{nib_ball:'Kugelschreiber',nib_fountain:'Füller',nib_brush:'Pinsel',set_predict:'Tinte mit Vorhersage (Strich folgt dem Stift direkter)'});
+Object.assign(L.en,{nib_ball:'Ballpoint',nib_fountain:'Fountain pen',nib_brush:'Brush',set_predict:'Predictive ink (stroke follows the pen more closely)'});
+Object.assign(L.fr,{nib_ball:'Stylo bille',nib_fountain:'Plume',nib_brush:'Pinceau',set_predict:'Encre prédictive (le trait suit mieux le stylet)'});
+Object.assign(L.it,{nib_ball:'Penna a sfera',nib_fountain:'Stilografica',nib_brush:'Pennello',set_predict:'Inchiostro predittivo (il tratto segue meglio la penna)'});
 function t(k,v){let s=(L[S.lang]||L.de)[k];if(s==null)s=L.de[k];if(s==null)s=k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s}
 
 /* =========================================================
    Einstellungen
    ========================================================= */
-const DEF={lang:'de',design:'holo',mode:'auto',layout:'classic',libView:'grid',autoPdf:true,pdfMode:'overwrite',hold:true,straightHl:true,tapUndo:true,holoFx:true,holoSpark:true,scribble:true,erBack:false,magAdv:true,finger:'auto',smooth:1,
+const DEF={lang:'de',design:'holo',mode:'auto',layout:'classic',libView:'grid',autoPdf:true,pdfMode:'overwrite',hold:true,straightHl:true,tapUndo:true,predict:true,holoFx:true,holoSpark:false,scribble:true,erBack:false,magAdv:true,finger:'auto',smooth:1,
  defTpl:'lined',defPaper:'white',defFmt:'a4',sort:'mod',
  tools:{pen:{c:'#1d2230',w:2},hl:{c:'#ffe066',w:14},shape:{c:'#2f55d4',w:2,kind:'auto'},text:{c:'#1d2230',size:14},eraser:{mode:'stroke',r:8,hlOnly:false}},
  custom:'#8a4fd8'};
@@ -1142,7 +1206,7 @@ const DESIGNS={
  tinte:{l:{accent:'#2f55d4',soft:'#e7ecfb',bg:'#f5f4ef',desk:'#e7e5dd'},d:{accent:'#8ca6ff',soft:'#1f2742',bg:'#12151c',desk:'#0b0d12'}},
  salbei:{l:{accent:'#2b7a57',soft:'#e2f1e8',bg:'#f2f4ef',desk:'#e3e8e0'},d:{accent:'#72d3a4',soft:'#173126',bg:'#111814',desk:'#0a0f0c'}},
  koralle:{l:{accent:'#d6452f',soft:'#fbe6e0',bg:'#faf3ee',desk:'#eee3db'},d:{accent:'#ff8e78',soft:'#3a1f1a',bg:'#1a1312',desk:'#100b0a'}},
- holo:{l:{accent:'#5b5bff',soft:'rgba(91,91,255,.10)',bg:'#eef2ff',desk:'transparent'},d:{accent:'#4df3ff',soft:'rgba(77,243,255,.10)',bg:'#060814',desk:'transparent','accent-ink':'#031018'}},
+ holo:{l:{accent:'#3b5bfd',soft:'rgba(59,91,253,.10)',bg:'#f5f6f8',desk:'transparent'},d:{accent:'#7c9cff',soft:'rgba(124,156,255,.12)',bg:'#08090d',desk:'transparent','accent-ink':'#0a0e1c'}},
  graphit:{l:{accent:'#24262b',soft:'#ebebea',bg:'#f3f3f1',desk:'#e4e4e1','accent-ink':'#fff'},d:{accent:'#f0f0ee',soft:'#2a2b2e','accent-ink':'#141414',bg:'#141517',desk:'#0b0b0c'}},
 };
 const BASE={l:{surface:'#ffffff',ink:'#1d2230',muted:'#6a7083',line:'#e2e0d8','accent-ink':'#ffffff',red:'#d2362f',shadow:'0 1px 2px rgba(20,25,40,.08),0 8px 24px rgba(20,25,40,.08)'},
@@ -2133,8 +2197,8 @@ function buildOpts(){
   if(k==='text')h+=TEXT_SIZES.map(s=>`<button class="opt ${ts.size===s?'on':''}" data-size="${s}">${s}</button>`).join('');
   if(k==='shape')h+='<span class="vsep"></span>'+['auto','line','arrow','rect','ellipse','tri'].map(s=>`<button class="opt ${ts.kind===s?'on':''}" data-kind="${s}">${esc(t('shape_'+s))}</button>`).join('');
   if(k==='eraser')h+='<span class="vsep"></span>'+`<button class="opt ${ts.mode==='stroke'?'on':''}" data-mode="stroke">${esc(t('er_stroke'))}</button><button class="opt ${ts.mode==='precise'?'on':''}" data-mode="precise">${esc(t('er_precise'))}</button><button class="opt ${ts.hlOnly?'on':''}" data-hlonly>${esc(t('er_hl'))}</button>`;
-  h+=extraOpts(k,ts);if(k==='pen')h+=dsOpts();if(LZ.on)h+=laserOpts();
-  o.innerHTML=h;wireExtraOpts(o,k,ts);dsWire(o);laserWire(o);
+  h+=extraOpts(k,ts);if(k==='pen')h+=nibOpts()+dsOpts();if(LZ.on)h+=laserOpts();
+  o.innerHTML=h;wireExtraOpts(o,k,ts);dsWire(o);nibWire(o);laserWire(o);
   o.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ts.c=b.dataset.c;saveS();buildOpts()});
   o.querySelector('[data-custom]')?.addEventListener('input',e=>{S.custom=e.target.value;ts.c=e.target.value;saveS()});
   o.querySelector('[data-custom]')?.addEventListener('change',()=>buildOpts());
@@ -2358,7 +2422,7 @@ desk.addEventListener('pointerdown',e=>{
   if(tool==='laser'){attachOv(ps);mk({kind:'laser',ps,pg,trail:[[x,y,performance.now()]]});laserLoop();return}
   attachOv(ps);
   const ts=S.tools[tool==='shape'?'shape':tool];
-  mk({kind:tool==='shape'&&ts.kind!=='auto'?'shape':'ink',tool,ps,pg,pts:[x,y],pr:e.pointerType==='pen'&&tool==='pen'&&S.pressure?[prq(e.pressure)]:null,c:ts.c,w:ts.w,last:[x,y],lastMove:performance.now(),shaped:false,start:[x,y]});
+  mk({kind:tool==='shape'&&ts.kind!=='auto'?'shape':'ink',tool,ps,pg,pts:[x,y],pr:nibStart(e,tool),c:ts.c,w:ts.w,last:[x,y],lastMove:performance.now(),shaped:false,start:[x,y]});
   rulerStart(D,e);drawLive();
   if((tool==='pen'||tool==='shape')&&!D.rl)armHold();
 });
@@ -2371,7 +2435,7 @@ desk.addEventListener('pointermove',e=>{
   for(const ev of (evs.length?evs:[e])){
     const x=(ev.clientX-D.rect.left)/E.z,y=(ev.clientY-D.rect.top)/E.z;
     if(D.kind==='ink'){if(D.shaped){if(Math.hypot(x-D.holdAt[0],y-D.holdAt[1])>9/E.z){D.pts=D.raw;D.shaped=false;D.full=true;D.last=[x,y]}else continue}const sm=[0,.15,.35][S.smooth]||0;const lx=D.last[0],ly=D.last[1];let nx=lx+(x-lx)*(1-sm),ny=ly+(y-ly)*(1-sm);if(D.rl){const q=rulerProj(D,x,y);nx=q[0];ny=q[1]}
-      if(Math.hypot(nx-lx,ny-ly)>(D.tool==='hl'?Math.max(1.2,D.w/8):.35/E.z)){D.pts.push(r1(nx),r1(ny));if(D.pr)D.pr.push(prq(ev.pressure,D));D.last=[nx,ny];if(!D.rl&&Math.hypot(x-D.holdAt?.[0],y-D.holdAt?.[1])>3/E.z)armHold()}}
+      if(Math.hypot(nx-lx,ny-ly)>(D.tool==='hl'?Math.max(1.2,D.w/8):.35/E.z)){D.pts.push(r1(nx),r1(ny));if(D.pr)D.pr.push(nibPr(D,ev,nx,ny,lx,ly));D.last=[nx,ny];if(!D.rl&&Math.hypot(x-D.holdAt?.[0],y-D.holdAt?.[1])>3/E.z)armHold()}}
     else if(D.kind==='shape'||D.kind==='tape'){D.cur=[x,y]}
     else if(D.kind==='lasso'){D.pts.push(r1(x),r1(y))}
     else if(D.kind==='erase'){eraseAt(D,x,y)}
@@ -2750,7 +2814,7 @@ function renderSettings(){
     <div class="field"><span class="lab">${esc(t('set_lang'))}</span>${seg('lang',[['de','Deutsch'],['en','English'],['fr','Français'],['it','Italiano']])}</div>
   </section>
   <section class="card"><h2>${esc(t('set_write'))}</h2>
-    ${tg('tapUndo',t('set_tapUndo'))}${S.design==='holo'?tg('holoFx',t('set_holoFx'))+tg('holoSpark',t('set_holoSpark')):''}${tg('twoUp',t('set_twoUp'))}${tg('nightPg',t('set_nightPg'))}${tg('scribble',t('set_scribble'))}${tg('erBack',t('set_erBack'))}${tg('magAdv',t('set_magAdv'))}${tg('hold',t('set_hold'))}${tg('straightHl',t('set_straight'))}${tg('snapHl',t('set_snap'))}${tg('pressure',t('set_pressure'))}
+    ${tg('tapUndo',t('set_tapUndo'))}${tg('predict',t('set_predict'))}${S.design==='holo'?tg('holoFx',t('set_holoFx'))+tg('holoSpark',t('set_holoSpark')):''}${tg('twoUp',t('set_twoUp'))}${tg('nightPg',t('set_nightPg'))}${tg('scribble',t('set_scribble'))}${tg('erBack',t('set_erBack'))}${tg('magAdv',t('set_magAdv'))}${tg('hold',t('set_hold'))}${tg('straightHl',t('set_straight'))}${tg('snapHl',t('set_snap'))}${tg('pressure',t('set_pressure'))}
     <div class="field"><span class="lab">${esc(t('set_finger'))}</span>${seg('finger',[['auto',t('fg_auto')],['scroll',t('fg_scroll')],['draw',t('fg_draw')]])}<span class="muted small">${esc(t('fg_hint'))}</span></div>
     <div class="field"><span class="lab">${esc(t('set_smooth'))}</span>${seg('smooth',[[0,t('sm_0')],[1,t('sm_1')],[2,t('sm_2')]])}</div>
     <div class="field"><span class="lab">${esc(t('set_defaults'))}</span>
@@ -4010,9 +4074,17 @@ Object.assign(ICONS,{
    Jedes Update hängt OBEN einen Eintrag an: {v:<Zahl>,d:'JJJJ-MM-TT',items:[{ic,t:{de,en,fr,it},h:{de,en,fr,it}}]}
    t = Titel, h = so benutzt man es. Die Meldung erscheint einmal pro Gerät nach dem Update. */
 const NEWS=[
+ {v:16,d:'2026-12-02',items:[
+  {ic:'star',t:{de:'Ruhiger und professioneller',en:'Calmer and more professional',fr:'Plus calme et plus professionnel',it:'Più calmo e professionale'},
+   h:{de:'Das Holo-Design ist jetzt aufgeräumter: eine einzige Akzentfarbe statt Regenbogen, feine Linien, die klare Schrift Geist und ruhige Animationen. Die Seiten selbst bleiben unverändert weiss, damit nichts vom Schreiben ablenkt. Funken an der Stiftspitze gibt es nur noch, wenn du sie unter Einstellungen › Farb-Design einschaltest.',en:'The Holo design is now cleaner: a single accent colour instead of a rainbow, fine lines, the crisp Geist typeface and calm animations. Pages stay plain white so nothing distracts from writing. Sparks at the pen tip only appear if you turn them on under Settings › Colour design.',fr:'Le design Holo est plus épuré : une seule couleur d’accent, des lignes fines, la police Geist et des animations calmes. Les pages restent blanches. Les étincelles au bout du stylet s’activent dans Réglages › Design.',it:'Il design Holo è più pulito: un solo colore d’accento, linee sottili, il carattere Geist e animazioni calme. Le pagine restano bianche. Le scintille sulla punta si attivano in Impostazioni › Design.'}},
+  {ic:'pen',t:{de:'Füller und Pinsel',en:'Fountain pen and brush',fr:'Plume et pinceau',it:'Stilografica e pennello'},
+   h:{de:'Tippe auf den Stift. Neben den Farben wählst du jetzt die Spitze: Kugelschreiber (gleichmässig), Füller (dünn und dick je nach Richtung, wie Schönschrift) oder Pinsel (langsam wird dick, schnell wird dünn). Mit dem Pencil kommt der Druck noch dazu. Im PDF sieht es genauso aus.',en:'Tap the pen. Next to the colours you now choose the nib: ballpoint (even), fountain pen (thin and thick by direction, like calligraphy) or brush (slow is thick, fast is thin). Pencil pressure adds on top. The PDF looks the same.',fr:'Touche le stylo et choisis la pointe : bille (régulière), plume (fin et épais selon la direction) ou pinceau (lent = épais, rapide = fin).',it:'Tocca la penna e scegli la punta: sfera (uniforme), stilografica (sottile e spessa secondo la direzione) o pennello (lento = spesso, veloce = sottile).'}},
+  {ic:'bolt',t:{de:'Tinte mit Vorhersage',en:'Predictive ink',fr:'Encre prédictive',it:'Inchiostro predittivo'},
+   h:{de:'Heftli berechnet beim Schreiben ein paar Millisekunden voraus, wo der Stift hinwandert, und zeichnet dort schon. Dadurch klebt der Strich spürbar direkter an der Pencil-Spitze. Abschalten kannst du es in den Einstellungen unter «Schreiben».',en:'While you write, Heftli predicts a few milliseconds ahead where the pen is going and draws there already, so the stroke sticks noticeably closer to the Pencil tip. You can turn it off in Settings under “Writing”.',fr:'Heftli anticipe de quelques millisecondes la trajectoire du stylet, le trait colle donc mieux à la pointe. Désactivable dans Réglages › Écriture.',it:'Heftli prevede di qualche millisecondo dove va la penna, così il tratto segue meglio la punta. Disattivabile in Impostazioni › Scrittura.'}},
+ ]},
  {v:15,d:'2026-12-02',items:[
   {ic:'bolt',t:{de:'Neues Design: Holo',en:'New design: Holo',fr:'Nouveau design : Holo',it:'Nuovo design: Holo'},
-   h:{de:'Heftli sieht jetzt futuristisch aus: Polarlicht und Sterne im Hintergrund, Leisten aus Glas mit leuchtendem Rand, Hefte, die sich in 3D neigen und einschweben, und Funken an der Stiftspitze. Hell oder dunkel stellst du unter Einstellungen › Hell / Dunkel ein. Die alten Designs findest du unter Farb-Design, und Animationen oder Funken kannst du dort abschalten.',en:'Heftli now looks futuristic: aurora and stars in the background, glass bars with glowing edges, notebooks that tilt in 3D and float in, and sparks at the pen tip. Choose light or dark under Settings › Light / dark. The old designs are under Colour design, where you can also turn off animations or sparks.',fr:'Heftli a maintenant un look futuriste : aurore et étoiles, barres en verre aux bords lumineux, cahiers en 3D et étincelles au bout du stylet. Clair ou sombre dans Réglages. Les anciens designs et l’arrêt des animations se trouvent sous Design de couleurs.',it:'Heftli ora ha un look futuristico: aurora e stelle, barre di vetro con bordi luminosi, quaderni in 3D e scintille sulla punta della penna. Chiaro o scuro nelle Impostazioni. I vecchi design e lo stop alle animazioni sono in Design dei colori.'}},
+   h:{de:'Heftli hat ein neues, modernes Design: Leisten aus mattem Glas mit feinen Linien, ein dezenter Lichtschein, der dem Zeiger folgt, und Hefte, die sanft einschweben. Hell oder dunkel stellst du unter Einstellungen › Hell / Dunkel ein. Die bisherigen Designs findest du unter Farb-Design, dort kannst du auch die Animationen abschalten.',en:'Heftli has a new, modern design: frosted glass bars with fine lines, a subtle light that follows the pointer, and notebooks that glide in. Choose light or dark under Settings › Light / dark. The previous designs are under Colour design, where you can also turn off animations.',fr:'Heftli a un nouveau design moderne : barres en verre dépoli aux lignes fines, une lumière discrète qui suit le pointeur et des cahiers qui apparaissent en douceur. Clair ou sombre dans Réglages. Les anciens designs et les animations se règlent sous Design.',it:'Heftli ha un nuovo design moderno: barre in vetro satinato con linee sottili, una luce discreta che segue il puntatore e quaderni che entrano dolcemente. Chiaro o scuro in Impostazioni. I design precedenti e le animazioni si trovano sotto Design.'}},
  ]},
  {v:14,d:'2026-12-02',items:[
   {ic:'book',t:{de:'Zwei Seiten nebeneinander',en:'Two pages side by side',fr:'Deux pages côte à côte',it:'Due pagine affiancate'},
@@ -4410,53 +4482,83 @@ function twoToggle(on){S.twoUp=on==null?!S.twoUp:on;saveS();if(!E.nb)return;cons
 function nightApply(){document.body.classList.toggle('nightpg',!!S.nightPg)}
 function nightToggle(on){S.nightPg=on==null?!S.nightPg:on;saveS();nightApply()}
 const pgStep=()=>twoOn()?2:1;
-/* ===== Heftli Holo: Animationen (Sterne, 3D-Neigung, Einflug, Funken an der Stiftspitze) ===== */
-const HO={on:false,raf:0,stars:[],tip:null,parts:[],cv:null,tcv:null,io:null};
+/* ===== Heftli Holo: ruhige, professionelle Animationen (Licht folgt dem Zeiger, sanfter Einflug) ===== */
+const HO={on:false,raf:0,tip:null,parts:[],tcv:null,lastCv:null};
 function holoSet(on,light){
   HO.on=!!on;const h=document.documentElement;h.classList.toggle('holo',HO.on);h.classList.toggle('holo-light',HO.on&&!!light);
   let bg=$('#holoBg');
-  if(HO.on&&!bg){bg=document.createElement('div');bg.id='holoBg';bg.innerHTML='<i></i><i></i><i></i><canvas></canvas><b></b>';document.body.prepend(bg);HO.cv=bg.querySelector('canvas');holoStars()}
-  if(!HO.on&&bg){bg.remove();HO.cv=null}
-  h.classList.toggle('holo-still',HO.on&&S.holoFx===false);holoRims();if(HO.on&&!HO.raf)HO.raf=requestAnimationFrame(holoTick);
+  if(HO.on&&!bg){bg=document.createElement('div');bg.id='holoBg';bg.innerHTML='<i></i><i></i><u></u><s></s>';document.body.prepend(bg)}
+  if(!HO.on&&bg)bg.remove();
+  h.classList.toggle('holo-still',HO.on&&S.holoFx===false);holoRims();
 }
-function holoRims(){['.etop','#toolbar','.ccard.big'].forEach(s=>$$(s).forEach(e=>e.classList.toggle('rim',HO.on)))}
-function holoStars(){const n=Math.round(innerWidth*innerHeight/9000);HO.stars=[...Array(n)].map(()=>({x:Math.random(),y:Math.random(),z:Math.random()*.8+.2,p:Math.random()*6.28}))}
-function holoTick(t){
-  HO.raf=0;if(!HO.on)return;
-  const lib=!$('#vLib').hidden&&S.holoFx!==false;const c=HO.cv;if(c&&!document.hidden&&lib){const dp=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;if(c.width!==Math.round(W*dp)){c.width=Math.round(W*dp);c.height=Math.round(H*dp);holoStars()}
-    const x=c.getContext('2d');x.setTransform(dp,0,0,dp,0,0);x.clearRect(0,0,W,H);const lt=document.documentElement.classList.contains('holo-light');
-    for(const s of HO.stars){s.y-=.00004*s.z*16;if(s.y<0)s.y=1;const a=(.35+.65*Math.abs(Math.sin(t/1400*s.z+s.p)))*s.z;x.fillStyle=lt?`rgba(90,90,200,${a*.5})`:`rgba(200,235,255,${a})`;x.fillRect(s.x*W,s.y*H,1.3*s.z,1.3*s.z)}}
-  holoTipDraw();
-  if(lib||HO.tip||HO.parts.length)HO.raf=requestAnimationFrame(holoTick);
-}
-/* Funken an der Stiftspitze beim Schreiben */
+/* Leuchtender Rand nur dort, wo er etwas bedeutet: die «Weitermachen»-Karte */
+function holoRims(){$$('.ccard.big').forEach(e=>e.classList.toggle('rim',HO.on));$$('.ccard,.card,.dlg,.hero').forEach(e=>e.classList.toggle('spot',HO.on))}
+/* Licht folgt dem Zeiger (Karten-Rand, Hefte) */
+document.addEventListener('pointermove',e=>{if(!HO.on||e.pointerType==='touch'||S.holoFx===false)return;
+  const t=e.target.closest&&e.target.closest('.spot,.tile .cv');
+  if(HO.lastCv&&HO.lastCv!==t){HO.lastCv.style.removeProperty('--rx');HO.lastCv.style.removeProperty('--ry');HO.lastCv.classList.remove('lit');HO.lastCv=null}
+  if(!t)return;const r=t.getBoundingClientRect();const u=(e.clientX-r.left)/r.width,v=(e.clientY-r.top)/r.height;
+  t.style.setProperty('--mx',(u*100).toFixed(1)+'%');t.style.setProperty('--my',(v*100).toFixed(1)+'%');t.classList.add('lit');
+  if(t.classList.contains('cv')){t.style.setProperty('--ry',((u-.5)*7).toFixed(2)+'deg');t.style.setProperty('--rx',((.5-v)*5).toFixed(2)+'deg')}
+  HO.lastCv=t},{passive:true});
+/* Optional: feiner Lichtpunkt an der Stiftspitze (Einstellung, standardmässig aus) */
 function holoTipCv(){if(!HO.tcv){const c=document.createElement('canvas');c.id='holoTip';document.body.append(c);HO.tcv=c}const c=HO.tcv,dp=Math.min(2,devicePixelRatio||1);if(c.width!==Math.round(innerWidth*dp)){c.width=Math.round(innerWidth*dp);c.height=Math.round(innerHeight*dp);c.style.width=innerWidth+'px';c.style.height=innerHeight+'px'}return c}
-function holoTipDraw(){
-  if(!HO.tip&&!HO.parts.length){if(HO.tcv&&HO.tcv._dirty){HO.tcv.getContext('2d').clearRect(0,0,HO.tcv.width,HO.tcv.height);HO.tcv._dirty=false}return}
+function holoTick(){
+  HO.raf=0;if(!HO.tip&&!HO.parts.length){if(HO.tcv&&HO.tcv._dirty){HO.tcv.getContext('2d').clearRect(0,0,HO.tcv.width,HO.tcv.height);HO.tcv._dirty=false}return}
   const c=holoTipCv(),dp=Math.min(2,devicePixelRatio||1),x=c.getContext('2d');x.setTransform(dp,0,0,dp,0,0);x.clearRect(0,0,innerWidth,innerHeight);c._dirty=true;
-  const col=getComputedStyle(document.documentElement).getPropertyValue('--h1').trim()||'#4df3ff';
-  if(HO.tip){const g=x.createRadialGradient(HO.tip.x,HO.tip.y,0,HO.tip.x,HO.tip.y,26);g.addColorStop(0,col+'aa');g.addColorStop(1,col+'00');x.fillStyle=g;x.beginPath();x.arc(HO.tip.x,HO.tip.y,26,0,7);x.fill()}
-  HO.parts=HO.parts.filter(p=>(p.l-=.035)>0);
-  for(const p of HO.parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.04;x.globalAlpha=p.l;x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,1.6*p.l+.4,0,7);x.fill()}x.globalAlpha=1;
+  const col=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#7aa2ff';
+  if(HO.tip){const g=x.createRadialGradient(HO.tip.x,HO.tip.y,0,HO.tip.x,HO.tip.y,18);g.addColorStop(0,col+'66');g.addColorStop(1,col+'00');x.fillStyle=g;x.beginPath();x.arc(HO.tip.x,HO.tip.y,18,0,7);x.fill()}
+  HO.parts=HO.parts.filter(p=>(p.l-=.05)>0);x.fillStyle=col;
+  for(const p of HO.parts){p.x+=p.vx;p.y+=p.vy;x.globalAlpha=p.l*.7;x.beginPath();x.arc(p.x,p.y,1.1*p.l+.3,0,7);x.fill()}x.globalAlpha=1;
+  HO.raf=requestAnimationFrame(holoTick);
 }
-function holoTipMove(e){if(!HO.on||S.holoSpark===false||S.holoFx===false)return;HO.tip={x:e.clientX,y:e.clientY};const cs=['#4df3ff','#a970ff','#ff5bd8','#ffffff'];
-  if(HO.parts.length<90&&Math.random()<.6)HO.parts.push({x:e.clientX,y:e.clientY,vx:(Math.random()-.5)*1.6,vy:(Math.random()-.8)*1.4,l:1,c:cs[Math.random()*4|0]});if(!HO.raf)HO.raf=requestAnimationFrame(holoTick)}
+function holoTipMove(e){if(!HO.on||!S.holoSpark||S.holoFx===false)return;HO.tip={x:e.clientX,y:e.clientY};
+  if(HO.parts.length<30&&Math.random()<.35)HO.parts.push({x:e.clientX,y:e.clientY,vx:(Math.random()-.5)*.8,vy:(Math.random()-.5)*.8,l:1});if(!HO.raf)HO.raf=requestAnimationFrame(holoTick)}
 desk.addEventListener('pointerdown',e=>{if(HO.on&&e.pointerType!=='touch'&&(E.tool==='pen'||E.tool==='hl'))holoTipMove(e)});
 desk.addEventListener('pointermove',e=>{if(HO.on&&HO.tip&&e.buttons)holoTipMove(e)});
 window.addEventListener('pointerup',()=>{HO.tip=null});
-/* Kacheln folgen dem Finger/der Maus in 3D */
-document.addEventListener('pointermove',e=>{if(!HO.on||e.pointerType==='touch')return;const cv=e.target.closest&&e.target.closest('.tile .cv');
-  if(HO.lastCv&&HO.lastCv!==cv){HO.lastCv.style.removeProperty('--rx');HO.lastCv.style.removeProperty('--ry');HO.lastCv.style.removeProperty('--sx');HO.lastCv=null}
-  if(!cv)return;const r=cv.getBoundingClientRect();const u=(e.clientX-r.left)/r.width,v=(e.clientY-r.top)/r.height;cv.style.setProperty('--ry',((u-.5)*16).toFixed(1)+'deg');cv.style.setProperty('--rx',((.5-v)*12).toFixed(1)+'deg');cv.style.setProperty('--sx',(140-u*160).toFixed(0)+'%');HO.lastCv=cv},{passive:true});
-/* Einflug-Reihenfolge für Kacheln, Seiten schweben ein */
-function holoStagger(){if(!HO.on)return;if(!HO.raf)HO.raf=requestAnimationFrame(holoTick);$$('#libBody .tile,#libBody .ccard').forEach((el,i)=>el.style.setProperty('--i',Math.min(i,14)))}
+/* Sanfter Einflug: Kacheln nacheinander, Seiten beim ersten Erscheinen */
+function holoStagger(){if(!HO.on)return;$$('#libBody .tile,#libBody .ccard').forEach((el,i)=>el.style.setProperty('--i',Math.min(i,16)))}
 function holoPageIn(ps){if(HO.on&&S.holoFx!==false&&ps&&ps.wrap&&!ps._hin){ps._hin=1;ps.wrap.classList.add('hin')}}
-function holoBoot(){if(!HO.on||S.holoFx===false||navigator.webdriver&&!window.__holoDemo)return;const b=document.createElement('div');b.id='holoBoot';b.innerHTML='<div><i></i><span>Heftli</span></div>';document.body.append(b);setTimeout(()=>b.remove(),2300)}
+function holoBoot(){if(!HO.on||S.holoFx===false||navigator.webdriver&&!window.__holoDemo)return;const b=document.createElement('div');b.id='holoBoot';b.innerHTML='<div><i></i><span>Heftli</span></div><em></em>';document.body.append(b);setTimeout(()=>b.remove(),1900)}
 
-/* Einbau: Design «Holo», einmalig als neuer Standard */
-try{if(!localStorage.getItem('heftli.holoMig')){localStorage.setItem('heftli.holoMig','1');S.design='holo';saveS()}}catch(e){}
+/* Einbau: «Holo» als Standard; Funken nur noch auf Wunsch */
+try{const mg=localStorage.getItem('heftli.holoMig');if(!mg){S.design='holo'}if(mg!=='2'){S.holoSpark=false;localStorage.setItem('heftli.holoMig','2');saveS()}}catch(e){}
 function renderLib(){renderLib0();holoStagger();holoRims()}
-let holoBooted=false;
+/* ===== Version 16: Tinte mit Vorhersage, Füller und Pinsel ===== */
+/* -- Vorhersage: zeichnet ein paar Millisekunden voraus, damit der Strich am Stift klebt -- */
+const PRD={cv:null,h:[],on:false};
+function prdCv(){if(!PRD.cv){const c=document.createElement('canvas');c.id='inkPred';document.body.append(c);PRD.cv=c}const c=PRD.cv,dp=Math.min(3,devicePixelRatio||1);if(c.width!==Math.round(innerWidth*dp)||c.height!==Math.round(innerHeight*dp)){c.width=Math.round(innerWidth*dp);c.height=Math.round(innerHeight*dp)}return c}
+function prdClear(){if(PRD.on&&PRD.cv){PRD.cv.getContext('2d').clearRect(0,0,PRD.cv.width,PRD.cv.height)}PRD.on=false;PRD.h.length=0}
+desk.addEventListener('pointermove',e=>{
+  if(S.predict===false||!D||D.kind!=='ink'||D.tool==='hl'||D.shaped||e.pointerId!==D.pid||D.rl){if(PRD.on)prdClear();return}
+  const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of (evs.length?evs:[e]))PRD.h.push([ev.clientX,ev.clientY,ev.timeStamp||performance.now()]);if(PRD.h.length>6)PRD.h.splice(0,PRD.h.length-6);
+  let px,py;const pe=e.getPredictedEvents&&e.getPredictedEvents();
+  const a=PRD.h[0],b=PRD.h[PRD.h.length-1];
+  if(pe&&pe.length){const q=pe[pe.length-1];px=q.clientX;py=q.clientY}
+  else{const dt=b[2]-a[2];if(dt<4||PRD.h.length<3){if(PRD.on)prdClear();return}const vx=(b[0]-a[0])/dt,vy=(b[1]-a[1])/dt;const H=24;px=b[0]+vx*H;py=b[1]+vy*H}
+  const lim=18+D.w*E.z*3,dx=px-b[0],dy=py-b[1],dl=Math.hypot(dx,dy);if(dl>lim){px=b[0]+dx/dl*lim;py=b[1]+dy/dl*lim}
+  const p=D.pts,n=p.length/2;if(n<2)return;const R=D.rect,z=E.z;
+  const lx=R.left+p[n*2-2]*z,ly=R.top+p[n*2-1]*z,mx=R.left+(p[n*2-4]+p[n*2-2])/2*z,my=R.top+(p[n*2-3]+p[n*2-1])/2*z;
+  const c=prdCv(),dp=c.width/innerWidth,x=c.getContext('2d');x.setTransform(dp,0,0,dp,0,0);x.clearRect(0,0,innerWidth,innerHeight);
+  const w=D.pr&&D.pr.length?D.w*prW(D.pr[D.pr.length-1]):D.w;
+  x.lineCap='round';x.lineJoin='round';x.strokeStyle=D.c;x.lineWidth=Math.max(w*z,.8);if(D.ds||penDs()){const ar=dashArr({w:D.w,ds:penDs()});if(ar)x.setLineDash(ar.map(v=>v*z))}
+  x.beginPath();x.moveTo(mx,my);x.quadraticCurveTo(lx,ly,(lx+b[0])/2,(ly+b[1])/2);x.lineTo(b[0],b[1]);x.lineTo(px,py);x.globalAlpha=.92;x.stroke();PRD.on=true;
+},{passive:true});
+['pointerup','pointercancel'].forEach(n=>window.addEventListener(n,()=>prdClear()));
+
+/* -- Spitzen: Kugelschreiber, Füller (Breite je nach Richtung), Pinsel (Breite je nach Tempo) -- */
+Object.assign(ICONS,{nibBall:'<path d="M5 19l2-6 9-9 3 3-9 9z"/><circle cx="6" cy="18" r="1" fill="currentColor"/>',nibFount:'<path d="M12 3l5 7-5 11-5-11z"/><path d="M12 10v5"/><circle cx="12" cy="10" r="1.2" fill="currentColor"/>',nibBrush:'<path d="M14 4l6 6-7 7c-1 1-3 1-4 0l-2-2c-1-1-1-3 0-4z"/><path d="M7 15c-2 1-3 3-3 5 2 0 4-1 5-3"/>'});
+const penNib=()=>(S.tools.pen&&S.tools.pen.nib)||'ball';
+function nibStart(e,tool){if(tool!=='pen')return null;const nib=penNib(),pr=e.pointerType==='pen'&&S.pressure;if(nib==='ball')return pr?[prq(e.pressure)]:null;return [nib==='brush'?8:50]}
+function nibPr(D,ev,nx,ny,lx,ly){
+  const nib=penNib();if(nib==='ball'||D.tool!=='pen')return prq(ev.pressure,D);
+  const pp=ev.pointerType==='pen'&&S.pressure&&ev.pressure>0?ev.pressure:.6;let f;
+  if(nib==='fountain'){const a=Math.atan2(ny-ly,nx-lx);f=.2+.8*Math.abs(Math.sin(a+Math.PI/4))}
+  else{const sp=Math.hypot(nx-lx,ny-ly)/Math.max(D.w,1);f=clamp(1.15-sp*.55,.15,1);const k=D.pts.length/2;if(k<7)f*=.35+k*.1}
+  f=f*(.55+.45*pp/.6);let v=Math.round(clamp(f,0,1)*100);v=D.nv==null?v:Math.round(D.nv*.6+v*.4);D.nv=v;return Math.max(3,v)}
+function nibOpts(){const cur=penNib();return '<span class="vsep"></span>'+[['ball','nibBall'],['fountain','nibFount'],['brush','nibBrush']].map(([k,ic])=>`<button class="wd nibb ${cur===k?'on':''}" data-nib="${k}" title="${esc(t('nib_'+k))}">${icon(ic)}</button>`).join('')}
+function nibWire(o){o.querySelectorAll('[data-nib]').forEach(b=>b.onclick=()=>{S.tools.pen.nib=b.dataset.nib;saveS();buildOpts()})}
 (async()=>{
   applyTheme();applyI18n();renderLib();nightApply();holoBoot();
   await initCloud();
