@@ -500,7 +500,7 @@ html.holo .crumbs{font-family:var(--f-display);font-weight:600;letter-spacing:-.
 html.holo h1,html.holo h2{font-family:var(--f-display);letter-spacing:-.03em;font-weight:600}
 html.holo .zoom{border-color:var(--rim);border-radius:9px;background:var(--glass2)}
 /* Hefte: sanft geneigt, Licht folgt dem Zeiger */
-html.holo .tile,html.holo .ccard{animation:hin .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*28ms)}
+html.holo #libBody.enter .tile,html.holo #libBody.enter .ccard{animation:hin .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*28ms)}
 @keyframes hin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 html.holo .tile .cv{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .3s;box-shadow:0 0 0 1px var(--rim),0 1px 2px rgba(0,0,0,.2),0 12px 28px rgba(0,0,0,.32);border-radius:5px 9px 9px 5px}
 html.holo-light .tile .cv{box-shadow:0 0 0 1px var(--rim),0 1px 2px rgba(20,25,45,.06),0 12px 28px rgba(20,25,45,.12)}
@@ -554,6 +554,17 @@ html.holo .tmpill{border-radius:999px}
 @keyframes hbootTxt{from{opacity:0;transform:translateY(6px);filter:blur(4px)}}
 @keyframes hbootLine{from{transform:scaleX(0);opacity:0}}
 @keyframes hbootOut{to{opacity:0;visibility:hidden}}
+/* Übergänge zwischen Bibliothek, Heft und Einstellungen (View Transitions) */
+::view-transition-group(*){animation-duration:.38s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(root){animation:hvtOut .2s ease both}
+::view-transition-new(root){animation:hvtIn .3s cubic-bezier(.2,.8,.2,1) both}
+::view-transition-group(hcover){animation-duration:.44s;z-index:5}
+::view-transition-old(hcover),::view-transition-new(hcover){height:100%;width:100%;object-fit:cover;overflow:clip}
+::view-transition-old(hcover){animation:hvtOut .22s ease both}
+::view-transition-new(hcover){animation:hvtIn .3s ease both}
+@keyframes hvtOut{to{opacity:0}}
+@keyframes hvtIn{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 /* Telefon: Knöpfe nur mit Symbol, Kopfzeile in einer Reihe */
 @media (max-width:640px){
   html.holo .lhead{gap:8px;flex-wrap:nowrap}
@@ -575,6 +586,9 @@ html.holo-still *{animation:none!important}
 
 #inkPred{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:57}
 .nibb svg{width:21px;height:21px}
+
+#penHover{position:fixed;z-index:56;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 1.5px rgba(255,255,255,.95),0 0 0 2.5px rgba(0,0,0,.18),0 2px 8px rgba(0,0,0,.18);opacity:.85;transition:width .12s,height .12s}
+#penHover.hl{border-radius:3px;opacity:.7}
 </style>
 </head>
 <body data-layout="classic">
@@ -1189,12 +1203,16 @@ Object.assign(L.de,{nib_ball:'Kugelschreiber',nib_fountain:'Füller',nib_brush:'
 Object.assign(L.en,{nib_ball:'Ballpoint',nib_fountain:'Fountain pen',nib_brush:'Brush',set_predict:'Predictive ink (stroke follows the pen more closely)'});
 Object.assign(L.fr,{nib_ball:'Stylo bille',nib_fountain:'Plume',nib_brush:'Pinceau',set_predict:'Encre prédictive (le trait suit mieux le stylet)'});
 Object.assign(L.it,{nib_ball:'Penna a sfera',nib_fountain:'Stilografica',nib_brush:'Pennello',set_predict:'Inchiostro predittivo (il tratto segue meglio la penna)'});
+Object.assign(L.de,{set_hover:'Vorschau, wenn der Pencil über der Seite schwebt'});
+Object.assign(L.en,{set_hover:'Preview while the Pencil hovers over the page'});
+Object.assign(L.fr,{set_hover:'Aperçu quand le Pencil survole la page'});
+Object.assign(L.it,{set_hover:'Anteprima quando la Pencil è sospesa sulla pagina'});
 function t(k,v){let s=(L[S.lang]||L.de)[k];if(s==null)s=L.de[k];if(s==null)s=k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s}
 
 /* =========================================================
    Einstellungen
    ========================================================= */
-const DEF={lang:'de',design:'holo',mode:'auto',layout:'classic',libView:'grid',autoPdf:true,pdfMode:'overwrite',hold:true,straightHl:true,tapUndo:true,predict:true,holoFx:true,holoSpark:false,scribble:true,erBack:false,magAdv:true,finger:'auto',smooth:1,
+const DEF={lang:'de',design:'holo',mode:'auto',layout:'classic',libView:'grid',autoPdf:true,pdfMode:'overwrite',hold:true,straightHl:true,tapUndo:true,predict:true,hover:true,holoFx:true,holoSpark:false,scribble:true,erBack:false,magAdv:true,finger:'auto',smooth:1,
  defTpl:'lined',defPaper:'white',defFmt:'a4',sort:'mod',
  tools:{pen:{c:'#1d2230',w:2},hl:{c:'#ffe066',w:14},shape:{c:'#2f55d4',w:2,kind:'auto'},text:{c:'#1d2230',size:14},eraser:{mode:'stroke',r:8,hlOnly:false}},
  custom:'#8a4fd8'};
@@ -1737,7 +1755,7 @@ function tileEl(cvHtml,title,sub,onOpen,onMore,cls,land){
 }
 function nbTile(n){
   const m=n.meta,pg=m.n===1?t('page1'):t('pages',{n:m.n||0});
-  return tileEl(coverHtml(m)+(m.kind==='pdf'?'<span class="badge">PDF</span>':'')+(m.fav?'<span class="star">★</span>':'')+lrnBadge(m)+tagDots(m),m.title||t('untitled'),fmtDate(m.modified||0)+' · '+pg,()=>openNb(n.id,posOf(n.id)),a=>nbMenu(a,n),'',m.land);
+  const _t=tileEl(coverHtml(m)+(m.kind==='pdf'?'<span class="badge">PDF</span>':'')+(m.fav?'<span class="star">★</span>':'')+lrnBadge(m)+tagDots(m),m.title||t('untitled'),fmtDate(m.modified||0)+' · '+pg,()=>openNb(n.id,posOf(n.id)),a=>nbMenu(a,n),'',m.land);_t.dataset.nb=n.id;return _t;
 }
 function folderTile(f,all){
   const name=f.at(-1);const cnt=all.filter(n=>samePath(n.path.slice(0,f.length),f)).length;
@@ -2065,15 +2083,16 @@ async function openNb(id,page=0){
   E.saved=new Map(nb.pages.map(p=>[p.id,pageJson(p)]));E.metaSaved=JSON.stringify(nbMetaCore(nb));
   const wasDirty=nb._dirty;delete nb._dirty;if(wasDirty){E.saved=new Map();E.metaSaved='';setTimeout(()=>{if(E.nb===nb)markDirty()},400)}else offSave(nb,false);E.outline=null;txtBoxes.clear();$('.aubox')?.remove();
   pushRecent(id);tabAdd(id);
-  $('#vLib').hidden=true;$('#vSet').hidden=true;$('#vEd').hidden=false;
+  const _vs=performance.now()-VT.at<2500?VT.src:null;VT.src=null;
+  await vtRun(()=>{$('#vLib').hidden=true;$('#vSet').hidden=true;$('#vEd').hidden=false;
   $('#eTitle').value=nb.title||'';
   setStatus('saved');
   buildToolbar();applyI18n();updUndo();
-  buildPages();buildThumbs();
+  buildPages();buildThumbs();try{scrollToPage(page,false)}catch(e){}},_vs,()=>vtPage(page));
   requestAnimationFrame(()=>{scrollToPage(page,false);updateIndicator()});
   subscribeNb(id,nb);
 }
-async function closeEditor(keepView){
+async function closeEditor0(keepView){
   finishText();await flush();
   E.unsubs.forEach(u=>{try{u()}catch(e){}});E.unsubs=[];
   for(const p of E.pdfs)p&&p.then(d=>d&&d.destroy()).catch(()=>{});
@@ -2814,7 +2833,7 @@ function renderSettings(){
     <div class="field"><span class="lab">${esc(t('set_lang'))}</span>${seg('lang',[['de','Deutsch'],['en','English'],['fr','Français'],['it','Italiano']])}</div>
   </section>
   <section class="card"><h2>${esc(t('set_write'))}</h2>
-    ${tg('tapUndo',t('set_tapUndo'))}${tg('predict',t('set_predict'))}${S.design==='holo'?tg('holoFx',t('set_holoFx'))+tg('holoSpark',t('set_holoSpark')):''}${tg('twoUp',t('set_twoUp'))}${tg('nightPg',t('set_nightPg'))}${tg('scribble',t('set_scribble'))}${tg('erBack',t('set_erBack'))}${tg('magAdv',t('set_magAdv'))}${tg('hold',t('set_hold'))}${tg('straightHl',t('set_straight'))}${tg('snapHl',t('set_snap'))}${tg('pressure',t('set_pressure'))}
+    ${tg('tapUndo',t('set_tapUndo'))}${tg('predict',t('set_predict'))}${tg('hover',t('set_hover'))}${S.design==='holo'?tg('holoFx',t('set_holoFx'))+tg('holoSpark',t('set_holoSpark')):''}${tg('twoUp',t('set_twoUp'))}${tg('nightPg',t('set_nightPg'))}${tg('scribble',t('set_scribble'))}${tg('erBack',t('set_erBack'))}${tg('magAdv',t('set_magAdv'))}${tg('hold',t('set_hold'))}${tg('straightHl',t('set_straight'))}${tg('snapHl',t('set_snap'))}${tg('pressure',t('set_pressure'))}
     <div class="field"><span class="lab">${esc(t('set_finger'))}</span>${seg('finger',[['auto',t('fg_auto')],['scroll',t('fg_scroll')],['draw',t('fg_draw')]])}<span class="muted small">${esc(t('fg_hint'))}</span></div>
     <div class="field"><span class="lab">${esc(t('set_smooth'))}</span>${seg('smooth',[[0,t('sm_0')],[1,t('sm_1')],[2,t('sm_2')]])}</div>
     <div class="field"><span class="lab">${esc(t('set_defaults'))}</span>
@@ -4074,6 +4093,12 @@ Object.assign(ICONS,{
    Jedes Update hängt OBEN einen Eintrag an: {v:<Zahl>,d:'JJJJ-MM-TT',items:[{ic,t:{de,en,fr,it},h:{de,en,fr,it}}]}
    t = Titel, h = so benutzt man es. Die Meldung erscheint einmal pro Gerät nach dem Update. */
 const NEWS=[
+ {v:17,d:'2026-12-02',items:[
+  {ic:'book',t:{de:'Fliessende Übergänge',en:'Smooth transitions',fr:'Transitions fluides',it:'Transizioni fluide'},
+   h:{de:'Öffnest du ein Heft, wächst es aus seinem Umschlag direkt zur Seite, und beim Schliessen kehrt es dorthin zurück. Auch die Einstellungen blenden weich ein. Die Hefte in der Bibliothek schweben nur noch beim Hineingehen ein und nicht mehr bei jedem Abgleich. Abschalten kannst du die Animationen unter Einstellungen › Farb-Design.',en:'When you open a notebook it grows from its cover straight into the page, and it returns there when you close it. Settings fade in softly too. Notebooks in the library only glide in when you enter it, not on every sync. You can turn animations off under Settings › Colour design.',fr:'Un cahier ouvert grandit depuis sa couverture jusqu’à la page et y retourne à la fermeture. Les réglages apparaissent en douceur. Désactivable dans Réglages › Design.',it:'Aprendo un quaderno, la copertina si espande fino alla pagina e ci ritorna alla chiusura. Anche le impostazioni appaiono dolcemente. Disattivabile in Impostazioni › Design.'}},
+  {ic:'pen',t:{de:'Vorschau über dem Pencil',en:'Pencil hover preview',fr:'Aperçu au survol du Pencil',it:'Anteprima al passaggio della Pencil'},
+   h:{de:'Hältst du den Apple Pencil knapp über die Seite, zeigt ein Punkt, wo du gleich schreibst, in welcher Farbe und wie dick. Das klappt auf iPads, die das Schweben des Pencils kennen (zum Beispiel iPad Pro oder iPad Air ab M2). Abschalten unter Einstellungen › Schreiben.',en:'Hold the Apple Pencil just above the page and a dot shows where you are about to write, in which colour and how thick. Works on iPads with Pencil hover (for example iPad Pro or iPad Air with M2 or later). Turn it off under Settings › Writing.',fr:'Tiens l’Apple Pencil juste au-dessus de la page : un point montre où tu vas écrire, avec la couleur et l’épaisseur. Sur les iPad avec survol du Pencil (iPad Pro ou Air M2 et plus).',it:'Tieni la Apple Pencil appena sopra la pagina: un punto mostra dove scriverai, con colore e spessore. Su iPad con passaggio della Pencil (iPad Pro o Air M2 e successivi).'}},
+ ]},
  {v:16,d:'2026-12-02',items:[
   {ic:'star',t:{de:'Ruhiger und professioneller',en:'Calmer and more professional',fr:'Plus calme et plus professionnel',it:'Più calmo e professionale'},
    h:{de:'Das Holo-Design ist jetzt aufgeräumter: eine einzige Akzentfarbe statt Regenbogen, feine Linien, die klare Schrift Geist und ruhige Animationen. Die Seiten selbst bleiben unverändert weiss, damit nichts vom Schreiben ablenkt. Funken an der Stiftspitze gibt es nur noch, wenn du sie unter Einstellungen › Farb-Design einschaltest.',en:'The Holo design is now cleaner: a single accent colour instead of a rainbow, fine lines, the crisp Geist typeface and calm animations. Pages stay plain white so nothing distracts from writing. Sparks at the pen tip only appear if you turn them on under Settings › Colour design.',fr:'Le design Holo est plus épuré : une seule couleur d’accent, des lignes fines, la police Geist et des animations calmes. Les pages restent blanches. Les étincelles au bout du stylet s’activent dans Réglages › Design.',it:'Il design Holo è più pulito: un solo colore d’accento, linee sottili, il carattere Geist e animazioni calme. Le pagine restano bianche. Le scintille sulla punta si attivano in Impostazioni › Design.'}},
@@ -4467,7 +4492,7 @@ function homeHead(all){
     const h=document.createElement('h3');h.textContent=t('hCont');w.append(h);
     rc.forEach((n,k)=>{const m=n.meta,tot=m.n||1,p=Math.min(posOf(n.id),tot-1);const c=document.createElement('button');c.className='ccard'+(k===0?' big':'');
       c.innerHTML=`<span class="ccv${m.land?' land':''}">${coverHtml(m)}</span><span class="cmeta"><b>${esc(m.title||t('untitled'))}</b><small>${esc(t('pageOf',{a:p+1,b:tot}))} · ${esc(fmtDate(m.modified||0))}</small><span class="cbar"><i style="width:${Math.round((p+1)/tot*100)}%"></i></span>${k===0?`<span class="cgo">${icon('play')}${esc(t('hGo'))}</span>`:''}</span>`;
-      c.onclick=()=>openNb(n.id,p);row.append(c)});
+      c.dataset.nb=n.id;c.onclick=()=>openNb(n.id,p);row.append(c)});
     w.append(row)}
   return w;
 }
@@ -4519,12 +4544,15 @@ desk.addEventListener('pointermove',e=>{if(HO.on&&HO.tip&&e.buttons)holoTipMove(
 window.addEventListener('pointerup',()=>{HO.tip=null});
 /* Sanfter Einflug: Kacheln nacheinander, Seiten beim ersten Erscheinen */
 function holoStagger(){if(!HO.on)return;$$('#libBody .tile,#libBody .ccard').forEach((el,i)=>el.style.setProperty('--i',Math.min(i,16)))}
-function holoPageIn(ps){if(HO.on&&S.holoFx!==false&&ps&&ps.wrap&&!ps._hin){ps._hin=1;ps.wrap.classList.add('hin')}}
+function holoPageIn(ps){if(HO.on&&S.holoFx!==false&&ps&&ps.wrap&&!ps._hin){ps._hin=1;if(!(typeof VT!=='undefined'&&VT.busy))ps.wrap.classList.add('hin')}}
 function holoBoot(){if(!HO.on||S.holoFx===false||navigator.webdriver&&!window.__holoDemo)return;const b=document.createElement('div');b.id='holoBoot';b.innerHTML='<div><i></i><span>Heftli</span></div><em></em>';document.body.append(b);setTimeout(()=>b.remove(),1900)}
 
 /* Einbau: «Holo» als Standard; Funken nur noch auf Wunsch */
 try{const mg=localStorage.getItem('heftli.holoMig');if(!mg){S.design='holo'}if(mg!=='2'){S.holoSpark=false;localStorage.setItem('heftli.holoMig','2');saveS()}}catch(e){}
-function renderLib(){renderLib0();holoStagger();holoRims()}
+/* Einflug nur beim Betreten der Bibliothek oder eines Ordners, nicht bei jedem Abgleich */
+HO.fresh=true;
+function renderLib(){renderLib0();const b=$('#libBody'),key=Lib.path.join('/');if(b)b.classList.toggle('enter',!!((HO.fresh||HO.key!==key)&&!(typeof VT!=='undefined'&&VT.busy)));HO.fresh=false;HO.key=key;holoStagger();holoRims()}
+try{new MutationObserver(()=>{if($('#vLib').hidden)HO.fresh=true}).observe($('#vLib'),{attributes:true,attributeFilter:['hidden']})}catch(e){}
 /* ===== Version 16: Tinte mit Vorhersage, Füller und Pinsel ===== */
 /* -- Vorhersage: zeichnet ein paar Millisekunden voraus, damit der Strich am Stift klebt -- */
 const PRD={cv:null,h:[],on:false};
@@ -4559,6 +4587,50 @@ function nibPr(D,ev,nx,ny,lx,ly){
   f=f*(.55+.45*pp/.6);let v=Math.round(clamp(f,0,1)*100);v=D.nv==null?v:Math.round(D.nv*.6+v*.4);D.nv=v;return Math.max(3,v)}
 function nibOpts(){const cur=penNib();return '<span class="vsep"></span>'+[['ball','nibBall'],['fountain','nibFount'],['brush','nibBrush']].map(([k,ic])=>`<button class="wd nibb ${cur===k?'on':''}" data-nib="${k}" title="${esc(t('nib_'+k))}">${icon(ic)}</button>`).join('')}
 function nibWire(o){o.querySelectorAll('[data-nib]').forEach(b=>b.onclick=()=>{S.tools.pen.nib=b.dataset.nib;saveS();buildOpts()})}
+/* ===== Version 17: fliessende Übergänge, Pencil-Vorschau ===== */
+/* -- Übergänge: das Heft wächst aus seinem Umschlag zur Seite und schrumpft beim Schliessen zurück -- */
+const VT={src:null,at:0,busy:false};
+const vtOk=()=>!!document.startViewTransition&&S.holoFx!==false&&!(matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)&&!(navigator.webdriver&&!window.__holoDemo);
+document.addEventListener('pointerdown',e=>{const t=e.target.closest&&e.target.closest('.tile,.ccard');if(t&&!e.target.closest('.more')){VT.src=t.querySelector('.cv,.ccv')||t;VT.at=performance.now()}},true);
+function vtName(el,n){if(el)el.style.viewTransitionName=n||''}
+function vtIn(el){if(!el||!el.isConnected)return false;const r=el.getBoundingClientRect();return r.width>8&&r.height>8&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth}
+async function vtRun(fn,from,toFn){
+  if(!vtOk()){await fn();return}
+  const src=vtIn(from)?from:null;let dst=null;
+  vtName(src,'hcover');VT.busy=true;document.documentElement.classList.add('vt-on');
+  let tr;try{tr=document.startViewTransition(async()=>{vtName(src,'');await fn();dst=toFn?toFn():null;if(src&&vtIn(dst))vtName(dst,'hcover');else dst=null})}
+  catch(e){vtName(src,'');VT.busy=false;document.documentElement.classList.remove('vt-on');await fn();return}
+  const done=()=>{vtName(dst,'');vtName(src,'');VT.busy=false;document.documentElement.classList.remove('vt-on')};
+  tr.finished.then(done,done);
+  await tr.updateCallbackDone;
+}
+function vtPage(i){const pg=E.nb&&E.nb.pages[i];const ps=pg&&E.ps.get(pg.id);return ps?ps.wrap:null}
+function vtTile(id){if(!id)return null;const a=[...$$('#libBody [data-nb]')].filter(e=>e.dataset.nb===id).map(e=>e.querySelector('.cv,.ccv')||e);return a.find(vtIn)||null}
+async function closeEditor(keepView){
+  if(keepView||!E.nb||$('#vEd').hidden||!vtOk())return closeEditor0(keepView);
+  const id=E.nb.id;let cur=0;try{cur=curPageIdx()}catch(e){}
+  finishText();try{await flush()}catch(e){}
+  await vtRun(()=>closeEditor0(false),vtPage(cur),()=>vtTile(id));
+}
+const _showSettings=showSettings,_leaveSettings=leaveSettings;
+showSettings=function(from){if(!vtOk())return _showSettings(from);vtRun(()=>_showSettings(from))};
+leaveSettings=function(){if(!vtOk())return _leaveSettings();vtRun(()=>_leaveSettings())};
+
+/* -- Pencil-Vorschau: schwebt der Pencil über der Seite, zeigt ein Punkt Farbe und Breite (iPad Pro mit M2 oder neuer) -- */
+const HV={el:null,on:false};
+function hvEl(){if(!HV.el){const d=document.createElement('div');d.id='penHover';d.hidden=true;document.body.append(d);HV.el=d}return HV.el}
+function hvHide(){if(HV.on){HV.el.hidden=true;HV.on=false}}
+function hvShow(e){
+  const k=E.tool,ts=S.tools[k];if(!ts||(k!=='pen'&&k!=='hl'))return hvHide();
+  const d=hvEl(),w=Math.max((ts.w||2)*E.z*(k==='hl'?1:1),5),c=ts.c||'#000';
+  d.style.width=d.style.height=w.toFixed(1)+'px';d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';
+  d.style.background=k==='hl'?c+'66':c;d.classList.toggle('hl',k==='hl');d.hidden=false;HV.on=true;
+}
+desk.addEventListener('pointermove',e=>{
+  if(e.pointerType!=='pen'||e.buttons||S.hover===false||!E.nb||!e.target.closest||!e.target.closest('.page')||$('#vEd').hidden)return hvHide();
+  hvShow(e);
+},{passive:true});
+['pointerdown','pointerleave','pointercancel'].forEach(n=>desk.addEventListener(n,hvHide,{passive:true}));
 (async()=>{
   applyTheme();applyI18n();renderLib();nightApply();holoBoot();
   await initCloud();
