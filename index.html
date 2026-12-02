@@ -602,6 +602,20 @@ html.holo-still *{animation:none!important}
 .fxopt{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
 .fxcols{display:flex;gap:8px}.fxcols .sw{width:26px;height:26px}
 .selmenu .fxedit{display:flex;align-items:center;gap:5px;font-weight:600}.selmenu .fxedit svg{width:16px;height:16px}
+
+.exrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.xcard{display:flex;align-items:center;gap:12px;padding:12px 16px 12px 18px;border-radius:14px;text-align:left;background:var(--surface);border:1px solid var(--line);position:relative;overflow:hidden;min-height:66px;color:var(--ink)}
+.xcard .xbar{position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--xc)}
+.xmeta{display:grid;gap:3px;flex:1;min-width:0}.xmeta b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.xmeta small{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xnum{display:grid;justify-items:end;line-height:1}.xnum strong{font-size:28px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.xnum small{color:var(--muted);font-size:11px;margin-top:4px}
+.xcard.near .xnum strong{color:var(--accent)}.xcard.today .xnum em{font-style:normal;font-weight:700;font-size:15px;color:var(--accent)}
+.xadd{margin-left:auto;font-size:13px;color:var(--muted)!important;display:inline-flex;gap:6px;align-items:center;padding:6px 10px;align-self:center}.xadd svg{width:16px;height:16px}
+.xdlg{width:min(640px,94vw)!important}.xlist{display:grid;gap:8px}
+.xrow{display:grid;grid-template-columns:1.3fr auto 1fr auto;gap:8px;align-items:center}
+@media (max-width:600px){.xrow{grid-template-columns:1fr 1fr auto}.xrow [data-k=name]{grid-column:1/-1}}
+html.holo .xcard{background:var(--glass)!important;backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--rim)!important;box-shadow:inset 0 1px 0 var(--hi),0 10px 30px rgba(0,0,0,.22)!important}
+html.holo .xnum strong,html.holo .xmeta small{font-family:var(--f-display)}html.holo .xmeta small{font-family:var(--f-mono);font-size:11px}
+html.holo #libBody.enter .xcard{animation:hin .5s cubic-bezier(.2,.8,.2,1) both}
 </style>
 </head>
 <body data-layout="classic">
@@ -1224,6 +1238,10 @@ Object.assign(L.de,{tool_fx:'Formel',fxTitle:'Formel einfügen',fxEdit:'Formel b
 Object.assign(L.en,{tool_fx:'Formula',fxTitle:'Insert formula',fxEdit:'Edit formula',fxEditShort:'Formula',fxInsert:'Insert',fxSave:'Apply',fxPh:'LaTeX or the buttons below, e.g. \\int_0^1 x^2\\,dx = \\frac{1}{3}',fxLoading:'Loading the formula tool …',fxEmpty:'The preview appears here',fxOffline:'Formulas need an internet connection the first time.',fxErr:'This formula cannot be typeset. Check the braces.',fxStruct:'Structure',fxCalc:'Calculus',fxGreek:'Greek',fxRel:'Symbols'});
 Object.assign(L.fr,{tool_fx:'Formule',fxTitle:'Insérer une formule',fxEdit:'Modifier la formule',fxEditShort:'Formule',fxInsert:'Insérer',fxSave:'Appliquer',fxPh:'LaTeX ou les boutons ci-dessous, p. ex. \\int_0^1 x^2\\,dx = \\frac{1}{3}',fxLoading:'Chargement de l’outil formules …',fxEmpty:'L’aperçu s’affiche ici',fxOffline:'Les formules nécessitent Internet la première fois.',fxErr:'Impossible de composer cette formule. Vérifie les accolades.',fxStruct:'Structure',fxCalc:'Analyse',fxGreek:'Grec',fxRel:'Symboles'});
 Object.assign(L.it,{tool_fx:'Formula',fxTitle:'Inserisci formula',fxEdit:'Modifica formula',fxEditShort:'Formula',fxInsert:'Inserisci',fxSave:'Applica',fxPh:'LaTeX o i pulsanti qui sotto, es. \\int_0^1 x^2\\,dx = \\frac{1}{3}',fxLoading:'Caricamento dello strumento formule …',fxEmpty:'Qui appare l’anteprima',fxOffline:'Le formule richiedono Internet la prima volta.',fxErr:'Impossibile comporre questa formula. Controlla le parentesi.',fxStruct:'Struttura',fxCalc:'Analisi',fxGreek:'Greco',fxRel:'Simboli'});
+Object.assign(L.de,{exT:'Prüfungen',exP:'Trag deine Prüfungen ein. Auf der Startseite siehst du dann, wie viele Tage noch bleiben. Ein Tipp auf die Karte öffnet das passende Heft.',exSubj:'Fach, z. B. Analysis I',exNoNb:'Kein Heft',exNew:'Prüfung hinzufügen',exNone:'Noch keine Prüfungen.',exAdd:'Prüfung eintragen',exManage:'Prüfungen',exToday:'Heute',exDay:'Tag',exDays:'Tage',exUnnamed:'Prüfung',exName:'Name',exDate:'Datum',exSeries:'Serie',exTask:'Aufgabe',tpl_mm:'Millimeter',tpl_coord:'Koordinaten',tpl_ex:'Übungsblatt'});
+Object.assign(L.en,{exT:'Exams',exP:'Add your exams. The home screen then shows how many days are left. Tap a card to open the matching notebook.',exSubj:'Subject, e.g. Calculus I',exNoNb:'No notebook',exNew:'Add exam',exNone:'No exams yet.',exAdd:'Add exam',exManage:'Exams',exToday:'Today',exDay:'day',exDays:'days',exUnnamed:'Exam',exName:'Name',exDate:'Date',exSeries:'Sheet',exTask:'Problem',tpl_mm:'Millimetre',tpl_coord:'Coordinates',tpl_ex:'Exercise sheet'});
+Object.assign(L.fr,{exT:'Examens',exP:'Ajoute tes examens. L’accueil montre combien de jours il reste. Touche une carte pour ouvrir le cahier lié.',exSubj:'Matière, p. ex. Analyse I',exNoNb:'Aucun cahier',exNew:'Ajouter un examen',exNone:'Aucun examen.',exAdd:'Ajouter un examen',exManage:'Examens',exToday:'Aujourd’hui',exDay:'jour',exDays:'jours',exUnnamed:'Examen',exName:'Nom',exDate:'Date',exSeries:'Série',exTask:'Exercice',tpl_mm:'Millimétré',tpl_coord:'Repères',tpl_ex:'Feuille d’exercices'});
+Object.assign(L.it,{exT:'Esami',exP:'Inserisci i tuoi esami. La home mostra quanti giorni mancano. Tocca una scheda per aprire il quaderno collegato.',exSubj:'Materia, es. Analisi I',exNoNb:'Nessun quaderno',exNew:'Aggiungi esame',exNone:'Ancora nessun esame.',exAdd:'Aggiungi esame',exManage:'Esami',exToday:'Oggi',exDay:'giorno',exDays:'giorni',exUnnamed:'Esame',exName:'Nome',exDate:'Data',exSeries:'Serie',exTask:'Esercizio',tpl_mm:'Millimetrata',tpl_coord:'Assi',tpl_ex:'Foglio esercizi'});
 function t(k,v){let s=(L[S.lang]||L.de)[k];if(s==null)s=L.de[k];if(s==null)s=k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s}
 
 /* =========================================================
@@ -1679,6 +1697,7 @@ function subscribeLib(){
     for(const ch of (first?qs.docs.map(d=>({type:'added',doc:d})):qs.docChanges())){
       const d=ch.doc,id=d.id;
       if(id==='plan'){Lib.plan=ch.type==='removed'?[]:((d.data()||{}).slots||[]);continue}
+      if(id==='exams'){Lib.exams=ch.type==='removed'?[]:((d.data()||{}).list||[]);continue}
       if(id==='lib'){Lib.folders=ch.type==='removed'?[]:((d.data()||{}).folders||[]);continue}
       if(!id.startsWith('nb_'))continue;const nid=id.slice(3);
       Lib.trash.delete(nid);if(ch.type==='removed'||!d.exists)Lib.nbs.delete(nid);else{const v=d.data();if(v&&v.trash){Lib.nbs.delete(nid);Lib.trash.set(nid,v)}else Lib.nbs.set(nid,v)}
@@ -4111,6 +4130,12 @@ Object.assign(ICONS,{
    Jedes Update hängt OBEN einen Eintrag an: {v:<Zahl>,d:'JJJJ-MM-TT',items:[{ic,t:{de,en,fr,it},h:{de,en,fr,it}}]}
    t = Titel, h = so benutzt man es. Die Meldung erscheint einmal pro Gerät nach dem Update. */
 const NEWS=[
+ {v:19,d:'2026-12-02',items:[
+  {ic:'cal',t:{de:'Prüfungen im Blick',en:'Exams at a glance',fr:'Examens en vue',it:'Esami sotto controllo'},
+   h:{de:'Tippe auf der Startseite neben der Begrüssung auf «Prüfung eintragen». Gib Fach und Datum ein und wähle das passende Heft. Danach zeigt die Startseite für jede Prüfung, wie viele Tage noch bleiben, in der letzten Woche hervorgehoben. Ein Tipp auf die Karte öffnet das Heft dort, wo du aufgehört hast. Die Liste ist auf iPad und Mac gleich.',en:'On the home screen, tap “Add exam” next to the greeting. Enter subject and date and pick the matching notebook. The home screen then shows how many days are left for each exam, highlighted in the final week. Tap a card to open the notebook where you left off. The list is the same on iPad and Mac.',fr:'Sur l’accueil, touche « Ajouter un examen » à côté du message de bienvenue. Indique matière, date et cahier. L’accueil affiche ensuite le nombre de jours restants. Une carte ouvre le cahier.',it:'Nella home tocca «Aggiungi esame» accanto al saluto. Inserisci materia, data e quaderno. La home mostra poi quanti giorni mancano. Una scheda apre il quaderno.'}},
+  {ic:'pages',t:{de:'Neue Vorlagen fürs Studium',en:'New study templates',fr:'Nouveaux modèles pour les études',it:'Nuovi modelli per lo studio'},
+   h:{de:'Beim neuen Heft und unter «⋯» › «Vorlage ändern» gibt es jetzt Millimeterpapier, sechs Koordinatensysteme pro Seite für Funktionsgraphen und ein Übungsblatt mit Feldern für Name, Datum, Serie und Aufgabe über einem Karoraster. Im PDF sieht alles gleich aus.',en:'When creating a notebook and under “⋯” › “Change template” you now find millimetre paper, six coordinate systems per page for function graphs, and an exercise sheet with fields for name, date, sheet and problem above a grid. The PDF looks the same.',fr:'Nouveaux modèles : papier millimétré, six repères par page pour les graphes et une feuille d’exercices avec champs nom, date, série et exercice.',it:'Nuovi modelli: carta millimetrata, sei sistemi di assi per pagina e un foglio esercizi con campi per nome, data, serie ed esercizio.'}},
+ ]},
  {v:18,d:'2026-12-02',items:[
   {ic:'fx',t:{de:'Formeln wie gedruckt',en:'Print-quality formulas',fr:'Formules comme imprimées',it:'Formule come stampate'},
    h:{de:'Tippe in der Werkzeugleiste auf Σ. Schreib die Formel in LaTeX oder setz sie mit den Knöpfen zusammen: Bruch, Wurzel, Integral, Summe, Grenzwert, Matrix, griechische Buchstaben und Zeichen wie ℝ oder ⇒. Die Vorschau zeigt sofort, wie es aussieht. Mit «Einfügen» landet die Formel auf der Seite, du kannst sie verschieben und grösser ziehen. Tippe sie mit dem Lasso an und wähle «Formel», um sie zu ändern, oder tippe eine Farbe, um sie umzufärben. Im PDF bleibt sie gestochen scharf.',en:'Tap Σ in the toolbar. Type the formula in LaTeX or build it with the buttons: fraction, root, integral, sum, limit, matrix, Greek letters and symbols such as ℝ or ⇒. The preview shows the result right away. “Insert” puts it on the page, where you can move and resize it. Select it with the lasso and choose “Formula” to edit it, or tap a colour to recolour it. It stays crisp in the PDF.',fr:'Touche Σ dans la barre d’outils. Écris la formule en LaTeX ou compose-la avec les boutons : fraction, racine, intégrale, somme, limite, matrice, lettres grecques. L’aperçu s’affiche aussitôt. Avec le lasso, choisis « Formule » pour la modifier.',it:'Tocca Σ nella barra degli strumenti. Scrivi la formula in LaTeX o componila con i pulsanti: frazione, radice, integrale, somma, limite, matrice, lettere greche. L’anteprima appare subito. Con il lazo scegli «Formula» per modificarla.'}},
@@ -4539,7 +4564,7 @@ function holoSet(on,light){
   h.classList.toggle('holo-still',HO.on&&S.holoFx===false);holoRims();
 }
 /* Leuchtender Rand nur dort, wo er etwas bedeutet: die «Weitermachen»-Karte */
-function holoRims(){$$('.ccard.big').forEach(e=>e.classList.toggle('rim',HO.on));$$('.ccard,.card,.dlg,.hero').forEach(e=>e.classList.toggle('spot',HO.on))}
+function holoRims(){$$('.ccard.big').forEach(e=>e.classList.toggle('rim',HO.on));$$('.ccard,.card,.dlg,.hero,.xcard').forEach(e=>e.classList.toggle('spot',HO.on))}
 /* Licht folgt dem Zeiger (Karten-Rand, Hefte) */
 document.addEventListener('pointermove',e=>{if(!HO.on||e.pointerType==='touch'||S.holoFx===false)return;
   const t=e.target.closest&&e.target.closest('.spot,.tile .cv');
@@ -4750,6 +4775,72 @@ const _recolorSel=recolorSel;
 recolorSel=function(c){const its=E.sel?selItems():[];const fx=its.filter(i=>i.t==='i'&&i.tex);
   if(fx.length===1&&its.length===1){if(fx[0].fc!==c)fxPlace(fx[0].tex,c,fx[0].fs||16,{pid:E.sel.pid,it:fx[0]});return}
   _recolorSel(c)};
+/* ===== Version 19: Prüfungen im Blick, Vorlagen fürs Studium ===== */
+/* -- Prüfungen: Countdown auf der Startseite, verknüpft mit einem Heft, synchron über alle Geräte -- */
+Lib.exams=[];
+const examRef=()=>C.col.doc('exams');
+async function examSave(list){Lib.exams=list;try{await dbw(()=>examRef().set({list}))}catch(e){toast(dbErr(e))}}
+function exDays(ds){const d=new Date(ds+'T00:00:00');if(isNaN(d))return null;const n=new Date();n.setHours(0,0,0,0);return Math.round((d-n)/864e5)}
+function examsSoon(){return (Lib.exams||[]).map(x=>({...x,dl:exDays(x.date)})).filter(x=>x.dl!=null&&x.dl>=0).sort((a,b)=>a.dl-b.dl)}
+function examsRow(){
+  const list=examsSoon().slice(0,4);if(!list.length)return null;
+  const w=document.createElement('div');w.className='exrow';
+  list.forEach(x=>{const m=x.nb&&Lib.nbs.get(x.nb);const b=document.createElement('button');b.className='xcard'+(x.dl<=7?' near':'')+(x.dl===0?' today':'');
+    b.style.setProperty('--xc',m&&m.cover||'var(--accent)');
+    const ds=new Date(x.date+'T00:00:00').toLocaleDateString(loc(),{weekday:'short',day:'numeric',month:'short'});
+    b.innerHTML=`<i class="xbar"></i><span class="xmeta"><b>${esc(x.name||t('exUnnamed'))}</b><small>${esc(ds)}${m?' · '+esc(m.title||''):''}</small></span><span class="xnum">${x.dl===0?`<em>${esc(t('exToday'))}</em>`:`<strong>${x.dl}</strong><small>${esc(t(x.dl===1?'exDay':'exDays'))}</small>`}</span>`;
+    b.onclick=()=>{if(m)openNb(x.nb,posOf(x.nb));else examDialog()};w.append(b)});
+  return w;
+}
+const _homeHead=homeHead;
+homeHead=function(all){const w=_homeHead(all);const g=w.querySelector('.hgreet');
+  const add=document.createElement('button');add.className='ghost xadd';add.innerHTML=icon('cal')+'<span>'+esc(t(Lib.exams&&Lib.exams.length?'exManage':'exAdd'))+'</span>';add.onclick=()=>examDialog();g&&g.append(add);
+  const r=examsRow();if(r){const h=document.createElement('h3');h.textContent=t('exT');g.after(h,r)}
+  return w};
+async function examDialog(){
+  let list=(Lib.exams||[]).map(x=>({...x}));
+  const nbs=[...Lib.nbs.entries()].filter(([,m])=>!m.trash).sort((a,b)=>(a[1].title||'').localeCompare(b[1].title||'',S.lang));
+  const today=new Date();const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+  const rowH=(x,i)=>`<div class="xrow" data-n="${i}"><input type="text" data-k="name" value="${esc(x.name||'')}" placeholder="${esc(t('exSubj'))}"><input type="date" data-k="date" value="${esc(x.date||'')}"><select data-k="nb"><option value="">${esc(t('exNoNb'))}</option>${nbs.map(([id,m])=>`<option value="${esc(id)}" ${x.nb===id?'selected':''}>${esc(m.title||t('untitled'))}</option>`).join('')}</select><button type="button" class="ghost" data-del aria-label="✕">✕</button></div>`;
+  const f=await dialog(`<h2 class="fxh">${icon('cal')}<span>${esc(t('exT'))}</span></h2><p class="small" style="margin:0">${esc(t('exP'))}</p><div class="xlist"></div><div class="row"><button type="button" id="xAdd">${icon('plus')}<span>${esc(t('exNew'))}</span></button></div>`,{okLabel:t('save'),onOpen:f=>{
+    f.classList.add('xdlg');const box=f.querySelector('.xlist');
+    const paint=()=>{box.innerHTML=list.map(rowH).join('')||`<p class="small muted" style="margin:0">${esc(t('exNone'))}</p>`;
+      box.querySelectorAll('.xrow').forEach(r=>{const i=+r.dataset.n;r.querySelectorAll('[data-k]').forEach(inp=>inp.oninput=inp.onchange=()=>{list[i][inp.dataset.k]=inp.value});
+        r.querySelector('[data-del]').onclick=()=>{list.splice(i,1);paint()}})};
+    paint();
+    f.querySelector('#xAdd').onclick=()=>{const d=new Date(today);d.setDate(d.getDate()+21);const nb=Lib.nbs.has(E.id)?E.id:'';list.push({id:uid(),name:'',date:iso(d),nb});paint();const ins=box.querySelectorAll('.xrow input[data-k="name"]');ins[ins.length-1]?.focus()};
+    if(!list.length)f.querySelector('#xAdd').click();
+  }});
+  if(!f)return;
+  list=list.filter(x=>(x.name||'').trim()||x.nb).map(x=>({id:x.id||uid(),name:(x.name||'').trim(),date:x.date,nb:x.nb||''})).filter(x=>exDays(x.date)!=null);
+  await examSave(list);renderLib();
+}
+
+/* -- Vorlagen: Millimeterpapier, Koordinatensysteme, Übungsblatt -- */
+TPLS.splice(TPLS.indexOf('dots')+1,0,'mm','coord','ex');
+const _tplOps=tplOps;
+tplOps=function(tpl,w,h,paper,date){
+  if(tpl!=='mm'&&tpl!=='coord'&&tpl!=='ex')return _tplOps(tpl,w,h,paper,date);
+  const dark=paper==='dark',c=dark?'#ffffff':'#3c5a8a',a=dark?.16:.22,mm=2.8346,o={lines:[],dots:[],texts:[]};
+  const L=(x1,y1,x2,y2,wd=.6,col=c,al=a)=>o.lines.push([x1,y1,x2,y2,wd,col,al]);
+  if(tpl==='mm'){const oc=dark?'#ffb37a':'#d9822b',m0=10*mm,nx=Math.floor((w-2*m0)/mm),ny=Math.floor((h-2*m0)/mm),x0=(w-nx*mm)/2,y0=(h-ny*mm)/2;
+    const st=i=>i%10===0?[.7,dark?.4:.55]:i%5===0?[.42,dark?.28:.38]:[.2,dark?.16:.22];
+    for(let i=0;i<=nx;i++){const [wd,al]=st(i);L(x0+i*mm,y0,x0+i*mm,y0+ny*mm,wd,oc,al)}
+    for(let j=0;j<=ny;j++){const [wd,al]=st(j);L(x0,y0+j*mm,x0+nx*mm,y0+j*mm,wd,oc,al)}}
+  else if(tpl==='coord'){const pad=28,gap=22,top=40,cs=Math.min((w-2*pad-gap)/2,(h-top-pad-2*gap)/3),g=5*mm,n=Math.floor(cs/g),sz=n*g,ox=(w-2*sz-gap)/2,ax=dark?.5:.62;
+    for(let r=0;r<3;r++)for(let k=0;k<2;k++){const x0=ox+k*(sz+gap),y0=top+r*(sz+gap),half=Math.floor(n/2)*g;
+      for(let i=0;i<=n;i++){L(x0+i*g,y0,x0+i*g,y0+sz,.35,c,a*.8);L(x0,y0+i*g,x0+sz,y0+i*g,.35,c,a*.8)}
+      const cx=x0+half,cy=y0+sz-half;L(x0,cy,x0+sz+6,cy,.9,c,ax);L(cx,y0+sz,cx,y0-6,.9,c,ax);
+      L(x0+sz+6,cy,x0+sz+1,cy-3,.9,c,ax);L(x0+sz+6,cy,x0+sz+1,cy+3,.9,c,ax);L(cx,y0-6,cx-3,y0-1,.9,c,ax);L(cx,y0-6,cx+3,y0-1,.9,c,ax);
+      o.texts.push([x0+sz-2,cy+12,'x',9,c,ax]);o.texts.push([cx+5,y0+4,'y',9,c,ax])}}
+  else{const tc=dark?.6:.75,f1=w*.56;
+    o.texts.push([40,42,t('exName'),9,c,tc]);L(40+38,44,f1-16,44,.7,c,a*1.6);
+    o.texts.push([f1,42,t('exDate'),9,c,tc]);L(f1+40,44,w-40,44,.7,c,a*1.6);
+    o.texts.push([40,72,t('exSeries'),9,c,tc]);L(40+38,74,f1-16,74,.7,c,a*1.6);
+    o.texts.push([f1,72,t('exTask'),9,c,tc]);L(f1+48,74,w-40,74,.7,c,a*1.6);
+    L(28,92,w-28,92,1.1,c,a*2);const g=5*mm;for(let y=92+g;y<h-24;y+=g)L(28,y,w-28,y,.4);for(let x=28+g;x<w-28;x+=g)L(x,92,x,h-24-((h-24-92)%g),.4)}
+  return o;
+};
 (async()=>{
   applyTheme();applyI18n();renderLib();nightApply();holoBoot();
   await initCloud();
