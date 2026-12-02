@@ -1022,6 +1022,65 @@ html.holo .tcq{background:var(--glass3);border-color:var(--rim)}
 .dux svg,.duaddrow svg,.duics svg{width:16px;height:16px}
 @media (max-width:600px){.duline .lslbl{min-width:0}.duto{width:136px}.dugrid{grid-template-columns:1fr}}
 html.holo .duitem{background:var(--glass3);border-color:var(--rim)}
+
+.lzcard{display:grid;grid-template-columns:minmax(150px,auto) minmax(210px,1fr) minmax(170px,250px);gap:26px;align-items:center;padding:16px 22px;border-radius:14px;background:var(--surface);border:1px solid var(--line);cursor:pointer;color:var(--ink);max-width:940px;transition:border-color .15s}
+.lzcard:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.lzcard:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lztot{display:grid;gap:3px;align-content:center;min-width:0}
+.lztot strong{font-size:26px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.1}
+.lztot small,.lzhead small{color:var(--muted);font-size:12px}
+.lzd.up{color:#2f9e6a!important}
+.lzstk{color:var(--accent)!important;font-weight:600}
+.lzgw{display:grid;gap:4px;margin-top:5px}
+.lzgoal{display:block;height:6px;border-radius:3px;background:var(--soft);overflow:hidden;width:100%;max-width:170px}
+.lzgoal i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.lzgw.full .lzgoal i{background:#2f9e6a}
+.lzbars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;height:88px}
+.lzbars.big{height:190px;margin:2px 0 0;padding-top:20px}
+.lzb{display:flex;flex-direction:column;gap:6px;height:100%;min-width:0}
+.lzc{flex:1;position:relative;min-height:0}
+.lzc::before{content:'';position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,26px);height:3px;border-radius:2px;background:var(--soft)}
+.lzbars.big .lzc::before{width:min(100%,40px)}
+.lzst{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,26px);display:flex;flex-direction:column-reverse;border-radius:6px;overflow:hidden;gap:1px}
+.lzbars.big .lzst{width:min(100%,40px);border-radius:7px}
+.lzst b{display:block;min-height:2px}
+.lzb em{position:absolute;left:-6px;right:-6px;text-align:center;font-style:normal;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lzb>span{text-align:center;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lzb.on>span{color:var(--accent);font-weight:700}
+.lzb.fut{opacity:.4}
+.lzsub{display:grid;gap:8px;align-content:center;min-width:0}
+.lzsub p{margin:0}
+.lzs{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:9px;align-items:center;font-size:13px}
+.lzs i,.lzrow>i{width:10px;height:10px;border-radius:50%}
+.lzs span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lzs b{font-weight:600;font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--muted)}
+.lzdlg{width:640px;max-width:min(640px,96vw)!important}
+.lznav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-2px 0 0;padding:2px;border:1px solid var(--line);border-radius:12px}
+.lznav b{font-weight:600;font-size:14px}
+.lznav button{padding:3px 14px;font-size:22px;line-height:1.1;min-width:44px}
+.lznav button:disabled{opacity:.3}
+.lzhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.lzhead strong{font-size:30px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.lzgoalrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lzgoalrow input{width:74px}
+.lzgp{flex:1;min-width:170px;display:flex}
+.lzgp .lzgw{display:flex;align-items:center;gap:10px;margin:0;flex:1}
+.lzgp .lzgoal{max-width:none;flex:1}
+.lzgp small{white-space:nowrap}
+.lzlist{display:grid;gap:12px;max-height:min(34vh,320px);overflow:auto;padding:2px}
+.lzrow{display:grid;grid-template-columns:10px minmax(0,1fr) 7.6em;gap:12px;align-items:center}
+.lzrow div{display:grid;gap:3px;min-width:0}
+.lzrow b{font-weight:600;font-size:14px}
+.lzrow small{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lzrow strong{font-variant-numeric:tabular-nums;font-size:14px;font-weight:600;text-align:right;white-space:nowrap}
+.lzbar{display:block;height:4px;border-radius:2px;background:var(--soft);overflow:hidden;margin-top:2px}
+.lzbar i{display:block;height:100%;border-radius:2px}
+.lzhow{margin:0}
+@media (max-width:800px){.lzcard{grid-template-columns:minmax(140px,auto) minmax(0,1fr);gap:18px}.lzsub{grid-column:1/-1}}
+@media (max-width:480px){.lzcard{grid-template-columns:1fr;padding:14px 16px}.lzbars.big{height:160px}.lzrow{grid-template-columns:10px minmax(0,1fr) auto}}
+html.holo .lzcard{background:var(--glass)!important;backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--rim)!important;box-shadow:inset 0 1px 0 var(--hi),0 10px 30px rgba(0,0,0,.22)!important}
+html.holo .lzcard:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--rim))!important}
+html.holo .lznav{border-color:var(--rim)}
 </style>
 </head>
 <body data-layout="classic">
@@ -1882,6 +1941,23 @@ Object.assign(L.it,{duT:'Consegne',duP:'Inserisci quando devi consegnare ogni se
  duDone:'Consegnato',duUndo:'Annulla',duDoneS:'consegnato · {d}',duSkipS:'niente da consegnare questa settimana',duOverS:'scaduta',duOverQ:'Scadenza {d}: consegnato?',duMin:'min',duHrs:'h',
  duOpen:'Apri quaderno',duPdf:'Crea PDF di consegna',duSkip:'Niente da consegnare questa settimana',duEdit:'Modifica scadenze',duMoreL:'Altro',duUnnamed:'Corso',
  duGreet1:'1 consegna oggi',duGreet:'{n} consegne oggi',duAuto:'«{n}» spuntato come consegnato',duAsk:'Consegna settimanale? Salva la scadenza.',duAskBtn:'Aggiungi scadenza',duMenu:'Scadenza di consegna …',duNoNb:'Non c’è ancora un quaderno per questo corso. Scegline uno.'});
+
+Object.assign(L.de,{lzT:'Lernzeit',lzWeek:'diese Woche',lzWeekOf:'KW {w} · {a} – {b}',lzThis:'Diese Woche',lzLast:'Letzte Woche',lzPrev:'Vorherige Woche',lzNext:'Nächste Woche',
+ lzDelta:'{s} zur Vorwoche',lzSame:'gleich viel wie letzte Woche',lzM:'{m} Min.',lzH:'{h} Std.',lzHM:'{h} Std. {m} Min.',lzGoal:'Wochenziel',lzGoalU:'Std.',lzGoalP:'{p} % von {g} Std.',
+ lzNone:'Diese Woche noch keine Lernzeit.',lzNoneW:'In dieser Woche keine Lernzeit.',lzMore:'+ {n} weitere',lzStreak:'{n} Tage in Folge',lzToday:'{t} gelernt',lzOther:'Gelöschte Hefte',
+ lzHow:'Gezählt wird, solange ein Heft offen ist und du schreibst, liest oder aufnimmst. Nach 3 Minuten ohne Eingabe pausiert die Zählung. iPad und Mac werden zusammengezählt, gleichzeitige Zeit nur einmal. Fächer kommen aus deinen Abgaben und Ordnern.'});
+Object.assign(L.en,{lzT:'Study time',lzWeek:'this week',lzWeekOf:'Week {w} · {a} – {b}',lzThis:'This week',lzLast:'Last week',lzPrev:'Previous week',lzNext:'Next week',
+ lzDelta:'{s} vs. last week',lzSame:'same as last week',lzM:'{m} min',lzH:'{h} h',lzHM:'{h} h {m} min',lzGoal:'Weekly goal',lzGoalU:'h',lzGoalP:'{p}% of {g} h',
+ lzNone:'No study time yet this week.',lzNoneW:'No study time that week.',lzMore:'+ {n} more',lzStreak:'{n} days in a row',lzToday:'{t} studied',lzOther:'Deleted notebooks',
+ lzHow:'Time counts while a notebook is open and you write, read or record. Counting pauses after 3 minutes without input. iPad and Mac are added up, with overlapping time counted once. Courses come from your deadlines and folders.'});
+Object.assign(L.fr,{lzT:'Temps d’étude',lzWeek:'cette semaine',lzWeekOf:'Semaine {w} · {a} – {b}',lzThis:'Cette semaine',lzLast:'Semaine passée',lzPrev:'Semaine précédente',lzNext:'Semaine suivante',
+ lzDelta:'{s} par rapport à la semaine passée',lzSame:'autant que la semaine passée',lzM:'{m} min',lzH:'{h} h',lzHM:'{h} h {m} min',lzGoal:'Objectif hebdo',lzGoalU:'h',lzGoalP:'{p} % de {g} h',
+ lzNone:'Pas encore de temps d’étude cette semaine.',lzNoneW:'Pas de temps d’étude cette semaine-là.',lzMore:'+ {n} autres',lzStreak:'{n} jours d’affilée',lzToday:'{t} d’étude',lzOther:'Cahiers supprimés',
+ lzHow:'Le temps compte tant qu’un cahier est ouvert et que tu écris, lis ou enregistres. Le comptage s’arrête après 3 minutes sans action. iPad et Mac s’additionnent, le temps simultané ne compte qu’une fois. Les cours viennent de tes rendus et de tes dossiers.'});
+Object.assign(L.it,{lzT:'Tempo di studio',lzWeek:'questa settimana',lzWeekOf:'Settimana {w} · {a} – {b}',lzThis:'Questa settimana',lzLast:'Settimana scorsa',lzPrev:'Settimana precedente',lzNext:'Settimana successiva',
+ lzDelta:'{s} rispetto alla settimana scorsa',lzSame:'come la settimana scorsa',lzM:'{m} min',lzH:'{h} h',lzHM:'{h} h {m} min',lzGoal:'Obiettivo settimanale',lzGoalU:'h',lzGoalP:'{p}% di {g} h',
+ lzNone:'Ancora nessun tempo di studio questa settimana.',lzNoneW:'Nessun tempo di studio in quella settimana.',lzMore:'+ altri {n}',lzStreak:'{n} giorni di fila',lzToday:'{t} di studio',lzOther:'Quaderni eliminati',
+ lzHow:'Il tempo conta finché un quaderno è aperto e scrivi, leggi o registri. Il conteggio si ferma dopo 3 minuti senza input. iPad e Mac vengono sommati, il tempo in contemporanea conta una volta sola. I corsi vengono dalle tue consegne e cartelle.'});
 function t(k,v){let s=(L[S.lang]||L.de)[k];if(s==null)s=L.de[k];if(s==null)s=k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s}
 
 /* =========================================================
@@ -2341,6 +2417,7 @@ function subscribeLib(){
       if(id==='elements'){Lib.els=ch.type==='removed'?[]:((d.data()||{}).list||[]);if($('#elPanel'))elRender();continue}
       if(id==='practice'){const v=ch.type==='removed'?{}:(d.data()||{});if(ch.type!=='removed'&&(v.rev||0)<(Lib.px.rev||0))continue;Lib.px={list:v.list||[],rev:v.rev||0};pxRefresh();continue}
       if(id==='due'){const v=ch.type==='removed'?{}:(d.data()||{});if(ch.type!=='removed'&&(v.rev||0)<(Lib.due.rev||0))continue;Lib.due={list:v.list||[],done:v.done||{},rev:v.rev||0};continue}
+      if(id.startsWith('lz_')){const dev=id.slice(3);const v=ch.type==='removed'?null:(d.data()||{});if(v)Lib.lz.set(dev,v);else Lib.lz.delete(dev);if(v&&dev===LZT.dev)lzAdopt(v);continue}
       if(id==='spick'){const v=ch.type==='removed'?{}:(d.data()||{});if(ch.type!=='removed'&&(v.rev||0)<(Lib.spk.rev||0))continue;Lib.spk={sheets:v.sheets||[],cur:v.cur||null,rev:v.rev||0};if($('#spk'))spkRender();continue}
       if(id==='lib'){Lib.folders=ch.type==='removed'?[]:((d.data()||{}).folders||[]);continue}
       if(!id.startsWith('nb_'))continue;const nid=id.slice(3);
@@ -4777,6 +4854,12 @@ Object.assign(ICONS,{
    Jedes Update hängt OBEN einen Eintrag an: {v:<Zahl>,d:'JJJJ-MM-TT',items:[{ic,t:{de,en,fr,it},h:{de,en,fr,it}}]}
    t = Titel, h = so benutzt man es. Die Meldung erscheint einmal pro Gerät nach dem Update. */
 const NEWS=[
+ {v:40,d:'2026-12-02',items:[
+  {ic:'lz',t:{de:'Lernzeit',en:'Study time',fr:'Temps d’étude',it:'Tempo di studio'},
+   h:{de:'Heftli zählt jetzt automatisch, wie lange du lernst: solange ein Heft offen ist und du schreibst, liest oder aufnimmst. Nach 3 Minuten ohne Eingabe pausiert die Zählung. Auf der Startseite siehst du unter «Weitermachen» deine Woche als Balken nach Fächern, mit dem Vergleich zur Vorwoche und deinen Tagen in Folge. Tippe darauf (oder ⌘K › «Lernzeit») für frühere Wochen, die Zeit pro Heft und ein Wochenziel in Stunden. Die Fächer kommen aus deinen Abgaben und Ordnern. iPad und Mac werden zusammengezählt, gleichzeitiges Lernen auf beiden zählt nur einmal.',
+      en:'Heftli now tracks how long you study, automatically: while a notebook is open and you write, read or record. Counting pauses after 3 minutes without input. Under “Pick up where you left off” on the start page you see your week as bars by course, compared with last week and with your streak of days. Tap it (or ⌘K › “Study time”) for earlier weeks, the time per notebook and a weekly goal in hours. Courses come from your deadlines and folders. iPad and Mac are added up, and studying on both at once counts only once.',
+      fr:'Heftli compte maintenant automatiquement combien de temps tu étudies : tant qu’un cahier est ouvert et que tu écris, lis ou enregistres. Le comptage s’arrête après 3 minutes sans action. Sur la page d’accueil, sous « Reprendre », tu vois ta semaine en barres par cours, comparée à la semaine passée, avec tes jours d’affilée. Touche-la (ou ⌘K › « Temps d’étude ») pour les semaines précédentes, le temps par cahier et un objectif hebdomadaire en heures. Les cours viennent de tes rendus et de tes dossiers. iPad et Mac s’additionnent, et étudier sur les deux en même temps ne compte qu’une fois.',
+      it:'Heftli ora conta automaticamente quanto studi: finché un quaderno è aperto e scrivi, leggi o registri. Il conteggio si ferma dopo 3 minuti senza input. Nella pagina iniziale, sotto «Riprendi», vedi la tua settimana in barre per corso, con il confronto con la settimana scorsa e i giorni di fila. Toccala (o ⌘K › «Tempo di studio») per le settimane precedenti, il tempo per quaderno e un obiettivo settimanale in ore. I corsi vengono dalle tue consegne e cartelle. iPad e Mac vengono sommati, e studiare su entrambi insieme conta una volta sola.'}}]},
  {v:39,d:'2026-12-02',items:[
   {ic:'due',t:{de:'Abgaben im Blick',en:'Deadlines at a glance',fr:'Rendus en vue',it:'Consegne sotto controllo'},
    h:{de:'Tippe auf der Startseite auf «Abgaben» (oder ⌘K › «Abgaben») und trag ein, wann du jede Woche abgeben musst, zum Beispiel Analysis jeden Donnerstag um 18:00, verknüpft mit einem Heft oder Ordner. Die Startseite zeigt dann, was als Nächstes fällig ist, mit Countdown und Häkchen. Sobald du das Abgabe-PDF erstellst, wird die Abgabe automatisch abgehakt. «In Kalender» übernimmt alle Termine mit Erinnerung einen Tag und drei Stunden vorher in deinen Kalender, so wirst du auch erinnert, wenn Heftli zu ist.',
@@ -8102,6 +8185,168 @@ ckCommands=function(){const c=_ckCommands39();
   c.push({g:'cmd',ic:'due',label:t('duT'),fn:()=>dueDialog(),kw:'abgabe abgaben termin frist deadline serie due date devoir consegna scadenza kalender calendar',b:1});
   if(E.nb&&!$('#vEd').hidden){const id=E.nb.id;c.push({g:'cmd',ic:'due',label:t('duMenu').replace(/\s*…$/,''),fn:()=>dueDialog({nb:id}),kw:'abgabetermin frist deadline serie',b:0})}
   return c};
+/* ===== Version 40: Lernzeit ===== */
+/* Zählt automatisch die Zeit, in der in einem Heft geschrieben, gelesen oder aufgenommen wird.
+   Pro Gerät ein Dokument 'lz_<Gerät>' {d:{'JJJJ-MM-TT':{heftId:Sekunden}},m:{'JJJJ-MM-TT':'540-595,610-700'},g,ga,rev}.
+   m hält die aktiven Minuten fest, damit gleichzeitiges Lernen auf iPad und Mac nicht doppelt zählt. */
+Object.assign(ICONS,{lz:'<path d="M4 20h16"/><rect x="5.5" y="11" width="3" height="6" rx="1"/><rect x="10.5" y="6" width="3" height="11" rx="1"/><rect x="15.5" y="9" width="3" height="8" rx="1"/>'});
+const LZT={dev:'',act:0,last:0,mine:{d:{},m:{},g:0,ga:0,rev:0},dirty:0,saveT:0,goalT:0,syncAt:0};
+Lib.lz=new Map();
+(function(){
+  let ok=false;try{LZT.dev=localStorage.getItem('heftli.dev')||'';if(!LZT.dev){LZT.dev=uid();localStorage.setItem('heftli.dev',LZT.dev)}ok=localStorage.getItem('heftli.dev')===LZT.dev}catch(e){}
+  if(!ok){let h=0;for(const ch of navigator.userAgent||'x')h=(h*31+ch.charCodeAt(0))>>>0;LZT.dev='v'+h.toString(36)}
+  try{const v=JSON.parse(localStorage.getItem('heftli.lz')||'null');if(v&&v.d)LZT.mine=Object.assign({d:{},m:{},g:0,ga:0,rev:0},v)}catch(e){}
+})();
+const lzRef=()=>C.col.doc('lz_'+LZT.dev);
+const lzIso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const lzRanges=s=>String(s||'').split(',').map(x=>x.split('-').map(Number)).filter(r=>r.length===2&&r[0]>=0&&r[1]>r[0]&&r[1]<=1440);
+function lzMerge(L){L.sort((x,y)=>x[0]-y[0]);const o=[];for(const r of L){const p=o[o.length-1];if(p&&r[0]<=p[1])p[1]=Math.max(p[1],r[1]);else o.push([r[0],r[1]])}return o}
+const lzRstr=L=>L.map(r=>r[0]+'-'+r[1]).join(',');
+function lzLocal(){try{localStorage.setItem('heftli.lz',JSON.stringify(LZT.mine))}catch(e){}}
+function lzAdd(nb,sec,now=new Date()){
+  if(!nb||!(sec>0))return;const k=lzIso(now);const day=LZT.mine.d[k]||(LZT.mine.d[k]={});day[nb]=Math.round((day[nb]||0)+sec);
+  const mn=now.getHours()*60+now.getMinutes();const a=Math.max(0,Math.floor(mn-sec/60+now.getSeconds()/60));
+  LZT.mine.m[k]=lzRstr(lzMerge([...lzRanges(LZT.mine.m[k]),[Math.min(a,mn),mn+1]]));
+  LZT.dirty=1;clearTimeout(LZT.saveT);LZT.saveT=setTimeout(lzLocal,4000);if(Date.now()-LZT.syncAt>10*60e3)lzSync();
+}
+async function lzSync(){
+  if(!LZT.dirty||typeof C==='undefined'||!C||!C.col)return;LZT.dirty=0;LZT.syncAt=Date.now();
+  const lim=lzIso(new Date(Date.now()-400*864e5));for(const o of [LZT.mine.d,LZT.mine.m])Object.keys(o).forEach(k=>{if(k<lim)delete o[k]});
+  LZT.mine.rev=(LZT.mine.rev||0)+1;lzLocal();
+  try{await dbw(()=>lzRef().set({d:structuredClone(LZT.mine.d),m:structuredClone(LZT.mine.m),g:+LZT.mine.g||0,ga:+LZT.mine.ga||0,rev:LZT.mine.rev,at:Date.now()}))}catch(e){console.warn(e);LZT.dirty=1}
+}
+/* eigenes Dokument aus der Cloud übernehmen, falls hier Daten fehlen (z. B. nach gelöschtem Browser-Speicher) */
+function lzAdopt(v){
+  if(!v||!v.d)return;const M=LZT.mine;
+  for(const k in v.d){const r=v.d[k]||{};const day=M.d[k]||(M.d[k]={});for(const nb in r)if((+r[nb]||0)>(day[nb]||0))day[nb]=+r[nb]}
+  for(const k in (v.m||{}))M.m[k]=lzRstr(lzMerge([...lzRanges(M.m[k]),...lzRanges(v.m[k])]));
+  if((+v.ga||0)>(+M.ga||0)){M.g=+v.g||0;M.ga=+v.ga}
+  M.rev=Math.max(M.rev||0,+v.rev||0);lzLocal();
+}
+function lzActive(){const now=Date.now();return now-LZT.act<3*60e3||!!(typeof AU!=='undefined'&&AU.rec)||(typeof TM!=='undefined'&&TM.end>now&&TM.kind==='focus')}
+function lzTick(){
+  const now=Date.now();const dt=LZT.last?Math.min(45,(now-LZT.last)/1000):0;LZT.last=now;
+  if(!(dt>0)||!E.nb||$('#vEd').hidden||document.hidden||!lzActive())return;lzAdd(E.nb.id,dt);
+}
+['pointerdown','keydown','wheel','touchstart'].forEach(n=>document.addEventListener(n,()=>{LZT.act=Date.now()},{capture:true,passive:true}));
+{const dk=$('#desk');if(dk)dk.addEventListener('scroll',()=>{LZT.act=Date.now()},{passive:true})}
+setInterval(lzTick,15000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){lzTick();lzLocal();lzSync()}else LZT.last=Date.now()});
+window.addEventListener('pagehide',()=>{lzTick();lzLocal()});
+const _closeEditor40=closeEditor;
+closeEditor=async function(...a){try{lzTick()}catch(e){}const r=await _closeEditor40.apply(this,a);try{lzLocal();lzSync()}catch(e){}return r};
+
+/* --- Auswertung --- */
+function lzAll(){const m=new Map();Lib.lz.forEach((v,dev)=>{if(dev!==LZT.dev&&v&&v.d)m.set(dev,v)});m.set(LZT.dev,LZT.mine);return m}
+/* Tagessumme ohne Doppelzählung: Minuten, in denen mehrere Geräte gleichzeitig aktiv waren, zählen einmal; Hefte anteilig */
+const lzLen=L=>L.reduce((a,r)=>a+r[1]-r[0],0);
+function lzDay(k,all=lzAll()){
+  const raw={};let rs=0,each=0;const rg=[];
+  all.forEach(v=>{const day=v.d&&v.d[k];if(!day)return;for(const nb in day){const s=+day[nb]||0;if(s>0){raw[nb]=(raw[nb]||0)+s;rs+=s}}
+    const R=lzMerge(lzRanges(v.m&&v.m[k]));if(R.length){rg.push(...R);each+=lzLen(R)}});
+  if(!rs)return {tot:0,nb:{}};
+  const ov=rg.length?Math.max(0,each-lzLen(lzMerge(rg)))*60:0;
+  const tot=Math.max(Math.min(rs,60),rs-ov);const f=tot/rs;const nb={};for(const id in raw)nb[id]=raw[id]*f;
+  return {tot,nb};
+}
+const LZ_PAL=['#7c9cff','#f2a65a','#4fc4a0','#e57ab0','#b18cf2','#e3c452','#62bde3','#ef7d6b'];
+const LZ_SEM=/^((hs|fs|ws|ss|wise|sose)\s*\d{2,4}|\d{4}(\s*[\/-]\s*\d{2,4})?|(\d+\.?\s*)?semester(\s*\d+)?|sem\.?\s*\d+)$/i;
+/* Fach eines Hefts: Abgabe-Fach, sonst der Ordner, in dem sich die Hefte unterscheiden (Semester-Ordner werden übersprungen) */
+function lzCtx(){
+  const kids=new Map();const add=(pk,ck)=>{let s=kids.get(pk);if(!s)kids.set(pk,s=new Set());s.add(ck)};
+  Lib.nbs.forEach((m,id)=>{const f=(m&&m.folder)||[];for(let i=0;i<=f.length;i++)add(pathKey(f.slice(0,i)),i<f.length?'f:'+f[i]:'n:'+id)});
+  (Lib.folders||[]).forEach(f=>{for(let i=0;i<f.length;i++)add(pathKey(f.slice(0,i)),'f:'+f[i])});
+  return {kids,memo:new Map()};
+}
+function lzSubj(nbId,X=lzCtx()){
+  if(X.memo.has(nbId))return X.memo.get(nbId);
+  const m=Lib.nbs.get(nbId);let r;
+  if(!m||m.trash)r={k:'?',name:t('lzOther'),c:'#8b909e'};
+  else{
+    const cs=typeof duOf==='function'?duOf(nbId):[];const cn=cs.find(c=>(c.name||'').trim());
+    const f=m.folder||[];
+    if(cn)r={name:cn.name.trim(),c:null};
+    else if(f.length){let i=0;while(i<f.length-1&&((X.kids.get(pathKey(f.slice(0,i)))||new Set()).size<=1||LZ_SEM.test(String(f[i]).trim())))i++;r={name:f[i],c:null}}
+    else r={name:m.title||t('untitled'),c:null};
+    r.k='s:'+String(r.name).trim().toLowerCase();
+  }
+  X.memo.set(nbId,r);return r;
+}
+function lzWeek(off=0){
+  const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7)-7*off);
+  const all=lzAll(),X=lzCtx();const days=[];const subj=new Map();let tot=0;
+  for(let i=0;i<7;i++){const x=new Date(d);x.setDate(d.getDate()+i);const k=lzIso(x);const D=lzDay(k,all);const parts=new Map();
+    for(const nb in D.nb){const v=D.nb[nb];if(!(v>0))continue;const S0=lzSubj(nb,X);parts.set(S0.k,(parts.get(S0.k)||0)+v);
+      let e=subj.get(S0.k);if(!e){e={...S0,sec:0,nbs:new Map()};subj.set(S0.k,e)}e.sec+=v;e.nbs.set(nb,(e.nbs.get(nb)||0)+v)}
+    days.push({k,date:x,sec:D.tot,parts});tot+=D.tot}
+  const list=[...subj.values()].sort((a,b)=>b.sec-a.sec);
+  const used=new Set();
+  list.forEach(e=>{let c=e.c;if(!c||used.has(c)){let h=0;for(const ch of e.k)h=(h*31+ch.charCodeAt(0))>>>0;for(let j=0;j<LZ_PAL.length;j++){c=LZ_PAL[(h+j)%LZ_PAL.length];if(!used.has(c))break}}e.c=c;used.add(c)});
+  return {start:d,days,tot,subj:list};
+}
+function lzFmt(sec){const m=Math.round(sec/60);if(m<60)return t('lzM',{m});const h=Math.floor(m/60),r=m%60;return r?t('lzHM',{h,m:r}):t('lzH',{h})}
+function lzFmtS(sec){const m=Math.round(sec/60);if(m<60)return t('lzM',{m});return Math.floor(m/60)+':'+String(m%60).padStart(2,'0')+' h'}
+function lzToday(){return lzDay(lzIso(new Date())).tot}
+/* Tage in Folge mit mindestens 15 Minuten */
+function lzStreak(){const all=lzAll();const d=new Date();d.setHours(12,0,0,0);const ok=()=>lzDay(lzIso(d),all).tot>=15*60;
+  if(!ok())d.setDate(d.getDate()-1);let n=0;while(n<400&&ok()){n++;d.setDate(d.getDate()-1)}return n}
+function lzGoal(){let g=+LZT.mine.g||0,ga=+LZT.mine.ga||0;Lib.lz.forEach((v,dev)=>{if(dev!==LZT.dev&&v&&(+v.ga||0)>ga){ga=+v.ga;g=+v.g||0}});return g}
+function lzSetGoal(v){LZT.mine.g=v;LZT.mine.ga=Date.now();LZT.dirty=1;lzLocal();clearTimeout(LZT.goalT);LZT.goalT=setTimeout(()=>lzSync(),1500)}
+function lzBars(W,big){
+  const max=Math.max(big?3600:1800,...W.days.map(d=>d.sec));const today=lzIso(new Date());const col=new Map(W.subj.map(e=>[e.k,e.c]));const ord=new Map(W.subj.map((e,i)=>[e.k,i]));
+  const now=new Date();
+  return W.days.map(d=>{const segs=[...d.parts.entries()].sort((a,b)=>ord.get(a[0])-ord.get(b[0]));
+    const lab=d.date.toLocaleDateString(loc(),{weekday:'short'}).replace(/\.$/,'');const h=d.sec?Math.max(4,Math.round(d.sec/max*100)):0;
+    return `<div class="lzb${d.k===today?' on':''}${d.date>now?' fut':''}${d.sec?'':' zero'}" title="${esc(d.date.toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long'})+': '+lzFmt(d.sec))}"><div class="lzc"><i class="lzst" style="height:${h}%">${segs.map(([k,v])=>`<b style="flex:${Math.round(v)};background:${esc(col.get(k)||'#8b909e')}"></b>`).join('')}</i>${big&&d.sec>=60?`<em style="bottom:calc(${h}% + 4px)">${esc(lzFmtS(d.sec))}</em>`:''}</div><span>${esc(lab)}</span></div>`}).join('');
+}
+function lzDelta(W,P){if(!P.tot)return '';const d=W.tot-P.tot;if(Math.abs(d)<60)return `<small class="lzd">${esc(t('lzSame'))}</small>`;
+  return `<small class="lzd ${d>0?'up':'down'}">${esc(t('lzDelta',{s:(d>0?'+':'−')+lzFmt(Math.abs(d))}))}</small>`}
+function lzGoalHtml(sec,g){if(!g)return '';const p=Math.round(sec/(g*3600)*100);
+  return `<span class="lzgw${p>=100?' full':''}"><span class="lzgoal"><i style="width:${Math.min(100,p)}%"></i></span><small>${esc(t('lzGoalP',{p,g}))}</small></span>`}
+
+/* --- Startseite --- */
+function lzSection(){
+  const W=lzWeek(0),P=lzWeek(1);if(W.tot+P.tot<5*60)return null;
+  const goal=lzGoal(),stk=lzStreak();const el=document.createElement('div');el.className='lzcard';el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label',t('lzT'));
+  const top=W.subj.slice(0,3);
+  el.innerHTML=`<div class="lztot"><strong>${esc(lzFmt(W.tot))}</strong><small>${esc(t('lzWeek'))}</small>${lzDelta(W,P)}${lzGoalHtml(W.tot,goal)}${stk>=2?`<small class="lzstk">${esc(t('lzStreak',{n:stk}))}</small>`:''}</div>
+    <div class="lzbars">${lzBars(W,false)}</div>
+    <div class="lzsub">${top.length?top.map(e=>`<div class="lzs"><i style="background:${esc(e.c)}"></i><span>${esc(e.name)}</span><b>${esc(lzFmt(e.sec))}</b></div>`).join(''):`<p class="small muted">${esc(t('lzNone'))}</p>`}${W.subj.length>3?`<small class="muted">${esc(t('lzMore',{n:W.subj.length-3}))}</small>`:''}</div>`;
+  el.onclick=()=>lzDialog();el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();lzDialog()}};
+  const h=document.createElement('h3');h.textContent=t('lzT');return [h,el];
+}
+const _homeHead40=homeHead;
+homeHead=function(all){const w=_homeHead40(all);try{
+  const sec=lzSection();if(sec){const c=w.querySelector('.cont');if(c)c.after(...sec);else w.append(...sec)}
+  const td=lzToday();const sp=w.querySelector('.hgreet span.muted');if(sp&&td>=60)sp.textContent+=' · '+t('lzToday',{t:lzFmt(td)});
+}catch(e){console.warn(e)}return w};
+
+/* --- Dialog mit Wochen, Fächern und Ziel --- */
+async function lzDialog(){
+  lzTick();let off=0;
+  const html=`<h2 class="fxh">${icon('lz')}<span>${esc(t('lzT'))}</span></h2>
+    <div class="lznav"><button type="button" class="ghost" data-w="1" aria-label="${esc(t('lzPrev'))}" title="${esc(t('lzPrev'))}">‹</button><b class="lzwk"></b><button type="button" class="ghost" data-w="-1" aria-label="${esc(t('lzNext'))}" title="${esc(t('lzNext'))}">›</button></div>
+    <div class="lzhead"></div><div class="lzbars big"></div>
+    <label class="lzgoalrow"><span class="lslbl">${esc(t('lzGoal'))}</span><input type="number" name="goal" min="0" max="80" step="1" inputmode="numeric" value="${lzGoal()||''}" placeholder="–"><span class="muted">${esc(t('lzGoalU'))}</span><span class="lzgp"></span></label>
+    <div class="lzlist"></div><p class="small muted lzhow">${esc(t('lzHow'))}</p>`;
+  await dialog(html,{okLabel:t('close'),noCancel:true,onOpen:f=>{f.classList.add('lzdlg');
+    const paint=()=>{const W=lzWeek(off),P=lzWeek(off+1);const end=new Date(W.start);end.setDate(end.getDate()+6);
+      const fm=d=>d.toLocaleDateString(loc(),{day:'numeric',month:'short'});
+      f.querySelector('.lzwk').textContent=off===0?t('lzThis'):off===1?t('lzLast'):t('lzWeekOf',{w:isoWeek(W.start),a:fm(W.start),b:fm(end)});
+      f.querySelector('[data-w="-1"]').disabled=off===0;
+      const stk=off===0?lzStreak():0;
+      f.querySelector('.lzhead').innerHTML=`<strong>${esc(lzFmt(W.tot))}</strong>${lzDelta(W,P)}${stk>=2?`<small class="lzstk">${esc(t('lzStreak',{n:stk}))}</small>`:''}`;
+      f.querySelector('.lzbars').innerHTML=lzBars(W,true);
+      const g=Math.max(0,Math.min(80,Math.round(+f.goal.value||0)));f.querySelector('.lzgp').innerHTML=lzGoalHtml(W.tot,g);
+      const mx=Math.max(1,...W.subj.map(e=>e.sec));
+      f.querySelector('.lzlist').innerHTML=W.subj.length?W.subj.map(e=>`<div class="lzrow"><i style="background:${esc(e.c)}"></i><div><b>${esc(e.name)}</b><small>${esc([...e.nbs.entries()].sort((a,b)=>b[1]-a[1]).slice(0,4).map(([id,v])=>((Lib.nbs.get(id)||{}).title||t('lzOther'))+' '+lzFmt(v)).join(' · '))}</small><span class="lzbar"><i style="width:${Math.round(e.sec/mx*100)}%;background:${esc(e.c)}"></i></span></div><strong>${esc(lzFmt(e.sec))}</strong></div>`).join(''):`<p class="small muted">${esc(t(off?'lzNoneW':'lzNone'))}</p>`};
+    f.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{off=Math.max(0,off+ +b.dataset.w);paint()});
+    f.goal.addEventListener('input',()=>{const v=Math.max(0,Math.min(80,Math.round(+f.goal.value||0)));if(v!==lzGoal())lzSetGoal(v);paint()});
+    paint()}});
+  if(!$('#vLib').hidden)renderLib();
+}
+const _ckCommands40=ckCommands;
+ckCommands=function(){const c=_ckCommands40();c.push({g:'cmd',ic:'lz',label:t('lzT'),fn:()=>lzDialog(),kw:'lernzeit statistik zeit woche wochenziel study time stats week goal temps étude semaine tempo studio settimana',b:0});return c};
 (async()=>{
   applyTheme();applyI18n();renderLib();nightApply();holoBoot();
   await initCloud();
