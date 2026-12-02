@@ -1081,6 +1081,38 @@ html.holo .duitem{background:var(--glass3);border-color:var(--rim)}
 html.holo .lzcard{background:var(--glass)!important;backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--rim)!important;box-shadow:inset 0 1px 0 var(--hi),0 10px 30px rgba(0,0,0,.22)!important}
 html.holo .lzcard:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--rim))!important}
 html.holo .lznav{border-color:var(--rim)}
+
+.pudlg{width:600px;max-width:min(600px,96vw)!important}
+.pup{margin:-4px 0 0}
+.pustats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pustats>div{display:grid;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.pustats b{font-size:26px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
+.pustats span{font-size:13px;font-weight:600}
+.pustats small{color:var(--muted);font-size:11.5px}
+.pustats .n b{color:#2f9e6a}.pustats .g b{color:var(--muted)}
+.pumap{display:flex;gap:1px;height:16px;border-radius:5px;overflow:hidden}
+.pumap i{flex:1;min-width:1px;background:color-mix(in srgb,var(--muted) 28%,transparent)}
+.pumap i.c{background:#e0a43a}.pumap i.n{background:#2f9e6a}.pumap i.g{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--red) 70%,transparent) 0 3px,transparent 3px 5px)}
+.pulegend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:-4px}
+.pulegend span::before{content:'';display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:color-mix(in srgb,var(--muted) 28%,transparent)}
+.pulegend .c::before{background:#e0a43a}.pulegend .n::before{background:#2f9e6a}.pulegend .g::before{background:color-mix(in srgb,var(--red) 70%,transparent)}
+.puruns{display:grid;gap:6px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#2f9e6a 10%,transparent);border:1px solid color-mix(in srgb,#2f9e6a 30%,transparent)}
+.puruns div{display:flex;gap:10px;align-items:baseline;min-width:0;font-size:13px}
+.puruns b{white-space:nowrap;color:#2f9e6a;font-weight:600}
+.puruns span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.pudrop{display:flex;gap:9px;align-items:center;font-size:13.5px}
+.pudrop input{width:18px;height:18px;accent-color:var(--accent)}
+.pukeep{margin:0}
+.puaskdlg{width:520px;max-width:min(520px,96vw)!important}
+.puask{display:flex;gap:14px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.puask img,.puask .puph{width:56px;height:72px;object-fit:cover;object-position:top;border-radius:6px;border:1px solid var(--line);background:#fff;flex:none}
+.puask .puph{display:grid;place-items:center;background:var(--soft);color:var(--accent)}.puask .puph svg{width:24px;height:24px}
+.puask div{display:grid;gap:3px;min-width:0}.puask b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.puask small{color:var(--muted);font-size:12px}
+.th.punew{position:relative}
+.th.punew::after{content:'NEU';position:absolute;top:6px;right:6px;font-size:9px;font-weight:700;letter-spacing:.06em;padding:2px 5px;border-radius:5px;background:#2f9e6a;color:#fff}
+html[lang=en] .th.punew::after{content:'NEW'}html[lang=fr] .th.punew::after{content:'NOUV.'}html[lang=it] .th.punew::after{content:'NUOVA'}
+@media (max-width:520px){.pustats{gap:6px}.pustats>div{padding:10px}.pustats b{font-size:21px}}
+html.holo .pustats>div,html.holo .puask{background:var(--glass3);border-color:var(--rim)}
 </style>
 </head>
 <body data-layout="classic">
@@ -1958,6 +1990,51 @@ Object.assign(L.it,{lzT:'Tempo di studio',lzWeek:'questa settimana',lzWeekOf:'Se
  lzDelta:'{s} rispetto alla settimana scorsa',lzSame:'come la settimana scorsa',lzM:'{m} min',lzH:'{h} h',lzHM:'{h} h {m} min',lzGoal:'Obiettivo settimanale',lzGoalU:'h',lzGoalP:'{p}% di {g} h',
  lzNone:'Ancora nessun tempo di studio questa settimana.',lzNoneW:'Nessun tempo di studio in quella settimana.',lzMore:'+ altri {n}',lzStreak:'{n} giorni di fila',lzToday:'{t} di studio',lzOther:'Quaderni eliminati',
  lzHow:'Il tempo conta finché un quaderno è aperto e scrivi, leggi o registri. Il conteggio si ferma dopo 3 minuti senza input. iPad e Mac vengono sommati, il tempo in contemporanea conta una volta sola. I corsi vengono dalle tue consegne e cartelle.'});
+
+Object.assign(L.de,{puMenu:'Neue PDF-Version …',puT:'Neue PDF-Version',puP:'Heftli hat «{f}» mit diesem Heft verglichen. Deine Notizen bleiben auf den passenden Seiten.',
+ puKeep:'wiedererkannt',puChanged:'davon {n} mit geändertem Inhalt',puNewL:'neue Seiten',puGoneL:'entfallen',puGoneN:'{n} mit Notizen bleiben erhalten',
+ puLK:'gleich',puLC:'geändert',puLN:'neu',puLG:'entfällt',puPg:'S. {a}',puPgs:'S. {a}–{b}',puMoreRuns:'+ {n} weitere Stellen',
+ puDrop:'Entfallene Seiten ohne Notizen entfernen ({n})',puUndo:'Die alte Version bleibt im Heft gespeichert, «Rückgängig» stellt alles wieder her.',puApply:'Aktualisieren',
+ puWork:'PDF wird verglichen …',puWorkN:'PDF wird verglichen … {a} / {n}',puSame:'Dieses PDF ist schon so im Heft. Es gibt nichts zu aktualisieren.',
+ puNoMatch:'In diesem PDF hat Heftli keine Seite des Hefts wiedererkannt. Es ist wohl keine neue Version davon.',puAppend:'Als Seiten anhängen',
+ puDone:'PDF aktualisiert: {n} neue Seiten',puDone1:'PDF aktualisiert: 1 neue Seite',puDone0:'PDF aktualisiert',puShow:'Zeigen',
+ puAsk:'Neue Version eines Hefts?',puAskP:'Dieses PDF sieht aus wie eine neue Version von diesem Heft. Heftli kann es dort einsetzen: Deine Notizen bleiben auf den richtigen Seiten, neue Seiten kommen dazu.',
+ puAskN:'{n} Seiten',puAskYes:'Ins Heft übernehmen',puAskNo:'Als neues Heft',
+ puAskIn:'Neue Version erkannt',puAskInP:'Dieses PDF sieht aus wie eine neue Version des PDFs in diesem Heft. Soll Heftli es ersetzen und deine Notizen mitnehmen, oder die Seiten einfach hinten anhängen?',
+ puApplyQ:'Neue Version einsetzen',puAppendQ:'Hinten anhängen'});
+Object.assign(L.en,{puMenu:'New PDF version …',puT:'New PDF version',puP:'Heftli compared “{f}” with this notebook. Your notes stay on the matching pages.',
+ puKeep:'recognised',puChanged:'{n} of them with changed content',puNewL:'new pages',puGoneL:'removed',puGoneN:'{n} with notes are kept',
+ puLK:'same',puLC:'changed',puLN:'new',puLG:'removed',puPg:'p. {a}',puPgs:'pp. {a}–{b}',puMoreRuns:'+ {n} more places',
+ puDrop:'Remove dropped pages without notes ({n})',puUndo:'The old version stays saved in the notebook, and Undo restores everything.',puApply:'Update',
+ puWork:'Comparing PDF …',puWorkN:'Comparing PDF … {a} / {n}',puSame:'This PDF is already in the notebook. There is nothing to update.',
+ puNoMatch:'Heftli did not recognise any page of this notebook in the PDF. It is probably not a new version of it.',puAppend:'Append as pages',
+ puDone:'PDF updated: {n} new pages',puDone1:'PDF updated: 1 new page',puDone0:'PDF updated',puShow:'Show',
+ puAsk:'New version of a notebook?',puAskP:'This PDF looks like a new version of this notebook. Heftli can put it there: your notes stay on the right pages and new pages are added.',
+ puAskN:'{n} pages',puAskYes:'Update notebook',puAskNo:'New notebook',
+ puAskIn:'New version detected',puAskInP:'This PDF looks like a new version of the PDF in this notebook. Should Heftli replace it and keep your notes, or simply append the pages at the end?',
+ puApplyQ:'Use new version',puAppendQ:'Append at the end'});
+Object.assign(L.fr,{puMenu:'Nouvelle version du PDF …',puT:'Nouvelle version du PDF',puP:'Heftli a comparé « {f} » avec ce cahier. Tes notes restent sur les bonnes pages.',
+ puKeep:'reconnues',puChanged:'dont {n} au contenu modifié',puNewL:'nouvelles pages',puGoneL:'supprimées',puGoneN:'{n} avec notes sont conservées',
+ puLK:'identique',puLC:'modifiée',puLN:'nouvelle',puLG:'supprimée',puPg:'p. {a}',puPgs:'p. {a}–{b}',puMoreRuns:'+ {n} autres endroits',
+ puDrop:'Retirer les pages supprimées sans notes ({n})',puUndo:'L’ancienne version reste enregistrée dans le cahier, « Annuler » rétablit tout.',puApply:'Mettre à jour',
+ puWork:'Comparaison du PDF …',puWorkN:'Comparaison du PDF … {a} / {n}',puSame:'Ce PDF est déjà dans le cahier. Rien à mettre à jour.',
+ puNoMatch:'Heftli n’a reconnu aucune page du cahier dans ce PDF. Ce n’est sans doute pas une nouvelle version.',puAppend:'Ajouter comme pages',
+ puDone:'PDF mis à jour : {n} nouvelles pages',puDone1:'PDF mis à jour : 1 nouvelle page',puDone0:'PDF mis à jour',puShow:'Afficher',
+ puAsk:'Nouvelle version d’un cahier ?',puAskP:'Ce PDF ressemble à une nouvelle version de ce cahier. Heftli peut l’y mettre : tes notes restent sur les bonnes pages et les nouvelles pages s’ajoutent.',
+ puAskN:'{n} pages',puAskYes:'Mettre à jour le cahier',puAskNo:'Nouveau cahier',
+ puAskIn:'Nouvelle version détectée',puAskInP:'Ce PDF ressemble à une nouvelle version du PDF de ce cahier. Heftli doit-il le remplacer en gardant tes notes, ou simplement ajouter les pages à la fin ?',
+ puApplyQ:'Utiliser la nouvelle version',puAppendQ:'Ajouter à la fin'});
+Object.assign(L.it,{puMenu:'Nuova versione del PDF …',puT:'Nuova versione del PDF',puP:'Heftli ha confrontato «{f}» con questo quaderno. Le tue note restano sulle pagine giuste.',
+ puKeep:'riconosciute',puChanged:'di cui {n} con contenuto modificato',puNewL:'pagine nuove',puGoneL:'rimosse',puGoneN:'{n} con note vengono conservate',
+ puLK:'uguale',puLC:'modificata',puLN:'nuova',puLG:'rimossa',puPg:'p. {a}',puPgs:'pp. {a}–{b}',puMoreRuns:'+ altri {n} punti',
+ puDrop:'Togli le pagine rimosse senza note ({n})',puUndo:'La vecchia versione resta salvata nel quaderno, «Annulla» ripristina tutto.',puApply:'Aggiorna',
+ puWork:'Confronto del PDF …',puWorkN:'Confronto del PDF … {a} / {n}',puSame:'Questo PDF è già nel quaderno. Non c’è niente da aggiornare.',
+ puNoMatch:'Heftli non ha riconosciuto nessuna pagina del quaderno in questo PDF. Probabilmente non ne è una nuova versione.',puAppend:'Aggiungi come pagine',
+ puDone:'PDF aggiornato: {n} pagine nuove',puDone1:'PDF aggiornato: 1 pagina nuova',puDone0:'PDF aggiornato',puShow:'Mostra',
+ puAsk:'Nuova versione di un quaderno?',puAskP:'Questo PDF sembra una nuova versione di questo quaderno. Heftli può inserirlo lì: le tue note restano sulle pagine giuste e le pagine nuove si aggiungono.',
+ puAskN:'{n} pagine',puAskYes:'Aggiorna il quaderno',puAskNo:'Nuovo quaderno',
+ puAskIn:'Nuova versione riconosciuta',puAskInP:'Questo PDF sembra una nuova versione del PDF in questo quaderno. Heftli deve sostituirlo mantenendo le tue note, o aggiungere semplicemente le pagine alla fine?',
+ puApplyQ:'Usa la nuova versione',puAppendQ:'Aggiungi alla fine'});
 function t(k,v){let s=(L[S.lang]||L.de)[k];if(s==null)s=L.de[k];if(s==null)s=k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s}
 
 /* =========================================================
@@ -4854,7 +4931,13 @@ Object.assign(ICONS,{
    Jedes Update hängt OBEN einen Eintrag an: {v:<Zahl>,d:'JJJJ-MM-TT',items:[{ic,t:{de,en,fr,it},h:{de,en,fr,it}}]}
    t = Titel, h = so benutzt man es. Die Meldung erscheint einmal pro Gerät nach dem Update. */
 const NEWS=[
- {v:40,d:'2026-12-02',items:[
+ {v:41,d:'2026-12-03',items:[
+  {ic:'pdfup',t:{de:'Neue PDF-Version, Notizen bleiben',en:'New PDF version, notes stay',fr:'Nouvelle version du PDF, notes conservées',it:'Nuova versione del PDF, note conservate'},
+   h:{de:'Dein Prof lädt ein aktualisiertes Skript oder die Folien mit den neuen Wochen hoch? Zieh das neue PDF ins Heft oder wähl «…» › «Neue PDF-Version …». Heftli erkennt jede Seite am Text wieder (bei Scans am Bild): Deine Notizen bleiben auf der richtigen Seite, neue Seiten kommen an die passende Stelle und sind in der Seitenleiste mit «NEU» markiert. Seiten, die es nicht mehr gibt, bleiben mit deinen Notizen erhalten. Vorher zeigt dir Heftli, was gleich bleibt, was sich geändert hat und was neu ist. Importierst du in der Bibliothek ein PDF, das nach einer neuen Version aussieht, fragt Heftli nach. «Rückgängig» stellt alles wieder her.',
+      en:'Your professor uploads an updated script or the slides with the new weeks? Drag the new PDF into the notebook or choose “…” › “New PDF version …”. Heftli recognises every page by its text (scans by their image): your notes stay on the right page, new pages go to the right place and are marked “NEW” in the sidebar. Pages that no longer exist are kept with your notes. Before anything changes, Heftli shows you what stays the same, what changed and what is new. If you import a PDF in the library that looks like a new version, Heftli asks. Undo restores everything.',
+      fr:'Ton prof met en ligne un script mis à jour ou les diapos des nouvelles semaines ? Glisse le nouveau PDF dans le cahier ou choisis « … » › « Nouvelle version du PDF … ». Heftli reconnaît chaque page à son texte (les scans à leur image) : tes notes restent sur la bonne page, les nouvelles pages arrivent au bon endroit et sont marquées « NOUV. » dans la barre latérale. Les pages qui n’existent plus sont conservées avec tes notes. Avant tout changement, Heftli te montre ce qui reste, ce qui a changé et ce qui est nouveau. Si tu importes dans la bibliothèque un PDF qui ressemble à une nouvelle version, Heftli te le demande. « Annuler » rétablit tout.',
+      it:'Il prof carica uno script aggiornato o le slide con le nuove settimane? Trascina il nuovo PDF nel quaderno o scegli «…» › «Nuova versione del PDF …». Heftli riconosce ogni pagina dal testo (le scansioni dall’immagine): le tue note restano sulla pagina giusta, le pagine nuove finiscono al posto giusto e sono segnate «NUOVA» nella barra laterale. Le pagine che non esistono più restano con le tue note. Prima di cambiare qualcosa, Heftli ti mostra cosa resta uguale, cosa è cambiato e cosa è nuovo. Se importi nella libreria un PDF che sembra una nuova versione, Heftli te lo chiede. «Annulla» ripristina tutto.'}}]},
+ {v:40,d:'2026-12-03',items:[
   {ic:'lz',t:{de:'Lernzeit',en:'Study time',fr:'Temps d’étude',it:'Tempo di studio'},
    h:{de:'Heftli zählt jetzt automatisch, wie lange du lernst: solange ein Heft offen ist und du schreibst, liest oder aufnimmst. Nach 3 Minuten ohne Eingabe pausiert die Zählung. Auf der Startseite siehst du unter «Weitermachen» deine Woche als Balken nach Fächern, mit dem Vergleich zur Vorwoche und deinen Tagen in Folge. Tippe darauf (oder ⌘K › «Lernzeit») für frühere Wochen, die Zeit pro Heft und ein Wochenziel in Stunden. Die Fächer kommen aus deinen Abgaben und Ordnern. iPad und Mac werden zusammengezählt, gleichzeitiges Lernen auf beiden zählt nur einmal.',
       en:'Heftli now tracks how long you study, automatically: while a notebook is open and you write, read or record. Counting pauses after 3 minutes without input. Under “Pick up where you left off” on the start page you see your week as bars by course, compared with last week and with your streak of days. Tap it (or ⌘K › “Study time”) for earlier weeks, the time per notebook and a weekly goal in hours. Courses come from your deadlines and folders. iPad and Mac are added up, and studying on both at once counts only once.',
@@ -7885,7 +7968,7 @@ function tcSync(nb){
 }
 async function tcEntries(nb,prog){
   const todo=[];
-  for(let k=0;k<nb.srcs.length;k++){const s=nb.srcs[k];if(await tcHasOutline(nb,k))continue;if(!tcCacheGet(s.id||('x'+k),s.n))todo.push(k)}
+  for(let k=0;k<nb.srcs.length;k++){const s=nb.srcs[k];if(!puUsed(nb,k))continue;if(await tcHasOutline(nb,k))continue;if(!tcCacheGet(s.id||('x'+k),s.n))todo.push(k)}
   const tot=todo.reduce((a,k)=>a+Math.min(TC_MAXP,nb.srcs[k].n||0),0);let done=0;
   for(const k of todo){await tcDetectSrc(nb,k,a=>prog&&prog(Math.min(tot,done+a),tot));done+=Math.min(TC_MAXP,nb.srcs[k].n||0);if(E.nb!==nb)return null}
   return tcSync(nb);
@@ -8347,6 +8430,251 @@ async function lzDialog(){
 }
 const _ckCommands40=ckCommands;
 ckCommands=function(){const c=_ckCommands40();c.push({g:'cmd',ic:'lz',label:t('lzT'),fn:()=>lzDialog(),kw:'lernzeit statistik zeit woche wochenziel study time stats week goal temps étude semaine tempo studio settimana',b:0});return c};
+/* ===== Version 41: Neue PDF-Version, Notizen bleiben ===== */
+/* Setzt eine neuere Version des PDFs ins Heft ein (aktualisiertes Skript, Foliensatz mit neuen Wochen):
+   Seiten werden über ihren Text wiedererkannt (bei Scans über ein kleines Vorschaubild), die Reihenfolge bleibt erhalten.
+   Notizen bleiben auf der passenden Seite, neue Seiten kommen an die richtige Stelle, entfallene Seiten mit Notizen bleiben.
+   Die alte PDF-Quelle bleibt im Heft, damit «Rückgängig» und behaltene Seiten funktionieren. */
+Object.assign(ICONS,{pdfup:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M15.2 13.2a3.3 3.3 0 1 1-1-2.4"/><path d="M15.6 9.6v2h-2"/>'});
+const PU={busy:false,skip:false};
+const PU_W=/[\p{L}\p{N}]{2,}/gu;
+function puTok(s){const o=new Set();for(const m of String(s||'').toLowerCase().matchAll(PU_W)){const w=m[0];if(!/^\d+$/.test(w))o.add(w)}return o}
+function puJac(a,b){if(!a.size||!b.size)return 0;let c=0;const [x,y]=a.size<b.size?[a,b]:[b,a];for(const w of x)if(y.has(w))c++;return c/(a.size+b.size-c)}
+/* Dateinamen ohne Versionsangaben, Daten und laufende Nummer am Schluss */
+function puNorm(s){return String(s||'').toLowerCase().replace(/\.pdf$/,'').replace(/[_\-.,()\[\]{}+]+/g,' ')
+  .replace(/\b(v|ver|version|rev|vers)\s*\d+(\s\d+)*\b/g,' ').replace(/\b(final|finale|neu|new|updated|update|aktuell|korr|korrigiert|corrected|copy|kopie|draft|entwurf)\b/g,' ')
+  .replace(/\b\d{4}\s\d{2}\s\d{2}\b|\b\d{6,8}\b/g,' ').replace(/(\s\d{1,2})+\s*$/,' ').replace(/\s+/g,' ').trim()}
+function puSameName(a,b){a=puNorm(a);b=puNorm(b);if(!a||!b)return false;if(a===b)return a.length>=3;return Math.min(a.length,b.length)>=6&&(a.includes(b)||b.includes(a))}
+
+/* --- Zuordnung alte Seiten → neue Seiten (ordnungserhaltend, wie ein Diff) ---
+   A, B: Wort-Mengen je Seite; IA, IB: optionale Bild-Signaturen für Seiten ohne Text.
+   Liefert map (alter Index → neuer Index oder -1) und sim (Ähnlichkeit des Paars). */
+function puAlign(A,B,IA,IB){
+  const n=A.length,m=B.length;const map=new Int32Array(n).fill(-1),sim1=new Float32Array(n);
+  if(!n||!m)return {map,sim:sim1};
+  const df=new Map();for(const S of A)for(const w of S)df.set(w,(df.get(w)||0)+1);for(const S of B)for(const w of S)df.set(w,(df.get(w)||0)+1);
+  const N=n+m,lim=N>=10?Math.max(3,N*.4):Infinity;
+  const ids=new Map();const id=w=>{let k=ids.get(w);if(k==null){k=ids.size;ids.set(w,k)}return k};
+  const a=A.map(S=>Int32Array.from([...S].filter(w=>df.get(w)<=lim).map(id))),b=B.map(S=>Int32Array.from([...S].filter(w=>df.get(w)<=lim).map(id)));
+  const low=L=>L.length<2,short=(x,y)=>x.length<4||y.length<4;
+  if(n*m>6e6){/* sehr gross: beste Seite je alter Seite, dann längste aufsteigende Folge */
+    const best=[];const post=new Map();b.forEach((L,j)=>L.forEach(k=>{let p=post.get(k);if(!p)post.set(k,p=[]);p.push(j)}));const cnt=new Int32Array(m);
+    for(let i=0;i<n;i++){const L=a[i];if(low(L))continue;const tch=[];for(const k of L){const p=post.get(k);if(p)for(const j of p){if(!cnt[j])tch.push(j);cnt[j]++}}
+      let bj=-1,bs=0;for(const j of tch){const c=cnt[j];cnt[j]=0;if(low(b[j]))continue;const s=c/(L.length+b[j].length-c);if(short(L,b[j])&&s<.66)continue;if(s>bs){bs=s;bj=j}}if(bs>=.45)best.push([i,bj,bs])}
+    const tails=[],prev=new Int32Array(best.length).fill(-1),idx=[];
+    best.forEach((x,q)=>{let lo=0,hi=tails.length;while(lo<hi){const md=(lo+hi)>>1;if(tails[md]<x[1])lo=md+1;else hi=md}tails[lo]=x[1];idx[lo]=q;prev[q]=lo?idx[lo-1]:-1});
+    for(let q=idx[tails.length-1];q!=null&&q>=0;q=prev[q]){const [i,j,s]=best[q];map[i]=j;sim1[i]=s}
+    return {map,sim:sim1};
+  }
+  const sim=new Float32Array(n*m);const post=new Map();b.forEach((L,j)=>L.forEach(k=>{let p=post.get(k);if(!p)post.set(k,p=[]);p.push(j)}));const cnt=new Int32Array(m);
+  for(let i=0;i<n;i++){const L=a[i];if(low(L))continue;const tch=[];for(const k of L){const p=post.get(k);if(p)for(const j of p){if(!cnt[j])tch.push(j);cnt[j]++}}
+    for(const j of tch){const c=cnt[j];cnt[j]=0;if(low(b[j]))continue;const s=c/(L.length+b[j].length-c);if(short(L,b[j])&&s<.66)continue;sim[i*m+j]=s}}
+  if(IA&&IB)for(let i=0;i<n;i++){if(!low(a[i])||!IA[i])continue;for(let j=0;j<m;j++){if(!low(b[j])||!IB[j])continue;const c=puCorr(IA[i],IB[j]);if(c>=.86)sim[i*m+j]=c}}
+  const W=m+1,D=new Float32Array((n+1)*W),P=new Uint8Array((n+1)*W),T=.45;
+  for(let i=1;i<=n;i++){const r=i*W,r0=r-W,si=(i-1)*m;for(let j=1;j<=m;j++){let v=D[r0+j],p=1;const l=D[r+j-1];if(l>v){v=l;p=2}const s=sim[si+j-1];if(s>=T){const d=D[r0+j-1]+s;if(d>v){v=d;p=0}}D[r+j]=v;P[r+j]=p}}
+  for(let i=n,j=m;i>0&&j>0;){const p=P[i*W+j];if(p===0){map[i-1]=j-1;sim1[i-1]=sim[(i-1)*m+j-1];i--;j--}else if(p===1)i--;else j--}
+  /* Lücken gleicher Länge mit Seiten ohne Text (und ohne Bildvergleich) Seite für Seite zuordnen */
+  const anc=[[-1,-1]];for(let i=0;i<n;i++)if(map[i]>=0)anc.push([i,map[i]]);anc.push([n,m]);
+  for(let q=1;q<anc.length;q++){const [i0,j0]=anc[q-1],[i1,j1]=anc[q];const L=i1-i0-1;if(L<1||L!==j1-j0-1)continue;
+    let ok=true;for(let k=1;k<=L&&ok;k++)ok=low(a[i0+k])&&low(b[j0+k])&&!(IA&&IB&&IA[i0+k]&&IB[j0+k]);
+    if(ok&&anc.length>2)for(let k=1;k<=L;k++){map[i0+k]=j0+k;sim1[i0+k]=0}}
+  return {map,sim:sim1};
+}
+/* kleines Graustufen-Raster einer Seite, normiert (für Scans ohne Text) */
+async function puSig(doc,no){
+  const p=await doc.getPage(no);const v0=p.getViewport({scale:1});const vp=p.getViewport({scale:48/v0.width});
+  const c=document.createElement('canvas');c.width=Math.max(1,Math.round(vp.width));c.height=Math.max(1,Math.round(vp.height));const x=c.getContext('2d',{willReadFrequently:true});
+  x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await p.render({canvasContext:x,viewport:vp}).promise;p.cleanup();
+  const G=12,H=16,d=x.getImageData(0,0,c.width,c.height).data,v=new Float32Array(G*H),cn=new Float32Array(G*H);
+  for(let y=0;y<c.height;y++)for(let X=0;X<c.width;X++){const o=(y*c.width+X)*4;const k=Math.min(H-1,Math.floor(y/c.height*H))*G+Math.min(G-1,Math.floor(X/c.width*G));v[k]+=.3*d[o]+.59*d[o+1]+.11*d[o+2];cn[k]++}
+  let mu=0;for(let k=0;k<v.length;k++){v[k]/=cn[k]||1;mu+=v[k]}mu/=v.length;let sd=0;for(let k=0;k<v.length;k++){v[k]-=mu;sd+=v[k]*v[k]}sd=Math.sqrt(sd/v.length);
+  if(sd<2)return 'blank';for(let k=0;k<v.length;k++)v[k]/=sd;return v;
+}
+function puCorr(a,b){if(a==='blank'||b==='blank')return a===b?.9:0;let s=0;for(let k=0;k<a.length;k++)s+=a[k]*b[k];return s/a.length}
+
+/* --- neuer Seitenplan --- */
+function puSwap(p,inf,g){const q={...p,pdf:g,M:inf.M,txt:inf.txt};
+  if(p.pw){q.w=r1(inf.w+(p.w-p.pw));q.h=r1(inf.h+(p.h-p.ph));q.pw=inf.w;q.ph=inf.h}else{q.w=inf.w;q.h=inf.h}return q}
+function puFresh(inf,g,like){const q={id:uid(),w:inf.w,h:inf.h,tpl:'blank',paper:'white',pdf:g,M:inf.M,items:[],mark:false,txt:inf.txt};
+  if(like&&like.pw){q.pw=inf.w;q.ph=inf.h;q.w=r1(inf.w+(like.w-like.pw));q.h=r1(inf.h+(like.h-like.ph));q.tpl=like.tpl;q.paper=like.paper}return q}
+function puPlan(pages,olds,map,info,off,drop,gone){
+  const newOf=new Map();olds.forEach((g,i)=>{if(map[i]>=0)newOf.set(g,map[i])});
+  const out=[];let dropped=0;
+  for(const p of pages){
+    if(p.pdf!=null&&newOf.has(p.pdf)){out.push(puSwap(p,info[newOf.get(p.pdf)],off+newOf.get(p.pdf)));continue}
+    if(drop&&p.pdf!=null&&gone.has(p.pdf)&&!(p.items&&p.items.length)&&!p.mark&&!p.ttl){dropped++;continue}
+    out.push(p);
+  }
+  const used=new Set(newOf.values());const added=[];const m=info.length;
+  const first=g=>out.findIndex(p=>p.pdf===g),last=g=>{for(let k=out.length-1;k>=0;k--)if(out[k].pdf===g)return k;return -1};
+  for(let j=0;j<m;){
+    if(used.has(j)){j++;continue}
+    let j1=j;while(j1+1<m&&!used.has(j1+1))j1++;
+    let jn=j1+1;while(jn<m&&!used.has(jn))jn++;let jp=j-1;while(jp>=0&&!used.has(jp))jp--;
+    let pos,like=null;
+    if(jn<m){pos=first(off+jn);like=out[pos];while(pos>0&&out[pos-1].pdf!=null&&gone.has(out[pos-1].pdf))pos--}
+    else if(jp>=0){pos=last(off+jp);like=out[pos];pos++;while(pos<out.length&&out[pos].pdf==null)pos++}
+    else pos=out.length;
+    const run=[];for(let k=j;k<=j1;k++){const q=puFresh(info[k],off+k,like&&like.pdf!=null?like:null);run.push(q);added.push(q)}
+    out.splice(Math.max(0,pos),0,...run);j=j1+1;
+  }
+  return {pages:out,added,dropped};
+}
+
+/* gemeinsamer Seitenkopf (Kurs, Dozent), damit die Titel neuer Seiten lesbar bleiben */
+function puHdr(info){const W=info.map(p=>String(p.txt||'').split(/\s+/).filter(Boolean));const n=W.length;if(n<4)return [];const pre=[];let pool=W;
+  for(let k=0;k<14;k++){const c=new Map();for(const x of pool)if(x[k]!=null)c.set(x[k],(c.get(x[k])||0)+1);let bw=null,bc=0;c.forEach((v,w)=>{if(v>bc){bc=v;bw=w}});if(bc<n*.6)break;pre.push(bw);pool=pool.filter(x=>x[k]===bw)}
+  return pre}
+/* --- Ablauf im Heft --- */
+async function puRead(bytes,prog){
+  const doc=await pdfjsLib.getDocument({data:bytes.slice()}).promise;const out=[];
+  try{for(let i=1;i<=doc.numPages;i++){const p=await doc.getPage(i);const vp=p.getViewport({scale:1});let txt='';
+    try{const tc=await p.getTextContent();txt=tc.items.map(x=>x.str).join(' ').replace(/\s+/g,' ').slice(0,6000)}catch(e){}
+    out.push({w:r1(vp.width),h:r1(vp.height),M:invM(vp.transform),txt});p.cleanup();if(prog&&i%25===0)prog(i,doc.numPages)}}
+  finally{await doc.destroy()}
+  return out;
+}
+/* Text alter Seiten (ältere Hefte haben ihn nicht gespeichert) */
+async function puOldTxt(nb,g,p){if(p&&p.txt)return p.txt;try{const r=srcOf(nb,g);const doc=r&&await getPdfDoc(r.s);if(!doc)return '';const pg=await doc.getPage(r.i+1);const tc=await pg.getTextContent();return tc.items.map(x=>x.str).join(' ')}catch(e){return ''}}
+async function puRun(bytes,name){
+  const nb=E.nb;if(!nb||$('#vEd').hidden||PU.busy)return;PU.busy=true;
+  try{
+    toast(t('puWork'));
+    const info=await puRead(bytes,(a,n)=>toast(t('puWorkN',{a,n})));if(E.nb!==nb)return;
+    const byPdf=new Map();nb.pages.forEach(p=>{if(p.pdf!=null&&!byPdf.has(p.pdf))byPdf.set(p.pdf,p)});
+    const olds=[...byPdf.keys()];
+    if(!olds.length||!info.length){await puNoMatch(bytes,name);return}
+    const miss=olds.filter(g=>!byPdf.get(g).txt).length;const A=[];for(const g of olds)A.push(puTok(miss&&miss<=800?await puOldTxt(nb,g,byPdf.get(g)):byPdf.get(g).txt));const B=info.map(p=>puTok(p.txt));
+    let IA=null,IB=null;const lowA=A.filter(S=>S.size<6).length,lowB=B.filter(S=>S.size<6).length;
+    if(lowA&&lowB&&lowA<=400&&lowB<=400){try{
+      IA=[];for(let i=0;i<olds.length;i++){if(A[i].size>=6){IA.push(null);continue}const r=srcOf(nb,olds[i]);const doc=r&&await getPdfDoc(r.s);IA.push(doc?await puSig(doc,r.i+1):null)}
+      const nd=await pdfjsLib.getDocument({data:bytes.slice()}).promise;IB=[];for(let j=0;j<info.length;j++)IB.push(B[j].size<6?await puSig(nd,j+1):null);await nd.destroy();
+    }catch(e){console.warn(e);IA=IB=null}}
+    if(E.nb!==nb)return;
+    const R=puAlign(A,B,IA,IB);
+    const hit=[...R.map].filter(j=>j>=0).length;
+    if(!hit){await puNoMatch(bytes,name);return}
+    /* entfallene Seiten nur aus PDFs, die zur neuen Version gehören */
+    const sHit=new Set();olds.forEach((g,i)=>{if(R.map[i]>=0){const r=srcOf(nb,g);if(r)sHit.add(r.s)}});
+    const nHit=new Set([...sHit].map(s=>nb.srcs[s].name).filter(Boolean));
+    const gone=new Set();olds.forEach((g,i)=>{if(R.map[i]>=0)return;const r=srcOf(nb,g);if(r&&(sHit.has(r.s)||(nb.srcs[r.s].name&&nHit.has(nb.srcs[r.s].name))))gone.add(g)});
+    const notes=g=>nb.pages.some(p=>p.pdf===g&&((p.items&&p.items.length)||p.mark||p.ttl));
+    const goneN=[...gone].filter(notes).length;
+    let changed=0;olds.forEach((g,i)=>{if(R.map[i]>=0&&R.sim[i]>0&&R.sim[i]<.97)changed++});
+    const nNew=info.length-hit;
+    if(!nNew&&!gone.size&&!changed){toast(t('puSame'));return}
+    const off=srcTotal(nb);
+    const prev=puPlan(nb.pages,olds,R.map,info,off,true,gone);
+    const addedSet=new Set(prev.added.map(p=>p.id));
+    const runs=[];prev.pages.forEach((p,i)=>{if(!addedSet.has(p.id))return;const L=runs[runs.length-1];if(L&&L.b===i-1)L.b=i;else runs.push({a:i,b:i,p})});
+    const hdr=puHdr(info);const ttl=p=>{let w=String(p.txt||'').split(/\s+/).filter(Boolean);if(hdr.length&&hdr.every((x,k)=>w[k]===x))w=w.slice(hdr.length);w=w.filter(x=>/[\p{L}]/u.test(x));let o='';for(const x of w){if((o+' '+x).length>50){o+=' …';break}o=o?o+' '+x:x}return o};
+    const keptChanged=new Set();olds.forEach((g,i)=>{if(R.map[i]>=0&&R.sim[i]>0&&R.sim[i]<.97)keptChanged.add(off+R.map[i])});
+    const segs=prev.pages.map(p=>addedSet.has(p.id)?'n':p.pdf!=null&&gone.has(p.pdf)?'g':p.pdf!=null&&keptChanged.has(p.pdf)?'c':'k');
+    const goneEmpty=gone.size-goneN;
+    const html=`<h2 class="fxh">${icon('pdfup')}<span>${esc(t('puT'))}</span></h2>
+      <p class="small pup">${esc(t('puP',{f:name||'PDF'}))}</p>
+      <div class="pustats"><div><b>${hit}</b><span>${esc(t('puKeep'))}</span>${changed?`<small>${esc(t('puChanged',{n:changed}))}</small>`:''}</div>
+        <div class="n"><b>${nNew}</b><span>${esc(t('puNewL'))}</span></div>
+        <div class="g"><b>${gone.size}</b><span>${esc(t('puGoneL'))}</span>${goneN?`<small>${esc(t('puGoneN',{n:goneN}))}</small>`:''}</div></div>
+      <div class="pumap" aria-hidden="true">${segs.map(s=>`<i class="${s}"></i>`).join('')}</div>
+      <div class="pulegend"><span class="k">${esc(t('puLK'))}</span><span class="c">${esc(t('puLC'))}</span><span class="n">${esc(t('puLN'))}</span><span class="g">${esc(t('puLG'))}</span></div>
+      ${runs.length?`<div class="puruns">${runs.slice(0,4).map(r=>`<div><b>${esc(r.a===r.b?t('puPg',{a:r.a+1}):t('puPgs',{a:r.a+1,b:r.b+1}))}</b><span>${esc(ttl(r.p))}</span></div>`).join('')}${runs.length>4?`<small class="muted">${esc(t('puMoreRuns',{n:runs.length-4}))}</small>`:''}</div>`:''}
+      ${goneEmpty?`<label class="pudrop"><input type="checkbox" name="drop" checked><span>${esc(t('puDrop',{n:goneEmpty}))}</span></label>`:''}
+      <p class="small muted pukeep">${esc(t('puUndo'))}</p>`;
+    const f=await dialog(html,{okLabel:t('puApply'),onOpen:f=>{f.classList.add('pudlg');const tb=$('.toast');if(tb)tb.hidden=true}});
+    if(!f||E.nb!==nb)return;
+    const drop=!!(f.drop&&f.drop.checked);
+    toast(t('puWork'));
+    const parts=await splitPdf(bytes);const off2=srcTotal(nb);const up=[];
+    for(const part of parts){const cnt=part===bytes?info.length:(await PDFLib.PDFDocument.load(part,{ignoreEncryption:true})).getPageCount();
+      const id=await upload(part,'application/pdf');nb.srcs.push({id,n:cnt,name:name||null});up.push(part)}
+    if(E.nb!==nb)return;
+    up.forEach((u,k)=>{E.srcCache[nb.srcs.length-up.length+k]=u});
+    const b=snap();const plan=puPlan(nb.pages,olds,R.map,info,off2,drop,gone);
+    nb.pages=plan.pages;if(name)nb.srcName=name;nb.pages.forEach(fixM);commit(b);
+    E.puNew=new Set(plan.added.map(p=>p.id));rebuildAll();
+    const firstNew=nb.pages.findIndex(p=>E.puNew.has(p.id));
+    toast(plan.added.length?t(plan.added.length===1?'puDone1':'puDone',{n:plan.added.length}):t('puDone0'));
+    const tb=$('.toast');if(tb&&firstNew>=0){const bt=document.createElement('button');bt.type='button';bt.className='tact';bt.textContent=t('puShow');bt.onclick=()=>{tb.hidden=true;scrollToPage(firstNew)};tb.append(bt);clearTimeout(toastT);toastT=setTimeout(()=>tb.hidden=true,7000)}
+  }catch(e){console.error(e);toast(dbErr(e))}
+  finally{PU.busy=false}
+}
+async function puNoMatch(bytes,name){
+  const f=await dialog(`<h2 class="fxh">${icon('pdfup')}<span>${esc(t('puT'))}</span></h2><p>${esc(t('puNoMatch'))}</p>`,{okLabel:t('puAppend')});
+  if(!f||!E.nb)return;const inp=$('#pdfAppend');const dt=new DataTransfer();dt.items.add(new File([bytes],name||'neu.pdf',{type:'application/pdf'}));inp.files=dt.files;PU.skip=true;inp.dispatchEvent(new Event('change'));
+}
+function puPick(){let inp=$('#puIn');if(!inp){inp=document.createElement('input');inp.type='file';inp.id='puIn';inp.accept='application/pdf,.pdf';inp.hidden=true;document.body.append(inp);
+  inp.addEventListener('change',async()=>{const fl=inp.files[0];inp.value='';if(!fl)return;try{await puRun(new Uint8Array(await fl.arrayBuffer()),fl.name)}catch(e){console.error(e);toast(dbErr(e))}})}
+  inp.click()}
+
+/* --- Erkennen: ist dieses PDF eine neue Version? --- */
+async function puHead(bytes,k=8){
+  const doc=await pdfjsLib.getDocument({data:bytes.slice()}).promise;const out=[];
+  try{for(let i=1;i<=Math.min(k,doc.numPages);i++){const p=await doc.getPage(i);let s='';try{s=(await p.getTextContent()).items.map(x=>x.str).join(' ')}catch(e){}out.push(puTok(s));p.cleanup()}}finally{await doc.destroy()}
+  return out;
+}
+function puHits(head,texts){let h=0,n=0;for(const T of head){if(T.size<8)continue;n++;let b=0;for(const S of texts){const s=puJac(T,S);if(s>b)b=s;if(b>=.5)break}if(b>=.5)h++}return {h,n}}
+/* in der Bibliothek: bestes Heft, dessen PDF dieses hier sein könnte */
+async function puFind(name,bytes){
+  if(!window.pdfjsLib)return null;const head=await puHead(bytes);if(!head.some(T=>T.size>=8))return null;
+  let best=null;
+  Lib.nbs.forEach((m,id)=>{if(!m||m.trash||!(m.srcs&&m.srcs.length))return;
+    const nameHit=[m.srcName,m.title,...m.srcs.map(s=>s.name)].some(x=>x&&puSameName(x,name));
+    const texts=(m.search||[]).slice(0,80).map(([i,s])=>puTok(s));const {h,n}=puHits(head,texts);
+    if(!((nameHit&&h>=1)||h>=3||(n>=1&&h===n&&h>=2)))return;
+    const sc=h*2+(nameHit?3:0);if(!best||sc>best.sc||(sc===best.sc&&(m.modified||0)>(best.m.modified||0)))best={id,m,sc}});
+  return best;
+}
+async function puAsk(hit){
+  const m=hit.m;let choice='upd';
+  const html=`<h2 class="fxh">${icon('pdfup')}<span>${esc(t('puAsk'))}</span></h2><p class="small">${esc(t('puAskP'))}</p>
+    <div class="puask">${m.thumb?`<img src="${esc(m.thumb)}" alt="">`:`<span class="puph">${icon('pdfup')}</span>`}<div><b>${esc(m.title||t('untitled'))}</b><small>${esc(t('puAskN',{n:m.n||(m.pages||[]).length||0}))}</small></div></div>`;
+  const f=await dialog(html,{okLabel:t('puAskYes'),onOpen:f=>{f.classList.add('puaskdlg');const acts=f.querySelector('.acts');const nw=document.createElement('button');nw.type='button';nw.className='punewnb';nw.textContent=t('puAskNo');
+    nw.onclick=()=>{choice='new';f.querySelector('[data-x]')?.click()};acts.querySelector('[type=submit]').before(nw)}});
+  return f?'upd':choice==='new'?'new':null;
+}
+const _importPdfFiles41=importPdfFiles;
+importPdfFiles=async function(files,path=Lib.path){
+  const list=[...(files||[])];const pdfs=list.filter(f=>/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name));
+  if(pdfs.length===1&&list.length===1&&$('#vEd').hidden&&!PU.skip){
+    try{const fl=pdfs[0];const bytes=new Uint8Array(await fl.arrayBuffer());const hit=await puFind(fl.name,bytes);
+      if(hit){const r=await puAsk(hit);if(r===null)return;if(r==='upd'){await openNb(hit.id);if(E.nb&&E.nb.id===hit.id&&!$('#vEd').hidden){await puRun(bytes,fl.name);return}}}}
+    catch(e){console.warn(e)}
+  }
+  return _importPdfFiles41.call(this,files,path);
+};
+/* im Heft: «PDF einfügen» oder Hineinziehen erkennt eine neue Version des eigenen PDFs */
+document.addEventListener('change',async e=>{
+  if(e.target.id!=='pdfAppend')return;if(PU.skip){PU.skip=false;return}
+  const inp=e.target,fl=inp.files&&inp.files[0];const nb=E.nb;if(!fl||!nb||!nb.srcs.length||!window.pdfjsLib)return;
+  e.stopImmediatePropagation();
+  let ver=false;let bytes=null;
+  try{bytes=new Uint8Array(await fl.arrayBuffer());const head=await puHead(bytes);const texts=nb.pages.filter(p=>p.pdf!=null).slice(0,200).map(p=>puTok(p.txt));const {h,n}=puHits(head,texts);
+    const nameHit=[nb.srcName,nb.title,...nb.srcs.map(s=>s.name)].some(x=>x&&puSameName(x,fl.name));ver=(nameHit&&h>=1)||h>=3||(n>=1&&h===n&&h>=2)}catch(err){console.warn(err)}
+  if(ver&&E.nb===nb){
+    let choice='upd';
+    const f=await dialog(`<h2 class="fxh">${icon('pdfup')}<span>${esc(t('puAskIn'))}</span></h2><p class="small">${esc(t('puAskInP'))}</p>`,{okLabel:t('puApplyQ'),onOpen:f=>{const acts=f.querySelector('.acts');const ap=document.createElement('button');ap.type='button';ap.textContent=t('puAppendQ');
+      ap.onclick=()=>{choice='app';f.querySelector('[data-x]')?.click()};acts.querySelector('[type=submit]').before(ap)}});
+    if(f){inp.value='';await puRun(bytes,fl.name);return}
+    if(choice!=='app'){inp.value='';return}
+  }
+  PU.skip=true;inp.dispatchEvent(new Event('change'));
+},true);
+/* neue Seiten in der Seitenleiste markieren, bis das Heft geschlossen wird */
+const _buildThumbs41=buildThumbs;
+buildThumbs=function(...a){const r=_buildThumbs41.apply(this,a);try{if(E.puNew&&E.puNew.size)$$('#thumbs .th').forEach(b=>{if(E.puNew.has(b.dataset.pid))b.classList.add('punew')})}catch(e){}return r};
+const _closeEditor41=closeEditor;
+closeEditor=function(...a){E.puNew=null;return _closeEditor41.apply(this,a)};
+/* Menü «…» und ⌘K */
+const _menu41=menu;
+menu=function(a,items){
+  const i=(items||[]).findIndex(x=>x&&x!=='-'&&x.label===t('insertPdf'));
+  if(i>=0&&E.nb&&!$('#vEd').hidden&&!_hfMenuId&&E.nb.srcs&&E.nb.srcs.length)items=[...items.slice(0,i+1),{label:t('puMenu'),fn:()=>puPick()},...items.slice(i+1)];
+  return _menu41(a,items);
+};
+const _ckCommands41=ckCommands;
+ckCommands=function(){const c=_ckCommands41();if(E.nb&&!$('#vEd').hidden&&E.nb.srcs&&E.nb.srcs.length)c.push({g:'cmd',ic:'pdfup',label:t('puT'),fn:()=>puPick(),kw:'pdf aktualisieren neue version update ersetzen replace skript folien slides nouvelle version aggiorna',b:0});return c};
+function puUsed(nb,k){let o=0;for(let q=0;q<k;q++)o+=nb.srcs[q].n;const e=o+nb.srcs[k].n;return nb.pages.some(p=>p.pdf!=null&&p.pdf>=o&&p.pdf<e)}
 (async()=>{
   applyTheme();applyI18n();renderLib();nightApply();holoBoot();
   await initCloud();

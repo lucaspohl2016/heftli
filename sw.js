@@ -1,5 +1,5 @@
 // Heftli: startet auch ohne Internet
-const V='heftli-46d00aa404',CORE=["./", "index.html", "pdf.min.js", "pdf.worker.min.js", "pdf-lib.min.js", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "favicon.png"];
+const V='heftli-2aaa510ef1',CORE=["./", "index.html", "pdf.min.js", "pdf.worker.min.js", "pdf-lib.min.js", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "favicon.png"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('heftli-')&&k!==V&&k!=='heftli-fonts'&&k!=='heftli-mjx').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 const timeout=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))]);
