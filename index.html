@@ -986,6 +986,42 @@ body:has(.tmpill) .toast{bottom:calc(76px + env(safe-area-inset-bottom))!importa
 .tcbm svg{width:14px;height:14px;flex:none}
 .tcnohit{margin:4px 0 0}
 html.holo .tcq{background:var(--glass3);border-color:var(--rim)}
+
+.duadd+.xadd{margin-left:0}
+.dugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ducard{cursor:pointer;padding-right:8px}
+.ducard:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ducard .duacts{display:flex;gap:0;align-items:center;margin-left:2px}
+.ducard .duacts button{padding:6px;border-radius:9px;color:var(--muted);border-color:transparent!important;background:transparent!important;box-shadow:none!important}
+.ducard .duacts button:hover{color:var(--ink);background:var(--soft)!important}
+.ducard .duacts svg{width:17px;height:17px}
+.ducard .xnum em{font-style:normal;font-weight:700;font-size:14px}
+.ducard.hot .xnum strong,.ducard.k-over .xnum em{color:var(--red)}
+.ducard.k-over{border-color:color-mix(in srgb,var(--red) 45%,transparent)!important}
+.ducard.k-done,.ducard.k-skip{opacity:.74}
+.ducard .duok{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(47,158,106,.16);color:#2f9e6a}
+.ducard .duok svg{width:18px;height:18px}
+.ducard .dumut{color:var(--muted);font-size:20px;font-weight:400}
+.dudlg{width:580px;max-width:min(580px,96vw)!important}
+.dup{margin:-6px 0 0}
+.dulist{display:grid;gap:10px;max-height:min(52vh,470px);overflow:auto;padding:2px}
+.duitem{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.duitem.fresh{border-color:var(--accent)}
+.duline{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.duline .lslbl{min-width:58px}
+.dunm{flex:1;min-width:0;font-weight:600}
+.duwhen select[name=wd]{min-width:128px}
+.duwhen input[type=time]{width:128px}
+.duln{flex:1;min-width:160px;max-width:100%}
+.dutol{min-width:0!important}
+.duto{width:152px}
+.dunext{color:var(--accent);font-size:12px;font-weight:500}
+.dux{padding:6px!important;color:var(--muted)}
+.duaddrow{justify-self:start;display:inline-flex;gap:6px;align-items:center}
+.duics{margin-right:auto;display:inline-flex;gap:6px;align-items:center}
+.dux svg,.duaddrow svg,.duics svg{width:16px;height:16px}
+@media (max-width:600px){.duline .lslbl{min-width:0}.duto{width:136px}.dugrid{grid-template-columns:1fr}}
+html.holo .duitem{background:var(--glass3);border-color:var(--rim)}
 </style>
 </head>
 <body data-layout="classic">
@@ -1813,6 +1849,39 @@ Object.assign(L.fr,{tcFind:'Chercher dans le sommaire',tcScan:'Détection du som
 Object.assign(L.it,{tcFind:'Cerca nell’indice',tcScan:'Rilevamento indice …',tcScanN:'Rilevamento indice … {a} / {n}',tcAuto:'Rilevato automaticamente',tcHint:'Rilevato da titoli delle slide, intestazioni ed esercizi',
  tcNone:'Nessun titolo trovato.',tcNoHit:'Nessun risultato.',tcTop:'Capitoli',tcAll:'Tutti',tcBm:'Crea segnalibri',tcBmT:'Trasforma i titoli mostrati in segnalibri, che compaiono anche nel PDF esportato',tcBmDone:'{n} segnalibri aggiunti',tcBmDone1:'1 segnalibro aggiunto',
  tcBmNone:'Queste pagine hanno già segnalibri.',tcShow:'Indice'});
+
+Object.assign(L.de,{duT:'Abgaben',duP:'Trag ein, wann du jede Woche abgeben musst. Die Startseite zeigt, was als Nächstes fällig ist, und das Abgabe-PDF hakt die Abgabe automatisch ab.',
+ duAdd:'Fach hinzufügen',duName:'Fach',duNamePh:'Fach, z. B. Analysis I',duWhen:'Abgabe',duEv1:'jede Woche',duEv2:'alle 2 Wochen',duLink:'Heft',duLinkNone:'kein Heft',duDirs:'Ordner (neustes Heft darin)',duNbs:'Hefte',duTo:'bis',
+ duNext:'Nächste Abgabe: {d}',duEnded:'Keine weiteren Abgaben',duIcs:'In Kalender',duIcsT:'Alle Termine mit Erinnerung einen Tag und drei Stunden vorher in den Kalender übernehmen',
+ duIcsDone:'Kalenderdatei erstellt. Öffne sie und wähle «Alle hinzufügen», dann erinnert dich dein Kalender.',duIcsSum:'Abgabe {n}',duIcsDesc:'Erinnerung aus Heftli',duCal:'Abgaben',duIcsFile:'Heftli-Abgaben',
+ duSaveL:'Speichern',duSaved:'Abgabetermine gespeichert',duRemove:'Fach entfernen',duNameReq:'Trag zuerst ein Fach ein.',
+ duDone:'Abgegeben',duUndo:'Rückgängig',duDoneS:'abgegeben · {d}',duSkipS:'diese Woche keine Abgabe',duOverS:'vorbei',duOverQ:'Frist war {d}: abgegeben?',duMin:'Min.',duHrs:'Std.',
+ duOpen:'Heft öffnen',duPdf:'Abgabe-PDF erstellen',duSkip:'Diese Woche keine Abgabe',duEdit:'Termine bearbeiten',duMoreL:'Mehr',duUnnamed:'Fach',
+ duGreet1:'1 Abgabe heute',duGreet:'{n} Abgaben heute',duAuto:'«{n}» als abgegeben abgehakt',duAsk:'Jede Woche Abgabe? Merk dir den Termin.',duAskBtn:'Termin eintragen',duMenu:'Abgabetermin …',duNoNb:'Zu diesem Fach gibt es noch kein Heft. Wähle eins aus.'});
+Object.assign(L.en,{duT:'Deadlines',duP:'Enter when you have to hand in each week. The start page shows what is due next, and the submission PDF ticks it off automatically.',
+ duAdd:'Add course',duName:'Course',duNamePh:'Course, e.g. Analysis I',duWhen:'Due',duEv1:'every week',duEv2:'every 2 weeks',duLink:'Notebook',duLinkNone:'no notebook',duDirs:'Folders (newest notebook inside)',duNbs:'Notebooks',duTo:'until',
+ duNext:'Next deadline: {d}',duEnded:'No further deadlines',duIcs:'Add to calendar',duIcsT:'Add all deadlines to your calendar with reminders one day and three hours before',
+ duIcsDone:'Calendar file created. Open it and choose “Add all” so your calendar reminds you.',duIcsSum:'Due: {n}',duIcsDesc:'Reminder from Heftli',duCal:'Deadlines',duIcsFile:'Heftli-Deadlines',
+ duSaveL:'Save',duSaved:'Deadlines saved',duRemove:'Remove course',duNameReq:'Enter a course first.',
+ duDone:'Handed in',duUndo:'Undo',duDoneS:'handed in · {d}',duSkipS:'nothing due this week',duOverS:'passed',duOverQ:'Deadline was {d}: handed in?',duMin:'min',duHrs:'h',
+ duOpen:'Open notebook',duPdf:'Create submission PDF',duSkip:'Nothing due this week',duEdit:'Edit deadlines',duMoreL:'More',duUnnamed:'Course',
+ duGreet1:'1 deadline today',duGreet:'{n} deadlines today',duAuto:'“{n}” ticked off as handed in',duAsk:'Weekly hand-in? Save the deadline.',duAskBtn:'Add deadline',duMenu:'Deadline …',duNoNb:'There is no notebook for this course yet. Pick one.'});
+Object.assign(L.fr,{duT:'Rendus',duP:'Indique quand tu dois rendre chaque semaine. La page d’accueil montre la prochaine échéance, et le PDF de rendu la coche automatiquement.',
+ duAdd:'Ajouter un cours',duName:'Cours',duNamePh:'Cours, p. ex. Analyse I',duWhen:'Rendu',duEv1:'chaque semaine',duEv2:'toutes les 2 semaines',duLink:'Cahier',duLinkNone:'aucun cahier',duDirs:'Dossiers (cahier le plus récent)',duNbs:'Cahiers',duTo:'jusqu’au',
+ duNext:'Prochain rendu : {d}',duEnded:'Plus de rendus',duIcs:'Au calendrier',duIcsT:'Ajouter toutes les échéances au calendrier avec rappel un jour et trois heures avant',
+ duIcsDone:'Fichier calendrier créé. Ouvre-le et choisis « Tout ajouter » pour recevoir les rappels.',duIcsSum:'Rendu : {n}',duIcsDesc:'Rappel de Heftli',duCal:'Rendus',duIcsFile:'Heftli-Rendus',
+ duSaveL:'Enregistrer',duSaved:'Échéances enregistrées',duRemove:'Retirer le cours',duNameReq:'Indique d’abord un cours.',
+ duDone:'Rendu',duUndo:'Annuler',duDoneS:'rendu · {d}',duSkipS:'rien à rendre cette semaine',duOverS:'passé',duOverQ:'Échéance {d} : rendu ?',duMin:'min',duHrs:'h',
+ duOpen:'Ouvrir le cahier',duPdf:'Créer le PDF de rendu',duSkip:'Rien à rendre cette semaine',duEdit:'Modifier les échéances',duMoreL:'Plus',duUnnamed:'Cours',
+ duGreet1:'1 rendu aujourd’hui',duGreet:'{n} rendus aujourd’hui',duAuto:'« {n} » coché comme rendu',duAsk:'Rendu chaque semaine ? Enregistre l’échéance.',duAskBtn:'Ajouter l’échéance',duMenu:'Échéance de rendu …',duNoNb:'Il n’y a pas encore de cahier pour ce cours. Choisis-en un.'});
+Object.assign(L.it,{duT:'Consegne',duP:'Inserisci quando devi consegnare ogni settimana. La pagina iniziale mostra la prossima scadenza e il PDF di consegna la spunta automaticamente.',
+ duAdd:'Aggiungi corso',duName:'Corso',duNamePh:'Corso, p. es. Analisi I',duWhen:'Consegna',duEv1:'ogni settimana',duEv2:'ogni 2 settimane',duLink:'Quaderno',duLinkNone:'nessun quaderno',duDirs:'Cartelle (quaderno più recente)',duNbs:'Quaderni',duTo:'fino al',
+ duNext:'Prossima consegna: {d}',duEnded:'Nessun’altra consegna',duIcs:'Nel calendario',duIcsT:'Aggiungi tutte le scadenze al calendario con promemoria un giorno e tre ore prima',
+ duIcsDone:'File calendario creato. Aprilo e scegli «Aggiungi tutto» per ricevere i promemoria.',duIcsSum:'Consegna: {n}',duIcsDesc:'Promemoria da Heftli',duCal:'Consegne',duIcsFile:'Heftli-Consegne',
+ duSaveL:'Salva',duSaved:'Scadenze salvate',duRemove:'Rimuovi corso',duNameReq:'Inserisci prima un corso.',
+ duDone:'Consegnato',duUndo:'Annulla',duDoneS:'consegnato · {d}',duSkipS:'niente da consegnare questa settimana',duOverS:'scaduta',duOverQ:'Scadenza {d}: consegnato?',duMin:'min',duHrs:'h',
+ duOpen:'Apri quaderno',duPdf:'Crea PDF di consegna',duSkip:'Niente da consegnare questa settimana',duEdit:'Modifica scadenze',duMoreL:'Altro',duUnnamed:'Corso',
+ duGreet1:'1 consegna oggi',duGreet:'{n} consegne oggi',duAuto:'«{n}» spuntato come consegnato',duAsk:'Consegna settimanale? Salva la scadenza.',duAskBtn:'Aggiungi scadenza',duMenu:'Scadenza di consegna …',duNoNb:'Non c’è ancora un quaderno per questo corso. Scegline uno.'});
 function t(k,v){let s=(L[S.lang]||L.de)[k];if(s==null)s=L.de[k];if(s==null)s=k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s}
 
 /* =========================================================
@@ -2271,6 +2340,7 @@ function subscribeLib(){
       if(id==='exams'){Lib.exams=ch.type==='removed'?[]:((d.data()||{}).list||[]);continue}
       if(id==='elements'){Lib.els=ch.type==='removed'?[]:((d.data()||{}).list||[]);if($('#elPanel'))elRender();continue}
       if(id==='practice'){const v=ch.type==='removed'?{}:(d.data()||{});if(ch.type!=='removed'&&(v.rev||0)<(Lib.px.rev||0))continue;Lib.px={list:v.list||[],rev:v.rev||0};pxRefresh();continue}
+      if(id==='due'){const v=ch.type==='removed'?{}:(d.data()||{});if(ch.type!=='removed'&&(v.rev||0)<(Lib.due.rev||0))continue;Lib.due={list:v.list||[],done:v.done||{},rev:v.rev||0};continue}
       if(id==='spick'){const v=ch.type==='removed'?{}:(d.data()||{});if(ch.type!=='removed'&&(v.rev||0)<(Lib.spk.rev||0))continue;Lib.spk={sheets:v.sheets||[],cur:v.cur||null,rev:v.rev||0};if($('#spk'))spkRender();continue}
       if(id==='lib'){Lib.folders=ch.type==='removed'?[]:((d.data()||{}).folders||[]);continue}
       if(!id.startsWith('nb_'))continue;const nid=id.slice(3);
@@ -4707,6 +4777,12 @@ Object.assign(ICONS,{
    Jedes Update hängt OBEN einen Eintrag an: {v:<Zahl>,d:'JJJJ-MM-TT',items:[{ic,t:{de,en,fr,it},h:{de,en,fr,it}}]}
    t = Titel, h = so benutzt man es. Die Meldung erscheint einmal pro Gerät nach dem Update. */
 const NEWS=[
+ {v:39,d:'2026-12-02',items:[
+  {ic:'due',t:{de:'Abgaben im Blick',en:'Deadlines at a glance',fr:'Rendus en vue',it:'Consegne sotto controllo'},
+   h:{de:'Tippe auf der Startseite auf «Abgaben» (oder ⌘K › «Abgaben») und trag ein, wann du jede Woche abgeben musst, zum Beispiel Analysis jeden Donnerstag um 18:00, verknüpft mit einem Heft oder Ordner. Die Startseite zeigt dann, was als Nächstes fällig ist, mit Countdown und Häkchen. Sobald du das Abgabe-PDF erstellst, wird die Abgabe automatisch abgehakt. «In Kalender» übernimmt alle Termine mit Erinnerung einen Tag und drei Stunden vorher in deinen Kalender, so wirst du auch erinnert, wenn Heftli zu ist.',
+      en:'Tap “Deadlines” on the start page (or ⌘K › “Deadlines”) and enter when you have to hand in each week, for example Analysis every Thursday at 18:00, linked to a notebook or folder. The start page then shows what is due next, with a countdown and a check mark. As soon as you create the submission PDF, it is ticked off automatically. “Add to calendar” puts all deadlines into your calendar with reminders one day and three hours before, so you are reminded even when Heftli is closed.',
+      fr:'Touche « Rendus » sur la page d’accueil (ou ⌘K › « Rendus ») et indique quand tu dois rendre chaque semaine, p. ex. Analyse chaque jeudi à 18 h, lié à un cahier ou un dossier. La page d’accueil montre alors la prochaine échéance, avec compte à rebours et coche. Dès que tu crées le PDF de rendu, il est coché automatiquement. « Au calendrier » ajoute toutes les échéances à ton calendrier avec un rappel un jour et trois heures avant, même quand Heftli est fermé.',
+      it:'Tocca «Consegne» nella pagina iniziale (o ⌘K › «Consegne») e inserisci quando devi consegnare ogni settimana, p. es. Analisi ogni giovedì alle 18, collegata a un quaderno o una cartella. La pagina iniziale mostra la prossima scadenza, con conto alla rovescia e spunta. Appena crei il PDF di consegna, viene spuntata automaticamente. «Nel calendario» aggiunge tutte le scadenze al tuo calendario con promemoria un giorno e tre ore prima, anche quando Heftli è chiuso.'}}]},
  {v:38,d:'2026-12-02',items:[
   {ic:'toc',t:{de:'Inhaltsverzeichnis automatisch',en:'Automatic table of contents',fr:'Sommaire automatique',it:'Indice automatico'},
    h:{de:'Vorlesungsfolien und Skripte ohne eigenes Inhaltsverzeichnis bekommen jetzt eins: Öffne in der Seitenleiste «Inhalt» (oder ⌘K › «Inhaltsverzeichnis»). Heftli erkennt Folientitel, Kapitel, Abschnitte und Aufgaben, fasst gleiche Folien zusammen (z. B. Seiten 4–5) und hebt hervor, wo du gerade bist. Mit dem Suchfeld findest du jedes Thema, mit «Kapitel» siehst du nur die Übersicht, und «Als Lesezeichen» macht daraus Lesezeichen, die auch im exportierten PDF stehen. In ⌘K kannst du direkt nach einer Überschrift suchen.',
@@ -7835,6 +7911,197 @@ function tcWarm(){
 }
 const _openNb38=openNb;
 openNb=async function(...a){const r=await _openNb38.apply(this,a);clearTimeout(TC.warmT);TC.warmT=setTimeout(tcWarm,3500);return r};
+/* ===== Version 39: Abgaben im Blick ===== */
+/* Wöchentliche Abgabetermine pro Fach (Heft oder Ordner): Startseite zeigt, was fällig ist,
+   das Abgabe-PDF hakt automatisch ab, und alle Termine lassen sich mit Erinnerung in den Kalender übernehmen. */
+Object.assign(ICONS,{due:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/>'});
+Lib.due={list:[],done:{},rev:0};
+const dueRef=()=>C.col.doc('due');
+async function dueSave(){const L=Lib.due;L.rev=(L.rev||0)+1;try{await dbw(()=>dueRef().set({list:structuredClone(L.list),done:structuredClone(L.done),rev:L.rev}))}catch(e){toast(dbErr(e))}}
+const DU_D=864e5;
+function duHM(s){const m=String(s||'').match(/^(\d{1,2}):(\d{2})/);return m?[Math.min(23,+m[1]),Math.min(59,+m[2])]:[23,59]}
+function duIso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function duAlign(d0,wd){const d=new Date(d0);d.setHours(0,0,0,0);const cur=(d.getDay()+6)%7+1;d.setDate(d.getDate()+((wd-cur+7)%7));return d}
+function duAt(c,day){const [h,m]=duHM(c.tm);const d=new Date(day);d.setHours(h,m,0,0);return d}
+/* vorherige und nächste Frist rund um «jetzt» */
+function duInst(c,now=new Date()){
+  const step=c.every===2?14:7;const first=duAlign(c.from?pd(c.from):new Date(c.at||Date.now()),+c.wd||1);
+  let day=new Date(first);
+  if(duAt(c,day)<now){const k=Math.max(0,Math.ceil((now-duAt(c,first))/(step*DU_D)));day=new Date(first);day.setDate(first.getDate()+k*step);if(duAt(c,day)<now)day.setDate(day.getDate()+step)}
+  for(;;){const pv=new Date(day);pv.setDate(day.getDate()-step);if(pv>=first&&duAt(c,pv)>=now)day=pv;else break}
+  const prev=new Date(day);prev.setDate(day.getDate()-step);
+  const end=c.to?pd(c.to):null;if(end)end.setHours(23,59,59,999);
+  const nx=duAt(c,day),pa=duAt(c,prev);
+  return {next:end&&nx>end?null:{key:duIso(day),at:nx},prev:prev>=first&&(!end||pa<=end)?{key:duIso(prev),at:pa}:null};
+}
+/* Zustand für die Startseite: over = Frist eben vorbei und offen, open, done, skip */
+function duState(c,now=new Date()){
+  const I=duInst(c,now);const dn=(Lib.due.done||{})[c.id]||{};
+  if(I.prev&&now-I.prev.at<20*36e5&&+I.prev.at>(c.at||0)&&!dn[I.prev.key])return {c,k:'over',key:I.prev.key,at:I.prev.at};
+  if(!I.next)return null;const st=dn[I.next.key];
+  return {c,k:st==='d'?'done':st==='s'?'skip':'open',key:I.next.key,at:I.next.at};
+}
+function duSet(c,key,v){const D=Lib.due.done||(Lib.due.done={});const m=D[c.id]||(D[c.id]={});if(v)m[key]=v;else delete m[key];
+  const ks=Object.keys(m).sort();while(ks.length>40)delete m[ks.shift()];}
+/* Heft zum Fach: verknüpftes Heft oder das zuletzt bearbeitete im Ordner */
+function duNbId(c){
+  if(c.nb&&Lib.nbs.has(c.nb)&&!Lib.nbs.get(c.nb).trash)return c.nb;
+  if(c.dir&&c.dir.length){const k=pathKey(c.dir);let best=null;Lib.nbs.forEach((m,id)=>{if(!m||m.trash)return;const f=m.folder||[];if(f.length>=c.dir.length&&pathKey(f.slice(0,c.dir.length))===k&&(!best||(m.modified||0)>(best[1].modified||0)))best=[id,m]});return best&&best[0]}
+  return null;
+}
+function duOf(nbId){const m=Lib.nbs.get(nbId);const f=(m&&m.folder)||[];
+  return (Lib.due.list||[]).filter(c=>c.nb===nbId||(c.dir&&c.dir.length&&f.length>=c.dir.length&&pathKey(f.slice(0,c.dir.length))===pathKey(c.dir)))}
+function duWhen(at,tm){return at.toLocaleDateString(loc(),{weekday:'short',day:'numeric',month:'short'})+', '+tm}
+function duToday(now=new Date()){return (Lib.due.list||[]).map(c=>duState(c,now)).filter(s=>s&&s.k==='open'&&s.at.toDateString()===now.toDateString()).length}
+
+/* --- Startseite --- */
+function dueSection(){
+  const now=new Date();const st=(Lib.due.list||[]).map(c=>duState(c,now)).filter(Boolean);if(!st.length)return null;
+  const ord={over:0,open:1,done:2,skip:3};st.sort((a,b)=>ord[a.k]-ord[b.k]||a.at-b.at);
+  const row=document.createElement('div');row.className='dugrid';st.slice(0,8).forEach(s=>row.append(duCard(s,now)));
+  const h=document.createElement('h3');h.className='duh';h.textContent=t('duT');return [h,row];
+}
+function duCard(s,now){
+  const c=s.c;const nid=duNbId(c);const m=nid&&Lib.nbs.get(nid);const ms=s.at-now;
+  const d0=new Date(now);d0.setHours(0,0,0,0);const d1=new Date(s.at);d1.setHours(0,0,0,0);const dd=Math.round((d1-d0)/DU_D);
+  const el=document.createElement('div');el.className='xcard ducard k-'+s.k+(s.k==='open'&&ms<24*36e5?' near':'')+(s.k==='open'&&ms<3*36e5?' hot':'');el.tabIndex=0;el.setAttribute('role','button');
+  el.style.setProperty('--xc',(m&&m.cover)||'var(--accent)');el.dataset.c=c.id;
+  let num;
+  if(s.k==='over')num=`<em>${esc(t('duOverS'))}</em>`;
+  else if(s.k==='done')num=`<span class="duok">${icon('check')}</span>`;
+  else if(s.k==='skip')num=`<em class="dumut">–</em>`;
+  else if(ms<36e5)num=`<strong>${Math.max(1,Math.round(ms/6e4))}</strong><small>${esc(t('duMin'))}</small>`;
+  else if(dd===0||ms<12*36e5)num=`<strong>${Math.round(ms/36e5)}</strong><small>${esc(t('duHrs'))}</small>`;
+  else num=`<strong>${dd}</strong><small>${esc(t(dd===1?'exDay':'exDays'))}</small>`;
+  const sub=s.k==='done'?t('duDoneS',{d:duWhen(s.at,c.tm)}):s.k==='skip'?t('duSkipS'):s.k==='over'?t('duOverQ',{d:duWhen(s.at,c.tm)}):duWhen(s.at,c.tm)+(m&&m.title&&m.title!==c.name?' · '+m.title:'');
+  el.innerHTML=`<i class="xbar"></i><span class="xmeta"><b>${esc(c.name||t('duUnnamed'))}</b><small>${esc(sub)}</small></span><span class="xnum">${num}</span>
+    <span class="duacts"><button type="button" class="ghost duck" title="${esc(t(s.k==='done'||s.k==='skip'?'duUndo':'duDone'))}" aria-label="${esc(t(s.k==='done'||s.k==='skip'?'duUndo':'duDone'))}">${icon(s.k==='done'||s.k==='skip'?'undo':'check')}</button><button type="button" class="ghost dumore" aria-label="${esc(t('duMoreL'))}">${icon('more')}</button></span>`;
+  const set=async v=>{duSet(c,s.key,v);await dueSave();renderLib()};
+  el.querySelector('.duck').onclick=e=>{e.stopPropagation();set(s.k==='done'||s.k==='skip'?null:'d').then(()=>{if(s.k!=='done'&&s.k!=='skip')toast(t('duAuto',{n:c.name||t('duUnnamed')}))})};
+  el.querySelector('.dumore').onclick=e=>{e.stopPropagation();menu(e.currentTarget,[
+    {label:t('duOpen'),fn:()=>duOpen(c)},
+    {label:t('duPdf'),fn:()=>duOpen(c,true)},
+    s.k==='skip'?{label:t('duUndo'),fn:()=>set(null)}:s.k!=='done'?{label:t('duSkip'),fn:()=>set('s')}:null,
+    '-',{label:t('duEdit'),fn:()=>dueDialog()}].filter(Boolean))};
+  el.onclick=()=>duOpen(c);el.onkeydown=e=>{if(e.key==='Enter'&&e.target===el)duOpen(c)};
+  return el;
+}
+async function duOpen(c,sub){const id=duNbId(c);if(!id){toast(t('duNoNb'));dueDialog();return}await openNb(id,posOf(id));if(sub)setTimeout(()=>{if(E.nb&&E.nb.id===id)subDialog()},450)}
+const _homeHead39=homeHead;
+homeHead=function(all){const w=_homeHead39(all);try{
+  const g=w.querySelector('.hgreet');
+  if(g){const b=document.createElement('button');b.className='ghost xadd duadd';b.innerHTML=icon('due')+'<span>'+esc(t('duT'))+'</span>';b.onclick=()=>dueDialog();const xb=g.querySelector('.xadd');if(xb)xb.before(b);else g.append(b)}
+  const sec=dueSection();
+  if(sec){const urgent=sec[1].querySelector('.ducard.k-over,.ducard.near');const anchor=urgent?g:(w.querySelector('.lprow')||w.querySelector('.exrow')||g);if(anchor)anchor.after(...sec);else w.prepend(...sec)}
+  const n=duToday();if(n&&g){const sp=g.querySelector('span.muted');if(sp)sp.textContent+=' · '+t(n===1?'duGreet1':'duGreet',{n})}
+}catch(e){console.warn(e)}return w};
+
+/* --- Dialog: Termine pro Fach --- */
+function duNew(nbId){
+  const m=nbId&&Lib.nbs.get(nbId);let mem={};try{mem=nbId?subMem(nbId):{}}catch(e){}
+  const f=(m&&m.folder)||[];const d=new Date();
+  return {id:uid(),name:mem.fach||(f.length?f[f.length-1]:'')||(m&&m.title)||'',nb:f.length?null:(nbId||null),dir:f.length?[...f]:null,wd:(d.getDay()+6)%7+1,tm:'18:00',every:1,from:duIso(d),at:Date.now(),to:''};
+}
+function duLinkOpts(c){
+  const all=[...(Lib.folders||[])];Lib.nbs.forEach(m=>{const f=m&&!m.trash&&m.folder;if(f&&f.length)for(let k=1;k<=f.length;k++)all.push(f.slice(0,k))});
+  const dirs=[...new Map(all.filter(p=>p&&p.length).map(p=>[pathKey(p),p])).values()].sort((a,b)=>pathKey(a).localeCompare(pathKey(b)));
+  const nbs=[...Lib.nbs.entries()].filter(([,m])=>m&&!m.trash).sort((a,b)=>(a[1].title||'').localeCompare(b[1].title||''));
+  const cur=c.nb?'nb:'+c.nb:c.dir?'dir:'+pathKey(c.dir):'';
+  return `<option value="">${esc(t('duLinkNone'))}</option>`+(dirs.length?`<optgroup label="${esc(t('duDirs'))}">${dirs.map(p=>`<option value="dir:${esc(pathKey(p))}" ${cur==='dir:'+pathKey(p)?'selected':''}>${esc(p.join(' › '))}</option>`).join('')}</optgroup>`:'')+
+    (nbs.length?`<optgroup label="${esc(t('duNbs'))}">${nbs.map(([id,m])=>`<option value="nb:${esc(id)}" ${cur==='nb:'+id?'selected':''}>${esc(m.title||t('untitled'))}</option>`).join('')}</optgroup>`:'');
+}
+async function dueDialog(pre){
+  let list=(Lib.due.list||[]).map(c=>({...c,dir:c.dir?[...c.dir]:null}));
+  let focusId=null;
+  if(pre&&pre.nb){const have=duOf(pre.nb)[0];if(have)focusId=have.id;else{const c=duNew(pre.nb);list.push(c);focusId=c.id}}
+  if(!list.length){const c=duNew(null);list.push(c);focusId=c.id}
+  const days=[...Array(7)].map((_,k)=>new Date(2024,0,1+k).toLocaleDateString(loc(),{weekday:'long'}));
+  const rowHtml=c=>`<div class="duitem" data-id="${esc(c.id)}">
+      <div class="duline"><input type="text" name="nm" class="dunm" value="${esc(c.name||'')}" placeholder="${esc(t('duNamePh'))}" aria-label="${esc(t('duName'))}" autocomplete="off"><button type="button" class="ghost dux" title="${esc(t('duRemove'))}" aria-label="${esc(t('duRemove'))}">${icon('trash')}</button></div>
+      <div class="duline duwhen"><span class="lslbl">${esc(t('duWhen'))}</span><select name="wd">${days.map((n,k)=>`<option value="${k+1}" ${+c.wd===k+1?'selected':''}>${esc(n)}</option>`).join('')}</select><input type="time" name="tm" value="${esc(c.tm||'18:00')}" step="300"><select name="ev"><option value="1" ${c.every!==2?'selected':''}>${esc(t('duEv1'))}</option><option value="2" ${c.every===2?'selected':''}>${esc(t('duEv2'))}</option></select></div>
+      <div class="duline"><span class="lslbl">${esc(t('duLink'))}</span><select name="ln" class="duln">${duLinkOpts(c)}</select><span class="lslbl dutol">${esc(t('duTo'))}</span><input type="date" name="to" value="${esc(c.to||'')}" class="duto"></div>
+      <small class="dunext"></small></div>`;
+  const readRow=(el,c)=>{const q=n=>el.querySelector(`[name=${n}]`);const ln=q('ln').value;
+    return {...c,name:q('nm').value.trim(),wd:+q('wd').value,tm:q('tm').value||'18:00',every:+q('ev').value===2?2:1,to:q('to').value||'',
+      nb:ln.startsWith('nb:')?ln.slice(3):null,dir:ln.startsWith('dir:')?ln.slice(4).split('/'):null}};
+  const html=`<h2 class="fxh">${icon('due')}<span>${esc(t('duT'))}</span></h2><p class="small muted dup">${esc(t('duP'))}</p><div class="dulist"></div>
+    <button type="button" class="ghost duaddrow">${icon('plus')}<span>${esc(t('duAdd'))}</span></button>`;
+  const f=await dialog(html,{okLabel:t('duSaveL'),onOpen:f=>{f.classList.add('dudlg');const box=f.querySelector('.dulist');
+    const paint=el=>{const c=list.find(x=>x.id===el.dataset.id);if(!c)return;const r=readRow(el,c);const I=duInst({...r,from:c.from,at:c.at});
+      const nx=el.querySelector('.dunext');nx.textContent=I.next?t('duNext',{d:duWhen(I.next.at,r.tm)}):t('duEnded')};
+    const add=c=>{box.insertAdjacentHTML('beforeend',rowHtml(c));const el=box.lastElementChild;
+      el.querySelectorAll('input,select').forEach(i=>{i.addEventListener('input',()=>paint(el));i.addEventListener('change',()=>paint(el))});
+      el.querySelector('.duln').addEventListener('change',()=>{const nm=el.querySelector('.dunm');if(nm.value.trim())return;const v=el.querySelector('.duln').value;
+        if(v.startsWith('nb:')){const m=Lib.nbs.get(v.slice(3));if(m)nm.value=m.title||''}else if(v.startsWith('dir:'))nm.value=v.slice(4).split('/').pop()});
+      el.querySelector('.dux').onclick=()=>{list=list.filter(x=>x.id!==el.dataset.id);el.remove();if(!box.children.length){const c=duNew(null);list.push(c);add(c)}};
+      paint(el);return el};
+    list.forEach(add);
+    f.querySelector('.duaddrow').onclick=()=>{const c=duNew(null);list.push(c);const el=add(c);el.querySelector('.dunm').focus()};
+    const ics=document.createElement('button');ics.type='button';ics.className='ghost duics';ics.title=t('duIcsT');ics.innerHTML=icon('cal')+`<span>${esc(t('duIcs'))}</span>`;
+    ics.onclick=()=>{const cur=[...box.children].map(el=>readRow(el,list.find(x=>x.id===el.dataset.id))).filter(c=>c.name||c.nb||c.dir);if(!cur.length){toast(t('duNameReq'));return}duIcsSave(cur)};
+    f.querySelector('.acts').prepend(ics);
+    if(focusId){const el=box.querySelector(`[data-id="${CSS.escape(focusId)}"]`);if(el){el.classList.add('fresh');setTimeout(()=>{el.scrollIntoView({block:'nearest'});const nm=el.querySelector('.dunm');if(!nm.value)nm.focus({preventScroll:true})},60)}}
+  }});
+  if(!f)return;
+  const out=[...f.querySelectorAll('.duitem')].map(el=>readRow(el,list.find(x=>x.id===el.dataset.id)||duNew(null)));
+  const next=out.filter(c=>c.name||c.nb||c.dir).map(c=>{if(!c.name){if(c.nb)c.name=(Lib.nbs.get(c.nb)||{}).title||'';else if(c.dir)c.name=c.dir[c.dir.length-1]}return c});
+  const ids=new Set(next.map(c=>c.id));const done=Lib.due.done||{};Object.keys(done).forEach(k=>{if(!ids.has(k))delete done[k]});
+  Lib.due.list=next;Lib.due.done=done;await dueSave();if(!$('#vLib').hidden)renderLib();toast(t('duSaved'));
+}
+
+/* --- Kalender (.ics) mit Erinnerungen, ohne Dienst --- */
+function duIcs(list){
+  const p2=n=>String(n).padStart(2,'0');
+  const lt=d=>d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+'T'+p2(d.getHours())+p2(d.getMinutes())+'00';
+  const ut=d=>d.getUTCFullYear()+p2(d.getUTCMonth()+1)+p2(d.getUTCDate())+'T'+p2(d.getUTCHours())+p2(d.getUTCMinutes())+p2(d.getUTCSeconds())+'Z';
+  const tx=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+  const fold=l=>{const a=[...l];if(a.length<=70)return l;const o=[];for(let i=0;i<a.length;i+=70)o.push((i?' ':'')+a.slice(i,i+70).join(''));return o.join('\r\n')};
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Heftli//Abgaben//DE','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:'+tx(t('duCal'))];
+  const now=new Date();
+  for(const c of list){const I=duInst(c,now);const st=I.next?I.next.at:null;if(!st)continue;const sum=t('duIcsSum',{n:c.name||t('duUnnamed')});
+    L.push('BEGIN:VEVENT','UID:'+c.id+'@heftli','DTSTAMP:'+ut(now),'DTSTART:'+lt(st),'DTEND:'+lt(new Date(+st+15*6e4)),
+      'RRULE:FREQ=WEEKLY;INTERVAL='+(c.every===2?2:1)+(c.to?';UNTIL='+c.to.replace(/-/g,'')+'T235959':''),
+      'SUMMARY:'+tx(sum),'DESCRIPTION:'+tx(t('duIcsDesc')),'TRANSP:TRANSPARENT',
+      'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+tx(sum),'TRIGGER:-P1D','END:VALARM',
+      'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+tx(sum),'TRIGGER:-PT3H','END:VALARM','END:VEVENT')}
+  L.push('END:VCALENDAR');return L.map(fold).join('\r\n')+'\r\n';
+}
+async function duIcsSave(list){
+  const txt=duIcs(list);const bytes=new TextEncoder().encode(txt);const name=t('duIcsFile')+'.ics';
+  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(!C.dl&&ios){const u=URL.createObjectURL(new Blob([bytes],{type:'text/calendar'}));const w=window.open(u,'_blank');setTimeout(()=>URL.revokeObjectURL(u),120000);if(w){toast(t('duIcsDone'));return}}
+  await hfSave(bytes,name,'text/calendar');toast(t('duIcsDone'));
+}
+
+/* --- Abgabe-PDF hakt ab; ohne Termin einmal nachfragen --- */
+const _subDialog39=subDialog;
+subDialog=async function(){
+  const before=SUB.last;const nb=E.nb;await _subDialog39.apply(this,arguments);
+  if(!nb||SUB.last===before)return;
+  const cs=duOf(nb.id);
+  if(cs.length){let n=0;for(const c of cs){const s=duState(c);if(s&&(s.k==='open'||s.k==='over')){duSet(c,s.key,'d');n++}}
+    if(n){await dueSave();toast(t('duAuto',{n:cs[0].name||t('duUnnamed')}))}return}
+  let asked=false;try{asked=!!localStorage.getItem('heftli.duAsk.'+nb.id);localStorage.setItem('heftli.duAsk.'+nb.id,'1')}catch(e){}
+  if(asked)return;
+  setTimeout(()=>{toast(t('duAsk'));const tb=$('.toast');if(tb){const b=document.createElement('button');b.type='button';b.className='tact';b.textContent=t('duAskBtn');b.onclick=()=>{tb.hidden=true;dueDialog({nb:nb.id})};tb.append(b);clearTimeout(toastT);toastT=setTimeout(()=>tb.hidden=true,8000)}},700);
+};
+
+/* --- Menü «…» und ⌘K --- */
+const _menu39=menu;
+menu=function(a,items){
+  const i=(items||[]).findIndex(x=>x&&x!=='-'&&x.label===t('exportPdf'));
+  const on=i>=0&&E.nb&&!$('#vEd').hidden&&!_hfMenuId;
+  if(on){const id=E.nb.id;items=[...items.slice(0,i),{label:t('duMenu'),fn:()=>dueDialog({nb:id})},...items.slice(i)]}
+  const r=_menu39(a,items);
+  /* direkt unter «Abgabe-PDF …» einordnen (das fügt eine innere Hülle erst später ein) */
+  if(on)try{const m=$$('.menu').at(-1);const bs=[...m.querySelectorAll('button')];const mine=bs.find(b=>b.textContent===t('duMenu')),sub=bs.find(b=>b.textContent===t('subTitle')+' …');if(mine&&sub)sub.after(mine)}catch(e){}
+  return r;
+};
+const _ckCommands39=ckCommands;
+ckCommands=function(){const c=_ckCommands39();
+  c.push({g:'cmd',ic:'due',label:t('duT'),fn:()=>dueDialog(),kw:'abgabe abgaben termin frist deadline serie due date devoir consegna scadenza kalender calendar',b:1});
+  if(E.nb&&!$('#vEd').hidden){const id=E.nb.id;c.push({g:'cmd',ic:'due',label:t('duMenu').replace(/\s*…$/,''),fn:()=>dueDialog({nb:id}),kw:'abgabetermin frist deadline serie',b:0})}
+  return c};
 (async()=>{
   applyTheme();applyI18n();renderLib();nightApply();holoBoot();
   await initCloud();
