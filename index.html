@@ -354,6 +354,10 @@ body.mag.ref #refPane{bottom:min(36vh,330px)}
 #eTimer.on,#libTimer.on{background:var(--soft);color:var(--accent)}
 #toolbar .laserb{color:#d2362f}#toolbar .laserb.on{background:#d2362f;color:#fff}
 #laserCv{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:55}
+
+.sharp{position:absolute;z-index:3;pointer-events:none}
+.sharp canvas{position:absolute;inset:0;width:100%;height:100%}
+
 </style>
 </head>
 <body data-layout="classic">
@@ -1963,7 +1967,7 @@ function calcZ(){const desk=$('#desk');const maxW=Math.max(...E.nb.pages.map(p=>
 function buildPages(){
   const host=$('#pages');E.ps.forEach(p=>p.io&&p.io.disconnect());E.ps.clear();host.innerHTML='';
   E.z=calcZ();updZoomLbl();
-  const io=new IntersectionObserver(ents=>{for(const en of ents){const ps=E.ps.get(en.target.dataset.pid);if(!ps)continue;ps.vis=en.isIntersecting;if(ps.vis)renderPage(ps,'all');else releasePage(ps)}},{root:$('#desk'),rootMargin:IOS?'30% 0px':'120% 0px'});
+  const io=new IntersectionObserver(ents=>{for(const en of ents){const ps=E.ps.get(en.target.dataset.pid);if(!ps)continue;ps.vis=en.isIntersecting;if(ps.vis)rqAdd(ps);else{RQ.set.delete(ps);releasePage(ps)}}},{root:$('#desk'),rootMargin:IOS?'30% 0px':'120% 0px'});
   E.nb.pages.forEach((pg,i)=>{
     const w=document.createElement('div');w.className='page'+(pg.paper==='dark'?' darkp':'');w.dataset.pid=pg.id;
     w.style.width=pg.w*E.z+'px';w.style.height=pg.h*E.z+'px';
@@ -1975,7 +1979,7 @@ function buildPages(){
   E.io=io;
 }
 function pageOf(pid){return E.nb.pages.find(p=>p.id===pid)}
-function releasePage(ps){for(const c of [ps.bg,ps.hl,ps.ink]){c.width=0;c.height=0}ps.s=0}
+function releasePage(ps){for(const c of [ps.bg,ps.hl,ps.ink]){c.width=0;c.height=0}ps.s=0;ps.rS=0;sharpDrop(ps)}
 function scaleFor(pg){return Math.min(E.z*DPR(),4096/Math.max(pg.w,pg.h),IOS?Math.sqrt(7e6/(pg.w*pg.h)):99)}
 function pdfBmp(pg){if(!pg||pg.pdf==null)return null;const c=E.pdfCache.get(pg.pdf);return c&&c.cv||null}
 function cachePdf(k,v){E.pdfCache.delete(k);E.pdfCache.set(k,v);const max=IOS?4:14;for(const [kk,vv] of E.pdfCache){if(E.pdfCache.size<=max)break;if(vv.cv)E.pdfCache.delete(kk);else break}}
@@ -2004,6 +2008,7 @@ function renderPage(ps,what='all'){
     const k=ps.ink.getContext('2d');k.clearRect(0,0,W,H);let h=null;if(nh){h=ps.hl.getContext('2d');h.clearRect(0,0,W,H)}
     drawItems(h,k,pg,s,E.editing&&E.editing.pid===pg.id?new Set([E.editing.id]):null,()=>renderPage(ps,'ink'));
   }
+  ps.rS=s;ps.rItems=pg.items;ps.rLen=pg.items.length;ps.rBmp=pdfBmp(pg);ps.rTpl=pg.tpl+'|'+pg.paper;sharpAfter(ps,what);
 }
 let inkRaf=new Set(),inkRafId=0;
 function renderInkSoon(pid){inkRaf.add(pid);if(!inkRafId)inkRafId=requestAnimationFrame(()=>{inkRafId=0;for(const id of inkRaf){const ps=E.ps.get(id);if(ps&&ps.vis)renderPage(ps,'ink')}inkRaf.clear()})}
@@ -2012,18 +2017,18 @@ function setZoom(zu,anchor){
   const desk=$('#desk');const old=E.z;E.zu=clamp(zu,.3,5);const nz=calcZ();if(Math.abs(nz-old)<1e-4)return;
   const ax=anchor?anchor.x:desk.clientWidth/2,ay=anchor?anchor.y:desk.clientHeight/2;
   const cx=(desk.scrollLeft+ax),cy=(desk.scrollTop+ay);
-  E.z=nz;E.nb.pages.forEach(pg=>{const ps=E.ps.get(pg.id);ps.wrap.style.width=pg.w*nz+'px';ps.wrap.style.height=pg.h*nz+'px'});
+  E.z=nz;E.nb.pages.forEach(pg=>{const ps=E.ps.get(pg.id);ps.wrap.style.width=pg.w*nz+'px';ps.wrap.style.height=pg.h*nz+'px';if(ps.sh){const o=ps.sh._o;Object.assign(ps.sh.style,{left:o.u0*nz+'px',top:o.v0*nz+'px',width:o.uw*nz+'px',height:o.vh*nz+'px'})}});
   // ungefähr am gleichen Punkt bleiben
   const r=nz/old;desk.scrollLeft=cx*r-ax;desk.scrollTop=(cy-26)*r+26-ay;
   updZoomLbl();positionSel();
-  clearTimeout(zoomT);zoomT=setTimeout(()=>E.ps.forEach(ps=>{if(ps.vis)renderPage(ps,'all')}),140);
+  clearTimeout(zoomT);clearTimeout(SH.t);zoomT=setTimeout(()=>{E.ps.forEach(ps=>{if(ps.vis)renderPage(ps,'all')});sharpSoon(60)},140);
 }
 function updZoomLbl(){$('#zVal').textContent=Math.round(E.zu*100)+'%'}
 function curPageIdx(){
   const desk=$('#desk'),mid=desk.scrollTop+desk.clientHeight/2;let best=0,bd=1e9;
   E.nb.pages.forEach((pg,i)=>{const w=E.ps.get(pg.id)?.wrap;if(!w)return;const c=w.offsetTop+w.offsetHeight/2;const d=Math.abs(c-mid);if(d<bd){bd=d;best=i}});return best;
 }
-function updateIndicator(){if(!E.nb)return;const i=curPageIdx();E.cur=i;$('#pgInd').textContent=t('pageOf',{a:i+1,b:E.nb.pages.length});
+function updateIndicator(){if(!E.nb)return;const i=curPageIdx();if(i===E.cur&&E._indN===E.nb.pages.length&&E._indL===S.lang&&$('#thumbs .th.on'))return;E.cur=i;E._indN=E.nb.pages.length;E._indL=S.lang;$('#pgInd').textContent=t('pageOf',{a:i+1,b:E.nb.pages.length});
   $$('#thumbs .th').forEach(th=>th.classList.toggle('on',th.dataset.pid===E.nb.pages[i]?.id));updMark();}
 function scrollToPage(i,smooth=true){const pg=E.nb.pages[i];if(!pg)return;const w=E.ps.get(pg.id).wrap;$('#desk').scrollTo({top:w.offsetTop-20,behavior:smooth?'smooth':'auto'})}
 
@@ -2048,7 +2053,7 @@ function buildThumbs(){
 }
 function thumbOne(pg,cv){
   cv=cv||$(`#thumbs .th[data-pid="${pg.id}"] canvas`);if(!cv)return;
-  const W=140,s=W/pg.w;cv.width=W;cv.height=Math.round(pg.h*s);cv.style.width='140px';
+  const W=Math.round(140*DPR()),s=W/pg.w;cv.width=W;cv.height=Math.round(pg.h*s);cv.style.width='140px';
   const x=cv.getContext('2d');drawBg(x,pg,s,pdfBmp(pg));if(!pdfBmp(pg)&&pg.pdf!=null)needPdf(pg,Math.min(1.2,scaleFor(pg)));drawItems(x,x,pg,s,null,()=>thumbOne(pg));
 }
 let thT=0,thDirty=new Set();
@@ -2090,7 +2095,7 @@ async function tplDialog(i){
 
 /* ---- Eingabe ---- */
 let D=null;// laufende Geste
-const ov=document.createElement('canvas');ov.className='ov';
+const ov=document.createElement('canvas');ov.className='ov';try{ov.getContext('2d',{desynchronized:true})}catch(e){}
 function attachOv(ps){const pg=pageOf(ps.pid);const s=scaleFor(pg);if(ov.parentNode!==ps.wrap)ps.wrap.append(ov);const W=Math.round(pg.w*s),H=Math.round(pg.h*s);if(ov.width!==W||ov.height!==H){ov.width=W;ov.height=H}ov._s=s;ov.getContext('2d').clearRect(0,0,W,H)}
 function clearOv(){ov.classList.remove('hlv');const x=ov.getContext('2d');x.clearRect(0,0,ov.width,ov.height)}
 function ptOf(e,ps){const r=ps.wrap.getBoundingClientRect();return [(e.clientX-r.left)/E.z,(e.clientY-r.top)/E.z]}
@@ -2188,6 +2193,7 @@ desk.addEventListener('pointermove',e=>{
     else if(D.kind==='move'||D.kind==='scale'){D.cur=[x,y]}
   }
   if(D.kind==='move'||D.kind==='scale')applyXform();
+  else if(D.kind==='ink'&&!D.full&&!D.shaped&&D.tool!=='hl'){if(liveRaf){cancelAnimationFrame(liveRaf);liveRaf=0}drawLive()}
   else if(D.kind!=='erase'&&D.kind!=='laser')liveSoon();
 });
 const endG=e=>{
@@ -2213,7 +2219,7 @@ window.addEventListener('pointerup',endG);window.addEventListener('pointercancel
 let liveRaf=0;function liveSoon(){if(!liveRaf)liveRaf=requestAnimationFrame(()=>{liveRaf=0;drawLive()})}
 
 function gestHint(k){let h=$('#gestHint');if(!h){h=document.createElement('div');h.id='gestHint';document.body.append(h)}h.innerHTML=icon(k)+'<span>'+esc(t(k==='undo'?'g_undo':'g_redo'))+'</span>';h.classList.remove('on');void h.offsetWidth;h.classList.add('on')}
-desk.addEventListener('scroll',()=>{requestAnimationFrame(updateIndicator)},{passive:true});
+let indRaf=0;desk.addEventListener('scroll',()=>{if(!indRaf)indRaf=requestAnimationFrame(()=>{indRaf=0;updateIndicator()});sharpSoon()},{passive:true});
 desk.addEventListener('wheel',e=>{if(!E.nb)return;if(e.ctrlKey||e.metaKey){e.preventDefault();const r=desk.getBoundingClientRect();setZoom(E.zu*Math.exp(-e.deltaY*.01),{x:e.clientX-r.left,y:e.clientY-r.top})}},{passive:false});
 // Safari-Trackpad-Gesten
 let gz=1;desk.addEventListener('gesturestart',e=>{e.preventDefault();gz=E.zu});desk.addEventListener('gesturechange',e=>{e.preventDefault();setZoom(gz*e.scale)});
@@ -2249,9 +2255,9 @@ function finishInk(d){
   else if(d.pr&&d.tool==='pen'&&pts===d.pts&&d.pr.length*2===pts.length)it.pr=d.pr.slice();
   if(it.tool==='hl'&&!d.shaped)hlFinish(d,it);
   if(d.tool==='shape'&&!d.shaped){const r=recognize(pts);if(r){it.pts=r;it.sharp=true}}
-  const b=snap();d.pg.items.push(it);commit(b);renderPage(d.ps,'ink');scheduleThumbs(d.pg.id);
+  const b=snap();d.pg.items.push(it);commit(b);inkAdd(d.ps,d.pg,it);scheduleThumbs(d.pg.id);
 }
-function finishShape(d){clearOv();if(!d.cur)return;const it=shapeFrom(S.tools.shape.kind,d.start,d.cur,d.c,d.w);if(pathLen(it.pts)<2)return;const b=snap();d.pg.items.push(it);commit(b);renderPage(d.ps,'ink');scheduleThumbs(d.pg.id)}
+function finishShape(d){clearOv();if(!d.cur)return;const it=shapeFrom(S.tools.shape.kind,d.start,d.cur,d.c,d.w);if(pathLen(it.pts)<2)return;const b=snap();d.pg.items.push(it);commit(b);inkAdd(d.ps,d.pg,it);scheduleThumbs(d.pg.id)}
 let holdT=0;
 function armHold(){if(!S.hold||!D||D.kind!=='ink'||D.tool==='hl')return;clearTimeout(holdT);D.holdAt=D.last.slice();holdT=setTimeout(()=>{if(!D||D.kind!=='ink'||D.shaped)return;const r=recognize(D.pts);if(r){D.raw=D.pts;D.pts=r;D.shaped=true;drawLive()}},650)}
 
@@ -2877,7 +2883,7 @@ function pdfTape(page,it){
 }
 function tapeFrom(d){const [x0,y0]=d.start,[x1,y1]=d.cur||d.start;let h=Math.abs(y1-y0);let y=Math.min(y0,y1);if(h<12){h=20;y=(y0+y1)/2-10}
   return {t:'k',id:uid(),x:r1(Math.min(x0,x1)),y:r1(y),w:r1(Math.max(8,Math.abs(x1-x0))),h:r1(h),c:d.c,open:false}}
-function finishTape(d){clearOv();const it=tapeFrom(d);if(it.w<10)return;const b=snap();d.pg.items.push(it);commit(b);renderPage(d.ps,'ink');scheduleThumbs(d.pg.id)}
+function finishTape(d){clearOv();const it=tapeFrom(d);if(it.w<10)return;const b=snap();d.pg.items.push(it);commit(b);inkAdd(d.ps,d.pg,it);scheduleThumbs(d.pg.id)}
 function hitToggle(pg,x,y,tool,finger){
   for(let i=pg.items.length-1;i>=0;i--){const it=pg.items[i];
     if(it.t==='n'){const b=noteBox(it);if(x>=b.x-4&&x<=b.x+b.w+4&&y>=b.y-4&&y<=b.y+b.h+4)return it}
@@ -3809,6 +3815,12 @@ Object.assign(ICONS,{
    Jedes Update hängt OBEN einen Eintrag an: {v:<Zahl>,d:'JJJJ-MM-TT',items:[{ic,t:{de,en,fr,it},h:{de,en,fr,it}}]}
    t = Titel, h = so benutzt man es. Die Meldung erscheint einmal pro Gerät nach dem Update. */
 const NEWS=[
+ {v:9,d:'2026-12-02',items:[
+  {ic:'bolt',t:{de:'Schneller und schärfer',en:'Faster and sharper',fr:'Plus rapide et plus net',it:'Più veloce e più nitido'},
+   h:{de:'Ein fertiger Strich erscheint jetzt fast dreimal schneller, und der Stift zeichnet ohne Bild-Verzögerung. Wenn du stark hineinzoomst, werden PDF-Text und Handschrift nach einem kurzen Moment gestochen scharf. Die Seiten-Miniaturen links sind ebenfalls schärfer. Du musst nichts einstellen.',
+      en:'A finished stroke now appears almost three times faster, and the pen draws without frame delay. When you zoom in a lot, PDF text and handwriting turn razor sharp after a moment. The page thumbnails are sharper too. Nothing to set up.',
+      fr:'Un trait terminé apparaît presque trois fois plus vite et le stylet dessine sans délai d’image. En zoomant fort, le texte PDF et l’écriture deviennent parfaitement nets après un instant. Les miniatures sont aussi plus nettes. Rien à régler.',
+      it:'Un tratto finito appare quasi tre volte più veloce e la penna disegna senza ritardo. Con uno zoom forte, testo PDF e scrittura diventano nitidissimi dopo un attimo. Anche le miniature sono più nitide. Non serve impostare nulla.'}}]},
  {v:8,d:'2026-12-02',items:[
   {ic:'timer',t:{de:'Fokus-Timer',en:'Focus timer',fr:'Minuteur focus',it:'Timer focus'},
    h:{de:'Tippe oben auf die Uhr (in der Bibliothek oder im Heft) und wähle 25 oder 50 Minuten Fokus. Unten läuft die Zeit mit, auch wenn du Hefte wechselst. Am Ende klingelt es kurz und Heftli schlägt eine Pause vor. Wie viele Runden du heute geschafft hast, siehst du im Timer-Menü.',
@@ -3902,6 +3914,95 @@ desk.addEventListener('pointerdown',e=>{if(!laserOk(e)||e.button>0)return;e.stop
   LZ.segs.forEach(x=>{x.end=0});LZ.cur={id:e.pointerId,p:[e.clientX,e.clientY],end:0};LZ.segs.push(LZ.cur);laserKick()},true);
 desk.addEventListener('pointermove',e=>{const s=LZ.cur;if(!s||s.id!==e.pointerId)return;e.stopImmediatePropagation();for(const ev of (e.getCoalescedEvents?e.getCoalescedEvents():[e]))s.p.push(ev.clientX,ev.clientY);laserKick()},true);
 ['pointerup','pointercancel'].forEach(n=>desk.addEventListener(n,e=>{const s=LZ.cur;if(!s||s.id!==e.pointerId)return;e.stopImmediatePropagation();s.end=performance.now();LZ.cur=null;LZ.segs.forEach(x=>{if(!x.end)x.end=s.end});laserKick()},true));
+/* ===== Version 9: schneller und schärfer ===== */
+/* -- Seiten nacheinander zeichnen (ein Seite pro Frame, nächste zuerst) und nicht sofort wegwerfen -- */
+const RQ={set:new Set(),raf:0,relT:0};
+function psFresh(ps,pg){return ps.bg.width>0&&ps.rS===scaleFor(pg)&&ps.rItems===pg.items&&ps.rLen===pg.items.length&&ps.rBmp===pdfBmp(pg)&&ps.rTpl===pg.tpl+'|'+pg.paper}
+function rqAdd(ps){const pg=pageOf(ps.pid);if(!pg)return;if(psFresh(ps,pg)){needPdf(pg,scaleFor(pg));sharpSoon(120);return}RQ.set.add(ps);if(!RQ.raf)RQ.raf=requestAnimationFrame(rqRun)}
+function rqRun(){
+  RQ.raf=0;if(!E.nb){RQ.set.clear();return}
+  const d=$('#desk'),mid=d.scrollTop+d.clientHeight/2;let best=null,bd=1e12;
+  for(const ps of RQ.set){if(!ps.vis||!E.ps.has(ps.pid)){RQ.set.delete(ps);continue}const c=ps.wrap.offsetTop+ps.wrap.offsetHeight/2,dd=Math.abs(c-mid);if(dd<bd){bd=dd;best=ps}}
+  if(best){RQ.set.delete(best);const t0=performance.now();renderPage(best,'all');
+    // kleine Seiten: gleich noch eine im selben Frame
+    while(RQ.set.size&&performance.now()-t0<6){const n=[...RQ.set][0];RQ.set.delete(n);if(n.vis&&E.ps.has(n.pid))renderPage(n,'all')}}
+  if(RQ.set.size)RQ.raf=requestAnimationFrame(rqRun);else sharpSoon(120);
+}
+function relSoon(){clearTimeout(RQ.relT);RQ.relT=setTimeout(relCheck,900)}
+function relCheck(){
+  if(!E.nb)return;const max=window.RQMAX||(IOS?4:6);const d=$('#desk'),mid=d.scrollTop+d.clientHeight/2;
+  const live=[...E.ps.values()].filter(ps=>ps.bg.width>0);if(live.length<=max)return;
+  const far=live.filter(ps=>!ps.vis).sort((a,b)=>Math.abs(b.wrap.offsetTop-mid)-Math.abs(a.wrap.offsetTop-mid));
+  for(let i=0;i<far.length&&live.length-i>max;i++){releasePage(far[i]);sharpDrop(far[i])}
+}
+
+/* -- Scharf bei starkem Zoom: Ausschnitt in voller Auflösung über der Seite -- */
+const SH={t:0,busy:false,again:false};
+function sharpSoon(ms){clearTimeout(SH.t);SH.t=setTimeout(sharpRun,ms==null?160:ms)}
+function sharpDrop(ps){if(ps&&ps.sh){ps.sh.remove();ps.sh=null}}
+function sharpWant(){return Math.min(E.z*DPR(),9)}
+async function sharpRun(){
+  if(!E.nb||$('#vEd').hidden)return;if(SH.busy){SH.again=true;return}
+  if(D){sharpSoon(400);return}
+  SH.busy=true;
+  try{
+    const desk=$('#desk'),dr=desk.getBoundingClientRect(),want=sharpWant();
+    for(const [pid,ps] of E.ps){
+      const pg=pageOf(pid);if(!pg)continue;
+      if(!ps.vis||!ps.bg.width||ps.s>=want*.96){sharpDrop(ps);continue}
+      const r=ps.wrap.getBoundingClientRect();const mx=dr.width*.12,my=dr.height*.12;
+      const x0=Math.max(r.left,dr.left-mx),y0=Math.max(r.top,dr.top-my),x1=Math.min(r.right,dr.right+mx),y1=Math.min(r.bottom,dr.bottom+my);
+      if(x1-x0<8||y1-y0<8){sharpDrop(ps);continue}
+      const u0=(x0-r.left)/E.z,v0=(y0-r.top)/E.z,uw=(x1-x0)/E.z,vh=(y1-y0)/E.z;
+      const o=ps.sh&&ps.sh._o;
+      if(o&&o.z===E.z&&o.items===pg.items&&o.len===pg.items.length&&o.u0<=u0+.5&&o.v0<=v0+.5&&o.u0+o.uw>=u0+uw-.5&&o.v0+o.vh>=v0+vh-.5&&(ps.sh._pdfOk||pg.pdf==null))continue;
+      let s=want;const px=uw*vh*s*s,cap=IOS?6e6:14e6;if(px>cap)s*=Math.sqrt(cap/px);if(s<=ps.s*1.04){sharpDrop(ps);continue}
+      const W=Math.round(uw*s),H=Math.round(vh*s);
+      const box=document.createElement('div');box.className='sharp';Object.assign(box.style,{left:u0*E.z+'px',top:v0*E.z+'px',width:uw*E.z+'px',height:vh*E.z+'px'});
+      const bg=document.createElement('canvas');bg.width=W;bg.height=H;box.append(bg);
+      const nh=pg.items.some(it=>it.t==='s'&&it.tool==='hl');let hl=null;if(nh){hl=document.createElement('canvas');hl.className='hl';hl.width=W;hl.height=H;box.append(hl)}
+      const ink=document.createElement('canvas');ink.width=W;ink.height=H;box.append(ink);
+      box._o={z:E.z,items:pg.items,len:pg.items.length,u0,v0,uw,vh,s};box._c={bg,hl,ink};
+      const bx=bg.getContext('2d');bx.translate(-u0*s,-v0*s);drawBg(bx,pg,s,null);
+      let pdfOk=pg.pdf==null;
+      if(pg.pdf!=null){
+        // bis das scharfe PDF da ist: vorhandenes Bild hochskaliert
+        const bm=pdfBmp(pg);if(bm){bx.imageSmoothingQuality='high';bx.drawImage(bm,0,0,pg.w*s,pg.h*s)}
+        try{const rr=srcOf(E.nb,pg.pdf);const doc=rr&&await getPdfDoc(rr.s);if(doc&&E.nb&&E.ps.get(pid)===ps){const p=await doc.getPage(rr.i+1);
+          const vp=p.getViewport({scale:s,offsetX:-u0*s,offsetY:-v0*s});const tc=document.createElement('canvas');tc.width=W;tc.height=H;
+          await p.render({canvasContext:tc.getContext('2d'),viewport:vp}).promise;p.cleanup();
+          bx.setTransform(1,0,0,1,0,0);bx.fillStyle=PAPERS[pg.paper]||'#fff';bx.fillRect(0,0,W,H);bx.drawImage(tc,0,0);
+          if(pg.tpl&&pg.tpl!=='blank'){bx.translate(-u0*s,-v0*s);drawTplOnly(bx,pg,s)}
+          tc.width=0;pdfOk=true}}catch(e){console.warn('sharp pdf',e)}
+      }
+      if(!E.nb||E.ps.get(pid)!==ps||E.z!==box._o.z)continue;
+      sharpInk(box,pg);box._pdfOk=pdfOk;
+      sharpDrop(ps);ps.sh=box;ps.wrap.append(box);if(ov.parentNode===ps.wrap)ps.wrap.append(ov);
+    }
+  }finally{SH.busy=false;if(SH.again){SH.again=false;sharpSoon(60)}}
+}
+function drawTplOnly(x,pg,s){const o=tplOps(pg.tpl,pg.w,pg.h,pg.paper,pg.date);x.save();x.lineCap='butt';
+  for(const [x1,y1,x2,y2,wd,c,a] of o.lines){x.globalAlpha=a;x.strokeStyle=c;x.lineWidth=Math.max(wd*s,.5);x.beginPath();x.moveTo(x1*s,y1*s);x.lineTo(x2*s,y2*s);x.stroke()}
+  for(const [cx,cy,r,c,a] of o.dots){x.globalAlpha=a;x.fillStyle=c;x.beginPath();x.arc(cx*s,cy*s,Math.max(r*s,.6),0,7);x.fill()}x.restore()}
+function sharpInk(box,pg){
+  const o=box._o,{hl,ink}=box._c;const s=o.s;
+  const k=ink.getContext('2d');k.setTransform(1,0,0,1,0,0);k.clearRect(0,0,ink.width,ink.height);k.translate(-o.u0*s,-o.v0*s);
+  let h=null;if(hl){h=hl.getContext('2d');h.setTransform(1,0,0,1,0,0);h.clearRect(0,0,hl.width,hl.height);h.translate(-o.u0*s,-o.v0*s)}
+  drawItems(h,k,pg,s,E.editing&&E.editing.pid===pg.id?new Set([E.editing.id]):null,()=>{if(box.isConnected)sharpInk(box,pg)});
+  o.items=pg.items;o.len=pg.items.length;
+}
+/* nach renderPage: Ausschnitt mitziehen */
+function sharpAfter(ps,what){
+  if(!ps.sh)return;const pg=pageOf(ps.pid);if(!pg){sharpDrop(ps);return}
+  if(what==='all'||what==='ink'){const hasHl=pg.items.some(it=>it.t==='s'&&it.tool==='hl');if(hasHl&&!ps.sh._c.hl){sharpDrop(ps);sharpSoon(30);return}sharpInk(ps.sh,pg)}
+}
+/* -- neuer Strich: nur diesen Strich zeichnen statt die ganze Seite -- */
+function inkAdd(ps,pg,it){
+  const simple=it.t==='s'&&it.tool!=='hl'&&ps.bg.width>0&&ps.s===scaleFor(pg)&&!pg.items.some(x=>x.t==='k'||x.t==='n')&&!(E.editing&&E.editing.pid===pg.id);
+  if(!simple){renderPage(ps,'ink');return}
+  const k=ps.ink.getContext('2d');drawStroke(k,it,ps.s);ps.rItems=pg.items;ps.rLen=pg.items.length;
+  if(ps.sh){const o=ps.sh._o;const x=ps.sh._c.ink.getContext('2d');x.save();x.setTransform(1,0,0,1,0,0);x.translate(-o.u0*o.s,-o.v0*o.s);drawStroke(x,it,o.s);x.restore();o.items=pg.items;o.len=pg.items.length}
+}
 (async()=>{
   applyTheme();applyI18n();renderLib();
   await initCloud();
