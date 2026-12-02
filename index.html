@@ -766,6 +766,20 @@ html.holo #aiBusy{background:var(--glass)!important;backdrop-filter:blur(20px);-
 html.holo #aiPanel{background:var(--glass)!important;backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5);border:1px solid var(--rim2)!important;box-shadow:inset 0 1px 0 var(--hi),0 30px 90px rgba(0,0,0,.5)!important}
 html.holo .aih,html.holo .aiq{border-color:var(--rim)}html.holo .aiqq{background:var(--glass3)}
 @media (max-width:640px){#aiPanel{top:auto;height:70vh;right:8px;left:8px;width:auto}}
+
+.shdlg{max-width:min(460px,94vw)}
+.shopts{display:grid;gap:10px}
+.shopt{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);cursor:pointer;transition:border-color .15s,background .15s}
+.shopt input{position:absolute;opacity:0;pointer-events:none}
+.shopt>i{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--soft);color:var(--muted)}.shopt>i svg{width:19px;height:19px}
+.shopt>span{display:grid;gap:3px}.shopt b{font-size:15px;font-weight:600}.shopt small{color:var(--muted);font-size:13px;line-height:1.45}
+.shopt:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}.shopt:has(input:checked)>i{color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.shopt:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.shhow{margin:0;line-height:1.5}
+.shfile{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--soft)}.shfile>i{width:36px;height:36px;display:grid;place-items:center;color:var(--accent)}.shfile>i svg{width:22px;height:22px}.shfile>span{display:grid;gap:2px;min-width:0}.shfile b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.shfile small{color:var(--muted)}
+.shdlg .acts{flex-wrap:wrap}
+html.holo .shopt{border-color:var(--rim)}html.holo .shopt>i,html.holo .shfile{background:var(--glass3)}
+html.holo .shopt:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
 </style>
 </head>
 <body data-layout="classic">
@@ -1424,10 +1438,10 @@ Object.assign(L.de,{aiTitle:'Claude fragen',aiSum:'Zusammenfassen',aiCards:'Kart
 Object.assign(L.en,{aiTitle:'Ask Claude',aiSum:'Summarize',aiCards:'Create flashcards',aiIntro:'Claude knows this notebook: PDF text, typed text, notes and your recognised handwriting. Get a summary, turn it into flashcards or ask a question below.',aiAskPh:'Question about this notebook …',aiAsk:'Ask',aiNoHereLong:'Claude is only available when you open Heftli on the Mac in the Claude app. Your notebooks are the same there.',aiEmpty:'There is nothing in this notebook that Claude can read yet.',aiCardsFail:'Claude didn’t return any cards. Please try again.',aiDeck:'Save as deck ({n} cards)',aiDeckTitle:'Cards: {t}',aiDeckDone:'{n} flashcards created',aiAsPage:'Insert as page',aiPageTtl:'From Claude',aiPageDone:'Added at the end of the notebook'});
 Object.assign(L.fr,{aiTitle:'Demander à Claude',aiSum:'Résumer',aiCards:'Créer des fiches',aiIntro:'Claude connaît ce cahier : texte des PDF, texte tapé, notes et écriture reconnue. Résume, crée des fiches ou pose une question.',aiAskPh:'Question sur ce cahier …',aiAsk:'Demander',aiNoHereLong:'Claude n’est disponible que sur le Mac dans l’app Claude.',aiEmpty:'Ce cahier ne contient encore rien que Claude puisse lire.',aiCardsFail:'Claude n’a pas fourni de fiches. Réessaie.',aiDeck:'Enregistrer comme paquet ({n} fiches)',aiDeckTitle:'Fiches : {t}',aiDeckDone:'{n} fiches créées',aiAsPage:'Insérer comme page',aiPageTtl:'De Claude',aiPageDone:'Ajouté à la fin du cahier'});
 Object.assign(L.it,{aiTitle:'Chiedi a Claude',aiSum:'Riassumi',aiCards:'Crea flashcard',aiIntro:'Claude conosce questo quaderno: testo dei PDF, testo digitato, note e scrittura riconosciuta. Riassumi, crea flashcard o fai una domanda.',aiAskPh:'Domanda su questo quaderno …',aiAsk:'Chiedi',aiNoHereLong:'Claude è disponibile solo sul Mac nell’app Claude.',aiEmpty:'In questo quaderno non c’è ancora nulla che Claude possa leggere.',aiCardsFail:'Claude non ha fornito carte. Riprova.',aiDeck:'Salva come mazzo ({n} carte)',aiDeckTitle:'Carte: {t}',aiDeckDone:'{n} flashcard create',aiAsPage:'Inserisci come pagina',aiPageTtl:'Da Claude',aiPageDone:'Aggiunto alla fine del quaderno'});
-Object.assign(L.de,{hfShare:'Teilen …',hfTitle:'Teilen',hfPdf:'Als PDF',hfPdfP:'Zum Lesen und Drucken, auf jedem Gerät. Deine Notizen sind fest eingezeichnet.',hfFile:'Als Heftli-Datei',hfFileP:'Bearbeitbar. Wer Heftli hat, kann darin weiterschreiben und dir die Datei zurückschicken.',hfHow:'Gemeinsam schreiben: Schick die Heftli-Datei per AirDrop, Nachricht oder Mail. Kommt sie zurück, öffne sie mit «PDF importieren» in der Bibliothek. Heftli übernimmt alles Neue in dein Heft.',hfNext:'Weiter',hfPacking:'Datei wird erstellt …',hfReady:'Bereit zum Teilen',hfShareNow:'Teilen …',hfSave:'Sichern',hfBad:'Diese Datei konnte nicht gelesen werden.',hfReading:'Heftli-Datei wird gelesen …',hfMergeT:'Dieses Heft hast du schon',hfMergeP:'«{t}» ist bereits in deiner Bibliothek.',hfMergeA:'Ergänzungen übernehmen',hfMergeAP:'Alles Neue aus der Datei kommt in dein Heft. Was du selbst geschrieben oder gelöscht hast, bleibt so.',hfNew:'Als neues Heft',hfNewP:'Eine eigene Kopie. Dein Heft bleibt unverändert.',hfMerged:'{n} Ergänzungen übernommen, {p} neue Seiten',hfNothing:'Nichts Neues in dieser Datei'});
-Object.assign(L.en,{hfShare:'Share …',hfTitle:'Share',hfPdf:'As PDF',hfPdfP:'For reading and printing on any device. Your notes are drawn in permanently.',hfFile:'As Heftli file',hfFileP:'Editable. Anyone with Heftli can keep writing in it and send the file back to you.',hfHow:'Writing together: send the Heftli file via AirDrop, Messages or Mail. When it comes back, open it with “Import PDF” in the library. Heftli adds everything new to your notebook.',hfNext:'Next',hfPacking:'Creating file …',hfReady:'Ready to share',hfShareNow:'Share …',hfSave:'Save',hfBad:'This file could not be read.',hfReading:'Reading Heftli file …',hfMergeT:'You already have this notebook',hfMergeP:'“{t}” is already in your library.',hfMergeA:'Add the changes',hfMergeAP:'Everything new in the file goes into your notebook. What you wrote or deleted yourself stays as it is.',hfNew:'As a new notebook',hfNewP:'A separate copy. Your notebook stays unchanged.',hfMerged:'{n} additions merged, {p} new pages',hfNothing:'Nothing new in this file'});
-Object.assign(L.fr,{hfShare:'Partager …',hfTitle:'Partager',hfPdf:'En PDF',hfPdfP:'Pour lire et imprimer sur tout appareil. Tes notes sont fixées dans le PDF.',hfFile:'En fichier Heftli',hfFileP:'Modifiable. Avec Heftli, on peut continuer à écrire dedans et te renvoyer le fichier.',hfHow:'Écrire ensemble : envoie le fichier Heftli par AirDrop, Messages ou Mail. Quand il revient, ouvre-le avec « Importer un PDF » dans la bibliothèque. Heftli ajoute tout ce qui est nouveau à ton cahier.',hfNext:'Suivant',hfPacking:'Création du fichier …',hfReady:'Prêt à partager',hfShareNow:'Partager …',hfSave:'Enregistrer',hfBad:'Impossible de lire ce fichier.',hfReading:'Lecture du fichier Heftli …',hfMergeT:'Tu as déjà ce cahier',hfMergeP:'« {t} » est déjà dans ta bibliothèque.',hfMergeA:'Ajouter les nouveautés',hfMergeAP:'Tout ce qui est nouveau va dans ton cahier. Ce que tu as écrit ou effacé toi-même reste tel quel.',hfNew:'Comme nouveau cahier',hfNewP:'Une copie séparée. Ton cahier ne change pas.',hfMerged:'{n} ajouts repris, {p} nouvelles pages',hfNothing:'Rien de nouveau dans ce fichier'});
-Object.assign(L.it,{hfShare:'Condividi …',hfTitle:'Condividi',hfPdf:'Come PDF',hfPdfP:'Da leggere e stampare su ogni dispositivo. Le tue note sono fissate nel PDF.',hfFile:'Come file Heftli',hfFileP:'Modificabile. Chi ha Heftli può continuare a scriverci e rimandarti il file.',hfHow:'Scrivere insieme: invia il file Heftli via AirDrop, Messaggi o Mail. Quando torna, aprilo con «Importa PDF» nella libreria. Heftli aggiunge tutto il nuovo al tuo quaderno.',hfNext:'Avanti',hfPacking:'Creazione del file …',hfReady:'Pronto da condividere',hfShareNow:'Condividi …',hfSave:'Salva',hfBad:'Impossibile leggere questo file.',hfReading:'Lettura del file Heftli …',hfMergeT:'Hai già questo quaderno',hfMergeP:'«{t}» è già nella tua libreria.',hfMergeA:'Aggiungi le novità',hfMergeAP:'Tutto il nuovo del file va nel tuo quaderno. Ciò che hai scritto o cancellato tu resta com’è.',hfNew:'Come nuovo quaderno',hfNewP:'Una copia separata. Il tuo quaderno non cambia.',hfMerged:'{n} aggiunte riprese, {p} nuove pagine',hfNothing:'Niente di nuovo in questo file'});
+Object.assign(L.de,{hfShare:'Teilen …',hfTitle:'Teilen',hfPdf:'Als PDF',hfPdfP:'Zum Lesen und Drucken, auf jedem Gerät. Deine Notizen sind fest eingezeichnet.',hfFile:'Als Heftli-Datei',hfFileP:'Bearbeitbar. Wer Heftli hat, kann darin weiterschreiben und dir die Datei zurückschicken.',hfHow:'Gemeinsam schreiben: Schick die Heftli-Datei per AirDrop, Nachricht oder Mail. Kommt sie zurück, öffne sie mit «PDF importieren» in der Bibliothek. Heftli übernimmt alles Neue in dein Heft.',hfNext:'Weiter',hfPacking:'Datei wird erstellt …',hfReady:'Bereit zum Teilen',hfShareNow:'Teilen …',hfSave:'Sichern',hfBad:'Diese Datei konnte nicht gelesen werden.',hfReading:'Heftli-Datei wird gelesen …',hfMergeT:'Dieses Heft hast du schon',hfMergeP:'«{t}» ist bereits in deiner Bibliothek.',hfMergeA:'Ergänzungen übernehmen',hfMergeAP:'Alles Neue aus der Datei kommt in dein Heft. Was du selbst geschrieben oder gelöscht hast, bleibt so.',hfNew:'Als neues Heft',hfNewP:'Eine eigene Kopie. Dein Heft bleibt unverändert.',hfMerged:'{n} Ergänzungen übernommen',hfMerged1:'1 Ergänzung übernommen',hfMergedP:' und {p} neue Seiten',hfMergedP1:' und 1 neue Seite',hfPages:'{p} neue Seiten übernommen',hfPages1:'1 neue Seite übernommen',hfNothing:'Nichts Neues in dieser Datei'});
+Object.assign(L.en,{hfShare:'Share …',hfTitle:'Share',hfPdf:'As PDF',hfPdfP:'For reading and printing on any device. Your notes are drawn in permanently.',hfFile:'As Heftli file',hfFileP:'Editable. Anyone with Heftli can keep writing in it and send the file back to you.',hfHow:'Writing together: send the Heftli file via AirDrop, Messages or Mail. When it comes back, open it with “Import PDF” in the library. Heftli adds everything new to your notebook.',hfNext:'Next',hfPacking:'Creating file …',hfReady:'Ready to share',hfShareNow:'Share …',hfSave:'Save',hfBad:'This file could not be read.',hfReading:'Reading Heftli file …',hfMergeT:'You already have this notebook',hfMergeP:'“{t}” is already in your library.',hfMergeA:'Add the changes',hfMergeAP:'Everything new in the file goes into your notebook. What you wrote or deleted yourself stays as it is.',hfNew:'As a new notebook',hfNewP:'A separate copy. Your notebook stays unchanged.',hfMerged:'{n} additions merged',hfMerged1:'1 addition merged',hfMergedP:' and {p} new pages',hfMergedP1:' and 1 new page',hfPages:'{p} new pages added',hfPages1:'1 new page added',hfNothing:'Nothing new in this file'});
+Object.assign(L.fr,{hfShare:'Partager …',hfTitle:'Partager',hfPdf:'En PDF',hfPdfP:'Pour lire et imprimer sur tout appareil. Tes notes sont fixées dans le PDF.',hfFile:'En fichier Heftli',hfFileP:'Modifiable. Avec Heftli, on peut continuer à écrire dedans et te renvoyer le fichier.',hfHow:'Écrire ensemble : envoie le fichier Heftli par AirDrop, Messages ou Mail. Quand il revient, ouvre-le avec « Importer un PDF » dans la bibliothèque. Heftli ajoute tout ce qui est nouveau à ton cahier.',hfNext:'Suivant',hfPacking:'Création du fichier …',hfReady:'Prêt à partager',hfShareNow:'Partager …',hfSave:'Enregistrer',hfBad:'Impossible de lire ce fichier.',hfReading:'Lecture du fichier Heftli …',hfMergeT:'Tu as déjà ce cahier',hfMergeP:'« {t} » est déjà dans ta bibliothèque.',hfMergeA:'Ajouter les nouveautés',hfMergeAP:'Tout ce qui est nouveau va dans ton cahier. Ce que tu as écrit ou effacé toi-même reste tel quel.',hfNew:'Comme nouveau cahier',hfNewP:'Une copie séparée. Ton cahier ne change pas.',hfMerged:'{n} ajouts repris',hfMerged1:'1 ajout repris',hfMergedP:' et {p} nouvelles pages',hfMergedP1:' et 1 nouvelle page',hfPages:'{p} nouvelles pages reprises',hfPages1:'1 nouvelle page reprise',hfNothing:'Rien de nouveau dans ce fichier'});
+Object.assign(L.it,{hfShare:'Condividi …',hfTitle:'Condividi',hfPdf:'Come PDF',hfPdfP:'Da leggere e stampare su ogni dispositivo. Le tue note sono fissate nel PDF.',hfFile:'Come file Heftli',hfFileP:'Modificabile. Chi ha Heftli può continuare a scriverci e rimandarti il file.',hfHow:'Scrivere insieme: invia il file Heftli via AirDrop, Messaggi o Mail. Quando torna, aprilo con «Importa PDF» nella libreria. Heftli aggiunge tutto il nuovo al tuo quaderno.',hfNext:'Avanti',hfPacking:'Creazione del file …',hfReady:'Pronto da condividere',hfShareNow:'Condividi …',hfSave:'Salva',hfBad:'Impossibile leggere questo file.',hfReading:'Lettura del file Heftli …',hfMergeT:'Hai già questo quaderno',hfMergeP:'«{t}» è già nella tua libreria.',hfMergeA:'Aggiungi le novità',hfMergeAP:'Tutto il nuovo del file va nel tuo quaderno. Ciò che hai scritto o cancellato tu resta com’è.',hfNew:'Come nuovo quaderno',hfNewP:'Una copia separata. Il tuo quaderno non cambia.',hfMerged:'{n} aggiunte riprese',hfMerged1:'1 aggiunta ripresa',hfMergedP:' e {p} nuove pagine',hfMergedP1:' e 1 nuova pagina',hfPages:'{p} nuove pagine riprese',hfPages1:'1 nuova pagina ripresa',hfNothing:'Niente di nuovo in questo file'});
 Object.assign(L.de,{tpl_tt:'Stundenplan',tpl_sem:'Semesterplan',tpl_study:'Lernplan',tpl_lect:'Vorlesung',tpl_habit:'Gewohnheiten',ttSem:'Semester',semWeek:'Woche',semSubj:'Fach',semW:'Woche {n}',semExam:'Prüfungen',stExam:'Prüfung:',stDate:'Datum:',stDay:'Tag',stTopic:'Thema',stMat:'Material',stHours:'Std.',lcSubj:'Fach:',lcNo:'Nr.',lcTopic:'Thema:',lcKey:'STICHWORTE',lcNotes:'NOTIZEN',lcSum:'ZUSAMMENFASSUNG',hbMonth:'Monat:',hbHabit:'Gewohnheit',ofReading:'Datei wird umgewandelt …',ofDone:'«{n}» importiert ({p} Seiten)',ofBad:'Diese Word- oder PowerPoint-Datei konnte nicht gelesen werden.'});
 Object.assign(L.en,{tpl_tt:'Timetable',tpl_sem:'Semester plan',tpl_study:'Study plan',tpl_lect:'Lecture',tpl_habit:'Habits',ttSem:'Semester',semWeek:'Week',semSubj:'Course',semW:'Week {n}',semExam:'Exams',stExam:'Exam:',stDate:'Date:',stDay:'Day',stTopic:'Topic',stMat:'Material',stHours:'Hrs',lcSubj:'Course:',lcNo:'No.',lcTopic:'Topic:',lcKey:'KEYWORDS',lcNotes:'NOTES',lcSum:'SUMMARY',hbMonth:'Month:',hbHabit:'Habit',ofReading:'Converting file …',ofDone:'“{n}” imported ({p} pages)',ofBad:'This Word or PowerPoint file could not be read.'});
 Object.assign(L.fr,{tpl_tt:'Horaire',tpl_sem:'Plan du semestre',tpl_study:'Plan de révision',tpl_lect:'Cours',tpl_habit:'Habitudes',ttSem:'Semestre',semWeek:'Semaine',semSubj:'Cours',semW:'Semaine {n}',semExam:'Examens',stExam:'Examen :',stDate:'Date :',stDay:'Jour',stTopic:'Sujet',stMat:'Matériel',stHours:'H',lcSubj:'Cours :',lcNo:'N°',lcTopic:'Sujet :',lcKey:'MOTS-CLÉS',lcNotes:'NOTES',lcSum:'RÉSUMÉ',hbMonth:'Mois :',hbHabit:'Habitude',ofReading:'Conversion du fichier …',ofDone:'« {n} » importé ({p} pages)',ofBad:'Impossible de lire ce fichier Word ou PowerPoint.'});
@@ -4324,6 +4338,12 @@ Object.assign(ICONS,{
    Jedes Update hängt OBEN einen Eintrag an: {v:<Zahl>,d:'JJJJ-MM-TT',items:[{ic,t:{de,en,fr,it},h:{de,en,fr,it}}]}
    t = Titel, h = so benutzt man es. Die Meldung erscheint einmal pro Gerät nach dem Update. */
 const NEWS=[
+ {v:28,d:'2026-12-02',items:[
+  {ic:'share',t:{de:'Teilen',en:'Sharing',fr:'Partager',it:'Condividere'},
+   h:{de:'Im Menü «…» eines Hefts und im Heft-Menü der Bibliothek gibt es jetzt «Teilen …». Wähle «Als PDF» zum Lesen oder «Als Heftli-Datei», wenn jemand darin weiterschreiben soll. Auf dem iPad öffnet sich danach das Teilen-Fenster mit AirDrop, Nachrichten und Mail.',en:'The “…” menu of a notebook and the notebook menu in the library now have “Share …”. Pick “As PDF” for reading or “As Heftli file” if someone should keep writing in it. On the iPad the share sheet with AirDrop, Messages and Mail opens next.',fr:'Le menu « … » d’un cahier et le menu du cahier dans la bibliothèque proposent « Partager … ». Choisis « En PDF » pour la lecture ou « En fichier Heftli » si quelqu’un doit continuer à écrire dedans. Sur l’iPad, la feuille de partage avec AirDrop, Messages et Mail s’ouvre ensuite.',it:'Il menu «…» di un quaderno e il menu del quaderno nella libreria ora hanno «Condividi …». Scegli «Come PDF» per leggere o «Come file Heftli» se qualcuno deve continuare a scriverci. Sull’iPad si apre poi il foglio di condivisione con AirDrop, Messaggi e Mail.'}},
+  {ic:'merge',t:{de:'Gemeinsam schreiben',en:'Write together',fr:'Écrire ensemble',it:'Scrivere insieme'},
+   h:{de:'Schick einer Kollegin die Heftli-Datei, sie schreibt ihre Lösungen hinein und schickt sie zurück. Öffne die Datei mit «PDF importieren» (oder zieh sie in die Bibliothek). Heftli erkennt dein Heft und fragt: «Ergänzungen übernehmen» fügt alles Neue ein, deine eigenen Änderungen bleiben. Rückgängig geht wie immer.',en:'Send a classmate the Heftli file, they write their solutions into it and send it back. Open the file with “Import PDF” (or drag it into the library). Heftli recognises your notebook and asks: “Add the changes” inserts everything new, your own edits stay. Undo works as always.',fr:'Envoie le fichier Heftli à un·e camarade, qui y écrit ses solutions et te le renvoie. Ouvre le fichier avec « Importer un PDF » (ou glisse-le dans la bibliothèque). Heftli reconnaît ton cahier et demande : « Ajouter les nouveautés » insère tout ce qui est nouveau, tes propres modifications restent. Annuler fonctionne comme d’habitude.',it:'Invia il file Heftli a un compagno di corso, che ci scrive le sue soluzioni e te lo rimanda. Apri il file con «Importa PDF» (o trascinalo nella libreria). Heftli riconosce il tuo quaderno e chiede: «Aggiungi le novità» inserisce tutto il nuovo, le tue modifiche restano. Annulla funziona come sempre.'}},
+ ]},
  {v:27,d:'2026-12-02',items:[
   {ic:'spark',t:{de:'Claude im Heft',en:'Claude in your notebook',fr:'Claude dans ton cahier',it:'Claude nel quaderno'},
    h:{de:'Auf dem Mac (Heftli in der Claude-App) gibt es oben ein neues Funken-Symbol «Claude fragen». Claude kennt das ganze Heft: PDF-Text, getippten Text, Notizen und deine erkannte Handschrift. «Zusammenfassen» liefert die wichtigsten Punkte mit Seitenangaben, ein Tipp auf «Seite 3» springt hin. «Karteikarten erzeugen» macht daraus einen Lernstapel, den du sofort mit «Lernen» üben kannst. Unten kannst du jede Frage zum Stoff stellen. Antworten lassen sich als Seite ins Heft einfügen.',en:'On the Mac (Heftli in the Claude app) there is a new spark icon “Ask Claude” at the top. Claude knows the whole notebook: PDF text, typed text, notes and your recognised handwriting. “Summarize” lists the key points with page references; tap “Page 3” to jump there. “Create flashcards” turns it into a deck you can study right away. Ask any question about the material at the bottom. Answers can be inserted into the notebook as a page.',fr:'Sur le Mac : nouvelle icône « Demander à Claude ». Résumé avec renvois aux pages, création de fiches à réviser, et questions libres sur le contenu du cahier.',it:'Sul Mac: nuova icona «Chiedi a Claude». Riassunto con rimandi alle pagine, flashcard da studiare e domande libere sul contenuto del quaderno.'}},
@@ -5726,6 +5746,135 @@ const _openNb27=openNb;
 openNb=async function(...a){$('#aiPanel')?.remove();$('#eAi')?.classList.remove('on');const r=await _openNb27.apply(this,a);const b=$('#eAi');if(b)b.hidden=!aiOk();return r};
 const _ckCommands27=ckCommands;
 ckCommands=function(){const c=_ckCommands27();if(E.nb&&!$('#vEd').hidden&&aiOk()){c.push({g:'cmd',ic:'spark',label:t('aiTitle'),fn:()=>{if(!$('#aiPanel'))aiPanel()},kw:'ki ai claude frage question fragen',b:0});c.push({g:'cmd',ic:'spark',label:t('aiSum'),fn:()=>{if(!$('#aiPanel'))aiPanel();aiRun('sum')},kw:'zusammenfassung summary',b:0})}return c};
+/* ===== Version 28: Teilen (PDF oder bearbeitbare Heftli-Datei) und gemeinsam schreiben ===== */
+Object.assign(ICONS,{share:'<path d="M12 3v12"/><path d="M7.5 7.5L12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>',merge:'<path d="M6 3v5a6 6 0 0 0 6 6h6"/><path d="M15 11l3 3-3 3"/><path d="M6 21v-5"/>'});
+const HF_K='heftli-share';
+async function hfGz(u8,pack){
+  if(typeof CompressionStream==='undefined')return null;
+  try{const s=new Blob([u8]).stream().pipeThrough(pack?new CompressionStream('gzip'):new DecompressionStream('gzip'));return new Uint8Array(await new Response(s).arrayBuffer())}catch(e){return null}
+}
+function hfSniff(u){if(u[0]===0x89&&u[1]===0x50)return 'image/png';if(u[0]===0xff&&u[1]===0xd8)return 'image/jpeg';if(u[0]===0x47&&u[1]===0x49)return 'image/gif';if(u[0]===0x52&&u[1]===0x49&&u[8]===0x57)return 'image/webp';if(u[0]===0x3c)return 'image/svg+xml';return 'image/png'}
+/* Verknüpfungen: welches eigene Heft gehört zu welchem Original, und welche Elemente kannte man beim letzten Austausch */
+const HFL={get(){try{return JSON.parse(localStorage.getItem('heftli.hfLinks')||'{}')||{}}catch(e){return {}}},set(o){try{localStorage.setItem('heftli.hfLinks',JSON.stringify(o))}catch(e){}}};
+const hfOid=id=>HFL.get()[id]||id;
+function hfLocalFor(oid){
+  const ok=k=>{const m=Lib.nbs.get(k);return m&&!m.trash};if(ok(oid))return oid;
+  for(const [k,v] of Object.entries(HFL.get()))if(v===oid&&ok(k))return k;return null;
+}
+const hfIds=pages=>pages.flatMap(p=>(p.items||[]).map(i=>i.id)).filter(Boolean);
+function hfBaseSet(id,pages){try{const s=hfBaseGet(id);for(const k of hfIds(pages))s.add(k);localStorage.setItem('heftli.hfBase.'+id,JSON.stringify([...s]))}catch(e){}}
+function hfBaseGet(id){try{return new Set(JSON.parse(localStorage.getItem('heftli.hfBase.'+id)||'[]'))}catch(e){return new Set()}}
+/* Heft → Datei */
+async function hfPack(nb){
+  const srcs=[];for(const s of nb.srcs||[])srcs.push({n:s.n,name:s.name||null,b:b64(await assetBytes(s.id))});
+  const images={};for(const [k,id] of Object.entries(nb.images||{})){try{images[k]=b64(await assetBytes(id))}catch(e){console.warn('hf img',e)}}
+  const core=nbMetaCore(nb);
+  const pages=core.pages.map((p,i)=>({...p,items:nb.pages[i].items,txt:nb.pages[i].txt||''}));
+  const d={k:HF_K,v:1,oid:hfOid(nb.id),at:Date.now(),title:nb.title||'',cover:nb.cover,kind:nb.kind||'nb',fmt:nb.fmt||null,srcName:nb.srcName||null,hw:nb.hw||null,tags:nb.tags||[],srcs,images,pages};
+  const raw=enc.encode(JSON.stringify(d));return (await hfGz(raw,true))||raw;
+}
+async function hfRead(u8){
+  if(u8[0]===0x1f&&u8[1]===0x8b){const z=await hfGz(u8,false);if(!z)throw new Error('gzip');u8=z}
+  const d=JSON.parse(dec.decode(u8));if(!d||d.k!==HF_K||!Array.isArray(d.pages))throw new Error('format');return d;
+}
+/* Datei weitergeben: Teilen-Fenster (AirDrop, Nachrichten, Mail …) oder sichern */
+async function hfSave(bytes,name,type){
+  if(C.dl){try{await C.dl.save({filename:name,data:new Blob([bytes],{type})});return}catch(e){if(e&&e.code==='declined')return;console.warn(e)}}
+  const u=URL.createObjectURL(new Blob([bytes],{type}));const a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+}
+const hfSize=n=>n>=1048576?(n/1048576).toFixed(1).replace('.',S.lang==='en'?'.':',')+' MB':Math.max(1,Math.round(n/1024))+' KB';
+async function hfDeliver(bytes,name,type,ic){
+  let file=null;try{file=new File([bytes],name,{type})}catch(e){}
+  const can=file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]});
+  if(!can)return hfSave(bytes,name,type);
+  await dialog(`<h2 class="fxh">${icon('share')}<span>${esc(t('hfReady'))}</span></h2><div class="shfile"><i>${icon(ic)}</i><span><b>${esc(name)}</b><small>${esc(hfSize(bytes.length))}</small></span></div>`,{okLabel:t('hfShareNow'),onOpen:f=>{
+    f.classList.add('shdlg');const sb=f.querySelector('button[type=submit]');
+    sb.addEventListener('click',()=>{navigator.share({files:[file],title:name}).catch(e=>{if(e&&e.name!=='AbortError')hfSave(bytes,name,type)})});
+    const sv=document.createElement('button');sv.type='button';sv.className='ghost';sv.textContent=t('hfSave');sv.onclick=()=>{hfSave(bytes,name,type);f.querySelector('[data-x]')?.click()};
+    f.querySelector('.acts').prepend(sv)}});
+}
+/* Teilen-Dialog */
+async function shareDialog(id){
+  if(!id)return;const open=E.nb&&E.nb.id===id;const title=(open?E.nb.title:(Lib.nbs.get(id)||{}).title)||t('untitled');
+  const opt=(v,ic,h,p,on)=>`<label class="shopt"><input type="radio" name="k" value="${v}"${on?' checked':''}><i>${icon(ic)}</i><span><b>${esc(h)}</b><small>${esc(p)}</small></span></label>`;
+  const f=await dialog(`<h2 class="fxh">${icon('share')}<span>${esc(t('hfTitle'))}</span></h2><p class="muted small" style="margin:-4px 0 0">«${esc(title)}»</p>
+    <div class="shopts">${opt('pdf','pdf',t('hfPdf'),t('hfPdfP'),1)}${opt('hf','merge',t('hfFile'),t('hfFileP'),0)}</div>
+    <p class="muted small shhow">${esc(t('hfHow'))}</p>`,{okLabel:t('hfNext'),onOpen:f=>f.classList.add('shdlg')});
+  if(!f)return;const k=f.k.value;toast(t(k==='pdf'?'preparing':'hfPacking'));
+  let bytes,name;
+  try{const nb=open?E.nb:await loadFullNb(id);const base=safeName(nb.title||t('untitled'));
+    if(k==='pdf'){bytes=await exportPdf(nb,open?E.srcCache:null);name=base+'.pdf'}
+    else{bytes=await hfPack(nb);name=base+'.heftli';hfBaseSet(id,nb.pages)}}
+  catch(e){toast(String(e&&e.message||e));return}
+  $('.toast')&&($('.toast').hidden=true);
+  await hfDeliver(bytes,name,k==='pdf'?'application/pdf':'application/octet-stream',k==='pdf'?'pdf':'merge');
+}
+/* Datei → neues Heft */
+async function hfImportNew(d,folder){
+  const nb=newNb(d.title||t('untitled'),d.cover||'#2f55d4',null,null,null,d.kind||'nb',folder);
+  nb.fmt=d.fmt||null;nb.srcName=d.srcName||null;if(d.hw)nb.hw=d.hw;if(d.tags&&d.tags.length)nb.tags=d.tags;
+  for(const s of d.srcs||[])nb.srcs.push({id:await upload(unb64(s.b),'application/pdf'),n:s.n,name:s.name||null});
+  for(const [k,b] of Object.entries(d.images||{})){try{const u=unb64(b);nb.images[k]=await upload(u,hfSniff(u))}catch(e){console.warn(e)}}
+  nb.pages=d.pages.map(p=>({...p,id:p.id||uid(),items:p.items||[],txt:p.txt||''}));nb.pages.forEach(fixM);
+  let bmp=null;const p0=nb.pages[0];if(p0&&p0.pdf!=null){const so=srcOf(d,p0.pdf);if(so)try{bmp=await pdfFirstBmp(unb64(d.srcs[so.s].b),so.i)}catch(e){}}
+  const th=thumbData(nb,bmp);const id=await createNb(nb,th);Lib.nbs.set(id,nbMetaFull(nb,th));
+  const L=HFL.get();L[id]=d.oid||id;HFL.set(L);hfBaseSet(id,nb.pages);return {id,nb};
+}
+/* Datei → Ergänzungen ins eigene Heft */
+async function hfMergeInto(id,d){
+  if(!E.nb||E.nb.id!==id||$('#vEd').hidden)await openNb(id,0);
+  const nb=E.nb;if(!nb||nb.id!==id)throw new Error(t('nbGone'));
+  const base=hfBaseGet(id),ours=new Set(hfIds(nb.pages));const b=snap();let add=0,np=0;
+  const smap={};const srcFor=async s=>{if(smap[s]!=null)return smap[s];const x=d.srcs[s];
+    let j=nb.srcs.findIndex((y,i)=>i===s&&y.n===x.n&&(y.name||null)===(x.name||null));if(j<0)j=nb.srcs.findIndex(y=>y.n===x.n&&(y.name||null)===(x.name||null)&&x.name);
+    if(j<0){nb.srcs.push({id:await upload(unb64(x.b),'application/pdf'),n:x.n,name:x.name||null});j=nb.srcs.length-1;E.srcCache&&(E.srcCache[j]=unb64(x.b))}
+    return smap[s]=j};
+  const gOf=async g=>{const so=srcOf(d,g);if(!so)return null;const j=await srcFor(so.s);let o=0;for(let i=0;i<j;i++)o+=nb.srcs[i].n;return o+so.i};
+  const img=async it=>{if(it.t==='i'&&it.src&&!nb.images[it.src]&&d.images&&d.images[it.src]){const u=unb64(d.images[it.src]);nb.images[it.src]=await upload(u,hfSniff(u))}};
+  const byId=new Map(nb.pages.map(p=>[p.id,p]));let after=-1;
+  for(const ip of d.pages){
+    const mine=byId.get(ip.id);
+    if(mine){after=nb.pages.indexOf(mine);const fresh=(ip.items||[]).filter(it=>it.id&&!ours.has(it.id)&&!base.has(it.id));
+      if(fresh.length){for(const it of fresh)await img(it);mine.items=[...mine.items,...fresh];add+=fresh.length}continue}
+    if(base.size&&(ip.items||[]).length&&(ip.items||[]).every(it=>base.has(it.id)))continue;/* diese Seite hast du selbst gelöscht */
+    const pg={...ip,items:(ip.items||[]).slice(),txt:ip.txt||''};if(pg.pdf!=null){pg.pdf=await gOf(pg.pdf)}if(pg.pdf==null)pg.M=null;fixM(pg);
+    for(const it of pg.items)await img(it);nb.pages.splice(after+1,0,pg);after++;np++;
+  }
+  if(!add&&!np){toast(t('hfNothing'));return}
+  commit(b);markDirty(true);rebuildAll();hfBaseSet(id,nb.pages);toast(add?t(add===1?'hfMerged1':'hfMerged',{n:add})+(np?t(np===1?'hfMergedP1':'hfMergedP',{p:np}):''):t(np===1?'hfPages1':'hfPages',{p:np}));
+}
+async function hfImportFile(file,path=Lib.path){
+  let d;try{d=await hfRead(new Uint8Array(await file.arrayBuffer()))}catch(e){console.warn(e);toast(t('hfBad'));return}
+  const local=d.oid?hfLocalFor(d.oid):null;
+  if(local){
+    const title=(Lib.nbs.get(local)||{}).title||d.title||'';
+    const opt=(v,ic,h,p,on)=>`<label class="shopt"><input type="radio" name="k" value="${v}"${on?' checked':''}><i>${icon(ic)}</i><span><b>${esc(h)}</b><small>${esc(p)}</small></span></label>`;
+    const f=await dialog(`<h2 class="fxh">${icon('merge')}<span>${esc(t('hfMergeT'))}</span></h2><p class="muted small" style="margin:-4px 0 0">${esc(t('hfMergeP',{t:title}))}</p><div class="shopts">${opt('merge','merge',t('hfMergeA'),t('hfMergeAP'),1)}${opt('new','plus',t('hfNew'),t('hfNewP'),0)}</div>`,{okLabel:t('ok'),onOpen:f=>f.classList.add('shdlg')});
+    if(!f)return;if(f.k.value==='merge'){try{await hfMergeInto(local,d)}catch(e){toast(dbErr(e))}return}
+  }
+  toast(t('hfReading'));
+  try{const r=await hfImportNew(d,path.slice());toast(t('imported',{n:r.nb.title}));if(typeof libChanged==='function')libChanged();await openNb(r.id,0)}catch(e){console.error(e);toast(dbErr(e))}
+}
+/* Einstiege: Bibliothek (Importieren, Ziehen), Menüs, Schnellsuche */
+const _importPdfFiles28=importPdfFiles;
+importPdfFiles=async function(files,path=Lib.path){
+  const all=[...files],hf=all.filter(f=>/\.heftli$/i.test(f.name||'')),rest=all.filter(f=>!hf.includes(f));
+  for(const f of hf)await hfImportFile(f,path);
+  if(rest.length)return _importPdfFiles28(rest,path);
+};
+{const pi=$('#pdfIn');if(pi&&!/heftli/.test(pi.accept))pi.accept+=',.heftli,application/octet-stream'}
+document.addEventListener('drop',e=>{if(!E.nb||$('#vEd').hidden||!e.dataTransfer)return;const hf=[...e.dataTransfer.files].filter(f=>/\.heftli$/i.test(f.name));if(hf.length){e.preventDefault();(async()=>{for(const f of hf)await hfImportFile(f)})()}},true);
+let _hfMenuId=null;
+const _nbMenu28=nbMenu;
+nbMenu=function(a,n){_hfMenuId=n&&n.id;try{return _nbMenu28(a,n)}finally{_hfMenuId=null}};
+const _menu28=menu;
+menu=function(a,items){
+  const i=(items||[]).findIndex(x=>x&&x!=='-'&&x.label===t('exportPdf'));
+  if(i>=0){const id=_hfMenuId||(E.nb&&!$('#vEd').hidden?E.nb.id:null);if(id)items=[...items.slice(0,i),{label:t('hfShare'),fn:()=>shareDialog(id)},...items.slice(i)]}
+  return _menu28(a,items);
+};
+const _ckCommands28=ckCommands;
+ckCommands=function(){const c=_ckCommands28();if(E.nb&&!$('#vEd').hidden)c.push({g:'cmd',ic:'share',label:t('hfShare'),fn:()=>shareDialog(E.nb.id),kw:'teilen share airdrop senden export heftli gemeinsam',b:1});return c};
 (async()=>{
   applyTheme();applyI18n();renderLib();nightApply();holoBoot();
   await initCloud();
