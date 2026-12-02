@@ -696,6 +696,20 @@ body.cs-on{overflow:hidden}
 html.holo #cs{background:var(--bg)}html.holo .cs-face{box-shadow:0 0 0 1px var(--rim2),0 30px 90px rgba(0,0,0,.55),0 0 60px color-mix(in srgb,var(--accent) 12%,transparent)}
 html.holo .cs-bar button:not(.primary){background:var(--glass)!important;border:1px solid var(--rim2)!important}
 @media (max-width:640px){.cs-r{min-width:0;flex:1 1 40%}.cs-top .cs-t{display:none}.cs-top [data-a=edit] span{display:none}#csGo{right:14px;bottom:14px}}
+
+#refPane{width:var(--refW,min(46%,600px))!important;transition:width .0s}
+body.ref #desk{margin-right:var(--refW,min(46%,600px))!important}
+#refPane .rgrip{position:absolute;left:-7px;top:0;bottom:0;width:14px;cursor:col-resize;z-index:2;touch-action:none}
+#refPane .rgrip::after{content:'';position:absolute;left:5px;top:50%;width:4px;height:44px;margin-top:-22px;border-radius:4px;background:var(--muted);opacity:.35;transition:opacity .15s,height .15s,margin .15s}
+#refPane .rgrip:hover::after,body.sp-drag #refPane .rgrip::after{opacity:.8;height:64px;margin-top:-32px;background:var(--accent)}
+body.sp-drag,body.sp-drag *{user-select:none!important;-webkit-user-select:none!important;cursor:col-resize!important}
+#rSwap svg{width:17px;height:17px}
+.sphint{display:flex;gap:8px;align-items:flex-start;margin:8px 10px 0;padding:9px 10px 9px 12px;border-radius:12px;font-size:12.5px;line-height:1.4;background:color-mix(in srgb,var(--accent) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 25%,transparent)}
+.sphint span{flex:1}.sphint button{min-height:0;padding:2px 6px}
+.rpage.sp-hit{box-shadow:0 0 0 2px var(--accent),0 8px 30px color-mix(in srgb,var(--accent) 30%,transparent)!important}
+body.sp-swap #desk,body.sp-swap #refPane .rscroll{animation:spIn .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes spIn{from{opacity:.4;transform:translateX(10px)}}
+html.holo #refPane{background:transparent;border-left:1px solid var(--rim2)}
 </style>
 </head>
 <body data-layout="classic">
@@ -1334,6 +1348,10 @@ Object.assign(L.de,{tpl_card:'Karteikarte',csFront:'Vorderseite',csBack:'Rückse
 Object.assign(L.en,{tpl_card:'Flashcard',csFront:'Front',csBack:'Back',csKNb:'Notebook',csKCards:'Flashcards',csDeck:'Flashcards',csEmpty:'Write something on a card first: question on top, answer below.',csEdit:'Edit',csFlip:'Flip',csEasy:'Easy',csMin:'{n} min',csHrs:'{n} h',csDays:'{n} d',csDone:'Done!',csDoneP:'You knew {ok} of {n} cards right away.',csNext:'The next cards are due in {t}.',csAll:'All again',csGo:'Study'});
 Object.assign(L.fr,{tpl_card:'Fiche',csFront:'Recto',csBack:'Verso',csKNb:'Cahier',csKCards:'Fiches',csDeck:'Fiches',csEmpty:'Écris d’abord sur une fiche : la question en haut, la réponse en bas.',csEdit:'Modifier',csFlip:'Retourner',csEasy:'Facile',csMin:'{n} min',csHrs:'{n} h',csDays:'{n} j',csDone:'Terminé !',csDoneP:'Tu as su {ok} fiches sur {n} du premier coup.',csNext:'Les prochaines fiches sont dues dans {t}.',csAll:'Tout revoir',csGo:'Réviser'});
 Object.assign(L.it,{tpl_card:'Flashcard',csFront:'Fronte',csBack:'Retro',csKNb:'Quaderno',csKCards:'Flashcard',csDeck:'Flashcard',csEmpty:'Scrivi prima qualcosa su una carta: domanda sopra, risposta sotto.',csEdit:'Modifica',csFlip:'Gira',csEasy:'Facile',csMin:'{n} min',csHrs:'{n} h',csDays:'{n} g',csDone:'Fatto!',csDoneP:'Hai saputo {ok} carte su {n} al primo colpo.',csNext:'Le prossime carte sono da ripassare tra {t}.',csAll:'Tutte di nuovo',csGo:'Studia'});
+Object.assign(L.de,{spSame:'Das ist dasselbe Heft',spNow:'Du schreibst jetzt in «{t}»',spSwap:'Hefte tauschen',spGrip:'Ziehen ändert die Breite, Doppelklick setzt sie zurück',spHint:'Schreib mit dem Pencil hier hinein, dann wird dieses Heft zum Haupt-Heft. ⇄ tauscht die beiden Hefte.',spOpen:'Zweites Heft daneben öffnen',spClose:'Zweites Heft schliessen'});
+Object.assign(L.en,{spSame:'That’s the same notebook',spNow:'You’re now writing in “{t}”',spSwap:'Swap notebooks',spGrip:'Drag to change the width, double-click to reset',spHint:'Write in here with the Pencil and this notebook becomes the main one. ⇄ swaps the two notebooks.',spOpen:'Open a second notebook alongside',spClose:'Close second notebook'});
+Object.assign(L.fr,{spSame:'C’est le même cahier',spNow:'Tu écris maintenant dans « {t} »',spSwap:'Échanger les cahiers',spGrip:'Glisse pour changer la largeur, double-clic pour réinitialiser',spHint:'Écris ici avec le Pencil et ce cahier devient le principal. ⇄ échange les deux cahiers.',spOpen:'Ouvrir un second cahier à côté',spClose:'Fermer le second cahier'});
+Object.assign(L.it,{spSame:'È lo stesso quaderno',spNow:'Ora scrivi in «{t}»',spSwap:'Scambia quaderni',spGrip:'Trascina per cambiare la larghezza, doppio clic per ripristinare',spHint:'Scrivi qui con la Pencil e questo quaderno diventa quello principale. ⇄ scambia i due quaderni.',spOpen:'Apri un secondo quaderno accanto',spClose:'Chiudi il secondo quaderno'});
 function t(k,v){let s=(L[S.lang]||L.de)[k];if(s==null)s=L.de[k];if(s==null)s=k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s}
 
 /* =========================================================
@@ -4224,6 +4242,10 @@ Object.assign(ICONS,{
    Jedes Update hängt OBEN einen Eintrag an: {v:<Zahl>,d:'JJJJ-MM-TT',items:[{ic,t:{de,en,fr,it},h:{de,en,fr,it}}]}
    t = Titel, h = so benutzt man es. Die Meldung erscheint einmal pro Gerät nach dem Update. */
 const NEWS=[
+ {v:23,d:'2026-12-02',items:[
+  {ic:'split',t:{de:'Zwei Hefte nebeneinander – in beiden schreiben',en:'Two notebooks side by side – write in both',fr:'Deux cahiers côte à côte – écris dans les deux',it:'Due quaderni affiancati – scrivi in entrambi'},
+   h:{de:'Tippe im Heft oben auf das Symbol mit den zwei Spalten und wähle ein zweites Heft, zum Beispiel das Skript neben deiner Zusammenfassung. Neu kannst du in beiden schreiben: Setz den Pencil einfach im rechten Heft an, dann wird es sofort zum Haupt-Heft und das andere rutscht nach rechts, an derselben Stelle. Mit ⇄ tauschst du die beiden auch per Tipp. Die Trennlinie kannst du ziehen, um die Breite anzupassen (Doppelklick setzt sie zurück). In der Schnellsuche (⌘K) findest du «Zweites Heft daneben öffnen» und «Hefte tauschen».',en:'Tap the two-column icon at the top of a notebook and pick a second notebook, for example the lecture script next to your summary. Now you can write in both: just put the Pencil down in the right notebook and it instantly becomes the main one while the other slides to the right, at the same spot. ⇄ swaps them with a tap. Drag the divider to change the width (double-click resets it). Quick search (⌘K) has “Open a second notebook alongside” and “Swap notebooks”.',fr:'Touche l’icône à deux colonnes et choisis un second cahier. Pose le Pencil dans le cahier de droite : il devient le principal. ⇄ échange les deux, et la séparation se déplace pour changer la largeur.',it:'Tocca l’icona a due colonne e scegli un secondo quaderno. Appoggia la Pencil nel quaderno a destra: diventa quello principale. ⇄ li scambia e puoi trascinare il divisore per cambiare la larghezza.'}},
+ ]},
  {v:22,d:'2026-12-02',items:[
   {ic:'cards',t:{de:'Karteikarten-Stapel',en:'Flashcard decks',fr:'Paquets de fiches',it:'Mazzi di flashcard'},
    h:{de:'Tippe auf «Neues Heft» und oben auf «Karteikarten». Jede Seite ist eine Karte: oben schreibst du die Frage, unten die Antwort. Mit «+» kommt die nächste Karte dazu. Tippe unten rechts auf «Lernen»: Die Karte erscheint gross, ein Tipp dreht sie um. Dann wählst du «Nochmal», «Schwierig», «Gewusst» oder «Leicht». Heftli zeigt dir jede Karte genau dann wieder, wenn du sie fast vergessen hättest. Fällige Stapel stehen auf der Startseite unter «Heute lernen». Auf dem Mac: Leertaste dreht um, 1 bis 4 bewertet.',en:'Tap “New notebook” and choose “Flashcards” at the top. Each page is a card: question on top, answer below. “+” adds the next card. Tap “Study” at the bottom right: the card appears large and a tap flips it. Then choose “Again”, “Hard”, “Knew it” or “Easy”. Heftli shows each card again right before you would forget it. Due decks appear on the home page under “Study today”. On the Mac: space flips, 1 to 4 rates.',fr:'« Nouveau cahier » → « Fiches ». Chaque page est une fiche : question en haut, réponse en bas. Touche « Réviser » : la fiche se retourne d’un tap, puis choisis « Encore », « Difficile », « Su » ou « Facile ».',it:'«Nuovo quaderno» → «Flashcard». Ogni pagina è una carta: domanda sopra, risposta sotto. Tocca «Studia»: un tocco gira la carta, poi scegli «Ancora», «Difficile», «Saputo» o «Facile».'}},
@@ -5268,6 +5290,56 @@ function nbKindWire(f){
     if(cards){if(f.tpl.value!=='card')prevTpl=f.tpl.value;f.tpl.value='card';if(f.title.value===t('untitled')){prevTitle=f.title.value;f.title.value=t('csDeck')}}
     else{f.tpl.value=prevTpl==='card'?(S.defTpl||'lined'):prevTpl;f.querySelectorAll('[data-tpl]').forEach(x=>x.classList.toggle('on',x.dataset.tpl===f.tpl.value));if(prevTitle!=null&&f.title.value===t('csDeck'))f.title.value=prevTitle}});
 }
+/* ===== Version 23: Zwei Hefte nebeneinander – beide zum Schreiben ===== */
+Object.assign(ICONS,{swap:'<path d="M7 7h12l-3-3"/><path d="M17 17H5l3 3"/>'});
+const SP23={w:(()=>{try{return +localStorage.getItem('heftli.refW')||0}catch(e){return 0}})(),busy:false};
+function spApplyW(){const v=SP23.w?Math.round(SP23.w)+'px':'';document.documentElement.style.setProperty('--refW',v||'min(46%,600px)')}
+spApplyW();
+/* Position in einer Bildlaufliste als Seite + Anteil, damit sie nach dem Tauschen gleich bleibt */
+const spTop=(sc,e)=>e.getBoundingClientRect().top-sc.getBoundingClientRect().top+sc.scrollTop;
+function spPos(sc,els){const mid=sc.scrollTop+30;let i=0;for(let k=0;k<els.length;k++){if(spTop(sc,els[k])<=mid)i=k}const e=els[i];return {i,f:e?Math.max(0,Math.min(1,(mid-spTop(sc,e))/Math.max(1,e.offsetHeight))):0}}
+function spDeskPos(){const d=$('#desk');const ws=E.nb.pages.map(p=>E.ps.get(p.id)?.wrap).filter(Boolean);return spPos(d,ws)}
+function spRefPos(){const sc=$('#refPane .rscroll');return sc?spPos(sc,[...sc.querySelectorAll('.rpage')]):{i:0,f:0}}
+function spSetRef(p){const sc=$('#refPane .rscroll');if(!sc)return;const e=sc.querySelectorAll('.rpage')[p.i];if(e)sc.scrollTop=spTop(sc,e)+p.f*e.offsetHeight-30}
+function spSetDesk(p){const pg=E.nb.pages[p.i];const w=pg&&E.ps.get(pg.id)?.wrap;const d=$('#desk');if(w)d.scrollTop=spTop(d,w)+p.f*w.offsetHeight-30}
+async function refSwap(){
+  if(!RF.nb||!E.nb||SP23.busy)return;const other=RF.id,main=E.nb.id;if(other===main){toast(t('spSame'));return}
+  SP23.busy=true;const pr=spRefPos(),pm=spDeskPos();document.body.classList.add('sp-swap');
+  try{await openNb(other,pr.i);if(!E.nb||E.nb.id!==other)return;
+    await refOpen(main);await new Promise(r=>setTimeout(r,60));spSetDesk(pr);spSetRef(pm);
+    toast(t('spNow',{t:E.nb.title||t('untitled')}))}
+  catch(e){console.warn(e)}finally{SP23.busy=false;setTimeout(()=>document.body.classList.remove('sp-swap'),350)}
+}
+const _refOpen23=refOpen;
+refOpen=async function(id){await _refOpen23(id);const pane=$('#refPane');if(!pane)return;
+  const head=pane.querySelector('.rhead');if(head&&!head.querySelector('#rSwap')){const b=document.createElement('button');b.className='ghost';b.id='rSwap';b.title=t('spSwap');b.setAttribute('aria-label',t('spSwap'));b.innerHTML=icon('swap');b.onclick=refSwap;head.querySelector('#rReload')?.before(b)}
+  if(!pane.querySelector('.rgrip')){const g=document.createElement('div');g.className='rgrip';g.title=t('spGrip');pane.append(g);spGrip(g)}
+  const sc=pane.querySelector('.rscroll');
+  /* Mit dem Pencil (oder der Maus mit einem Stift) ins rechte Heft schreiben → es wird zum Haupt-Heft */
+  sc.addEventListener('pointerdown',e=>{if(e.button>0)return;const draw=e.pointerType==='pen'||(e.pointerType==='mouse'&&LK_DRAW.has(E.tool)&&E.tool!=='laser');if(!draw||!e.target.closest('.rpage'))return;
+    e.preventDefault();const pg=e.target.closest('.rpage');pg.classList.add('sp-hit');refSwap()});
+  const hint=pane.querySelector('.sphint');if(!hint&&!(()=>{try{return localStorage.getItem('heftli.spHint')}catch(e){return 1}})()){const h=document.createElement('div');h.className='sphint';h.innerHTML=`<span>${esc(t('spHint'))}</span><button type="button" class="ghost" aria-label="✕">✕</button>`;h.querySelector('button').onclick=()=>{h.remove();try{localStorage.setItem('heftli.spHint','1')}catch(e){}};pane.querySelector('.rscroll').before(h)}
+};
+/* Trennlinie ziehen: Breite des rechten Hefts */
+function spGrip(g){
+  let st=null;
+  g.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const pane=$('#refPane');st={x:e.clientX,w:pane.getBoundingClientRect().width,id:e.pointerId};try{g.setPointerCapture(e.pointerId)}catch(_){}document.body.classList.add('sp-drag')});
+  g.addEventListener('pointermove',e=>{if(!st||e.pointerId!==st.id)return;const vw=$('#vEd').clientWidth;SP23.w=Math.max(260,Math.min(vw*.7,st.w-(e.clientX-st.x)));spApplyW()});
+  const end=e=>{if(!st||e.pointerId!==st.id)return;st=null;document.body.classList.remove('sp-drag');try{localStorage.setItem('heftli.refW',String(Math.round(SP23.w)))}catch(_){}spRelayout()};
+  g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end);
+  g.addEventListener('dblclick',()=>{SP23.w=0;try{localStorage.removeItem('heftli.refW')}catch(_){}spApplyW();spRelayout()});
+}
+function spRelayout(){
+  const sc=$('#refPane .rscroll');if(!sc||!RF.nb)return;const p=spRefPos();const W=sc.clientWidth-24;
+  sc.querySelectorAll('.rpage').forEach(d=>{const pg=RF.nb.pages[d._i];if(!pg)return;d.style.height=Math.round(W*pg.h/pg.w)+'px';if(d._done){d._done=false;RF.io&&(RF.io.unobserve(d),RF.io.observe(d))}});
+  spSetRef(p);if(E.nb){const zu=E.zu;E.zu=zu+1e-6;setZoom(zu)}
+}
+window.addEventListener('resize',()=>{if(RF.nb){clearTimeout(spRelayout._t);spRelayout._t=setTimeout(spRelayout,200)}});
+/* Schnellsuche: Befehle für die geteilte Ansicht */
+const _ckCommands23=ckCommands;
+ckCommands=function(){const c=_ckCommands23();if(E.nb&&!$('#vEd').hidden){
+  c.push({g:'cmd',ic:'split',label:RF.id?t('spClose'):t('spOpen'),fn:()=>RF.id?refClose():refPick(),kw:'split nebeneinander side zwei two',b:0});
+  if(RF.id)c.push({g:'cmd',ic:'swap',label:t('spSwap'),fn:()=>refSwap(),kw:'tauschen swap wechseln',b:0})}return c};
 (async()=>{
   applyTheme();applyI18n();renderLib();nightApply();holoBoot();
   await initCloud();
