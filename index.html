@@ -710,6 +710,28 @@ body.sp-drag,body.sp-drag *{user-select:none!important;-webkit-user-select:none!
 body.sp-swap #desk,body.sp-swap #refPane .rscroll{animation:spIn .35s cubic-bezier(.2,.8,.2,1)}
 @keyframes spIn{from{opacity:.4;transform:translateX(10px)}}
 html.holo #refPane{background:transparent;border-left:1px solid var(--rim2)}
+
+#elPanel{position:absolute;left:50%;transform:translateX(-50%);z-index:45;width:min(620px,calc(100vw - 24px));max-height:min(460px,64vh);display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.28);overflow:hidden;animation:elIn .2s cubic-bezier(.2,.8,.2,1)}
+@keyframes elIn{from{opacity:0;transform:translate(-50%,-6px) scale(.98)}}
+.elhead{display:flex;align-items:center;gap:8px;padding:10px 10px 8px 12px;border-bottom:1px solid var(--line)}
+.elseg{display:flex;gap:3px;padding:3px;border-radius:10px;background:var(--soft);margin-right:auto}
+.elseg button{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:8px;padding:6px 12px;font-weight:500;color:var(--muted);min-height:0}
+.elseg button.on{background:var(--surface)!important;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)!important}.elseg em{font-style:normal;font-size:11px;color:var(--accent);margin-left:3px}
+.elx{min-height:0;padding:6px 10px}.elx svg{width:16px;height:16px}
+.elgrid{overflow:auto;padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.eltile{position:relative;display:grid;gap:5px}
+.elpick{height:104px;padding:0;border-radius:12px;background:#fff!important;border:1px solid var(--line)!important;box-shadow:none!important;transition:transform .15s,box-shadow .15s}
+.elpick:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.14)!important;border-color:color-mix(in srgb,var(--accent) 45%,transparent)!important}
+.elpick canvas{width:100%;height:100%;display:block}
+.eln{font-size:12px;color:var(--muted);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.editing .elpick{animation:elWig .3s ease-in-out infinite alternate}@keyframes elWig{from{transform:rotate(-.8deg)}to{transform:rotate(.8deg)}}
+.eldel,.elren{position:absolute;top:-6px;width:26px;height:26px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.2)!important}
+.eldel{right:-6px;background:#e5484d!important;color:#fff!important;border:0!important}.elren{right:24px;background:var(--surface)!important;color:var(--ink)!important}
+.eldel svg,.elren svg{width:14px;height:14px}
+.elempty{grid-column:1/-1;text-align:center;color:var(--muted);padding:28px 10px;margin:0;line-height:1.5}
+.selmenu .elbtn{display:inline-flex;align-items:center;gap:5px}.selmenu .elbtn svg{width:15px;height:15px}
+html.holo #elPanel{background:var(--glass)!important;backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5);border:1px solid var(--rim2)!important;box-shadow:inset 0 1px 0 var(--hi),0 30px 90px rgba(0,0,0,.5)!important}
+html.holo .elhead{border-color:var(--rim)}html.holo .elseg{background:var(--glass3)}html.holo .elseg button.on{background:var(--glass)!important;box-shadow:inset 0 0 0 1px var(--rim2)!important}
 </style>
 </head>
 <body data-layout="classic">
@@ -1352,6 +1374,22 @@ Object.assign(L.de,{spSame:'Das ist dasselbe Heft',spNow:'Du schreibst jetzt in 
 Object.assign(L.en,{spSame:'That’s the same notebook',spNow:'You’re now writing in “{t}”',spSwap:'Swap notebooks',spGrip:'Drag to change the width, double-click to reset',spHint:'Write in here with the Pencil and this notebook becomes the main one. ⇄ swaps the two notebooks.',spOpen:'Open a second notebook alongside',spClose:'Close second notebook'});
 Object.assign(L.fr,{spSame:'C’est le même cahier',spNow:'Tu écris maintenant dans « {t} »',spSwap:'Échanger les cahiers',spGrip:'Glisse pour changer la largeur, double-clic pour réinitialiser',spHint:'Écris ici avec le Pencil et ce cahier devient le principal. ⇄ échange les deux cahiers.',spOpen:'Ouvrir un second cahier à côté',spClose:'Fermer le second cahier'});
 Object.assign(L.it,{spSame:'È lo stesso quaderno',spNow:'Ora scrivi in «{t}»',spSwap:'Scambia quaderni',spGrip:'Trascina per cambiare la larghezza, doppio clic per ripristinare',spHint:'Scrivi qui con la Pencil e questo quaderno diventa quello principale. ⇄ scambia i due quaderni.',spOpen:'Apri un secondo quaderno accanto',spClose:'Chiudi il secondo quaderno'});
+Object.assign(L.de,{tool_el:'Elemente',elTitle:'Elemente-Sammlung',elMine:'Meine',elStd:'Vorlagen',elEdit:'Bearbeiten',elDone:'Fertig',elRename:'Umbenennen',elEmpty:'Noch keine eigenen Elemente. Wähle etwas mit dem Lasso aus und tippe auf «Element».',elSave:'Als Element speichern',elSaveShort:'Element',elName:'Name des Elements',elDefName:'Element {n}',elSaved:'«{n}» ist in deiner Sammlung',elBig:'Diese Auswahl ist zu gross für ein Element',elDef:'Definition',elSatz:'Satz',elBsp:'Beispiel',elMerk:'Merke!',elChk:'Checkliste',elAxes:'Achsenkreuz',elArrow:'Pfeil',elEquiv:'Hin und zurück',elStar:'Stern'});
+Object.assign(L.en,{tool_el:'Elements',elTitle:'Elements collection',elMine:'Mine',elStd:'Templates',elEdit:'Edit',elDone:'Done',elRename:'Rename',elEmpty:'No elements of your own yet. Select something with the lasso and tap “Element”.',elSave:'Save as element',elSaveShort:'Element',elName:'Element name',elDefName:'Element {n}',elSaved:'“{n}” is in your collection',elBig:'This selection is too large for an element',elDef:'Definition',elSatz:'Theorem',elBsp:'Example',elMerk:'Remember!',elChk:'Checklist',elAxes:'Axes',elArrow:'Arrow',elEquiv:'Both ways',elStar:'Star'});
+Object.assign(L.fr,{tool_el:'Éléments',elTitle:'Collection d’éléments',elMine:'Les miens',elStd:'Modèles',elEdit:'Modifier',elDone:'Terminé',elRename:'Renommer',elEmpty:'Pas encore d’éléments à toi. Sélectionne au lasso et touche « Élément ».',elSave:'Enregistrer comme élément',elSaveShort:'Élément',elName:'Nom de l’élément',elDefName:'Élément {n}',elSaved:'« {n} » est dans ta collection',elBig:'Cette sélection est trop grande pour un élément',elDef:'Définition',elSatz:'Théorème',elBsp:'Exemple',elMerk:'À retenir !',elChk:'Liste',elAxes:'Axes',elArrow:'Flèche',elEquiv:'Aller-retour',elStar:'Étoile'});
+Object.assign(L.it,{tool_el:'Elementi',elTitle:'Raccolta di elementi',elMine:'Miei',elStd:'Modelli',elEdit:'Modifica',elDone:'Fatto',elRename:'Rinomina',elEmpty:'Ancora nessun elemento tuo. Seleziona con il lazo e tocca «Elemento».',elSave:'Salva come elemento',elSaveShort:'Elemento',elName:'Nome dell’elemento',elDefName:'Elemento {n}',elSaved:'«{n}» è nella tua raccolta',elBig:'Questa selezione è troppo grande per un elemento',elDef:'Definizione',elSatz:'Teorema',elBsp:'Esempio',elMerk:'Da ricordare!',elChk:'Lista',elAxes:'Assi',elArrow:'Freccia',elEquiv:'Andata e ritorno',elStar:'Stella'});
+Object.assign(L.de,{tpl_board:'Whiteboard',bdKind:'Whiteboard',bdTitle:'Whiteboard',bdFit:'Alles zeigen'});
+Object.assign(L.en,{tpl_board:'Whiteboard',bdKind:'Whiteboard',bdTitle:'Whiteboard',bdFit:'Show everything'});
+Object.assign(L.fr,{tpl_board:'Tableau blanc',bdKind:'Tableau',bdTitle:'Tableau blanc',bdFit:'Tout afficher'});
+Object.assign(L.it,{tpl_board:'Lavagna',bdKind:'Lavagna',bdTitle:'Lavagna',bdFit:'Mostra tutto'});
+Object.assign(L.de,{aiNoHere:'Das geht auf dem Mac in der Claude-App',aiThinking:'Claude denkt nach …',aiReading:'Claude liest deine Handschrift …',aiDenied:'Heftli darf Claude nicht fragen. Erlaube es in den Berechtigungen der App.',aiRate:'Gerade zu viele Anfragen, versuch es gleich nochmal',aiErr:'Das hat nicht geklappt ({e})',aiNoInk:'Wähle zuerst Handschrift mit dem Lasso aus',aiNothing:'Claude konnte nichts lesen',aiCopyFail:'Kopieren ging nicht',copied:'Kopiert',txTitle:'Handschrift in Text umwandeln',txShort:'Text',txP:'So hat Claude deine Schrift gelesen. Du kannst den Text hier noch anpassen.',txCopy:'Nur kopieren',txReplace:'Schrift ersetzen',txDone:'Handschrift ist jetzt Text',mcTitle:'Rechnung prüfen',mcShort:'Prüfen',mcBusy:'Claude prüft deine Rechnung …',mcHint:'Claude kann sich irren. Prüf das Ergebnis selbst nach.',mcNote:'Als Notiz daneben'});
+Object.assign(L.en,{aiNoHere:'This works on the Mac in the Claude app',aiThinking:'Claude is thinking …',aiReading:'Claude is reading your handwriting …',aiDenied:'Heftli may not ask Claude. Allow it in the app’s permissions.',aiRate:'Too many requests right now, try again in a moment',aiErr:'That didn’t work ({e})',aiNoInk:'Select handwriting with the lasso first',aiNothing:'Claude couldn’t read anything',aiCopyFail:'Copying failed',copied:'Copied',txTitle:'Convert handwriting to text',txShort:'Text',txP:'This is how Claude read your writing. You can still edit the text here.',txCopy:'Copy only',txReplace:'Replace writing',txDone:'Your handwriting is now text',mcTitle:'Check calculation',mcShort:'Check',mcBusy:'Claude is checking your calculation …',mcHint:'Claude can make mistakes. Double-check the result yourself.',mcNote:'Add as a note'});
+Object.assign(L.fr,{aiNoHere:'Cela fonctionne sur le Mac dans l’app Claude',aiThinking:'Claude réfléchit …',aiReading:'Claude lit ton écriture …',aiDenied:'Heftli ne peut pas interroger Claude. Autorise-le dans les permissions de l’app.',aiRate:'Trop de demandes, réessaie dans un instant',aiErr:'Cela n’a pas marché ({e})',aiNoInk:'Sélectionne d’abord de l’écriture au lasso',aiNothing:'Claude n’a rien pu lire',aiCopyFail:'La copie a échoué',copied:'Copié',txTitle:'Convertir l’écriture en texte',txShort:'Texte',txP:'Voici comment Claude a lu ton écriture. Tu peux encore modifier le texte.',txCopy:'Copier seulement',txReplace:'Remplacer l’écriture',txDone:'Ton écriture est maintenant du texte',mcTitle:'Vérifier le calcul',mcShort:'Vérifier',mcBusy:'Claude vérifie ton calcul …',mcHint:'Claude peut se tromper. Vérifie toi-même.',mcNote:'Ajouter en note'});
+Object.assign(L.it,{aiNoHere:'Funziona sul Mac nell’app Claude',aiThinking:'Claude sta pensando …',aiReading:'Claude sta leggendo la tua scrittura …',aiDenied:'Heftli non può chiedere a Claude. Consentilo nelle autorizzazioni dell’app.',aiRate:'Troppe richieste, riprova tra poco',aiErr:'Non ha funzionato ({e})',aiNoInk:'Seleziona prima la scrittura con il lazo',aiNothing:'Claude non è riuscito a leggere nulla',aiCopyFail:'Copia non riuscita',copied:'Copiato',txTitle:'Converti la scrittura in testo',txShort:'Testo',txP:'Ecco come Claude ha letto la tua scrittura. Puoi ancora modificare il testo.',txCopy:'Copia soltanto',txReplace:'Sostituisci la scrittura',txDone:'La tua scrittura ora è testo',mcTitle:'Controlla il calcolo',mcShort:'Controlla',mcBusy:'Claude controlla il tuo calcolo …',mcHint:'Claude può sbagliare. Ricontrolla tu il risultato.',mcNote:'Aggiungi come nota'});
+Object.assign(L.de,{aiTitle:'Claude fragen',aiSum:'Zusammenfassen',aiCards:'Karteikarten erzeugen',aiIntro:'Claude kennt den Inhalt dieses Hefts: PDF-Text, getippten Text, Notizen und deine erkannte Handschrift. Lass dir das Heft zusammenfassen, Karteikarten daraus machen oder stell unten eine Frage.',aiAskPh:'Frage zu diesem Heft …',aiAsk:'Fragen',aiNoHereLong:'Claude ist nur erreichbar, wenn du Heftli auf dem Mac in der Claude-App öffnest. Deine Hefte sind dort dieselben.',aiEmpty:'In diesem Heft ist noch nichts, was Claude lesen kann.',aiCardsFail:'Claude hat keine Karten geliefert. Versuch es nochmal.',aiDeck:'Als Stapel speichern ({n} Karten)',aiDeckTitle:'Karten: {t}',aiDeckDone:'{n} Karteikarten erstellt',aiAsPage:'Als Seite einfügen',aiPageTtl:'Von Claude',aiPageDone:'Am Ende des Hefts eingefügt'});
+Object.assign(L.en,{aiTitle:'Ask Claude',aiSum:'Summarize',aiCards:'Create flashcards',aiIntro:'Claude knows this notebook: PDF text, typed text, notes and your recognised handwriting. Get a summary, turn it into flashcards or ask a question below.',aiAskPh:'Question about this notebook …',aiAsk:'Ask',aiNoHereLong:'Claude is only available when you open Heftli on the Mac in the Claude app. Your notebooks are the same there.',aiEmpty:'There is nothing in this notebook that Claude can read yet.',aiCardsFail:'Claude didn’t return any cards. Please try again.',aiDeck:'Save as deck ({n} cards)',aiDeckTitle:'Cards: {t}',aiDeckDone:'{n} flashcards created',aiAsPage:'Insert as page',aiPageTtl:'From Claude',aiPageDone:'Added at the end of the notebook'});
+Object.assign(L.fr,{aiTitle:'Demander à Claude',aiSum:'Résumer',aiCards:'Créer des fiches',aiIntro:'Claude connaît ce cahier : texte des PDF, texte tapé, notes et écriture reconnue. Résume, crée des fiches ou pose une question.',aiAskPh:'Question sur ce cahier …',aiAsk:'Demander',aiNoHereLong:'Claude n’est disponible que sur le Mac dans l’app Claude.',aiEmpty:'Ce cahier ne contient encore rien que Claude puisse lire.',aiCardsFail:'Claude n’a pas fourni de fiches. Réessaie.',aiDeck:'Enregistrer comme paquet ({n} fiches)',aiDeckTitle:'Fiches : {t}',aiDeckDone:'{n} fiches créées',aiAsPage:'Insérer comme page',aiPageTtl:'De Claude',aiPageDone:'Ajouté à la fin du cahier'});
+Object.assign(L.it,{aiTitle:'Chiedi a Claude',aiSum:'Riassumi',aiCards:'Crea flashcard',aiIntro:'Claude conosce questo quaderno: testo dei PDF, testo digitato, note e scrittura riconosciuta. Riassumi, crea flashcard o fai una domanda.',aiAskPh:'Domanda su questo quaderno …',aiAsk:'Chiedi',aiNoHereLong:'Claude è disponibile solo sul Mac nell’app Claude.',aiEmpty:'In questo quaderno non c’è ancora nulla che Claude possa leggere.',aiCardsFail:'Claude non ha fornito carte. Riprova.',aiDeck:'Salva come mazzo ({n} carte)',aiDeckTitle:'Carte: {t}',aiDeckDone:'{n} flashcard create',aiAsPage:'Inserisci come pagina',aiPageTtl:'Da Claude',aiPageDone:'Aggiunto alla fine del quaderno'});
 function t(k,v){let s=(L[S.lang]||L.de)[k];if(s==null)s=L.de[k];if(s==null)s=k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s}
 
 /* =========================================================
@@ -1808,6 +1846,7 @@ function subscribeLib(){
       const d=ch.doc,id=d.id;
       if(id==='plan'){Lib.plan=ch.type==='removed'?[]:((d.data()||{}).slots||[]);continue}
       if(id==='exams'){Lib.exams=ch.type==='removed'?[]:((d.data()||{}).list||[]);continue}
+      if(id==='elements'){Lib.els=ch.type==='removed'?[]:((d.data()||{}).list||[]);if($('#elPanel'))elRender();continue}
       if(id==='lib'){Lib.folders=ch.type==='removed'?[]:((d.data()||{}).folders||[]);continue}
       if(!id.startsWith('nb_'))continue;const nid=id.slice(3);
       Lib.trash.delete(nid);if(ch.type==='removed'||!d.exists)Lib.nbs.delete(nid);else{const v=d.data();if(v&&v.trash){Lib.nbs.delete(nid);Lib.trash.set(nid,v)}else Lib.nbs.set(nid,v)}
@@ -2337,7 +2376,7 @@ function rebuildAll(){const sc=$('#desk').scrollTop;buildPages();buildThumbs();$
 
 /* ---- Toolbar ---- */
 function buildToolbar(){
-  const tb=$('#toolbar');const tools=['pen','hl','eraser','lasso','shape','text','note','tape','image','fx','laser'];
+  const tb=$('#toolbar');const tools=['pen','hl','eraser','lasso','shape','text','note','tape','image','fx','el','laser'];
   tb.innerHTML=tools.map(k=>`<button class="tb ${E.tool===k?'on':''}" data-tool="${k}" data-it="tool_${k}">${icon(k)}</button>`).join('')+`<button class="tb${RL.on?' on':''}" id="tRuler" data-it="rulerT">${icon('ruler')}</button><button class="tb laserb${LZ.on?' on':''}" id="tLaser" data-it="laserT">${icon('laser')}</button>`+'<span class="vsep"></span><span id="tfavs"></span><span id="topts"></span>';
   tb.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
   $('#tRuler').onclick=()=>rulerToggle();$('#tLaser').onclick=()=>laserToggle();
@@ -2346,6 +2385,7 @@ function buildToolbar(){
 function setTool(k){
   if(k==='image'){$('#imgIn').click();return}
   if(k==='fx'){fxDialog();return}
+  if(k==='el'){elPanel();return}
   finishText();if(k!=='lasso')clearSel();if(k==='eraser'&&E.tool!=='eraser')E.prevTool=E.tool;E.tool=k;
   $$('#toolbar [data-tool]').forEach(b=>b.classList.toggle('on',b.dataset.tool===k));buildOpts();
   hlPrefetchVisible();$('#desk').style.cursor=k==='text'?'text':k==='lasso'||k==='tape'||k==='note'?'crosshair':k==='eraser'?'none':'default';
@@ -4242,6 +4282,24 @@ Object.assign(ICONS,{
    Jedes Update hängt OBEN einen Eintrag an: {v:<Zahl>,d:'JJJJ-MM-TT',items:[{ic,t:{de,en,fr,it},h:{de,en,fr,it}}]}
    t = Titel, h = so benutzt man es. Die Meldung erscheint einmal pro Gerät nach dem Update. */
 const NEWS=[
+ {v:27,d:'2026-12-02',items:[
+  {ic:'spark',t:{de:'Claude im Heft',en:'Claude in your notebook',fr:'Claude dans ton cahier',it:'Claude nel quaderno'},
+   h:{de:'Auf dem Mac (Heftli in der Claude-App) gibt es oben ein neues Funken-Symbol «Claude fragen». Claude kennt das ganze Heft: PDF-Text, getippten Text, Notizen und deine erkannte Handschrift. «Zusammenfassen» liefert die wichtigsten Punkte mit Seitenangaben, ein Tipp auf «Seite 3» springt hin. «Karteikarten erzeugen» macht daraus einen Lernstapel, den du sofort mit «Lernen» üben kannst. Unten kannst du jede Frage zum Stoff stellen. Antworten lassen sich als Seite ins Heft einfügen.',en:'On the Mac (Heftli in the Claude app) there is a new spark icon “Ask Claude” at the top. Claude knows the whole notebook: PDF text, typed text, notes and your recognised handwriting. “Summarize” lists the key points with page references; tap “Page 3” to jump there. “Create flashcards” turns it into a deck you can study right away. Ask any question about the material at the bottom. Answers can be inserted into the notebook as a page.',fr:'Sur le Mac : nouvelle icône « Demander à Claude ». Résumé avec renvois aux pages, création de fiches à réviser, et questions libres sur le contenu du cahier.',it:'Sul Mac: nuova icona «Chiedi a Claude». Riassunto con rimandi alle pagine, flashcard da studiare e domande libere sul contenuto del quaderno.'}},
+ ]},
+ {v:26,d:'2026-12-02',items:[
+  {ic:'aa',t:{de:'Handschrift wird Text',en:'Handwriting becomes text',fr:'L’écriture devient texte',it:'La scrittura diventa testo'},
+   h:{de:'Auf dem Mac (Heftli in der Claude-App): Wähle Handschrift mit dem Lasso aus und tippe auf «Text». Claude liest deine Schrift, du kannst den Text noch korrigieren und dann die Schrift ersetzen oder nur kopieren. Formeln werden mit Zeichen wie ², √ und ∫ geschrieben.',en:'On the Mac (Heftli in the Claude app): select handwriting with the lasso and tap “Text”. Claude reads your writing; you can correct the text and then replace the writing or just copy it. Formulas use symbols like ², √ and ∫.',fr:'Sur le Mac : sélectionne ton écriture au lasso et touche « Texte ». Claude la lit, tu corriges puis remplaces ou copies.',it:'Sul Mac: seleziona la scrittura con il lazo e tocca «Testo». Claude la legge, la correggi e poi la sostituisci o la copi.'}},
+  {ic:'check',t:{de:'Rechnung prüfen lassen',en:'Have a calculation checked',fr:'Faire vérifier un calcul',it:'Far controllare un calcolo'},
+   h:{de:'Ebenfalls auf dem Mac: Wähle eine Rechnung oder Herleitung mit dem Lasso aus und tippe auf «Prüfen». Claude geht sie Schritt für Schritt durch und sagt dir, ob alles stimmt oder wo der erste Fehler steckt. Mit «Als Notiz daneben» klebst du die Antwort als Haftnotiz neben die Rechnung.',en:'Also on the Mac: select a calculation or derivation with the lasso and tap “Check”. Claude goes through it step by step and tells you whether it is right or where the first mistake is. “Add as a note” sticks the answer next to it.',fr:'Sur le Mac : sélectionne un calcul et touche « Vérifier ». Claude le vérifie étape par étape et indique la première erreur.',it:'Sul Mac: seleziona un calcolo e tocca «Controlla». Claude lo verifica passo per passo e indica il primo errore.'}},
+ ]},
+ {v:25,d:'2026-12-02',items:[
+  {ic:'board',t:{de:'Whiteboard ohne Ränder',en:'Whiteboard without edges',fr:'Tableau blanc sans bords',it:'Lavagna senza bordi'},
+   h:{de:'Tippe auf «Neues Heft» und oben auf «Whiteboard». Statt Seiten hast du eine grosse Fläche mit feinen Punkten, ideal für Mindmaps, Herleitungen oder Brainstorming. Schreibst du nahe an einen Rand, wächst die Fläche in diese Richtung mit, auch nach links und oben. Mit zwei Fingern verschiebst und zoomst du. «Alles zeigen» unten in der Mitte holt dir den ganzen Inhalt auf einen Blick zurück.',en:'Tap “New notebook” and choose “Whiteboard” at the top. Instead of pages you get one large dotted surface, ideal for mind maps, derivations or brainstorming. Write near an edge and the surface grows in that direction, including left and up. Two fingers pan and zoom. “Show everything” at the bottom brings the whole content back into view.',fr:'« Nouveau cahier » → « Tableau ». Une grande surface à points qui s’agrandit quand tu écris près d’un bord. « Tout afficher » montre tout le contenu.',it:'«Nuovo quaderno» → «Lavagna». Una grande superficie a punti che cresce quando scrivi vicino a un bordo. «Mostra tutto» mostra tutto il contenuto.'}},
+ ]},
+ {v:24,d:'2026-12-02',items:[
+  {ic:'els',t:{de:'Elemente-Sammlung',en:'Elements collection',fr:'Collection d’éléments',it:'Raccolta di elementi'},
+   h:{de:'Oben in der Werkzeugleiste gibt es das neue Symbol «Elemente». Unter «Vorlagen» findest du fertige Kästen für Definition, Satz, Beispiel und «Merke!», eine Checkliste, ein Achsenkreuz und Pfeile. Ein Tipp setzt das Element in die Mitte der Seite, danach kannst du es mit dem Lasso verschieben und grösser machen. Eigene Elemente: Wähle etwas mit dem Lasso aus (zum Beispiel eine Skizze, die du oft brauchst) und tippe auf «Element». Es liegt dann unter «Meine» und ist auf allen Geräten da.',en:'The toolbar has a new “Elements” icon. “Templates” offers ready-made boxes for definition, theorem, example and “Remember!”, a checklist, axes and arrows. A tap places the element in the middle of the page; then move or resize it with the lasso. Your own elements: select something with the lasso (for example a sketch you need often) and tap “Element”. It appears under “Mine” on all your devices.',fr:'Nouvelle icône « Éléments » : cadres Définition, Théorème, Exemple, « À retenir ! », axes et flèches. Pour tes propres éléments, sélectionne au lasso et touche « Élément ».',it:'Nuova icona «Elementi»: riquadri Definizione, Teorema, Esempio, «Da ricordare!», assi e frecce. Per i tuoi elementi seleziona con il lazo e tocca «Elemento».'}},
+ ]},
  {v:23,d:'2026-12-02',items:[
   {ic:'split',t:{de:'Zwei Hefte nebeneinander – in beiden schreiben',en:'Two notebooks side by side – write in both',fr:'Deux cahiers côte à côte – écris dans les deux',it:'Due quaderni affiancati – scrivi in entrambi'},
    h:{de:'Tippe im Heft oben auf das Symbol mit den zwei Spalten und wähle ein zweites Heft, zum Beispiel das Skript neben deiner Zusammenfassung. Neu kannst du in beiden schreiben: Setz den Pencil einfach im rechten Heft an, dann wird es sofort zum Haupt-Heft und das andere rutscht nach rechts, an derselben Stelle. Mit ⇄ tauschst du die beiden auch per Tipp. Die Trennlinie kannst du ziehen, um die Breite anzupassen (Doppelklick setzt sie zurück). In der Schnellsuche (⌘K) findest du «Zweites Heft daneben öffnen» und «Hefte tauschen».',en:'Tap the two-column icon at the top of a notebook and pick a second notebook, for example the lecture script next to your summary. Now you can write in both: just put the Pencil down in the right notebook and it instantly becomes the main one while the other slides to the right, at the same spot. ⇄ swaps them with a tap. Drag the divider to change the width (double-click resets it). Quick search (⌘K) has “Open a second notebook alongside” and “Swap notebooks”.',fr:'Touche l’icône à deux colonnes et choisis un second cahier. Pose le Pencil dans le cahier de droite : il devient le principal. ⇄ échange les deux, et la séparation se déplace pour changer la largeur.',it:'Tocca l’icona a due colonne e scegli un secondo quaderno. Appoggia la Pencil nel quaderno a destra: diventa quello principale. ⇄ li scambia e puoi trascinare il divisore per cambiare la larghezza.'}},
@@ -5340,6 +5398,97 @@ const _ckCommands23=ckCommands;
 ckCommands=function(){const c=_ckCommands23();if(E.nb&&!$('#vEd').hidden){
   c.push({g:'cmd',ic:'split',label:RF.id?t('spClose'):t('spOpen'),fn:()=>RF.id?refClose():refPick(),kw:'split nebeneinander side zwei two',b:0});
   if(RF.id)c.push({g:'cmd',ic:'swap',label:t('spSwap'),fn:()=>refSwap(),kw:'tauschen swap wechseln',b:0})}return c};
+/* ===== Version 24: Elemente-Sammlung – eigene Ausschnitte speichern und wiederverwenden ===== */
+Object.assign(ICONS,{els:'<rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><circle cx="17.2" cy="6.8" r="3.8"/><path d="M6.8 13.5l3.9 7H2.9z"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="3.75"/>'});ICONS.el=ICONS.els;
+Lib.els=[];
+const elRef=()=>C.col.doc('elements');
+async function elSave(list){Lib.els=list;try{await dbw(()=>elRef().set({list}))}catch(e){toast(dbErr(e))}}
+/* -- Vorlagen, die schon dabei sind (werden beim Einfügen frisch gebaut) -- */
+function elBox(label,col){const W=300,H=96,r=8,c=col;const pts=[];
+  const arc=(cx,cy,a0)=>{for(let k=0;k<=6;k++){const a=a0+k*Math.PI/12;pts.push(cx+r*Math.cos(a),cy+r*Math.sin(a))}};
+  arc(W-r,r,-Math.PI/2);arc(W-r,H-r,0);arc(r,H-r,Math.PI/2);arc(r,r,Math.PI);pts.push(pts[0],pts[1]);
+  const tx={t:'t',id:uid(),x:12,y:8,w:200,text:label,size:13,c,bold:true};tx.lines=wrapText(tx.text,tx.size,tx.w);
+  return [{t:'s',id:uid(),tool:'pen',c,w:1.6,pts:pts.map(r1),sharp:true},{t:'s',id:uid(),tool:'pen',c,w:1,pts:[12,30,12+label.length*7.4,30],sharp:true},tx]}
+function elBuiltins(){
+  const ink='#1d2230';
+  const arrow=(x1,y1,x2,y2,c=ink,w=1.8)=>{const a=Math.atan2(y2-y1,x2-x1),L=12;return [{t:'s',id:uid(),tool:'pen',c,w,pts:[x1,y1,x2,y2],sharp:true},{t:'s',id:uid(),tool:'pen',c,w,pts:[r1(x2-L*Math.cos(a-.45)),r1(y2-L*Math.sin(a-.45)),x2,y2,r1(x2-L*Math.cos(a+.45)),r1(y2-L*Math.sin(a+.45))],sharp:true}]};
+  const chk=()=>{const out=[];for(let i=0;i<3;i++){const y=i*30;out.push({t:'s',id:uid(),tool:'pen',c:ink,w:1.4,pts:[0,y,16,y,16,y+16,0,y+16,0,y],sharp:true},{t:'s',id:uid(),tool:'pen',c:'#9aa3b2',w:1,pts:[28,y+14,220,y+14],sharp:true})}return out};
+  const axes=()=>[...arrow(0,150,220,150),...arrow(30,170,30,0),...(()=>{const t1={t:'t',id:uid(),x:206,y:154,w:20,text:'x',size:13,c:ink};t1.lines=['x'];const t2={t:'t',id:uid(),x:38,y:-4,w:20,text:'y',size:13,c:ink};t2.lines=['y'];return [t1,t2]})()];
+  const star=()=>{const p=[];for(let k=0;k<=10;k++){const a=-Math.PI/2+k*Math.PI/5,R=k%2?10:24;p.push(r1(24+R*Math.cos(a)),r1(24+R*Math.sin(a)))}return [{t:'s',id:uid(),tool:'pen',c:'#e2a400',w:2,pts:p,sharp:true}]};
+  return [
+    {id:'b-def',name:t('elDef'),mk:()=>elBox(t('elDef'),'#2f55d4')},
+    {id:'b-satz',name:t('elSatz'),mk:()=>elBox(t('elSatz'),'#2f8f5b')},
+    {id:'b-bsp',name:t('elBsp'),mk:()=>elBox(t('elBsp'),'#d9822b')},
+    {id:'b-merk',name:t('elMerk'),mk:()=>elBox(t('elMerk'),'#d2362f')},
+    {id:'b-chk',name:t('elChk'),mk:chk},
+    {id:'b-axes',name:t('elAxes'),mk:axes},
+    {id:'b-arr',name:t('elArrow'),mk:()=>arrow(0,10,160,10)},
+    {id:'b-eq',name:t('elEquiv'),mk:()=>[...arrow(20,6,140,6),...arrow(140,20,20,20)]},
+    {id:'b-star',name:t('elStar'),mk:star},
+  ];
+}
+/* -- Normalisieren: Ausschnitt so verschieben, dass er bei 0,0 beginnt -- */
+function elNorm(items){const bb=unionBB(items);return {w:r1(bb.w),h:r1(bb.h),items:items.map(it=>xform(structuredClone(it),(x,y)=>[x-bb.x,y-bb.y],1))}}
+function elBB(items){const n=elNorm(items);return n}
+/* -- Vorschau-Bild -- */
+function elPaint(cv,items,imgs,redraw){
+  const n=elNorm(items),pad=8,cw=cv.clientWidth||150,ch=cv.clientHeight||104,dp=Math.min(2,DPR());cv.width=cw*dp;cv.height=ch*dp;
+  const s=Math.min((cw-2*pad)/Math.max(1,n.w),(ch-2*pad)/Math.max(1,n.h),2.2)*dp;const x=cv.getContext('2d');x.clearRect(0,0,cv.width,cv.height);
+  const ox=(cv.width-n.w*s)/2,oy=(cv.height-n.h*s)/2;x.save();x.translate(ox,oy);
+  try{drawItems(x,x,{id:'el',w:n.w,h:n.h,items:n.items},s,null,redraw||(()=>{}),{images:imgs||{}})}catch(e){console.warn(e)}x.restore();
+}
+/* -- Speichern über das Lasso-Menü -- */
+const _positionSel24=positionSel;
+positionSel=function(){_positionSel24();const m=$('.selmenu');if(!m||!E.sel)return;const its=selItems();if(!its.length)return;
+  const b=document.createElement('button');b.className='elbtn';b.innerHTML=icon('els')+'<span>'+esc(t('elSaveShort'))+'</span>';b.title=t('elSave');b.onclick=()=>elSaveSel();
+  const ref=m.querySelector('[data-a="copy"]');ref?m.insertBefore(b,ref):m.append(b)};
+async function elSaveSel(){
+  const its=selItems();if(!its.length)return;const name=await ask(t('elName'),t('elDefName',{n:(Lib.els||[]).length+1}));if(name==null)return;
+  const n=elNorm(its.map(i=>{const c=structuredClone(i);delete c.ln;delete c.au;delete c.sr;return c}));
+  const imgs={};for(const it of n.items)if(it.t==='i'&&E.nb.images[it.src])imgs[it.src]=E.nb.images[it.src];
+  const el={id:uid(),name:(name||'').trim()||t('elDefName',{n:(Lib.els||[]).length+1}),w:n.w,h:n.h,items:n.items,imgs,ts:Date.now()};
+  if(JSON.stringify(el).length>400000){toast(t('elBig'));return}
+  await elSave([el,...(Lib.els||[])]);toast(t('elSaved',{n:el.name}));
+}
+/* -- Einfügen in der Mitte der sichtbaren Seite -- */
+function elInsert(src){
+  if(!E.nb)return;const items0=src.mk?src.mk():structuredClone(src.items);const n=elNorm(items0);
+  const i=curPageIdx(),pg=E.nb.pages[i];if(!pg)return;const ps=E.ps.get(pg.id),d=$('#desk');const wr=ps.wrap.getBoundingClientRect(),dr=d.getBoundingClientRect();
+  let cx=((dr.left+dr.width/2)-wr.left)/E.z,cy=((dr.top+dr.height/2)-wr.top)/E.z;cx=Math.max(n.w/2+10,Math.min(pg.w-n.w/2-10,cx));cy=Math.max(n.h/2+10,Math.min(pg.h-n.h/2-10,cy));
+  let k=1;const maxW=pg.w*.9,maxH=pg.h*.9;if(n.w>maxW||n.h>maxH)k=Math.min(maxW/n.w,maxH/n.h);
+  const x0=cx-n.w*k/2,y0=cy-n.h*k/2;const b=snap();
+  if(src.imgs)Object.assign(E.nb.images,src.imgs);
+  const items=n.items.map(it=>xform({...it,id:uid()},(x,y)=>[r1(x0+x*k),r1(y0+y*k)],k));
+  pg.items=[...pg.items,...items];commit(b);renderPage(ps,'ink');setSel(pg.id,items.map(i=>i.id));scheduleThumbs(pg.id);elClose();
+}
+/* -- Sammlung als Fenster unter der Werkzeugleiste -- */
+const EL={tab:(()=>{try{return localStorage.getItem('heftli.elTab')||''}catch(e){return ''}})(),edit:false};
+function elClose(){$('#elPanel')?.remove();$('#toolbar [data-tool="el"]')?.classList.remove('on');document.removeEventListener('pointerdown',elOut,true)}
+function elOut(e){const p=$('#elPanel');if(p&&!p.contains(e.target)&&!e.target.closest('[data-tool="el"]'))elClose()}
+function elPanel(){
+  if($('#elPanel')){elClose();return}closeMenus&&closeMenus();
+  const p=document.createElement('div');p.id='elPanel';p.setAttribute('role','dialog');$('#vEd').append(p);
+  const tb=$('#toolbar');const r=tb?tb.getBoundingClientRect():{bottom:120};const vr=$('#vEd').getBoundingClientRect();p.style.top=(r.bottom-vr.top+8)+'px';
+  $('#toolbar [data-tool="el"]')?.classList.add('on');elRender();setTimeout(()=>document.addEventListener('pointerdown',elOut,true),0);
+}
+function elRender(){
+  const p=$('#elPanel');if(!p)return;const mine=Lib.els||[];const tab=EL.tab||(mine.length?'mine':'std');
+  const list=tab==='mine'?mine:elBuiltins();
+  p.innerHTML=`<div class="elhead"><div class="elseg"><button type="button" data-t="mine" class="${tab==='mine'?'on':''}">${esc(t('elMine'))}${mine.length?` <em>${mine.length}</em>`:''}</button><button type="button" data-t="std" class="${tab==='std'?'on':''}">${esc(t('elStd'))}</button></div>${tab==='mine'&&mine.length?`<button type="button" class="ghost elx" data-a="edit">${esc(EL.edit?t('elDone'):t('elEdit'))}</button>`:''}<button type="button" class="ghost elx" data-a="close" aria-label="✕">${icon('xclose')}</button></div>
+   <div class="elgrid${EL.edit?' editing':''}">${list.length?list.map((e,i)=>`<div class="eltile" data-i="${i}"><button type="button" class="elpick" data-x="${i}" title="${esc(e.name)}"><canvas></canvas></button><span class="eln">${esc(e.name)}</span>${tab==='mine'&&EL.edit?`<button type="button" class="eldel" data-del="${i}" aria-label="${esc(t('del'))}">${icon('trash')}</button><button type="button" class="elren" data-ren="${i}" aria-label="${esc(t('elRename'))}">${icon('pen')}</button>`:''}</div>`).join(''):`<p class="elempty">${esc(t('elEmpty'))}</p>`}</div>`;
+  p.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{EL.tab=b.dataset.t;EL.edit=false;try{localStorage.setItem('heftli.elTab',EL.tab)}catch(e){}elRender()});
+  p.querySelector('[data-a=close]').onclick=elClose;const ed=p.querySelector('[data-a=edit]');if(ed)ed.onclick=()=>{EL.edit=!EL.edit;elRender()};
+  p.querySelectorAll('.eltile').forEach(tl=>{const i=+tl.querySelector('[data-x]').dataset.x,e=list[i];const cv=tl.querySelector('canvas');
+    const paint=()=>elPaint(cv,e.mk?e.mk():e.items,e.imgs,()=>paint());requestAnimationFrame(paint);
+    tl.querySelector('[data-x]').onclick=()=>{if(EL.edit)return;elInsert(e)}});
+  p.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{const i=+b.dataset.del;const l=mine.slice();l.splice(i,1);await elSave(l);elRender()});
+  p.querySelectorAll('[data-ren]').forEach(b=>b.onclick=async()=>{const i=+b.dataset.ren;const v=await ask(t('elRename'),mine[i].name);if(v==null)return;const l=mine.map((x,k)=>k===i?{...x,name:v.trim()||x.name}:x);await elSave(l);elRender()});
+}
+/* Schnellsuche */
+const _ckCommands24=ckCommands;
+ckCommands=function(){const c=_ckCommands24();if(E.nb&&!$('#vEd').hidden)c.push({g:'cmd',ic:'els',label:t('elTitle'),fn:()=>elPanel(),kw:'elemente sticker vorlage element',b:0});return c};
+const _closeEditor24=closeEditor;
+closeEditor=async function(...a){elClose();return _closeEditor24.apply(this,a)};
 (async()=>{
   applyTheme();applyI18n();renderLib();nightApply();holoBoot();
   await initCloud();
