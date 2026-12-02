@@ -862,6 +862,31 @@ html[data-paper-dark] .plpv{background:#1c1f26}
 .plmsg{margin:0;min-height:1.3em}.plmsg.err{color:#d6452f}
 .fxmode{display:flex;margin:-4px 0 2px}.fxmode button{display:inline-flex;align-items:center;gap:6px}.fxmode svg{width:15px;height:15px}
 html.holo .plpv{border-color:var(--rim2)}
+
+#spk{position:fixed;inset:0;z-index:105;display:grid;grid-template-rows:auto 1fr;background:var(--bg);color:var(--ink);animation:ckIn .2s ease-out;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.spkb{grid-template-columns:320px 1fr}
+#spk~.scrim{z-index:130}
+.spksh{display:flex;gap:6px;align-items:center}.spksel{flex:1;min-width:0}.spksh button{width:36px;height:36px;padding:0;display:grid;place-items:center}.spksh svg{width:16px;height:16px}
+.spklist{flex:1;overflow:auto;display:grid;gap:8px;align-content:start;margin:0 -4px;padding:2px 4px 8px}
+.spkit{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"img img" "meta btns";gap:6px 8px;padding:8px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
+.spkimg{grid-area:img;padding:6px!important;border:0!important;background:#fff!important;border-radius:8px;display:grid;place-items:center;box-shadow:none!important;min-height:0;cursor:pointer}
+.spkimg img{max-width:100%;max-height:120px;display:block;object-fit:contain}
+.spkmeta{grid-area:meta;display:grid;min-width:0;align-content:center}.spkmeta b{font-size:12.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.spkmeta small{font-size:11.5px;color:var(--muted)}
+.spkbtns{grid-area:btns;display:flex;gap:2px;align-items:center}.spkbtns button{width:30px;height:30px;min-height:0;padding:0;display:grid;place-items:center;font-size:15px;line-height:1}.spkbtns svg{width:13px;height:13px}
+.spkempty{display:grid;gap:10px;justify-items:start;color:var(--muted);font-size:13.5px;line-height:1.55;margin:6px 2px}.spkempty svg{width:22px;height:22px;color:var(--accent)}
+.spkopts{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-end}.spkopt{display:grid;gap:7px}.spkck{display:flex;gap:16px;align-items:center;padding-bottom:7px}
+.spkinfo{margin:0;color:var(--muted)}.spkinfo.warn{color:#c47a00}
+.spkpv{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.spkpv figure{margin:0;width:min(330px,40vw);display:grid;gap:6px;justify-items:center}
+.spkpv canvas{width:100%;border-radius:3px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.16),0 10px 28px rgba(0,0,0,.14)}
+.spkpv figcaption{font-size:11.5px;color:var(--muted)}
+#bSpk{display:inline-flex;align-items:center;gap:6px}#bSpk svg{width:17px;height:17px;color:var(--accent)}
+.spkbtn,.spkmenu button{display:inline-flex;align-items:center;gap:5px}.spkbtn svg,.spkmenu svg{width:15px;height:15px}
+.spkbox{border-style:dotted}
+.toast .tact{margin-left:12px;padding:4px 10px;min-height:0;border-radius:8px;font-weight:600;font-size:13px;background:var(--accent)!important;color:#fff!important;border:0!important;box-shadow:none!important}
+html.holo #spk{background:var(--bg)}
+html.holo .spkit{background:var(--glass)!important;border-color:var(--rim2)!important}
+@media (max-width:760px){.spkb{grid-template-columns:1fr;grid-template-rows:auto 1fr}.spkside{max-height:40vh}.spkpv figure{width:min(260px,44vw)}}
 </style>
 </head>
 <body data-layout="classic">
@@ -1577,29 +1602,29 @@ Object.assign(L.de,{spkTitle:'Spickzettel',spkSub:'Ausschnitte aus allen Heften,
  spkFrom:'S. {p}',spkUpdated:'Spickzettel aktualisiert',spkNbTitle:'Spickzettel: {n}',spkMade:'Spickzettel ist als Heft da. Drucken oder als PDF teilen geht über «…».',spkName:'Name des Spickzettels',spkRename:'Umbenennen',spkDelete:'Spickzettel löschen',
  spkDelQ:'Spickzettel «{n}» mit {c} Ausschnitten löschen? Deine Hefte bleiben, wie sie sind.',spkNew:'Neuer Spickzettel …',spkCount:'{c} Ausschnitte',spkCount1:'1 Ausschnitt',
  spkEmpty:'Noch leer. Kreise in einem Heft mit dem Lasso etwas ein, auch PDF-Text oder eine Formel, und tippe «Spick». So sammelst du aus allen Heften, und hier wird daraus ein Blatt.',
- spkJump:'Zur Stelle im Heft',spkUp:'Nach oben',spkDown:'Nach unten',spkRemove:'Entfernen',spkPages:'Umfang',spkP1:'1 Seite',spkP2:'1 Blatt beidseitig',spkP4:'2 Blätter beidseitig',spkCols:'Spalten',spkSrc:'Quelle zeigen',spkFrame:'Rahmen',
- spkMake:'Als Heft erstellen',spkUpdate:'Heft aktualisieren',spkInfo:'{c} Ausschnitte auf {n} Seiten · Schrift etwa {p} % so gross wie im Original.',spkOver:'Passt nicht ganz auf {n} Seiten, es werden {m}.',spkTiny:'Das wird sehr klein: lieber mehr Seiten oder weniger Ausschnitte.'});
+ spkJump:'Zur Stelle im Heft',spkUp:'Nach oben',spkDown:'Nach unten',spkRemove:'Entfernen',spkPages:'Umfang',spkP1:'1 Seite',spkP2:'1 Blatt beidseitig',spkP4:'2 Blätter beidseitig',spkCols:'Spalten',spkAuto:'Auto',spkSrc:'Quelle zeigen',spkFrame:'Rahmen',
+ spkMake:'Als Heft erstellen',spkUpdate:'Heft aktualisieren',spkInfo:'{c} auf {n} Seiten · Schrift etwa {p} % so gross wie im Original.',spkInfo1:'{c} auf 1 Seite · Schrift etwa {p} % so gross wie im Original.',spkOver:'Passt nicht ganz auf {n} Seiten, es werden {m}.',spkTiny:'Das wird sehr klein: lieber mehr Seiten oder weniger Ausschnitte.'});
 Object.assign(L.en,{spkTitle:'Cheat sheet',spkSub:'Clips from all notebooks, packed tightly onto A4',spkDefName:'My cheat sheet',spkBusy:'Saving the clip …',spkFail:'The clip could not be created.',
  spkAdded:'On cheat sheet “{n}”: {c} clips',spkAdded1:'On cheat sheet “{n}”: 1 clip',spkShow:'View',spkGrab:'Clip',spkGrabLong:'Add to cheat sheet',spkCopyText:'Copy text',spkNoText:'There is no text to copy here.',
  spkFrom:'p. {p}',spkUpdated:'Cheat sheet updated',spkNbTitle:'Cheat sheet: {n}',spkMade:'Your cheat sheet is now a notebook. Print it or share it as PDF via “…”.',spkName:'Name of the cheat sheet',spkRename:'Rename',spkDelete:'Delete cheat sheet',
  spkDelQ:'Delete cheat sheet “{n}” with {c} clips? Your notebooks stay as they are.',spkNew:'New cheat sheet …',spkCount:'{c} clips',spkCount1:'1 clip',
  spkEmpty:'Still empty. Circle something in a notebook with the lasso, PDF text or a formula too, and tap “Clip”. That way you collect from all notebooks, and here it becomes one sheet.',
- spkJump:'Go to the spot in the notebook',spkUp:'Move up',spkDown:'Move down',spkRemove:'Remove',spkPages:'Length',spkP1:'1 page',spkP2:'1 sheet, both sides',spkP4:'2 sheets, both sides',spkCols:'Columns',spkSrc:'Show source',spkFrame:'Frames',
- spkMake:'Create notebook',spkUpdate:'Update notebook',spkInfo:'{c} clips on {n} pages · text about {p} % of its original size.',spkOver:'Does not quite fit on {n} pages, it becomes {m}.',spkTiny:'That gets very small: better more pages or fewer clips.'});
+ spkJump:'Go to the spot in the notebook',spkUp:'Move up',spkDown:'Move down',spkRemove:'Remove',spkPages:'Length',spkP1:'1 page',spkP2:'1 sheet, both sides',spkP4:'2 sheets, both sides',spkCols:'Columns',spkAuto:'Auto',spkSrc:'Show source',spkFrame:'Frames',
+ spkMake:'Create notebook',spkUpdate:'Update notebook',spkInfo:'{c} on {n} pages · text about {p} % of its original size.',spkInfo1:'{c} on 1 page · text about {p} % of its original size.',spkOver:'Does not quite fit on {n} pages, it becomes {m}.',spkTiny:'That gets very small: better more pages or fewer clips.'});
 Object.assign(L.fr,{spkTitle:'Antisèche',spkSub:'Extraits de tous les cahiers, serrés sur un A4',spkDefName:'Mon antisèche',spkBusy:'Enregistrement de l’extrait …',spkFail:'L’extrait n’a pas pu être créé.',
  spkAdded:'Sur l’antisèche « {n} » : {c} extraits',spkAdded1:'Sur l’antisèche « {n} » : 1 extrait',spkShow:'Voir',spkGrab:'Antisèche',spkGrabLong:'Ajouter à l’antisèche',spkCopyText:'Copier le texte',spkNoText:'Il n’y a pas de texte à copier ici.',
  spkFrom:'p. {p}',spkUpdated:'Antisèche mise à jour',spkNbTitle:'Antisèche : {n}',spkMade:'Ton antisèche est maintenant un cahier. Imprime-la ou partage-la en PDF via « … ».',spkName:'Nom de l’antisèche',spkRename:'Renommer',spkDelete:'Supprimer l’antisèche',
  spkDelQ:'Supprimer l’antisèche « {n} » avec {c} extraits ? Tes cahiers restent tels quels.',spkNew:'Nouvelle antisèche …',spkCount:'{c} extraits',spkCount1:'1 extrait',
  spkEmpty:'Encore vide. Entoure quelque chose au lasso dans un cahier, aussi du texte PDF ou une formule, et touche « Antisèche ». Tu rassembles ainsi depuis tous les cahiers, et ici cela devient une feuille.',
- spkJump:'Aller à l’endroit dans le cahier',spkUp:'Monter',spkDown:'Descendre',spkRemove:'Retirer',spkPages:'Taille',spkP1:'1 page',spkP2:'1 feuille recto verso',spkP4:'2 feuilles recto verso',spkCols:'Colonnes',spkSrc:'Afficher la source',spkFrame:'Cadres',
- spkMake:'Créer le cahier',spkUpdate:'Mettre à jour le cahier',spkInfo:'{c} extraits sur {n} pages · texte à environ {p} % de sa taille d’origine.',spkOver:'Ne tient pas tout à fait sur {n} pages, cela en fera {m}.',spkTiny:'Ça devient très petit : plutôt plus de pages ou moins d’extraits.'});
+ spkJump:'Aller à l’endroit dans le cahier',spkUp:'Monter',spkDown:'Descendre',spkRemove:'Retirer',spkPages:'Taille',spkP1:'1 page',spkP2:'1 feuille recto verso',spkP4:'2 feuilles recto verso',spkCols:'Colonnes',spkAuto:'Auto',spkSrc:'Afficher la source',spkFrame:'Cadres',
+ spkMake:'Créer le cahier',spkUpdate:'Mettre à jour le cahier',spkInfo:'{c} sur {n} pages · texte à environ {p} % de sa taille d’origine.',spkInfo1:'{c} sur 1 page · texte à environ {p} % de sa taille d’origine.',spkOver:'Ne tient pas tout à fait sur {n} pages, cela en fera {m}.',spkTiny:'Ça devient très petit : plutôt plus de pages ou moins d’extraits.'});
 Object.assign(L.it,{spkTitle:'Bigino',spkSub:'Ritagli da tutti i quaderni, compattati su un A4',spkDefName:'Il mio bigino',spkBusy:'Salvataggio del ritaglio …',spkFail:'Non è stato possibile creare il ritaglio.',
  spkAdded:'Sul bigino «{n}»: {c} ritagli',spkAdded1:'Sul bigino «{n}»: 1 ritaglio',spkShow:'Vedi',spkGrab:'Bigino',spkGrabLong:'Aggiungi al bigino',spkCopyText:'Copia testo',spkNoText:'Qui non c’è testo da copiare.',
  spkFrom:'p. {p}',spkUpdated:'Bigino aggiornato',spkNbTitle:'Bigino: {n}',spkMade:'Il tuo bigino ora è un quaderno. Stampalo o condividilo come PDF da «…».',spkName:'Nome del bigino',spkRename:'Rinomina',spkDelete:'Elimina bigino',
  spkDelQ:'Eliminare il bigino «{n}» con {c} ritagli? I tuoi quaderni restano come sono.',spkNew:'Nuovo bigino …',spkCount:'{c} ritagli',spkCount1:'1 ritaglio',
  spkEmpty:'Ancora vuoto. Cerchia qualcosa con il lazo in un quaderno, anche testo del PDF o una formula, e tocca «Bigino». Così raccogli da tutti i quaderni, e qui diventa un foglio.',
- spkJump:'Vai al punto nel quaderno',spkUp:'Sposta su',spkDown:'Sposta giù',spkRemove:'Rimuovi',spkPages:'Lunghezza',spkP1:'1 pagina',spkP2:'1 foglio fronte retro',spkP4:'2 fogli fronte retro',spkCols:'Colonne',spkSrc:'Mostra fonte',spkFrame:'Cornici',
- spkMake:'Crea quaderno',spkUpdate:'Aggiorna quaderno',spkInfo:'{c} ritagli su {n} pagine · testo a circa il {p} % della dimensione originale.',spkOver:'Non sta del tutto su {n} pagine, diventano {m}.',spkTiny:'Diventa molto piccolo: meglio più pagine o meno ritagli.'});
+ spkJump:'Vai al punto nel quaderno',spkUp:'Sposta su',spkDown:'Sposta giù',spkRemove:'Rimuovi',spkPages:'Lunghezza',spkP1:'1 pagina',spkP2:'1 foglio fronte retro',spkP4:'2 fogli fronte retro',spkCols:'Colonne',spkAuto:'Auto',spkSrc:'Mostra fonte',spkFrame:'Cornici',
+ spkMake:'Crea quaderno',spkUpdate:'Aggiorna quaderno',spkInfo:'{c} su {n} pagine · testo a circa il {p} % della dimensione originale.',spkInfo1:'{c} su 1 pagina · testo a circa il {p} % della dimensione originale.',spkOver:'Non sta del tutto su {n} pagine, diventano {m}.',spkTiny:'Diventa molto piccolo: meglio più pagine o meno ritagli.'});
 function t(k,v){let s=(L[S.lang]||L.de)[k];if(s==null)s=L.de[k];if(s==null)s=k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s}
 
 /* =========================================================
@@ -2057,6 +2082,7 @@ function subscribeLib(){
       if(id==='plan'){Lib.plan=ch.type==='removed'?[]:((d.data()||{}).slots||[]);continue}
       if(id==='exams'){Lib.exams=ch.type==='removed'?[]:((d.data()||{}).list||[]);continue}
       if(id==='elements'){Lib.els=ch.type==='removed'?[]:((d.data()||{}).list||[]);if($('#elPanel'))elRender();continue}
+      if(id==='spick'){const v=ch.type==='removed'?{}:(d.data()||{});if(ch.type!=='removed'&&(v.rev||0)<(Lib.spk.rev||0))continue;Lib.spk={sheets:v.sheets||[],cur:v.cur||null,rev:v.rev||0};if($('#spk'))spkRender();continue}
       if(id==='lib'){Lib.folders=ch.type==='removed'?[]:((d.data()||{}).folders||[]);continue}
       if(!id.startsWith('nb_'))continue;const nid=id.slice(3);
       Lib.trash.delete(nid);if(ch.type==='removed'||!d.exists)Lib.nbs.delete(nid);else{const v=d.data();if(v&&v.trash){Lib.nbs.delete(nid);Lib.trash.set(nid,v)}else Lib.nbs.set(nid,v)}
@@ -4492,6 +4518,11 @@ Object.assign(ICONS,{
    Jedes Update hängt OBEN einen Eintrag an: {v:<Zahl>,d:'JJJJ-MM-TT',items:[{ic,t:{de,en,fr,it},h:{de,en,fr,it}}]}
    t = Titel, h = so benutzt man es. Die Meldung erscheint einmal pro Gerät nach dem Update. */
 const NEWS=[
+ {v:33,d:'2026-12-02',items:[
+  {ic:'spk',t:{de:'Spickzettel aus allen Heften',en:'Cheat sheet from all notebooks',fr:'Antisèche depuis tous les cahiers',it:'Bigino da tutti i quaderni'},
+   h:{de:'Kreise in einem Heft mit dem Lasso etwas ein, auch PDF-Text, eine Formel oder deine Notizen, und tippe «Spick». Der Ausschnitt kommt genau so auf deinen Spickzettel, wie er im Heft aussieht. So sammelst du aus allen Heften. Unter «Spickzettel» (Startseite, Menü «…» oder ⌘K) wählst du den Umfang, zum Beispiel 1 Blatt beidseitig, und die Spalten: Heftli packt alles so gross wie möglich darauf und sagt dir, wie gross die Schrift wird. «Als Heft erstellen» macht daraus ein Heft zum Drucken, jede Quelle ist zurück verlinkt.',en:'Circle something in a notebook with the lasso, PDF text, a formula or your own notes, and tap “Clip”. The clip lands on your cheat sheet exactly as it looks in the notebook. That way you collect from all notebooks. Under “Cheat sheet” (home screen, “…” menu or ⌘K) you choose the length, for example 1 sheet both sides, and the columns: Heftli packs everything on as large as possible and tells you how big the text will be. “Create notebook” turns it into a notebook ready to print, every source linked back.',fr:'Entoure quelque chose au lasso dans un cahier, du texte PDF, une formule ou tes notes, et touche « Antisèche ». L’extrait arrive sur ton antisèche tel qu’il apparaît dans le cahier. Tu rassembles ainsi depuis tous les cahiers. Sous « Antisèche » (accueil, menu « … » ou ⌘K) tu choisis la taille, par exemple 1 feuille recto verso, et les colonnes : Heftli y place tout aussi grand que possible et t’indique la taille du texte. « Créer le cahier » en fait un cahier prêt à imprimer, chaque source reliée.',it:'Cerchia qualcosa con il lazo in un quaderno, testo del PDF, una formula o i tuoi appunti, e tocca «Bigino». Il ritaglio finisce sul bigino esattamente come appare nel quaderno. Così raccogli da tutti i quaderni. In «Bigino» (pagina iniziale, menu «…» o ⌘K) scegli la lunghezza, per esempio 1 foglio fronte retro, e le colonne: Heftli ci mette tutto il più grande possibile e ti dice quanto sarà grande il testo. «Crea quaderno» lo trasforma in un quaderno da stampare, ogni fonte collegata.'}},
+  {ic:'aa',t:{de:'Text aus dem PDF kopieren',en:'Copy text from the PDF',fr:'Copier le texte du PDF',it:'Copiare testo dal PDF'},
+   h:{de:'Kreist du mit dem Lasso nur PDF-Text ein, erscheint ein kleines Menü. «Text kopieren» holt genau diesen Text in die Zwischenablage, zum Beispiel für eine Nachricht an die Lerngruppe.',en:'If you circle only PDF text with the lasso, a small menu appears. “Copy text” puts exactly that text on the clipboard, for example for a message to your study group.',fr:'Si tu entoures seulement du texte PDF au lasso, un petit menu apparaît. « Copier le texte » met exactement ce texte dans le presse-papiers, par exemple pour un message à ton groupe d’étude.',it:'Se cerchi con il lazo solo testo del PDF, appare un piccolo menu. «Copia testo» mette esattamente quel testo negli appunti, per esempio per un messaggio al gruppo di studio.'}}]},
  {v:32,d:'2026-12-02',items:[
   {ic:'graph',t:{de:'Funktionsgraph',en:'Function graph',fr:'Graphe de fonction',it:'Grafico di funzione'},
    h:{de:'Tippe auf Σ und oben auf «Funktionsgraph» (oder ⌘K «Graph»). Schreib eine oder mehrere Funktionen wie sin(x), x^2−2 oder e^(−x^2), wähl den Bereich (auch mit π, z. B. −2π bis 2π) und Heftli zeichnet Achsen, Gitter und Kurven direkt ins Heft. Nullstellen und Extrema werden mit ihren Koordinaten markiert. Später: Graph mit dem Lasso wählen und «Graph» tippen, um ihn zu ändern.',en:'Tap Σ and then “Function graph” at the top (or ⌘K “graph”). Type one or more functions like sin(x), x^2−2 or e^(−x^2), pick the range (π works too, e.g. −2π to 2π) and Heftli draws axes, grid and curves right into the notebook. Roots and extrema are marked with their coordinates. Later: select the graph with the lasso and tap “Graph” to change it.',fr:'Touche Σ puis « Graphe de fonction » en haut (ou ⌘K « graphe »). Écris une ou plusieurs fonctions comme sin(x), x^2−2 ou e^(−x^2), choisis l’intervalle (π marche aussi, p. ex. −2π à 2π) et Heftli dessine axes, grille et courbes dans le cahier. Les zéros et extrema sont marqués avec leurs coordonnées. Plus tard : sélectionne le graphe au lasso et touche « Graphe » pour le modifier.',it:'Tocca Σ e poi «Grafico di funzione» in alto (o ⌘K «grafico»). Scrivi una o più funzioni come sin(x), x^2−2 o e^(−x^2), scegli l’intervallo (funziona anche π, p. es. −2π a 2π) e Heftli disegna assi, griglia e curve nel quaderno. Zeri ed estremi vengono segnati con le coordinate. Dopo: seleziona il grafico con il lazo e tocca «Grafico» per cambiarlo.'}},
@@ -6734,6 +6765,203 @@ dialog=function(html,opts={}){
 };
 const _ckCommands32=ckCommands;
 ckCommands=function(){const c=_ckCommands32();if(E.nb&&!$('#vEd').hidden&&!E.ro)c.push({g:'cmd',ic:'graph',label:t('plTitle'),fn:()=>plDialog(),kw:'graph plot funktion function fonction funzione kurve curve sinus parabel',b:1});return c};
+/* ===== Version 33: Spickzettel – Ausschnitte aus allen Heften sammeln und dicht auf A4 packen ===== */
+Object.assign(ICONS,{scis:'<circle cx="6" cy="6.5" r="2.7"/><circle cx="6" cy="17.5" r="2.7"/><path d="M8.3 8L20 17.2M8.3 16L20 6.8"/>',
+  spk:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M7.5 7h4M7.5 10.5h4M13.5 7H16.5M13.5 10.5h3M7.5 14h9M7.5 17.5h5.5"/>'});
+Lib.spk={sheets:[],cur:null,rev:0};
+const spkRef=()=>C.col.doc('spick');
+const SPK={last:null,saveT:0};
+const SPK_PW=595.28,SPK_PH=841.89;
+/* jede Änderung sofort speichern; ältere Stände aus der Synchronisation werden danach ignoriert (rev) */
+async function spkSave(){const L=Lib.spk;L.rev=(L.rev||0)+1;const data={sheets:structuredClone(L.sheets),cur:L.cur||null,rev:L.rev};try{await dbw(()=>spkRef().set(data))}catch(e){toast(dbErr(e))}}
+function spkSaveLater(){spkSave()}
+const spkById=id=>Lib.spk.sheets.find(x=>x.id===id)||null;
+function spkCur(make){const L=Lib.spk;let s=L.sheets.find(x=>x.id===L.cur)||L.sheets[0]||null;
+  if(!s&&make){s=spkNew(t('spkDefName'))}if(s)L.cur=s.id;return s}
+function spkNew(name){const s={id:uid(),name,snips:[],pages:2,cols:0,src:true,frame:true,nbId:null};Lib.spk.sheets.push(s);Lib.spk.cur=s.id;return s}
+/* -- Ausschnitt als Bild: Papier, PDF, Markierungen und Schrift genau wie im Heft, ohne Linien der Vorlage -- */
+async function spkShot(pg,R){
+  const x0=Math.max(0,R.x),y0=Math.max(0,R.y),x1=Math.min(pg.w,R.x+R.w),y1=Math.min(pg.h,R.y+R.h),w=x1-x0,h=y1-y0;if(w<4||h<4)return null;
+  const k=Math.min(3.2,2400/Math.max(w,h)),W=Math.max(1,Math.round(w*k)),H=Math.max(1,Math.round(h*k));
+  const mk=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c};
+  const out=mk(),x=out.getContext('2d');x.fillStyle=PAPERS[pg.paper]||'#fff';x.fillRect(0,0,W,H);
+  if(pg.pdf!=null){let done=false;
+    try{const r=srcOf(E.nb,pg.pdf),doc=r&&await getPdfDoc(r.s);if(doc){const p=await doc.getPage(r.i+1),v1=p.getViewport({scale:1});const pc=mk();
+      await p.render({canvasContext:pc.getContext('2d'),viewport:p.getViewport({scale:k*pg.w/v1.width}),transform:[1,0,0,1,-x0*k,-y0*k]}).promise;p.cleanup();
+      x.save();if(pg.paper&&pg.paper!=='white')x.globalCompositeOperation='multiply';x.drawImage(pc,0,0);x.restore();done=true}}catch(e){console.warn(e)}
+    if(!done){const bm=pdfBmp(pg);if(bm){x.save();x.translate(-x0*k,-y0*k);x.drawImage(bm,0,0,pg.w*k,pg.h*k);x.restore()}}}
+  const its=pg.items.filter(it=>{try{const b=itemBB(it);return b.x<x1&&b.x+b.w>x0&&b.y<y1&&b.y+b.h>y0}catch(e){return false}});
+  const hc=mk(),ic=mk(),hx=hc.getContext('2d'),ix=ic.getContext('2d');hx.translate(-x0*k,-y0*k);ix.translate(-x0*k,-y0*k);
+  try{drawItems(hx,ix,{...pg,items:its},k,null,()=>{},E.nb)}catch(e){console.warn(e)}
+  x.save();if(pg.paper!=='dark')x.globalCompositeOperation='multiply';x.drawImage(hc,0,0);x.restore();x.drawImage(ic,0,0);
+  const blob=await new Promise(r=>out.toBlob(r,'image/png'));return blob?{blob,w:r1(w),h:r1(h)}:null;
+}
+async function spkGrab(pid,R){
+  if(!E.nb||E.ro)return;const pg=pageOf(pid);if(!pg)return;const nb=E.nb;
+  const pad=5,RR={x:R.x-pad,y:R.y-pad,w:R.w+2*pad,h:R.h+2*pad};spkMiniClose();clearSel();
+  toast(t('spkBusy'));let shot=null;try{shot=await spkShot(pg,RR)}catch(e){console.warn(e)}
+  if(!shot){toast(t('spkFail'));return}
+  let aid;try{aid=await upload(new Uint8Array(await shot.blob.arrayBuffer()),'image/png')}catch(e){toast(String(e&&e.message||e));return}
+  try{const im=new Image();im.src=URL.createObjectURL(shot.blob);await im.decode().catch(()=>{});imgCache.set(assetUrl(aid),im)}catch(e){}
+  const sh=spkCur(true);const pi=nb.pages.findIndex(p=>p.id===pid);
+  sh.snips.push({id:uid(),aid,w:shot.w,h:shot.h,nb:nb.id,pi,title:nb.title||t('untitled'),ts:Date.now()});
+  await spkSave();spkToast(t(sh.snips.length===1?'spkAdded1':'spkAdded',{n:sh.name,c:sh.snips.length}));
+  if($('#spk'))spkRender();
+}
+function spkToast(msg){toast(msg);const e=$('.toast');if(!e)return;const b=document.createElement('button');b.type='button';b.className='tact';b.textContent=t('spkShow');
+  b.onclick=()=>{e.hidden=true;spkOpen()};e.append(b);clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,4800)}
+/* -- Lasso: «Spick» im Auswahlmenü; leeres Lasso über PDF-Text zeigt ein kleines eigenes Menü -- */
+const _lassoSelect33=lassoSelect;
+lassoSelect=function(d){spkMiniClose();SPK.last=null;
+  try{const P=d.pts;if(P&&P.length>=6){let a=1e9,b=1e9,c=-1e9,e=-1e9;for(let i=0;i<P.length;i+=2){a=Math.min(a,P[i]);c=Math.max(c,P[i]);b=Math.min(b,P[i+1]);e=Math.max(e,P[i+1])}
+    SPK.last={pid:d.pg.id,x:a,y:b,w:c-a,h:e-b,P:P.slice()}}}catch(x){}
+  _lassoSelect33(d);
+  const L=SPK.last;if(E.sel||!L||E.ro||L.w<16||L.h<10)return;const pg=d.pg;
+  const any=pg.pdf!=null||pg.items.some(it=>{try{const q=itemBB(it);return q.x<L.x+L.w&&q.x+q.w>L.x&&q.y<L.y+L.h&&q.y+q.h>L.y}catch(e){return false}});
+  if(any)spkMini(L)};
+function spkMiniClose(){$$('.spkbox,.spkmenu').forEach(e=>e.remove())}
+function spkMini(L){const ps=E.ps.get(L.pid);if(!ps)return;const z=E.z,pad=4;
+  const box=document.createElement('div');box.className='selbox spkbox';Object.assign(box.style,{left:(L.x*z-pad)+'px',top:(L.y*z-pad)+'px',width:(L.w*z+pad*2)+'px',height:(L.h*z+pad*2)+'px'});
+  const m=document.createElement('div');m.className='selmenu spkmenu';
+  m.innerHTML=`<button type="button" data-s="grab">${icon('scis')}<span>${esc(t('spkGrabLong'))}</span></button><button type="button" data-s="txt">${esc(t('spkCopyText'))}</button>`;
+  m.style.left=Math.max(0,L.x*z)+'px';m.style.top=Math.max(0,L.y*z-50)+'px';if(L.y*z<56)m.style.top=(L.y*z+L.h*z+12)+'px';
+  m.querySelector('[data-s=grab]').onclick=()=>spkGrab(L.pid,L);
+  m.querySelector('[data-s=txt]').onclick=()=>spkCopyText(L);
+  ps.wrap.append(box,m)}
+async function spkCopyText(L){const pg=pageOf(L.pid);if(!pg)return;let boxes=[];try{boxes=[...(await mkPdfBoxes(pg)),...mkTxtBoxes(pg)]}catch(e){console.warn(e)}const hits=[];
+  for(const b of boxes){if(b.x1<L.x||b.x0>L.x+L.w||b.y1<L.y||b.y0>L.y+L.h)continue;const yc=(b.y0+b.y1)/2;let lo=-1,hi=-1;
+    for(let q=0;q<b.str.length;q++){if(/\s/.test(b.str[q]))continue;const xc=(b.cx[q]+b.cx[q+1])/2;if(inPoly(xc,yc,L.P)){if(lo<0)lo=q;hi=q}}
+    if(lo>=0)hits.push({y:yc,h:b.y1-b.y0,x:b.cx[lo],xe:b.cx[hi+1],s:b.str.slice(lo,hi+1)})}
+  const s=mkJoin(hits);if(!s){toast(t('spkNoText'));return}SPK.copied=s;
+  try{await navigator.clipboard.writeText(s);toast(t('copied'))}catch(e){toast(t('aiCopyFail'))}spkMiniClose()}
+document.addEventListener('pointerdown',e=>{if($('.spkmenu')&&!e.target.closest('.spkmenu'))spkMiniClose()},true);
+const _positionSel33=positionSel;
+positionSel=function(){_positionSel33();const m=$('.selmenu:not(.spkmenu)');if(!m||!E.sel||E.ro)return;
+  const b=document.createElement('button');b.className='spkbtn';b.innerHTML=icon('scis')+'<span>'+esc(t('spkGrab'))+'</span>';b.title=t('spkGrabLong');
+  b.onclick=()=>{const pid=E.sel.pid;let R=E.sel.bb||unionBB(selItems());const L=SPK.last;if(L&&L.pid===pid&&L.x<R.x+R.w&&L.x+L.w>R.x&&L.y<R.y+R.h&&L.y+L.h>R.y)R=mkU(R,L);spkGrab(pid,R)};
+  const ref=m.querySelector('[data-a="copy"]');ref?m.insertBefore(b,ref):m.append(b)};
+/* -- Packen: Spalten wie in einer Zeitung, kleine Ausschnitte nebeneinander, alles mit derselben Verkleinerung, so gross wie es geht -- */
+/* Spalten «Auto»: die Spaltenzahl, bei der die Schrift am grössten bleibt */
+function spkLayout(snips,o){
+  if(o.cols)return spkLay(snips,o,o.cols);let best=null;
+  for(const c of [1,2,3,4]){const r=spkLay(snips,o,c);if(!best||(r.fits&&!best.fits)||(r.fits===best.fits&&r.k>best.k*1.03))best=r}return best}
+function spkLay(snips,o,c){
+  const m=16,g=5,lh=o.src?7:0,colW=(SPK_PW-2*m-(c-1)*g)/c,colH=SPK_PH-2*m;
+  const place=s=>{const pages=[[]];let col=0,y=0,rowX=0,rowH=0,ks=[];
+    for(const sn of snips){let k=Math.min(s,colW/Math.max(1,sn.w));if(sn.h*k+lh>colH)k=(colH-lh)/Math.max(1,sn.h);const w=sn.w*k,h=sn.h*k,hh=h+lh;ks.push(k);
+      if(rowH&&rowX+w<=colW+.01&&y+Math.max(rowH,hh)<=colH){pages[pages.length-1].push({sn,x:m+col*(colW+g)+rowX,y:m+y,k,w,h});rowX+=w+g;rowH=Math.max(rowH,hh);continue}
+      if(rowH){y+=rowH+g;rowH=0;rowX=0}
+      if(y>0&&y+hh>colH){col++;y=0;if(col>=c){col=0;pages.push([])}}
+      pages[pages.length-1].push({sn,x:m+col*(colW+g),y:m+y,k,w,h});rowX=w+g;rowH=hh}
+    ks.sort((a,b)=>a-b);return {pages,k:ks.length?ks[Math.floor(ks.length/2)]:1}};
+  if(!snips.length)return {pages:[],k:1,fits:true,lh,m,c};
+  let r=place(1);if(r.pages.length<=o.pages)return {...r,fits:true,lh,m,c};
+  let lo=.04,hi=1,best=null;for(let it=0;it<24;it++){const mid=(lo+hi)/2,q=place(mid);if(q.pages.length<=o.pages){lo=mid;best=q}else hi=mid}
+  if(!best)return {...place(.04),fits:false,lh,m,c};return {...best,fits:true,lh,m,c};
+}
+function spkLabel(sn){return `${sn.title} · ${t('spkFrom',{p:sn.pi+1})}`}
+/* -- Spickzettel als normales Heft: Bilder, Quelle (zurück verlinkt) und dünne Rahmen, danach frei verschiebbar -- */
+function spkItems(L,sh,pgIdx,images){
+  const out=[];for(const q of L.pages[pgIdx]){const key='img'+q.sn.id;images[key]=q.sn.aid;
+    if(sh.src){let s=spkLabel(q.sn);const sz=5.2;mctx.font=`${sz}px ${FONT}`;const maxW=Math.max(q.w,60);while(s.length>4&&mctx.measureText(s).width>maxW)s=s.slice(0,-2)+'…';
+      out.push({t:'t',id:uid(),x:r1(q.x),y:r1(q.y-.6),w:Math.ceil(mctx.measureText(s).width)+2,size:sz,c:'#8a91a1',text:s,lines:[s],ln:{k:'nb',nb:q.sn.nb,pi:Math.max(0,q.sn.pi)},spk:sh.id})}
+    const y=q.y+L.lh;out.push({t:'i',id:uid(),src:key,x:r1(q.x),y:r1(y),w:r1(q.w),h:r1(q.h),spk:sh.id});
+    if(sh.frame){const a=q.x-1.2,b=y-1.2,c=q.x+q.w+1.2,d=y+q.h+1.2;out.push({t:'s',id:uid(),tool:'pen',c:'#c9cfdb',w:.5,sharp:true,pts:[a,b,c,b,c,d,a,d,a,b].map(r1),spk:sh.id})}}
+  return out;
+}
+async function spkMake(){
+  const sh=spkCur(false);if(!sh||!sh.snips.length)return;const L=spkLayout(sh.snips,sh);if(!L.pages.length)return;
+  const existing=sh.nbId&&Lib.nbs.has(sh.nbId)&&!Lib.nbs.get(sh.nbId).trash?sh.nbId:null;
+  spkClose();
+  try{
+    if(existing){if(!(E.nb&&E.nb.id===existing))await openNb(existing,0);if(!E.nb||E.nb.id!==existing)return;
+      const b=snap();const pages=L.pages.map((_,i)=>{const p=newPage('a4','blank','white');p.items=spkItems(L,sh,i,E.nb.images);return p});E.nb.pages=pages;commit(b);rebuildAll();
+      $('#desk').scrollTop=0;toast(t('spkUpdated'))}
+    else{const nb=newNb(t('spkNbTitle',{n:sh.name}),'#c47a00','a4','blank','white','nb',[]);nb.pages=[];
+      L.pages.forEach((_,i)=>{const p=newPage('a4','blank','white');p.items=spkItems(L,sh,i,nb.images);nb.pages.push(p)});
+      const id=await createNb(nb,thumbData(nb));Lib.nbs.set(id,nbMetaFull(nb,null));const s2=spkById(sh.id);if(s2)s2.nbId=id;await spkSave();libChanged&&libChanged();await openNb(id,0);toast(t('spkMade'))}
+  }catch(e){console.error(e);toast(dbErr(e))}
+}
+/* -- Ansicht -- */
+function spkOpen(){
+  $('#spk')?.remove();spkMiniClose();$('#ls')?.remove();spkCur(false);
+  const el=document.createElement('div');el.id='spk';el.setAttribute('role','dialog');el.setAttribute('aria-label',t('spkTitle'));
+  el.innerHTML=`<header class="lsh"><span class="lsht">${icon('spk')}<b>${esc(t('spkTitle'))}</b><small>${esc(t('spkSub'))}</small></span><button type="button" class="ghost" data-a="x" aria-label="✕">${icon('xclose')}</button></header>
+   <div class="lsb spkb">
+    <aside class="lssrc spkside">
+     <div class="spksh"><select class="spksel" aria-label="${esc(t('spkTitle'))}"></select><button type="button" class="ghost" data-a="ren" title="${esc(t('spkRename'))}" aria-label="${esc(t('spkRename'))}">${icon('pen')}</button><button type="button" class="ghost" data-a="del" title="${esc(t('spkDelete'))}" aria-label="${esc(t('spkDelete'))}">${icon('trash')}</button></div>
+     <div class="lslbl spkcnt"></div><div class="spklist"></div></aside>
+    <section class="lsmain spkmain">
+     <div class="spkopts">
+      <div class="spkopt"><span class="lslbl">${esc(t('spkPages'))}</span><div class="lsseg" data-g="pages">${[1,2,4].map(n=>`<button type="button" data-v="${n}">${esc(t('spkP'+n))}</button>`).join('')}</div></div>
+      <div class="spkopt"><span class="lslbl">${esc(t('spkCols'))}</span><div class="lsseg" data-g="cols">${[0,2,3,4].map(n=>`<button type="button" data-v="${n}">${n?n:esc(t('spkAuto'))}</button>`).join('')}</div></div>
+      <div class="spkopt spkck"><label class="plck"><input type="checkbox" data-k="src"><span>${esc(t('spkSrc'))}</span></label><label class="plck"><input type="checkbox" data-k="frame"><span>${esc(t('spkFrame'))}</span></label></div>
+     </div>
+     <p class="spkinfo small"></p>
+     <div class="spkpv"></div>
+     <div class="lsacts"><button type="button" class="primary lsgo" data-a="make">${icon('pages')}<span></span></button></div>
+    </section></div>`;
+  document.body.append(el);
+  el.querySelector('[data-a=x]').onclick=spkClose;
+  el.querySelector('.spksel').onchange=async e=>{const v=e.target.value;if(v==='__new'){const n=await ask(t('spkName'),'');if(n){spkNew(n);spkSave()}spkRender();return}Lib.spk.cur=v;spkSaveLater();spkRender()};
+  el.querySelector('[data-a=ren]').onclick=async()=>{const sh=spkCur(false);if(!sh)return;const id=sh.id,n=await ask(t('spkName'),sh.name);const s2=spkById(id);if(n&&s2){s2.name=n;spkSave();spkRender()}};
+  el.querySelector('[data-a=del]').onclick=async()=>{const sh=spkCur(false);if(!sh)return;const id=sh.id;if(!(await confirmBox(t('spkDelQ',{n:sh.name,c:sh.snips.length}))))return;
+    Lib.spk.sheets=Lib.spk.sheets.filter(x=>x.id!==id);Lib.spk.cur=Lib.spk.sheets[0]?.id||null;spkSave();spkRender()};
+  el.querySelectorAll('.lsseg[data-g] button').forEach(b=>b.onclick=()=>{const sh=spkCur(true);sh[b.parentNode.dataset.g]=+b.dataset.v;spkSaveLater();spkRender()});
+  el.querySelectorAll('[data-k]').forEach(c=>c.onchange=()=>{const sh=spkCur(true);sh[c.dataset.k]=c.checked;spkSaveLater();spkRender()});
+  el.querySelector('[data-a=make]').onclick=()=>spkMake();
+  spkRender();
+}
+function spkClose(){$('#spk')?.remove()}
+function spkRender(){
+  const el=$('#spk');if(!el)return;const sh=spkCur(false);const L=Lib.spk;
+  el.querySelector('.spksel').innerHTML=(L.sheets.length?L.sheets:[{id:'',name:t('spkDefName'),snips:[]}]).map(s=>`<option value="${esc(s.id)}" ${sh&&s.id===sh.id?'selected':''}>${esc(s.name)} (${s.snips.length})</option>`).join('')+`<option value="__new">${esc(t('spkNew'))}</option>`;
+  el.querySelectorAll('[data-a=ren],[data-a=del]').forEach(b=>b.disabled=!sh);
+  const snips=sh?sh.snips:[];el.querySelector('.spkcnt').textContent=t(snips.length===1?'spkCount1':'spkCount',{c:snips.length});
+  const list=el.querySelector('.spklist');
+  if(!snips.length){list.innerHTML=`<p class="spkempty">${icon('scis')}<span>${esc(t('spkEmpty'))}</span></p>`}
+  else{list.innerHTML=snips.map((sn,i)=>`<div class="spkit" data-n="${i}"><button type="button" class="spkimg" data-go="${i}" title="${esc(t('spkJump'))}"><img alt="" src="${esc(assetUrl(sn.aid)||'')}"></button>
+      <span class="spkmeta"><b>${esc(sn.title)}</b><small>${esc(t('spkFrom',{p:sn.pi+1}))}</small></span>
+      <span class="spkbtns"><button type="button" class="ghost" data-m="up" ${i?'':'disabled'} aria-label="${esc(t('spkUp'))}">↑</button><button type="button" class="ghost" data-m="dn" ${i<snips.length-1?'':'disabled'} aria-label="${esc(t('spkDown'))}">↓</button><button type="button" class="ghost" data-m="rm" aria-label="${esc(t('spkRemove'))}">${icon('xclose')}</button></span></div>`).join('');
+    list.querySelectorAll('.spkit').forEach(r=>{const i=+r.dataset.n;
+      r.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==='rm')sh.snips.splice(i,1);else{const j=m==='up'?i-1:i+1;if(j<0||j>=sh.snips.length)return;[sh.snips[i],sh.snips[j]]=[sh.snips[j],sh.snips[i]]}spkSaveLater();spkRender()});
+      r.querySelector('[data-go]').onclick=async()=>{const sn=sh.snips[i];if(!Lib.nbs.has(sn.nb)||Lib.nbs.get(sn.nb).trash){toast(t('lkNoTarget'));return}spkClose();await openNb(sn.nb,Math.max(0,sn.pi))}})}
+  // Einstellungen
+  const o=sh||{pages:2,cols:0,src:true,frame:true};
+  el.querySelectorAll('.lsseg[data-g]').forEach(g=>g.querySelectorAll('button').forEach(b=>{const on=+b.dataset.v===o[g.dataset.g];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}));
+  el.querySelectorAll('[data-k]').forEach(c=>c.checked=!!o[c.dataset.k]);
+  const lay=spkLayout(snips,o);const pv=el.querySelector('.spkpv'),info=el.querySelector('.spkinfo'),mk=el.querySelector('[data-a=make]');
+  mk.disabled=!snips.length;const ex=sh&&sh.nbId&&Lib.nbs.has(sh.nbId)&&!Lib.nbs.get(sh.nbId).trash;mk.querySelector('span').textContent=t(ex?'spkUpdate':'spkMake');
+  if(!snips.length){pv.innerHTML='';info.textContent='';info.className='spkinfo small';return}
+  const pct=Math.round(lay.k*100);
+  info.textContent=t(lay.pages.length===1?'spkInfo1':'spkInfo',{c:t(snips.length===1?'spkCount1':'spkCount',{c:snips.length}),p:pct,n:lay.pages.length})+(lay.fits?'':' '+t('spkOver',{n:o.pages,m:lay.pages.length}))+(lay.k<.45?' '+t('spkTiny'):'');
+  info.className='spkinfo small'+(lay.k<.45||!lay.fits?' warn':'');
+  pv.innerHTML=lay.pages.map((_,i)=>`<figure><canvas data-p="${i}"></canvas><figcaption>${i+1}</figcaption></figure>`).join('');
+  const paint=()=>{if(!$('#spk'))return;pv.querySelectorAll('canvas').forEach(cv=>spkPaint(cv,lay,+cv.dataset.p,o,paint))};paint();
+}
+function spkPaint(cv,L,i,o,redraw){
+  const W=cv.clientWidth||220,dp=Math.min(2,DPR()),s=W/SPK_PW;cv.width=Math.round(W*dp);cv.height=Math.round(W*SPK_PH/SPK_PW*dp);
+  const x=cv.getContext('2d');x.setTransform(dp*s,0,0,dp*s,0,0);x.fillStyle='#fff';x.fillRect(0,0,SPK_PW,SPK_PH);
+  for(const q of L.pages[i]){const y=q.y+L.lh;
+    if(o.src){x.fillStyle='#8a91a1';x.font=`5.2px ${FONT}`;x.fillText(spkLabel(q.sn).slice(0,60),q.x,q.y+5,Math.max(q.w,60))}
+    const im=getImg(assetUrl(q.sn.aid),redraw);if(im)x.drawImage(im,q.x,y,q.w,q.h);else{x.fillStyle='#eef0f5';x.fillRect(q.x,y,q.w,q.h)}
+    if(o.frame){x.strokeStyle='#c9cfdb';x.lineWidth=.5;x.strokeRect(q.x-1.2,y-1.2,q.w+2.4,q.h+2.4)}}
+}
+document.addEventListener('keydown',e=>{if(!$('#spk')||$('.scrim'))return;if(e.key==='Escape'){e.stopPropagation();e.preventDefault();spkClose()}},true);
+/* -- Einstiege: Bibliothek, Menü «…», ⌘K -- */
+{const ref=$('#bImport');if(ref&&!$('#bSpk')){const b=document.createElement('button');b.id='bSpk';b.innerHTML=icon('spk')+`<span>${esc(t('spkTitle'))}</span>`;b.onclick=()=>spkOpen();ref.before(b)}}
+const _applyI18n33=applyI18n;
+applyI18n=function(...a){const r=_applyI18n33.apply(this,a);const b=$('#bSpk span');if(b)b.textContent=t('spkTitle');return r};
+const _menu33=menu;
+menu=function(a,items){
+  const i=(items||[]).findIndex(x=>x&&x!=='-'&&x.label===t('exportPdf'));
+  if(i>=0&&E.nb&&!$('#vEd').hidden&&!_hfMenuId)items=[...items.slice(0,i),{label:t('spkTitle')+' …',fn:()=>spkOpen()},...items.slice(i)];
+  return _menu33(a,items);
+};
+const _ckCommands33=ckCommands;
+ckCommands=function(){const c=_ckCommands33();c.push({g:'cmd',ic:'spk',label:t('spkTitle'),fn:()=>spkOpen(),kw:'spickzettel cheat sheet zusammenfassung summary antisèche bigino prüfung exam',b:1});return c};
+const _closeEditor33=closeEditor;
+closeEditor=function(...a){spkMiniClose();return _closeEditor33.apply(this,a)};
 (async()=>{
   applyTheme();applyI18n();renderLib();nightApply();holoBoot();
   await initCloud();
