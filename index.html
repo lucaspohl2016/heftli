@@ -1179,6 +1179,68 @@ html.holo .qsrow,html.holo .qsimg{background:var(--glass3);border-color:var(--ri
 html.holo .qsimg{background:#fff}
 html.holo .qssub{background:var(--glass2);border-color:var(--rim)}
 html.holo .qscard .xmeta small{font-family:var(--f-mono)}
+
+/* V43 Stundenplan */
+.prow{grid-template-columns:auto auto auto 1fr 1fr .7fr auto}
+@media (max-width:700px){.prow{grid-template-columns:1fr 1fr 1fr}}
+#planCard .row{display:flex;gap:8px;flex-wrap:wrap}
+#ttImpSet svg{width:17px;height:17px;color:var(--accent)}
+.ttadd+.xadd{margin-left:0}
+.ttday{display:grid;gap:10px}
+.tth{display:flex;align-items:center;gap:10px}
+.tth h3{margin:0!important}
+.ttfree{margin:-2px 0 0}
+.ttrow{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.ttl{position:relative;flex:0 0 auto;min-width:200px;max-width:280px;display:grid;gap:3px;padding:11px 14px 11px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);cursor:pointer;color:var(--ink);scroll-snap-align:start;overflow:hidden;transition:border-color .15s ease,opacity .2s ease}
+.ttl::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--tc)}
+.ttl:hover{border-color:color-mix(in srgb,var(--tc) 55%,var(--line))}
+.ttl .ttt{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.ttl b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl em{font-style:normal;font-size:12px;font-weight:600;color:var(--accent)}
+.ttl.past{opacity:.5}
+.ttl.now{border-color:color-mix(in srgb,var(--tc) 70%,transparent);background:color-mix(in srgb,var(--tc) 6%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tc) 35%,transparent)}
+.ttl.now em{color:var(--tc)}
+.ttbar{display:block;height:4px;border-radius:2px;background:color-mix(in srgb,var(--tc) 18%,transparent);overflow:hidden;margin-top:3px}
+.ttbar i{display:block;height:100%;background:var(--tc);border-radius:2px}
+.ttpg{justify-self:start;margin:4px 0 -4px -8px;font-size:12.5px;padding:4px 8px;color:var(--accent)!important}
+.ttpg svg{width:15px;height:15px}
+.ttdlg{width:620px;max-width:min(620px,96vw)!important}
+.ttp{margin:-6px 0 0}
+.ttcs{display:grid;gap:8px;max-height:min(50vh,460px);overflow:auto;margin:0 -4px;padding:0 4px}
+.ttc{display:grid;grid-template-columns:10px minmax(0,1fr) minmax(150px,210px);gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.ttc>i{width:10px;height:10px;border-radius:50%}
+.ttcm{display:grid;gap:2px;min-width:0}.ttcm b{font-size:14.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ttcm small{font-size:12px;color:var(--muted)}
+.ttc select{min-width:0;width:100%;font:inherit;font-size:13px;padding:6px 8px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.ttrepl{font-size:13.5px}
+.ttwdlg{width:820px;max-width:min(820px,96vw)!important}
+.ttwk{display:grid;grid-template-columns:44px repeat(var(--n),minmax(0,1fr));gap:0 4px;overflow:auto;max-height:min(62vh,640px);padding-bottom:12px}
+.tthrs{position:relative;margin-top:30px}
+.tthrs span{position:absolute;right:6px;transform:translateY(-50%);font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ttcol{display:grid;grid-template-rows:30px auto;min-width:0}
+.ttdh{display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.ttcol.today .ttdh{color:var(--accent)}
+.ttdb{position:relative;border-radius:10px;background:repeating-linear-gradient(to bottom,color-mix(in srgb,var(--line) 70%,transparent) 0 1px,transparent 1px 44px);border:1px solid var(--line)}
+.ttcol.today .ttdb{background-color:color-mix(in srgb,var(--accent) 6%,transparent);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+.ttb{position:absolute;display:grid;align-content:start;gap:1px;padding:5px 6px 4px 8px;border-radius:8px;border:0!important;background:color-mix(in srgb,var(--tc) 20%,var(--surface))!important;color:var(--ink)!important;text-align:left;overflow:hidden;font-weight:400;box-shadow:inset 3px 0 0 var(--tc)}
+.ttb:hover{background:color-mix(in srgb,var(--tc) 30%,var(--surface))!important}
+.ttb.live{box-shadow:inset 3px 0 0 var(--tc),0 0 0 1.5px var(--tc)}
+.ttb b{font-size:12px;font-weight:650;line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:anywhere}
+.ttb small{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttnow{position:absolute;left:-3px;right:0;height:2px;background:var(--red);border-radius:1px;z-index:2;pointer-events:none}
+.ttnow::before{content:'';position:absolute;left:-2px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.ttwhint{margin:0}
+.ttempty{display:grid;justify-items:center;gap:8px;padding:26px 12px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+.ttempty svg{width:34px;height:34px;color:var(--accent)}.ttempty p{margin:0;max-width:440px;line-height:1.45;font-size:14px}
+.ttwdlg .acts{flex-wrap:wrap}
+.ttimp svg{width:17px;height:17px}
+@media (max-width:560px){.ttc{grid-template-columns:10px minmax(0,1fr)}.ttc select{grid-column:1/-1}.ttb small.ttroom{display:none}.ttwk{grid-template-columns:34px repeat(var(--n),minmax(0,1fr))}.ttl{min-width:170px}}
+html.holo .ttl,html.holo .ttc,html.holo .ttempty{background:var(--glass)!important;backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border-color:var(--rim)!important}
+html.holo .ttl{box-shadow:inset 0 1px 0 var(--hi),0 1px 3px rgba(0,0,0,.08)}
+html.holo .ttl.now{border-color:color-mix(in srgb,var(--tc) 70%,transparent)!important;background:color-mix(in srgb,var(--tc) 9%,var(--glass))!important;box-shadow:inset 0 1px 0 var(--hi),inset 0 0 0 1px color-mix(in srgb,var(--tc) 40%,transparent)}
+html.holo .ttdb{border-color:var(--rim)}
+html.holo .ttc select{background:var(--glass2);border-color:var(--rim)}
+html.holo .ttl .ttt{font-family:var(--f-mono)}
 </style>
 </head>
 <body data-layout="classic">
@@ -2137,6 +2199,42 @@ Object.assign(L.it,{qsT:'Domande',qsT1:'Domanda',qsNewT:'Nuova domanda',qsMark:'
  qsPg:'p. {n}',qsGone:'pagina eliminata',qsInNb:'Domande in questo quaderno ({n} aperte)',qsMore:'+ altre {n}',qsEmptyQ:'Domanda senza testo',
  qsHint:'Porta la lista all’esercitazione: come PDF con estratti o come testo per un’e-mail all’assistente.',qsSub:'Materia',qsGo:'Vai al punto',qsEdit:'Modifica',
  qsDoneT:'Segnata come chiarita',qsN:'{n} domande',qsN1:'1 domanda',qsOpenC:'{n} domande aperte',qsOpenC1:'1 domanda aperta'});
+Object.assign(L.de,{ttKV:'Vorlesung',ttKU:'Übung',ttKP:'Praktikum',ttKS:'Seminar',ttKG:'Vorlesung mit Übung',ttNone:'In dieser Datei hat Heftli keine wöchentlichen Lektionen gefunden.',
+ ttNewNb:'+ Neues Heft anlegen',ttSkip:'Nicht übernehmen',ttNbs:'Deine Hefte',ttImpT:'Stundenplan importieren',
+ ttImpP:'{n} Fächer mit {m} Lektionen pro Woche aus «{f}». Wähle zu jedem Fach das Heft, das sich in der Lektion öffnen soll.',ttNbFor:'Heft für {c}',
+ ttRepl:'Bisherigen Stundenplan ersetzen ({n} Lektionen)',ttApply:'Übernehmen',ttDone:'Stundenplan übernommen: {n} Fächer, {m} Lektionen pro Woche',ttShow:'Ansehen',
+ ttToday:'Heute',ttWeekB:'Woche',ttDoneDay:'Für heute sind alle Lektionen vorbei',ttFree:'Heute keine Lektionen',ttTomorrow:'morgen {a} {c}',ttNextOn:'{d} {a} {c}',
+ ttLeft:'noch {t}',ttIn:'in {t}',ttPageT:'Neue Seite mit Fach und Datum am Ende des Hefts',ttPage:'Seite für heute',ttPageDone:'Neue Seite für die heutige Lektion',
+ ttWeekHint:'Tippe auf eine Lektion, um ihr Heft zu öffnen.',
+ ttEmpty:'Lade deinen Stundenplan in myStudies als Kalenderdatei (.ics) herunter und importiere ihn hier. Heftli ordnet jedes Fach einem Heft zu und zeigt dir auf der Startseite, was gerade dran ist, mit Raum.',
+ ttImpB:'Importieren (.ics)',ttEdit:'Bearbeiten',ttRoom:'Raum'});
+Object.assign(L.en,{ttKV:'Lecture',ttKU:'Exercise class',ttKP:'Lab',ttKS:'Seminar',ttKG:'Lecture with exercises',ttNone:'Heftli found no weekly lessons in this file.',
+ ttNewNb:'+ Create new notebook',ttSkip:'Do not import',ttNbs:'Your notebooks',ttImpT:'Import timetable',
+ ttImpP:'{n} courses with {m} lessons per week from “{f}”. Choose the notebook that should open during each course.',ttNbFor:'Notebook for {c}',
+ ttRepl:'Replace current timetable ({n} lessons)',ttApply:'Import',ttDone:'Timetable imported: {n} courses, {m} lessons per week',ttShow:'View',
+ ttToday:'Today',ttWeekB:'Week',ttDoneDay:'All lessons are over for today',ttFree:'No lessons today',ttTomorrow:'tomorrow {a} {c}',ttNextOn:'{d} {a} {c}',
+ ttLeft:'{t} left',ttIn:'in {t}',ttPageT:'New page with course and date at the end of the notebook',ttPage:'Page for today',ttPageDone:'New page for today’s lesson',
+ ttWeekHint:'Tap a lesson to open its notebook.',
+ ttEmpty:'Download your timetable from myStudies as a calendar file (.ics) and import it here. Heftli links each course to a notebook and shows on the start page what is on now, with the room.',
+ ttImpB:'Import (.ics)',ttEdit:'Edit',ttRoom:'Room'});
+Object.assign(L.fr,{ttKV:'Cours',ttKU:'Exercices',ttKP:'Travaux pratiques',ttKS:'Séminaire',ttKG:'Cours avec exercices',ttNone:'Heftli n’a trouvé aucun cours hebdomadaire dans ce fichier.',
+ ttNewNb:'+ Créer un nouveau cahier',ttSkip:'Ne pas importer',ttNbs:'Tes cahiers',ttImpT:'Importer l’horaire',
+ ttImpP:'{n} matières avec {m} cours par semaine depuis « {f} ». Choisis le cahier qui doit s’ouvrir pendant chaque cours.',ttNbFor:'Cahier pour {c}',
+ ttRepl:'Remplacer l’horaire actuel ({n} cours)',ttApply:'Importer',ttDone:'Horaire importé : {n} matières, {m} cours par semaine',ttShow:'Voir',
+ ttToday:'Aujourd’hui',ttWeekB:'Semaine',ttDoneDay:'Tous les cours sont finis pour aujourd’hui',ttFree:'Pas de cours aujourd’hui',ttTomorrow:'demain {a} {c}',ttNextOn:'{d} {a} {c}',
+ ttLeft:'encore {t}',ttIn:'dans {t}',ttPageT:'Nouvelle page avec matière et date à la fin du cahier',ttPage:'Page du jour',ttPageDone:'Nouvelle page pour le cours d’aujourd’hui',
+ ttWeekHint:'Touche un cours pour ouvrir son cahier.',
+ ttEmpty:'Télécharge ton horaire depuis myStudies comme fichier calendrier (.ics) et importe-le ici. Heftli associe chaque matière à un cahier et montre sur la page d’accueil ce qui a lieu maintenant, avec la salle.',
+ ttImpB:'Importer (.ics)',ttEdit:'Modifier',ttRoom:'Salle'});
+Object.assign(L.it,{ttKV:'Lezione',ttKU:'Esercitazione',ttKP:'Laboratorio',ttKS:'Seminario',ttKG:'Lezione con esercizi',ttNone:'Heftli non ha trovato lezioni settimanali in questo file.',
+ ttNewNb:'+ Crea nuovo quaderno',ttSkip:'Non importare',ttNbs:'I tuoi quaderni',ttImpT:'Importa orario',
+ ttImpP:'{n} materie con {m} lezioni a settimana da «{f}». Scegli il quaderno che deve aprirsi durante ogni corso.',ttNbFor:'Quaderno per {c}',
+ ttRepl:'Sostituisci l’orario attuale ({n} lezioni)',ttApply:'Importa',ttDone:'Orario importato: {n} materie, {m} lezioni a settimana',ttShow:'Mostra',
+ ttToday:'Oggi',ttWeekB:'Settimana',ttDoneDay:'Per oggi tutte le lezioni sono finite',ttFree:'Oggi nessuna lezione',ttTomorrow:'domani {a} {c}',ttNextOn:'{d} {a} {c}',
+ ttLeft:'ancora {t}',ttIn:'tra {t}',ttPageT:'Nuova pagina con materia e data alla fine del quaderno',ttPage:'Pagina di oggi',ttPageDone:'Nuova pagina per la lezione di oggi',
+ ttWeekHint:'Tocca una lezione per aprire il suo quaderno.',
+ ttEmpty:'Scarica il tuo orario da myStudies come file calendario (.ics) e importalo qui. Heftli collega ogni materia a un quaderno e mostra nella pagina iniziale cosa c’è adesso, con l’aula.',
+ ttImpB:'Importa (.ics)',ttEdit:'Modifica',ttRoom:'Aula'});
 function t(k,v){let s=(L[S.lang]||L.de)[k];if(s==null)s=L.de[k];if(s==null)s=k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s}
 
 /* =========================================================
@@ -4895,7 +4993,7 @@ function planCard(){
   const rows=Lib.plan.map((s,i)=>`<div class="prow" data-n="${i}"><select data-k="d">${days.map((n,k)=>`<option value="${k+1}" ${+s.d===k+1?'selected':''}>${esc(n)}</option>`).join('')}</select>
     <input type="time" data-k="a" value="${esc(s.a||'08:00')}"><input type="time" data-k="b" value="${esc(s.b||'08:45')}">
     <select data-k="nb">${nbs.map(([id,m])=>`<option value="${esc(id)}" ${s.nb===id?'selected':''}>${esc(m.title||t('untitled'))}</option>`).join('')}</select>
-    <input type="text" data-k="lbl" value="${esc(s.lbl||'')}" placeholder="${esc(t('planLbl'))}"><button type="button" class="ghost" data-del aria-label="✕">✕</button></div>`).join('');
+    <input type="text" data-k="lbl" value="${esc(s.lbl||'')}" placeholder="${esc(t('planLbl'))}"><input type="text" data-k="room" value="${esc(s.room||'')}" placeholder="${esc(t('ttRoom'))}"><button type="button" class="ghost" data-del aria-label="✕">✕</button></div>`).join('');
   return `<section class="card" id="planCard"><h2>${esc(t('planT'))}</h2><p class="small" style="margin:0">${esc(t('planP'))}</p><div class="plist">${rows||''}</div>
     <div class="row"><button id="planAdd">${esc(t('planAdd'))}</button></div><label class="tgl"><input type="checkbox" data-tg="planAuto" ${S.planAuto?'checked':''}><span>${esc(t('planAutoL'))}</span></label></section>`;
 }
@@ -5034,6 +5132,12 @@ Object.assign(ICONS,{
    Jedes Update hängt OBEN einen Eintrag an: {v:<Zahl>,d:'JJJJ-MM-TT',items:[{ic,t:{de,en,fr,it},h:{de,en,fr,it}}]}
    t = Titel, h = so benutzt man es. Die Meldung erscheint einmal pro Gerät nach dem Update. */
 const NEWS=[
+ {v:43,d:'2026-12-03',items:[
+  {ic:'week',t:{de:'Stundenplan aus myStudies',en:'Timetable from myStudies',fr:'Horaire depuis myStudies',it:'Orario da myStudies'},
+   h:{de:'Lade deinen Stundenplan in myStudies als Kalenderdatei (.ics) herunter und importiere ihn über «Stundenplan» auf der Startseite (oder ⌘K › «Stundenplan importieren»). Heftli erkennt Fächer, Räume und ob Vorlesung oder Übung, schlägt zu jedem Fach das passende Heft vor und legt fehlende Hefte an. Auf der Startseite steht dann unter «Heute», was gerade läuft, mit Raum und Restzeit, und was als Nächstes kommt. Ein Tipp öffnet das Heft, «Seite für heute» legt eine neue Seite mit Fach und Datum an, «Woche» zeigt den ganzen Stundenplan. Ausgefallene Termine aus der Datei lässt Heftli weg.',
+      en:'Download your timetable from myStudies as a calendar file (.ics) and import it with “Timetable” on the start page (or ⌘K › “Import timetable”). Heftli recognises courses, rooms and whether it is a lecture or an exercise class, suggests the right notebook for each course and creates missing ones. The start page then shows under “Today” what is on now, with room and time left, and what comes next. One tap opens the notebook, “Page for today” adds a new page with course and date, “Week” shows the whole timetable. Cancelled dates in the file are left out.',
+      fr:'Télécharge ton horaire depuis myStudies comme fichier calendrier (.ics) et importe-le avec « Horaire » sur la page d’accueil (ou ⌘K › « Importer l’horaire »). Heftli reconnaît les matières, les salles et s’il s’agit d’un cours ou d’exercices, propose le bon cahier pour chaque matière et crée ceux qui manquent. La page d’accueil montre ensuite sous « Aujourd’hui » ce qui a lieu, avec la salle et le temps restant, et ce qui suit. Un geste ouvre le cahier, « Page du jour » ajoute une page avec la matière et la date, « Semaine » montre tout l’horaire. Les dates annulées du fichier sont ignorées.',
+      it:'Scarica il tuo orario da myStudies come file calendario (.ics) e importalo con «Orario» nella pagina iniziale (o ⌘K › «Importa orario»). Heftli riconosce materie, aule e se si tratta di lezione o esercitazione, propone il quaderno giusto per ogni materia e crea quelli che mancano. La pagina iniziale mostra poi sotto «Oggi» cosa c’è adesso, con aula e tempo rimanente, e cosa viene dopo. Un tocco apre il quaderno, «Pagina di oggi» aggiunge una pagina con materia e data, «Settimana» mostra tutto l’orario. Le date annullate nel file vengono saltate.'}}]},
  {v:42,d:'2026-12-03',items:[
   {ic:'qs',t:{de:'Fragen sammeln',en:'Collect questions',fr:'Collecter tes questions',it:'Raccogli le domande'},
    h:{de:'Beim Lernen verstehst du eine Stelle nicht? Wähl im Heft «…» › «Frage markieren» (oder drück die Taste ?), tippe auf die Stelle und schreib kurz auf, was unklar ist. Heftli setzt dort ein kleines «?» und merkt sich einen Ausschnitt der Seite. Auf der Startseite stehen deine offenen Fragen mit Fach und Seite, und auf der Abgabe-Karte siehst du, wie viele noch offen sind. Unter «Alle Fragen» nimmst du sie als PDF mit Ausschnitten oder als Text für eine Mail mit in die Übungsstunde. Dort trägst du die Antwort ein und hakst die Frage ab.',
@@ -8997,6 +9101,170 @@ function qsThumbs(){if(!E.nb)return;const open=new Set(qsOf(E.nb.id).filter(q=>!
   $$('#thumbs .th').forEach(b=>{let i=b.querySelector('.qsth');if(open.has(b.dataset.pid)){if(!i){i=document.createElement('i');i.className='qsth';i.textContent='?';b.append(i)}}else if(i)i.remove()})}
 const _closeEditor42=closeEditor;
 closeEditor=function(...a){qsStop();return _closeEditor42.apply(this,a)};
+/* ===== Version 43: Stundenplan aus myStudies ===== */
+/* Kalenderdatei (.ics) aus myStudies oder jedem Kalender einlesen, jedes Fach einem Heft zuordnen,
+   «Heute» mit Raum und Countdown auf der Startseite, Wochenansicht, eine neue Seite pro Vorlesung.
+   Lektionen bleiben im Doc 'plan' {slots:[{d,a,b,nb,lbl,room?,kind?,dates?,from?,to?,src?}]}. */
+Object.assign(ICONS,{week:'<rect x="3.5" y="4.5" width="17" height="16" rx="2.5"/><path d="M3.5 9.5h17M8 3v3M16 3v3"/><path d="M7.5 13h3v4h-3zM13.5 13h3"/>'});
+const ttIso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const ttHM=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+const ttWd=d=>(d.getDay()+6)%7+1;
+/* --- .ics lesen --- */
+function ttProps(block){const P={};for(const ln of block.split('\n')){const m=ln.match(/^([A-Z][A-Z0-9-]*)((?:;[^:]*)?):(.*)$/);if(!m)continue;(P[m[1]]=P[m[1]]||[]).push({par:m[2]||'',v:m[3]})}return P}
+const ttTxt=v=>String(v||'').replace(/\\n/gi,' ').replace(/\\([,;\\])/g,'$1').replace(/\s+/g,' ').trim();
+function ttTzOff(tz,d){const f=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  const p=Object.fromEntries(f.formatToParts(d).map(x=>[x.type,x.value]));return Math.round((Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute,+p.second)-d.getTime())/6e4)}
+function ttDate(p){if(!p)return null;const v=String(p.v).trim();
+  if(/VALUE=DATE(?!-)/i.test(p.par)||/^\d{8}$/.test(v))return {all:true,d:new Date(+v.slice(0,4),+v.slice(4,6)-1,+v.slice(6,8))};
+  const m=v.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})?(Z?)$/);if(!m)return null;
+  if(m[7])return {d:new Date(Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0)))};
+  const loc0=new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0));const tz=((p.par.match(/TZID=([^;:]+)/i)||[])[1]||'').replace(/^"|"$/g,'');
+  if(tz){try{const off=ttTzOff(tz,loc0),dev=-loc0.getTimezoneOffset();if(off!==dev)return {d:new Date(loc0.getTime()-(off-dev)*6e4)}}catch(e){}}
+  return {d:loc0}}
+function ttEvents(text){
+  const s=String(text).replace(/\r\n?/g,'\n').replace(/\n[ \t]/g,'');const out=[];
+  for(const blk of s.split('BEGIN:VEVENT').slice(1)){const P=ttProps(blk.split('END:VEVENT')[0]);const g=k=>(P[k]||[])[0];
+    const st=ttDate(g('DTSTART'));if(!st||st.all)continue;if(/CANCEL/i.test((g('STATUS')||{}).v||''))continue;
+    const en=ttDate(g('DTEND'));let dur;
+    if(en&&!en.all)dur=Math.round((en.d-st.d)/6e4);else{const m=((g('DURATION')||{}).v||'').match(/PT(?:(\d+)H)?(?:(\d+)M)?/);dur=m?(+(m[1]||0))*60+(+(m[2]||0)):45}
+    if(!(dur>=10&&dur<=360))continue;
+    const sum=ttTxt((g('SUMMARY')||{}).v),room=ttTxt((g('LOCATION')||{}).v);if(!sum)continue;
+    const ex=new Set();(P.EXDATE||[]).forEach(p=>String(p.v).split(',').forEach(v=>{const x=ttDate({par:p.par,v});if(x)ex.add(ttIso(x.d))}));
+    let starts=[st.d];const rr=(g('RRULE')||{}).v;
+    if(rr){const R=Object.fromEntries(rr.split(';').map(x=>x.split('=')));
+      if(R.FREQ==='WEEKLY'){const iv=Math.max(1,+(R.INTERVAL||1)),cnt=R.COUNT?+R.COUNT:0;let un=R.UNTIL?ttDate({par:'',v:R.UNTIL}):null;if(un&&un.all)un.d.setHours(23,59,59);un=un&&un.d;
+        const base=st.d,wd0=ttWd(base);const days=(R.BYDAY?R.BYDAY.split(',').map(x=>({MO:1,TU:2,WE:3,TH:4,FR:5,SA:6,SU:7})[x.slice(-2)]).filter(Boolean):[wd0]).sort((a,b)=>a-b);
+        const mon=new Date(base);mon.setHours(0,0,0,0);mon.setDate(mon.getDate()-(wd0-1));starts=[];let n=0,stop=false;
+        for(let w=0;w<80&&!stop;w+=iv){for(const dd of days){const x=new Date(mon);x.setDate(mon.getDate()+w*7+dd-1);x.setHours(base.getHours(),base.getMinutes(),0,0);
+          if(x<base)continue;if((un&&x>un)||(cnt&&n>=cnt)){stop=true;break}n++;starts.push(x)}
+          if(!un&&!cnt&&starts.length>=20)stop=true}}}
+    for(const x of starts)if(!ex.has(ttIso(x)))out.push({sum,room,start:x,dur})}
+  return out}
+/* Name und Art aus dem Titel, z. B. «401-0231-10L Analysis I V» → Analysis I, Vorlesung */
+function ttCourse(sum){
+  let s=String(sum).replace(/^\s*\d{3}-\d{4}-\d{2}\s*[A-Z]{0,3}\b[\s:–-]*/,'').trim(),kind='';
+  s=s.replace(/\s*\(([VUÜPSG])\)\s*$/,(m,k)=>{kind=k==='Ü'?'U':k;return ''});
+  const K=[[/[\s,:–-]+(Vorlesung|Lecture|V)\.?$/i,'V'],[/[\s,:–-]+(Übungen|Übung|Uebung|Exercises?|Exercise class|Tutorial|U|Ü)\.?$/i,'U'],[/[\s,:–-]+(Praktikum|Lab|P)\.?$/i,'P'],[/[\s,:–-]+(Seminar|S)\.?$/i,'S'],[/[\s,:–-]+G$/,'G']];
+  if(!kind)for(const [re,k] of K)if(re.test(s)){kind=k;s=s.replace(re,'').trim();break}
+  return {name:s||String(sum).trim(),kind}}
+function ttSlots(evs){
+  const G=new Map();
+  for(const e of evs){const c=ttCourse(e.sum),d=ttWd(e.start),a=ttHM(e.start),b=ttHM(new Date(e.start.getTime()+e.dur*6e4));
+    const k=[c.name.toLowerCase(),c.kind,d,a,b,e.room].join('|');let g=G.get(k);if(!g)G.set(k,g={name:c.name,kind:c.kind,d,a,b,room:e.room,dates:new Set()});g.dates.add(ttIso(e.start))}
+  let L=[...G.values()];const rep=L.filter(x=>x.dates.size>=2);if(rep.length)L=rep;
+  return L.map(x=>{const ds=[...x.dates].sort();return {...x,dates:ds.slice(0,60),from:ds[0],to:ds.at(-1)}}).sort((x,y)=>x.d-y.d||hm(x.a)-hm(y.a))}
+/* --- Fach ↔ Heft --- */
+function ttTok(s){return new Set(String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').split(/[^a-z0-9]+/).filter(w=>w.length>=2||/^\d$/.test(w)||/^[ivx]+$/.test(w)))}
+function ttJac(A,B){if(!A.size||!B.size)return 0;let i=0;A.forEach(x=>{if(B.has(x))i++});return i/(A.size+B.size-i)}
+function ttMatch(name){
+  const C=ttTok(name);let best=null,bs=0;
+  for(const c of (Lib.due&&Lib.due.list)||[]){if(!c.name)continue;const id=typeof duNbId==='function'?duNbId(c):c.nb;if(id&&Lib.nbs.has(id)&&ttJac(C,ttTok(c.name))>=.6)return id}
+  for(const [id,m] of Lib.nbs){const f=m.folder||[];const sc=Math.max(ttJac(C,ttTok(m.title)),f.length?ttJac(C,ttTok(f.at(-1))):0,ttJac(C,ttTok((m.title||'')+' '+f.join(' '))))+(m.kind==='pdf'?-.02:0);
+    if(sc>bs+1e-9||(Math.abs(sc-bs)<1e-9&&best&&(m.modified||0)>((Lib.nbs.get(best)||{}).modified||0))){bs=sc;best=id}}
+  return bs>=.5?best:null}
+const ttKind=k=>k?t('ttK'+k):'';
+function ttColor(nb){const m=Lib.nbs.get(nb);if(m&&m.cover)return m.cover;let h=0;for(const ch of String(nb))h=(h*31+ch.charCodeAt(0))>>>0;return LZ_PAL[h%LZ_PAL.length]}
+/* --- Importieren --- */
+function ttPick(){let inp=$('#ttIn');if(!inp){inp=document.createElement('input');inp.type='file';inp.id='ttIn';inp.accept='.ics,text/calendar';inp.hidden=true;document.body.append(inp);
+  inp.addEventListener('change',async()=>{const fl=inp.files[0];inp.value='';if(!fl)return;try{await ttImport(await fl.text(),fl.name)}catch(e){console.error(e);toast(String(e.message||e))}})}
+  inp.click()}
+async function ttImport(text,fname){
+  const slots=ttSlots(ttEvents(text));if(!slots.length){toast(t('ttNone'));return false}
+  const courses=new Map();slots.forEach(s=>{const k=s.name.toLowerCase();let c=courses.get(k);if(!c)courses.set(k,c={name:s.name,slots:[]});c.slots.push(s)});
+  const CS=[...courses.values()];const days=DAYS();const nbs=[...Lib.nbs.entries()].sort((a,b)=>(a[1].title||'').localeCompare(b[1].title||'',S.lang));
+  const opts=(sel)=>`<option value="__new"${!sel?' selected':''}>${esc(t('ttNewNb'))}</option><option value="__skip">${esc(t('ttSkip'))}</option><optgroup label="${esc(t('ttNbs'))}">${nbs.map(([id,m])=>`<option value="${esc(id)}"${id===sel?' selected':''}>${esc(m.title||t('untitled'))}</option>`).join('')}</optgroup>`;
+  const html=`<h2 class="fxh">${icon('week')}<span>${esc(t('ttImpT'))}</span></h2>
+    <p class="small muted ttp">${esc(t('ttImpP',{n:CS.length,m:slots.length,f:fname||'.ics'}))}</p>
+    <div class="ttcs">${CS.map((c,i)=>{const mt=ttMatch(c.name);return `<div class="ttc"><i style="background:${esc(mt?ttColor(mt):LZ_PAL[i%LZ_PAL.length])}"></i><div class="ttcm"><b>${esc(c.name)}</b>${c.slots.map(s=>`<small>${esc(days[s.d-1])} ${esc(s.a)}–${esc(s.b)}${s.room?' · '+esc(s.room):''}${s.kind?' · '+esc(ttKind(s.kind)):''}</small>`).join('')}</div>
+      <select name="c${i}" aria-label="${esc(t('ttNbFor',{c:c.name}))}">${opts(mt)}</select></div>`}).join('')}</div>
+    ${(Lib.plan||[]).length?`<label class="tgl ttrepl"><input type="checkbox" name="repl" checked><span>${esc(t('ttRepl',{n:Lib.plan.length}))}</span></label>`:''}`;
+  const f=await dialog(html,{okLabel:t('ttApply'),onOpen:f=>f.classList.add('ttdlg')});if(!f)return false;
+  let made=0;const out=(f.repl&&!f.repl.checked)?[...(Lib.plan||[])]:[];
+  for(let i=0;i<CS.length;i++){const c=CS[i];let nb=f['c'+i].value;if(nb==='__skip')continue;
+    if(nb==='__new'){const n0=newNb(c.name,LZ_PAL[i%LZ_PAL.length],S.defFmt||'a4',S.defTpl||'lined',S.defPaper||'white','nb',[]);
+      try{nb=await createNb(n0,thumbData(n0));Lib.nbs.set(nb,nbMetaFull(n0,null));made++}catch(e){toast(dbErr(e));continue}}
+    for(const s of c.slots)out.push({d:s.d,a:s.a,b:s.b,nb,lbl:c.name,room:s.room||'',kind:s.kind||'',dates:s.dates,from:s.from,to:s.to,src:'ics'})}
+  out.sort((x,y)=>x.d-y.d||hm(x.a)-hm(y.a));await planSave(out);
+  if(!$('#vLib').hidden)renderLib();if(!$('#vSet').hidden)renderSettings();
+  toast(t('ttDone',{n:CS.filter((c,i)=>f['c'+i].value!=='__skip').length,m:out.filter(s=>s.src==='ics').length}));const tb=$('.toast');
+  if(tb){const b=document.createElement('button');b.type='button';b.className='tact';b.textContent=t('ttShow');b.onclick=()=>{tb.hidden=true;ttWeek()};tb.append(b);clearTimeout(toastT);toastT=setTimeout(()=>tb.hidden=true,7000)}
+  return true}
+/* --- Heute --- */
+function ttOn(s,iso){if(s.dates&&s.dates.length)return s.dates.includes(iso);if(s.from&&iso<s.from)return false;if(s.to&&iso>s.to)return false;return true}
+function ttDay(d){const iso=ttIso(d),wd=ttWd(d);return (Lib.plan||[]).filter(s=>+s.d===wd&&ttOn(s,iso)&&Lib.nbs.has(s.nb)).sort((a,b)=>hm(a.a)-hm(b.a))}
+function ttNextDay(now){for(let k=1;k<=14;k++){const d=new Date(now);d.setDate(d.getDate()+k);const L=ttDay(d);if(L.length)return {d,s:L[0],k}}return null}
+const ttName=s=>s.lbl||((Lib.nbs.get(s.nb)||{}).title)||t('untitled');
+function ttDur(min){min=Math.max(1,Math.round(min));const h=Math.floor(min/60),m=min%60;return h?(m?t('lzHM',{h,m}):t('lzH',{h})):t('lzM',{m})}
+function ttStrip(){
+  if(!(Lib.plan||[]).length)return null;const now=new Date(),mn=now.getHours()*60+now.getMinutes();const L=ttDay(now);
+  const el=document.createElement('div');el.className='ttday';
+  const h=document.createElement('div');h.className='tth';h.innerHTML=`<h3>${esc(t('ttToday'))}</h3><button type="button" class="ghost xadd ttwkb">${icon('week')}<span>${esc(t('ttWeekB'))}</span></button>`;
+  h.querySelector('.ttwkb').onclick=()=>ttWeek();el.append(h);
+  if(!L.length||hm(L.at(-1).b)<=mn){const nx=ttNextDay(now);const p=document.createElement('p');p.className='small muted ttfree';
+    p.textContent=(L.length?t('ttDoneDay'):t('ttFree'))+(nx?' · '+t(nx.k===1?'ttTomorrow':'ttNextOn',{d:nx.d.toLocaleDateString(loc(),{weekday:'long'}),a:nx.s.a,c:ttName(nx.s)}):'');el.append(p);return el}
+  const row=document.createElement('div');row.className='ttrow';let nextDone=false;
+  L.forEach((s,i)=>{const a=hm(s.a),b=hm(s.b);const st=mn>=b?'past':mn>=a?'now':(!nextDone?(nextDone=true,'next'):'later');
+    const c=document.createElement('div');c.className='ttl '+st;c.tabIndex=0;c.setAttribute('role','button');c.style.setProperty('--tc',ttColor(s.nb));
+    const info=st==='now'?t('ttLeft',{t:ttDur(b-mn)}):st==='next'?(a-mn<=180?t('ttIn',{t:ttDur(a-mn)}):''):'';
+    const m=Lib.nbs.get(s.nb)||{};const canPg=(st==='now'||(st==='next'&&a-mn<=30))&&m.kind!=='pdf';
+    c.innerHTML=`<span class="ttt">${esc(s.a)}–${esc(s.b)}</span><b>${esc(ttName(s))}</b><small>${esc([s.room,ttKind(s.kind)].filter(Boolean).join(' · ')||m.title||'')}</small>
+      ${st==='now'?`<span class="ttbar"><i style="width:${Math.round((mn-a)/(b-a)*100)}%"></i></span>`:''}${info?`<em>${esc(info)}</em>`:''}
+      ${canPg?`<button type="button" class="ghost ttpg" title="${esc(t('ttPageT'))}">${icon('plus')}<span>${esc(t('ttPage'))}</span></button>`:''}`;
+    c.onclick=e=>{if(e.target.closest('.ttpg'))return;openNb(s.nb)};c.onkeydown=e=>{if(e.key==='Enter')openNb(s.nb)};
+    const pb=c.querySelector('.ttpg');if(pb)pb.onclick=e=>{e.stopPropagation();ttLecturePage(s)};
+    row.append(c)});
+  el.append(row);return el}
+/* neue, beschriftete Seite für die heutige Vorlesung */
+async function ttLecturePage(s){
+  await openNb(s.nb);if(!E.nb||E.nb.id!==s.nb)return;const tl=ttName(s)+' · '+todayLabel();
+  const last=E.nb.pages.length-1,lp=E.nb.pages[last];
+  if(lp&&lp.ttl===tl){scrollToPage(last,false);return}
+  if(lp&&lp.pdf==null&&!lp.items.length&&!lp.ttl&&!(lp.txt||'').trim()){const b=snap();lp.ttl=tl;lp.mark=true;commit(b);buildThumbs();scrollToPage(last,false);toast(t('ttPageDone'));return}
+  addPage(last);const np=E.nb.pages[last+1];if(np){np.ttl=tl;np.mark=true;markDirty(true);buildThumbs();typeof updMark==='function'&&updMark()}toast(t('ttPageDone'))}
+/* --- Wochenansicht --- */
+function ttWeekHtml(){
+  const now=new Date(),today=ttIso(now),wd=ttWd(now),mn=now.getHours()*60+now.getMinutes();
+  let L=(Lib.plan||[]).filter(s=>Lib.nbs.has(s.nb)&&(!s.to||s.to>=today));if(!L.length)L=(Lib.plan||[]).filter(s=>Lib.nbs.has(s.nb));
+  if(!L.length)return '';
+  const ds=[1,2,3,4,5];if(L.some(s=>+s.d===6)||L.some(s=>+s.d===7))ds.push(6);if(L.some(s=>+s.d===7))ds.push(7);
+  let t0=Math.min(...L.map(s=>hm(s.a))),t1=Math.max(...L.map(s=>hm(s.b)));t0=Math.floor(t0/60)*60;t1=Math.ceil(t1/60)*60;if(t1-t0<240)t1=t0+240;
+  const H=44,PX=m=>(m-t0)/60*H;const names=DAYS();
+  const hrs=[];for(let m=t0;m<=t1;m+=60)hrs.push(`<span style="top:${PX(m)}px">${String(m/60).padStart(2,'0')}:00</span>`);
+  const cols=ds.map(d=>{const S0=L.filter(s=>+s.d===d).sort((a,b)=>hm(a.a)-hm(b.a));const lanes=[];const pos=S0.map(s=>{let k=lanes.findIndex(e=>e<=hm(s.a));if(k<0){k=lanes.length;lanes.push(0)}lanes[k]=hm(s.b);return k});
+    const nl=Math.max(1,lanes.length);
+    const blocks=S0.map((s,i)=>{const m=Lib.nbs.get(s.nb)||{};const live=d===wd&&ttOn(s,today)&&mn>=hm(s.a)&&mn<hm(s.b);
+      return `<button type="button" class="ttb${live?' live':''}" data-nb="${esc(s.nb)}" style="--tc:${esc(ttColor(s.nb))};top:${PX(hm(s.a))+1}px;height:${Math.max(18,PX(hm(s.b))-PX(hm(s.a))-3)}px;left:calc(${pos[i]/nl*100}% + 2px);width:calc(${100/nl}% - 4px)" title="${esc(ttName(s)+' · '+s.a+'–'+s.b+(s.room?' · '+s.room:''))}">
+        <b>${esc(ttName(s))}</b><small>${esc(s.a)}–${esc(s.b)}</small>${s.room?`<small class="ttroom">${esc(s.room)}</small>`:''}</button>`}).join('');
+    const nowLine=d===wd&&mn>=t0&&mn<=t1?`<i class="ttnow" style="top:${PX(mn)}px"></i>`:'';
+    return `<div class="ttcol${d===wd?' today':''}"><div class="ttdh">${esc(names[d-1])}</div><div class="ttdb" style="height:${PX(t1)}px">${blocks}${nowLine}</div></div>`}).join('');
+  return `<div class="ttwk" style="--n:${ds.length}"><div class="tthrs" style="height:${PX(t1)}px">${hrs.join('')}</div>${cols}</div>`}
+async function ttWeek(){
+  const wk=ttWeekHtml();
+  const html=`<h2 class="fxh">${icon('week')}<span>${esc(t('planT'))}</span></h2>
+    ${wk?`${wk}<p class="small muted ttwhint">${esc(t('ttWeekHint'))}</p>`:`<div class="ttempty">${icon('week')}<p>${esc(t('ttEmpty'))}</p></div>`}`;
+  await dialog(html,{okLabel:t('close'),noCancel:true,onOpen:f=>{f.classList.add('ttwdlg');
+    const acts=f.querySelector('.acts');const imp=document.createElement('button');imp.type='button';imp.className=wk?'ttimp':'ttimp primary';imp.innerHTML=icon('week')+'<span>'+esc(t('ttImpB'))+'</span>';
+    imp.onclick=()=>{f.querySelector('.acts [type=submit]').click();setTimeout(ttPick,60)};
+    const ed=document.createElement('button');ed.type='button';ed.className='ttedit';ed.textContent=t('ttEdit');ed.onclick=()=>{f.querySelector('.acts [type=submit]').click();setTimeout(()=>{showSettings('lib');setTimeout(()=>$('#planCard')?.scrollIntoView({block:'start'}),80)},60)};
+    acts.prepend(imp,ed);if(!wk)f.querySelector('.acts [type=submit]').classList.remove('primary');
+    f.querySelectorAll('.ttb').forEach(b=>b.onclick=()=>{f.querySelector('.acts [type=submit]').click();setTimeout(()=>openNb(b.dataset.nb),60)})}});
+}
+/* --- Startseite, Einstellungen, ⌘K --- */
+const _homeHead43=homeHead;
+homeHead=function(all){const w=_homeHead43(all);try{
+  const g=w.querySelector('.hgreet');const st=ttStrip();if(st){if(g)g.after(st);else w.prepend(st)}
+  else if(g){const b=document.createElement('button');b.className='ghost xadd ttadd';b.innerHTML=icon('week')+'<span>'+esc(t('planT'))+'</span>';b.onclick=()=>ttWeek();const xb=g.querySelector('.xadd');if(xb)xb.before(b);else g.append(b)}
+}catch(e){console.warn(e)}return w};
+planNote=function(){return ''};
+const _planCard43=planCard;
+planCard=function(){return _planCard43().replace(`<button id="planAdd">`,`<button type="button" id="ttImpSet">${icon('week')}<span>${esc(t('ttImpB'))}</span></button><button type="button" id="ttWeekSet">${esc(t('ttWeekB'))}</button><button id="planAdd">`)};
+const _planWire43=planWire;
+planWire=function(){_planWire43();const a=$('#ttImpSet');if(a)a.onclick=()=>ttPick();const b=$('#ttWeekSet');if(b)b.onclick=()=>ttWeek()};
+const _ckCommands43=ckCommands;
+ckCommands=function(){const c=_ckCommands43();
+  c.push({g:'cmd',ic:'week',label:t('planT'),fn:()=>ttWeek(),kw:'stundenplan woche vorlesung lektion timetable schedule week lecture horaire orario',b:1});
+  c.push({g:'cmd',ic:'week',label:t('ttImpT'),fn:()=>ttPick(),kw:'stundenplan importieren mystudies ics kalender import timetable calendar',b:0});
+  return c};
 (async()=>{
   applyTheme();applyI18n();renderLib();nightApply();holoBoot();
   await initCloud();
