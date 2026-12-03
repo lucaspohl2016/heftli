@@ -1362,6 +1362,39 @@ html.holo .grbig{background:color-mix(in srgb,var(--accent) 7%,var(--glass))!imp
 html.holo .grblk.ok{border-color:color-mix(in srgb,#2f9e6a 50%,var(--rim))!important}html.holo .grblk.bad{border-color:color-mix(in srgb,#e5484d 50%,var(--rim))!important}
 html.holo .grask input,html.holo .grrow input,html.holo .grrow select,html.holo .grtgl input{background:var(--glass2);border-color:var(--rim)}
 html.holo .grbig>b,html.holo .grblk>b,html.holo .hgreet .gradd em{font-family:var(--f-mono)}
+
+/* V46 Wiederholen */
+#abBar .abdue{font-size:12.5px;padding:5px 11px;white-space:nowrap;border-radius:10px;display:inline-flex;align-items:center;gap:5px;color:var(--accent)!important;background:color-mix(in srgb,var(--accent) 13%,transparent)!important;border-color:color-mix(in srgb,var(--accent) 30%,transparent)!important}
+#abBar .abdue svg,#abBar .abnext svg,#abBar .abduel svg{width:14px;height:14px;flex:none}
+#abBar .abduel{display:inline-flex;align-items:center;gap:4px;color:var(--accent);font-weight:600;font-size:12px;white-space:nowrap}
+#abBar .abnext{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);white-space:nowrap}
+.lbadge.wrb{background:var(--accent)}
+.wrdlg{width:500px;max-width:min(500px,94vw)!important}
+.wrsub{margin:-8px 0 2px}
+.wrbar{display:flex;height:12px;border-radius:6px;overflow:hidden;gap:2px}
+.wrbar i{display:block;min-width:4px}
+.wrbar .n,.wrleg .n{background:color-mix(in srgb,var(--muted) 38%,transparent)}
+.wrbar .s0,.wrleg .s0{background:#e5484d}
+.wrbar .s1,.wrleg .s1{background:#e0a100}
+.wrbar .s2,.wrleg .s2{background:#2f9e6a}
+.wrleg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--muted);margin-top:2px}
+.wrleg span{display:inline-flex;align-items:center;gap:6px}
+.wrleg i{width:9px;height:9px;border-radius:3px;display:inline-block}
+.wrleg b{color:var(--ink);font-variant-numeric:tabular-nums}
+.wrempty{margin:0;line-height:1.45}
+.wrh{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:10px 0 0}
+.wrfc{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;height:112px;padding:0 2px;border-bottom:1px solid var(--line)}
+.wrc{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;text-align:center;min-width:0;gap:3px}
+.wrc i{display:block;width:100%;border-radius:4px 4px 2px 2px;background:color-mix(in srgb,var(--accent) 42%,transparent)}
+.wrc.now i{background:var(--accent)}
+.wrc b{font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink);line-height:13px;min-height:13px}
+.wrc small{font-size:10px;color:var(--muted);white-space:nowrap;overflow:visible;line-height:16px;margin-bottom:-18px}
+@media (max-width:560px){.wrc:nth-child(even) small{visibility:hidden}.wrc.now small{text-align:left}}
+.wrc.now small{color:var(--accent);font-weight:600}
+.wrfc{margin-bottom:20px}
+.wrhint{margin:0;line-height:1.45}
+html.holo .wrc b,html.holo .wrleg b{font-family:var(--f-mono)}
+html.holo .wrfc{border-color:var(--rim)}
 </style>
 </head>
 <body data-layout="classic">
@@ -2400,6 +2433,26 @@ Object.assign(L.de,{grBP:'Basisprüfung'});
 Object.assign(L.en,{grBP:'First-year exam'});
 Object.assign(L.fr,{grBP:'Propédeutique'});
 Object.assign(L.it,{grBP:'Propedeutico'});
+Object.assign(L.de,{wrGapsDue:'{n} Lücken fällig',wrGapsDue1:'1 Lücke fällig',wrDueB:'{n} fällig',wrDueL:'Fällige',wrDueT:'Nur die Lücken abfragen, die heute dran sind',wrOnlyDue:'Nur fällige ({n})',
+ wrNone:'Heute ist hier nichts fällig.',wrNext:'Wiederholen {d}: {n} Lücken',wrNext1:'Wiederholen {d}: 1 Lücke',wrToday:'heute',wrTodayS:'Heute',wrTomorrow:'morgen',wrInDays:'in {n} Tagen',wrOn:'am {d}',
+ wrStateT:'Lernstand',wrNew:'Neu',wrShaky:'Wackelig',wrGrowing:'Fast sicher',wrSolid:'Sitzt',wrEmpty:'Noch nichts abgefragt. Deck in «Abfragen» Lücken auf, dann siehst du hier, was sitzt.',
+ wrForecast:'Fällig in den nächsten 14 Tagen',wrHint:'Was du weisst, kommt nach 1, 3, 7, 14, 30 und 60 Tagen wieder, jedes Mal später. Was du nicht wusstest, kommt nach 10 Minuten nochmal. So bleibt der Stoff bis zur Prüfung, mit ein paar Minuten am Tag.',
+ wrStartDue:'Fällige abfragen ({n})',wrCk:'Fällige Lücken wiederholen ({n})'});
+Object.assign(L.en,{wrGapsDue:'{n} gaps due',wrGapsDue1:'1 gap due',wrDueB:'{n} due',wrDueL:'Due',wrDueT:'Only quiz the gaps that are due today',wrOnlyDue:'Only due ({n})',
+ wrNone:'Nothing is due here today.',wrNext:'Review {d}: {n} gaps',wrNext1:'Review {d}: 1 gap',wrToday:'today',wrTodayS:'Today',wrTomorrow:'tomorrow',wrInDays:'in {n} days',wrOn:'on {d}',
+ wrStateT:'Progress',wrNew:'New',wrShaky:'Shaky',wrGrowing:'Getting there',wrSolid:'Solid',wrEmpty:'Nothing quizzed yet. Reveal gaps in “Self-test” and you will see here what sticks.',
+ wrForecast:'Due in the next 14 days',wrHint:'What you know comes back after 1, 3, 7, 14, 30 and 60 days, later each time. What you didn’t know comes back after 10 minutes. That way the material sticks until the exam, with a few minutes a day.',
+ wrStartDue:'Quiz due gaps ({n})',wrCk:'Review due gaps ({n})'});
+Object.assign(L.fr,{wrGapsDue:'{n} trous à revoir',wrGapsDue1:'1 trou à revoir',wrDueB:'{n} à revoir',wrDueL:'À revoir',wrDueT:'Interroger seulement les trous à revoir aujourd’hui',wrOnlyDue:'Seulement à revoir ({n})',
+ wrNone:'Rien à revoir ici aujourd’hui.',wrNext:'À revoir {d} : {n} trous',wrNext1:'À revoir {d} : 1 trou',wrToday:'aujourd’hui',wrTodayS:'Auj.',wrTomorrow:'demain',wrInDays:'dans {n} jours',wrOn:'le {d}',
+ wrStateT:'Progression',wrNew:'Nouveaux',wrShaky:'Fragiles',wrGrowing:'En progrès',wrSolid:'Acquis',wrEmpty:'Rien encore. Découvre des trous dans « Se tester » et tu verras ici ce qui est acquis.',
+ wrForecast:'À revoir dans les 14 prochains jours',wrHint:'Ce que tu sais revient après 1, 3, 7, 14, 30 et 60 jours, chaque fois plus tard. Ce que tu ne savais pas revient après 10 minutes. Ainsi la matière reste jusqu’à l’examen, avec quelques minutes par jour.',
+ wrStartDue:'Revoir maintenant ({n})',wrCk:'Revoir les trous dus ({n})'});
+Object.assign(L.it,{wrGapsDue:'{n} lacune da ripassare',wrGapsDue1:'1 lacuna da ripassare',wrDueB:'{n} da ripassare',wrDueL:'Da ripassare',wrDueT:'Interroga solo le lacune da ripassare oggi',wrOnlyDue:'Solo da ripassare ({n})',
+ wrNone:'Oggi qui non c’è niente da ripassare.',wrNext:'Ripasso {d}: {n} lacune',wrNext1:'Ripasso {d}: 1 lacuna',wrToday:'oggi',wrTodayS:'Oggi',wrTomorrow:'domani',wrInDays:'tra {n} giorni',wrOn:'il {d}',
+ wrStateT:'Progressi',wrNew:'Nuove',wrShaky:'Incerte',wrGrowing:'In crescita',wrSolid:'Consolidate',wrEmpty:'Ancora niente. Scopri le lacune in «Autoverifica» e qui vedrai cosa hai consolidato.',
+ wrForecast:'Da ripassare nei prossimi 14 giorni',wrHint:'Quello che sai torna dopo 1, 3, 7, 14, 30 e 60 giorni, ogni volta più tardi. Quello che non sapevi torna dopo 10 minuti. Così la materia resta fino all’esame, con pochi minuti al giorno.',
+ wrStartDue:'Ripassa ora ({n})',wrCk:'Ripassa le lacune ({n})'});
 function t(k,v){let s=(L[S.lang]||L.de)[k];if(s==null)s=L.de[k];if(s==null)s=k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s}
 
 /* =========================================================
@@ -5299,6 +5352,12 @@ Object.assign(ICONS,{
    Jedes Update hängt OBEN einen Eintrag an: {v:<Zahl>,d:'JJJJ-MM-TT',items:[{ic,t:{de,en,fr,it},h:{de,en,fr,it}}]}
    t = Titel, h = so benutzt man es. Die Meldung erscheint einmal pro Gerät nach dem Update. */
 const NEWS=[
+ {v:46,d:'2026-12-03',items:[
+  {ic:'wr',t:{de:'Wiederholen mit Abständen',en:'Spaced review',fr:'Révisions espacées',it:'Ripasso a intervalli'},
+   h:{de:'Lücken aus «Abfragen» kommen jetzt von selbst wieder, kurz bevor du sie vergessen würdest: was du weisst nach 1, 3, 7, 14, 30 und 60 Tagen, was du nicht wusstest nach 10 Minuten. Hefte mit fälligen Lücken stehen auf der Startseite unter «Heute lernen». Tippst du eins an, deckt Heftli nur die fälligen Stellen ab. In der Abfragen-Leiste startet «n fällig» dasselbe. Im Menü «…» zeigt «Lernstand», was neu, wackelig oder sicher ist und was in den nächsten 14 Tagen kommt.',
+      en:'Gaps from “Self-test” now come back on their own, just before you would forget them: what you know after 1, 3, 7, 14, 30 and 60 days, what you didn’t know after 10 minutes. Notebooks with due gaps appear on the start page under “Study today”. Tap one and Heftli covers only the due spots. In the self-test bar, “n due” does the same. In the “…” menu, “Progress” shows what is new, shaky or solid and what is coming in the next 14 days.',
+      fr:'Les trous de « Se tester » reviennent maintenant tout seuls, juste avant que tu les oublies : ce que tu sais après 1, 3, 7, 14, 30 et 60 jours, ce que tu ne savais pas après 10 minutes. Les cahiers avec des trous à revoir apparaissent sur la page d’accueil sous « À réviser aujourd’hui ». Touche-en un et Heftli ne couvre que les endroits à revoir. Dans la barre, « n à revoir » fait de même. Dans le menu « … », « Progression » montre ce qui est nouveau, fragile ou acquis et ce qui arrive dans les 14 prochains jours.',
+      it:'Le lacune di «Autoverifica» ora tornano da sole, poco prima che tu le dimentichi: quello che sai dopo 1, 3, 7, 14, 30 e 60 giorni, quello che non sapevi dopo 10 minuti. I quaderni con lacune da ripassare compaiono nella pagina iniziale sotto «Da ripassare oggi». Toccane uno e Heftli copre solo i punti da ripassare. Nella barra, «n da ripassare» fa lo stesso. Nel menu «…», «Progressi» mostra cosa è nuovo, incerto o consolidato e cosa arriva nei prossimi 14 giorni.'}}]},
  {v:45,d:'2026-12-03',items:[
   {ic:'grade',t:{de:'Noten und Basisprüfung',en:'Grades and block exams',fr:'Notes et examens en bloc',it:'Voti ed esami a blocchi'},
    h:{de:'Nach einer eingetragenen Prüfung fragt die Startseite «Wie lief …?»: Note und KP eintippen, fertig. Unter «Noten» auf der Startseite (oder ⌘K) siehst du deinen Schnitt nach KP gewichtet und wie viele KP bestanden sind. Ordne Fächer einem Block zu, etwa der Basisprüfung: Heftli rechnet den Blockschnitt und sagt dir, welchen Schnitt du in den offenen Fächern noch brauchst, um auf 4.00 zu kommen. Mit «Ziel-Ø» geht das auch für deinen eigenen Wunschschnitt. Noten werden auf Viertel gerundet, der Schnitt wird nie aufgerundet.',
@@ -9972,6 +10031,151 @@ async function grDialog(){
 }
 const _ckCommands45=ckCommands;
 ckCommands=function(){const c=_ckCommands45();c.push({g:'cmd',ic:'grade',label:t('grT'),fn:()=>grDialog(),kw:'noten note notenschnitt schnitt durchschnitt basisprüfung block kp ects kreditpunkte gpa grades grade average notes moyenne voti media',b:1});return c};
+/* ===== Version 46: Wiederholen mit Abständen ===== */
+/* Lücken aus «Abfragen» kommen dann wieder, wenn man sie sonst vergessen würde: gewusst → nach 1, 3, 7, 14, 30, 60 Tagen
+   (jedes Mal eine Stufe höher), nicht gewusst → nach 10 Minuten nochmal. Fällige Lücken zählen bei «Heute lernen» und am Heft mit.
+   Im Doc 'ab' bekommt jede Stelle zwei Felder dazu: [g,at,n,x,lv,due]. Alte Einträge ohne lv zählen als Stufe 1 (gewusst) bzw. 0. */
+Object.assign(ICONS,{wr:'<path d="M19.6 13.2A7.8 7.8 0 1 1 17.4 6.4"/><path d="M19.2 3.8v3.9h-3.9"/><path d="M12 8.2v4.2l2.7 1.6"/>'});
+const WR_IV=[0,1,3,7,14,30,60],WR_DAY=864e5,WR_RL=10*6e4;
+/* Mitternacht (Ortszeit) k Tage nach ts: wer abends lernt, hat die Lücke am nächsten Morgen wieder, nicht erst am Abend */
+const wrDay=(ts,k)=>{const d=new Date(ts);return new Date(d.getFullYear(),d.getMonth(),d.getDate()+k).getTime()};
+const wrLv=r=>r?(r[4]!=null?r[4]:(r[0]==='x'?0:1)):-1;
+function wrDue(r){if(!r)return Infinity;if(r[5]!=null)return r[5];const lv=wrLv(r);return lv<=0?(r[1]||0)+WR_RL:wrDay(r[1]||0,WR_IV[Math.min(lv,WR_IV.length-1)])}
+function wrDueKeys(id,now){const m=Lib.ab&&Lib.ab.nb&&Lib.ab.nb[id];if(!m)return [];now=now||Date.now();return Object.keys(m).filter(k=>wrDue(m[k])<=now)}
+const wrDueN=(id,now)=>wrDueKeys(id,now).length;
+function wrRel(ts){const k=Math.round((wrDay(ts,0)-wrDay(Date.now(),0))/WR_DAY);
+  if(k<=0)return t('wrToday');if(k===1)return t('wrTomorrow');if(k<7)return t('wrInDays',{n:k});
+  return t('wrOn',{d:new Date(ts).toLocaleDateString(loc(),{day:'numeric',month:'short'})})}
+
+/* ---- Ergebnis einer Stelle → Stufe und nächster Termin ---- */
+/* abTap weiss, was vorher war: aus «verdeckt» aufgedeckt (neue Runde) oder ein ✗ zurückgenommen (Vertipper) */
+const _abTap46=abTap;
+abTap=function(e){AB.tapPrev=abState(e);try{return _abTap46(e)}finally{AB.tapPrev=null}};
+const _abMark46=abMark;
+abMark=function(e,g){
+  const id=E.nb&&E.nb.id;if(!id)return _abMark46(e,g);
+  const r0=(Lib.ab.nb[id]||{})[e.key];let s=AB.sess.get(e.key);if(!s){s={};AB.sess.set(e.key,s)}
+  if(s.l0==null){s.l0=wrLv(r0);s.d0=r0?wrDue(r0):0}
+  _abMark46(e,g);
+  const r=(Lib.ab.nb[id]||{})[e.key];if(!r)return;const now=Date.now();
+  if(g==='x')s.wrong=true;
+  else if(AB.tapPrev==='x')s.wrong=false;
+  else{if(s.wrong)s.lapse=true;s.wrong=false}
+  if(s.wrong){r[4]=0;r[5]=now+WR_RL}
+  else if(s.lapse){r[4]=1;r[5]=wrDay(now,1)}               /* erst falsch, in der zweiten Runde gewusst: morgen nochmal */
+  else if(s.l0>=1&&s.d0>now){r[4]=s.l0;r[5]=s.d0}          /* noch nicht dran und gewusst: Termin bleibt */
+  else{const lv=Math.min(WR_IV.length-1,Math.max(0,s.l0)+1);r[4]=lv;r[5]=wrDay(now,WR_IV[lv])}
+};
+
+/* ---- Nur die fälligen Stellen abfragen ---- */
+function wrColOf(key){const id=String(key||'').slice(2).split(',')[0];if(!E.nb||!id)return null;
+  for(const pg of E.nb.pages)for(const it of pg.items)if(it.id===id)return String(it.c||'').toLowerCase()||null;return null}
+function wrDueIn(){if(!E.nb||!AB.on||AB.mode==='sheet')return 0;const m=Lib.ab.nb[E.nb.id]||{},now=Date.now();return AB.items.filter(e=>m[e.key]&&wrDue(m[e.key])<=now).length}
+function wrApplyDue(){
+  if(!AB.on||!E.nb||AB.mode==='sheet')return false;const m=Lib.ab.nb[E.nb.id]||{},now=Date.now();
+  const ks=AB.items.filter(e=>m[e.key]&&wrDue(m[e.key])<=now).map(e=>e.key);
+  if(!ks.length){toast(t('wrNone'));return false}
+  AB.only=true;AB.onlySet=new Set(ks);AB.wrDue=true;for(const k of ks)AB.st.set(k,'c');abChipHide();abPaint();abStat();abNext(false);return true}
+async function abStartDue(){
+  if(!E.nb||$('#vEd').hidden)return;const ks=wrDueKeys(E.nb.id);if(!ks.length){toast(t('wrNone'));return}
+  const h=ks.filter(k=>k.startsWith('h:')).length,c=ks.filter(k=>k.startsWith('c:')).length;
+  const mode=c>h?'col':'hl',col=mode==='col'?wrColOf(ks.find(k=>k.startsWith('c:'))):null;
+  const P={col};AB.wrPend=P;
+  if(!AB.on)await abStart(mode);
+  else if(AB.mode!==mode||(col&&AB.col!==col)){AB.mode=mode;await abLoad()}
+  if(AB.wrPend===P){AB.wrPend=null;wrApplyDue()}
+}
+/* Stellen verschmolzen oder geteilt (neue Markierung daneben): Lernstand auf die neue Stelle übertragen; ganz gelöschte vergessen */
+function wrMigrate(nb){
+  const m=Lib.ab.nb[nb.id];if(!m||AB.mode==='sheet')return;const pre=AB.mode==='hl'?'h:':'c:';
+  const have=new Set(AB.items.map(e=>e.key)),ids=new Set();for(const pg of nb.pages)for(const it of pg.items)if(it.id)ids.add(it.id);
+  let ch=false;
+  for(const k of Object.keys(m)){if(!k.startsWith(pre)||have.has(k))continue;const kids=k.slice(2).split(',');
+    if(!kids.some(x=>ids.has(x))){delete m[k];ch=true;continue}
+    const e=AB.items.find(e=>e.ids.some(x=>kids.includes(x)));if(!e)continue;
+    if(!m[e.key]||(m[k][1]||0)>(m[e.key][1]||0))m[e.key]=m[k];delete m[k];ch=true}
+  if(ch)abSaveSoon();
+}
+const _abLoad46=abLoad;
+abLoad=async function(){
+  const P=AB.wrPend;if(P&&P.col&&AB.mode==='col')AB.col=P.col;AB.wrDue=false;
+  const nb=E.nb;await _abLoad46();
+  if(!AB.on||!nb||E.nb!==nb||AB.loading)return;
+  try{wrMigrate(nb)}catch(err){console.warn(err)}
+  if(P&&AB.wrPend===P){AB.wrPend=null;wrApplyDue()}
+};
+const _abOnly46=abOnly;abOnly=function(on){AB.wrDue=false;return _abOnly46(on)};
+const _abAgain46=abAgain;abAgain=function(){AB.wrDue=false;return _abAgain46()};
+
+/* ---- Leiste: «n fällig», am Ende «Wiederholen morgen: n Lücken» ---- */
+function wrNextOf(L,m,now){let nx=Infinity;for(const e of L){const r=m[e.key];if(!r)continue;const d=wrDue(r);if(d>now&&d<nx)nx=d}
+  if(nx===Infinity)return null;const day=wrDay(nx,0);let n=0;for(const e of L){const r=m[e.key];if(r&&wrDue(r)>now&&wrDay(wrDue(r),0)===day)n++}return {at:nx,n}}
+const _abStat46=abStat;
+abStat=function(){
+  _abStat46();const b=$('#abBar');if(!b||AB.loading||AB.mode==='sheet'||!E.nb)return;const s=b.querySelector('.abstat');if(!s)return;
+  const m=Lib.ab.nb[E.nb.id]||{},now=Date.now();
+  if(b.classList.contains('done')){const nx=wrNextOf(abShown(),m,now);
+    if(nx)s.insertAdjacentHTML('beforeend',`<small class="abnext">${icon('wr')}<span>${esc(t(nx.n===1?'wrNext1':'wrNext',{d:wrRel(nx.at),n:nx.n}))}</span></small>`);return}
+  if(b.classList.contains('empty'))return;
+  if(AB.only&&AB.wrDue){s.insertAdjacentHTML('afterbegin',`<small class="abduel">${icon('wr')}<span>${esc(t('wrDueL'))}</span></small>`);return}
+  const c=abCounts();if(c.rv||AB.only)return;
+  const n=AB.items.filter(e=>m[e.key]&&wrDue(m[e.key])<=now).length;if(!n)return;
+  s.querySelector('.abonly')?.remove();
+  s.insertAdjacentHTML('beforeend',`<button type="button" class="ghost abdue" title="${esc(t('wrDueT'))}">${icon('wr')}<span>${esc(t('wrDueB',{n}))}</span></button>`);
+  s.querySelector('.abdue').onclick=()=>wrApplyDue();
+};
+const _abMenu46=abMenu;
+abMenu=function(a){
+  const mm=menu;
+  menu=function(anchor,items){menu=mm;
+    try{if(AB.mode!=='sheet'&&Array.isArray(items)){const n=wrDueIn(),add=[];
+      if(n&&!(AB.only&&AB.wrDue))add.push({label:t('wrOnlyDue',{n}),fn:()=>wrApplyDue()});
+      add.push({label:t('wrStateT')+' …',fn:()=>wrState()});
+      const i=items.indexOf('-');items=[...items.slice(0,i<0?items.length:i),...add,...items.slice(i<0?items.length:i)]}}catch(err){console.warn(err)}
+    return mm(anchor,items)};
+  try{return _abMenu46(a)}finally{menu=mm}
+};
+
+/* ---- Lernstand: neu / wackelig / wird / sitzt, und was in den nächsten 14 Tagen kommt ---- */
+async function wrState(){
+  if(!E.nb)return;const id=E.nb.id,m=Lib.ab.nb[id]||{},now=Date.now();
+  const its=AB.on&&AB.mode!=='sheet'?AB.items:[];let nw=0;for(const e of its)if(!m[e.key])nw++;
+  const lv=[0,0,0];for(const k in m){const l=wrLv(m[k]);lv[l<=1?0:l<=3?1:2]++}
+  const due=wrDueN(id,now),D=14,fc=new Array(D).fill(0),t0=wrDay(now,0);
+  for(const k in m){const d=wrDue(m[k]);const i=d<=now?0:Math.round((wrDay(d,0)-t0)/WR_DAY);if(i>=0&&i<D)fc[i]++}
+  const tot=nw+lv[0]+lv[1]+lv[2],mx=Math.max(1,...fc);
+  const L=[[nw,'n',t('wrNew')],[lv[0],'s0',t('wrShaky')],[lv[1],'s1',t('wrGrowing')],[lv[2],'s2',t('wrSolid')]];
+  const day=i=>t0+i*WR_DAY+12*36e5;
+  const wd=i=>new Date(day(i)).toLocaleDateString(loc(),{weekday:'short'}).replace(/\.$/,'');
+  const cols=fc.map((n,i)=>`<span class="wrc${i===0?' now':''}" title="${esc((i===0?t('wrTodayS'):wrRel(day(i)))+': '+n)}"><b>${n||''}</b><i style="height:${n?Math.max(4,Math.round(n/mx*72)):0}px"></i><small>${esc(i===0?t('wrTodayS'):wd(i))}</small></span>`).join('');
+  const f=await dialog(`<h2 class="fxh">${icon('wr')}<span>${esc(t('wrStateT'))}</span></h2><p class="small muted wrsub">${esc(E.nb.title||'')}</p>
+    ${tot?`<div class="wrbar" role="img" aria-label="${esc(L.map(x=>x[2]+' '+x[0]).join(', '))}">${L.map(([n,c,l])=>n?`<i class="${c}" style="flex:${n}" title="${esc(l+': '+n)}"></i>`:'').join('')}</div>
+      <div class="wrleg">${L.map(([n,c,l])=>`<span><i class="${c}"></i>${esc(l)} <b>${n}</b></span>`).join('')}</div>`:`<p class="small muted wrempty">${esc(t('wrEmpty'))}</p>`}
+    <h3 class="wrh">${esc(t('wrForecast'))}</h3><div class="wrfc">${cols}</div>
+    <p class="small muted wrhint">${esc(t('wrHint'))}</p>`,{okLabel:due?t('wrStartDue',{n:due}):t('close'),noCancel:!due,onOpen:f=>f.classList.add('wrdlg')});
+  if(f&&due)abStartDue();
+}
+async function wrStateOpen(){if(!E.nb||$('#vEd').hidden)return;if(!AB.on)await abStart();if(AB.on)wrState()}
+
+/* ---- Startseite: fällige Lücken zählen bei «Heute lernen» und am Heft-Kärtchen mit ---- */
+const wrIds=new WeakMap();
+function wrIdOf(m){if(!m||typeof m!=='object')return null;const c=wrIds.get(m);if(c)return c;for(const [k,x] of Lib.nbs)if(x===m){wrIds.set(m,k);return k}return null}
+const _dueOf46=dueOf;
+dueOf=function(m){const a=_dueOf46(m),id=wrIdOf(m);return a+(id?wrDueN(id):0)};
+const _lrnBadge46=lrnBadge;
+lrnBadge=function(m){const id=wrIdOf(m),g=id?wrDueN(id):0;if(!g)return _lrnBadge46(m);const c=_dueOf46(m);
+  const tt=[c?t('lrnDueN',{n:c}):'',t(g===1?'wrGapsDue1':'wrGapsDue',{n:g})].filter(Boolean).join(' · ');
+  return `<span class="lbadge${c?'':' wrb'}" title="${esc(tt)}">${icon(c?'cards':'wr')}${c+g}</span>`};
+const _startLearn46=startLearn;
+startLearn=async function(){
+  if(E.nb&&!$('#vEd').hidden){let d=0;try{d=learnCount()[0]}catch(err){}if(!d&&wrDueN(E.nb.id))return abStartDue()}
+  return _startLearn46()};
+const _ckCommands46=ckCommands;
+ckCommands=function(){const c=_ckCommands46();
+  try{if(E.nb&&!$('#vEd').hidden){const n=wrDueN(E.nb.id);
+    if(n)c.push({g:'cmd',ic:'wr',label:t('wrCk',{n}),fn:()=>abStartDue(),kw:'wiederholen fällig lücken abfragen spaced repetition review due gaps réviser ripassare',b:1});
+    c.push({g:'cmd',ic:'wr',label:t('wrStateT'),fn:()=>wrStateOpen(),kw:'lernstand fortschritt statistik wiederholen progress review stats progression progressi',b:0})}}catch(err){console.warn(err)}
+  return c};
 (async()=>{
   applyTheme();applyI18n();renderLib();nightApply();holoBoot();
   await initCloud();
