@@ -1241,6 +1241,74 @@ html.holo .ttl.now{border-color:color-mix(in srgb,var(--tc) 70%,transparent)!imp
 html.holo .ttdb{border-color:var(--rim)}
 html.holo .ttc select{background:var(--glass2);border-color:var(--rim)}
 html.holo .ttl .ttt{font-family:var(--f-mono)}
+
+/* V44 Abfragen */
+:root{--abs:#eef1f6;--abl:#d3d9e4;--abm:#6b7385}
+#pages .abc{position:absolute;z-index:6;margin:0;padding:0;min-width:0;min-height:0;border:0!important;border-radius:3px;cursor:pointer;
+  background-color:color-mix(in srgb,var(--abc,#ffe066) 78%,#fff)!important;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.42) 0 3px,transparent 3px 7px)!important;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--abc,#ffe066) 80%,#000 18%),0 1px 2px rgba(20,25,45,.1)!important;transition:background-color .2s ease,box-shadow .2s ease,opacity .2s ease}
+#pages .abc:hover{filter:brightness(1.04)}
+#pages .abc.rv{background:transparent!important;background-image:none!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--abc,#ffe066) 80%,#000 20%)!important;opacity:.7}
+#pages .abc.rv:hover{opacity:1;filter:none}
+#pages .abc.x{box-shadow:inset 0 0 0 2px #e5484d!important;opacity:1}
+#pages .abc.x.last::after{content:'✗';position:absolute;right:-8px;top:-9px;width:16px;height:16px;border-radius:50%;background:#e5484d;color:#fff;font:700 10px/16px system-ui,-apple-system,sans-serif;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+#pages .abc.flash{animation:abFlash 1s ease}
+@keyframes abFlash{0%,100%{transform:none}30%{transform:scale(1.1)}60%{transform:scale(.97)}}
+#pages .abc:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#pages .abx{position:absolute;z-index:8;transform:translate(-50%,7px);display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 6px;margin:0;border-radius:999px;cursor:pointer;white-space:nowrap;
+  border:1px solid color-mix(in srgb,#e5484d 40%,transparent)!important;background:#fff!important;color:#c22f35!important;font:600 12.5px/1 system-ui,-apple-system,sans-serif;box-shadow:0 6px 18px rgba(20,25,45,.2)!important;animation:abIn .18s ease}
+#pages .abx.up{transform:translate(-50%,calc(-100% - 7px))}
+#pages .abx b{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#e5484d;color:#fff;font-size:11px}
+@keyframes abIn{from{opacity:0;margin-top:5px}to{opacity:1;margin-top:0}}
+#pages .absheet{position:absolute;right:0;bottom:0;z-index:7;background:var(--abs);border-top:1px solid var(--abl);border-radius:2px 2px 3px 3px;box-shadow:0 -10px 26px rgba(20,25,45,.16);
+  background-image:repeating-linear-gradient(to bottom,transparent 0 23px,rgba(20,25,45,.035) 23px 24px);transition:top .26s cubic-bezier(.2,.8,.2,1),left .26s cubic-bezier(.2,.8,.2,1),opacity .2s ease}
+#pages .absheet.split{border-left:1px solid var(--abl);box-shadow:-8px -10px 26px rgba(20,25,45,.14)}
+#pages .absheet.drag{transition:none}
+#pages .absheet.gone{opacity:0;pointer-events:none}
+#pages .absheet .abtap{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0!important;border-radius:0;background:transparent!important;box-shadow:none!important;cursor:pointer}
+#pages .absheet .abtap:active{transform:none}
+#pages .absheet .abtap:focus,#pages .absheet .abtap:focus-visible{outline:none}
+body.abon .toast{bottom:calc(86px + env(safe-area-inset-bottom,0px))!important}
+#pages .absheet .abhint{position:absolute;top:14px;left:12px;right:12px;display:flex;justify-content:center;align-items:center;gap:6px;color:var(--abm);font:500 12px/1.25 system-ui,-apple-system,sans-serif;pointer-events:none;text-align:center}
+#pages .absheet .abhint svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#pages .absheet .abgrip,#pages .absheet .abgripx{position:absolute;margin:0;padding:0;display:grid;place-items:center;border:1px solid var(--abl)!important;background:var(--abs)!important;box-shadow:0 2px 8px rgba(20,25,45,.18)!important;touch-action:none;z-index:1}
+#pages .absheet .abgrip{left:50%;top:-14px;width:60px;height:27px;border-radius:14px;transform:translateX(-50%);cursor:ns-resize}
+#pages .absheet .abgripx{left:-14px;top:calc(50% - 30px);width:27px;height:60px;border-radius:14px;cursor:ew-resize;opacity:.85}
+#pages .absheet .abgrip::before{content:'';width:24px;height:4px;border-radius:2px;background:#9aa3b5}
+#pages .absheet .abgripx::before{content:'';width:4px;height:24px;border-radius:2px;background:#9aa3b5}
+#pages .absheet .abgrip:active{transform:translateX(-50%)}
+body.nightpg #pages .abc,body.nightpg #pages .abx,body.nightpg #pages .absheet{filter:invert(1) hue-rotate(180deg)}
+body.abon #roPill{display:none}
+#abBar{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:58;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;
+  padding:7px 7px 7px 12px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.22);width:max-content;max-width:calc(100vw - 20px);box-sizing:border-box;animation:abBarIn .24s cubic-bezier(.2,.8,.2,1)}
+@keyframes abBarIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+#abBar .abprog{position:absolute;left:18px;right:18px;top:-1px;height:2px;border-radius:2px;pointer-events:none;background:linear-gradient(90deg,var(--accent) var(--p,0%),color-mix(in srgb,var(--line) 70%,transparent) var(--p,0%))}
+#abBar .abttl{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;margin-right:2px;white-space:nowrap}
+#abBar .abttl svg{width:18px;height:18px;color:var(--accent)}
+#abBar .abseg button{font-size:12.5px;padding:6px 10px;white-space:nowrap}
+#abBar .abcols{display:flex;gap:6px;align-items:center}
+#abBar .abdot{width:22px;height:22px;min-width:0;padding:0;border-radius:50%;background:var(--c)!important;border:2px solid var(--surface)!important;box-shadow:0 0 0 1px var(--line)!important}
+#abBar .abdot.on{box-shadow:0 0 0 2px var(--accent)!important}
+#abBar .abstat{display:inline-flex;align-items:center;gap:8px;font-size:13px;min-height:30px;color:var(--muted)}
+#abBar .abstat .aispin{width:14px;height:14px}
+#abBar .abnum{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:600;min-width:44px;text-align:center}
+#abBar .abxn{color:#e5484d;font-weight:600;font-size:12.5px}
+#abBar .abhintb{max-width:330px;line-height:1.35;font-size:12.5px}
+#abBar .abres{color:var(--ink);font-weight:600;white-space:nowrap}
+#abBar .abic{width:34px;height:34px;min-width:0;padding:0;display:grid;place-items:center}
+#abBar .abic svg{width:18px;height:18px}
+#abBar .abonly,#abBar .abagain{font-size:12.5px;padding:5px 11px;white-space:nowrap;border-radius:10px}
+#abBar .abagain{color:var(--accent)!important;background:color-mix(in srgb,var(--accent) 13%,transparent)!important;border-color:color-mix(in srgb,var(--accent) 30%,transparent)!important}
+#abBar .abonly{color:#e5484d!important}
+#abBar .abok{padding:7px 14px}
+#abBar.done .abprog{background:var(--accent)}
+#abBar.empty .abic[data-a=next]{display:none}
+html.holo #abBar{background:var(--glass);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);border-color:var(--rim);box-shadow:inset 0 1px 0 var(--hi),0 18px 50px rgba(0,0,0,.3)}
+html.holo #abBar .abnum{font-family:var(--f-mono)}
+#mkPanel .mkfoot [data-a=ab] svg{width:16px;height:16px}
+@media (max-width:640px){#abBar{bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:7px;gap:6px;border-radius:16px}#abBar .abttl{display:none}
+  body.abon .toast{bottom:calc(118px + env(safe-area-inset-bottom,0px))!important}
+  #abBar .abseg{order:-1;flex:1 1 100%;display:flex}#abBar .abseg button{flex:1 1 0;padding:6px 6px}#abBar .abhintb{max-width:none;flex:1 1 100%;text-align:center}#abBar .abstat:has(.abhintb){flex:1 1 100%;justify-content:center}}
 </style>
 </head>
 <body data-layout="classic">
@@ -2235,6 +2303,26 @@ Object.assign(L.it,{ttKV:'Lezione',ttKU:'Esercitazione',ttKP:'Laboratorio',ttKS:
  ttWeekHint:'Tocca una lezione per aprire il suo quaderno.',
  ttEmpty:'Scarica il tuo orario da myStudies come file calendario (.ics) e importalo qui. Heftli collega ogni materia a un quaderno e mostra nella pagina iniziale cosa c’è adesso, con l’aula.',
  ttImpB:'Importa (.ics)',ttEdit:'Modifica',ttRoom:'Aula'});
+Object.assign(L.de,{abT:'Abfragen',abMenu:'Abfragen …',abHl:'Markierungen',abCol:'Farbe',abSheet:'Abdeckblatt',abColPick:'Farbe zum Abdecken',abRowBack:'Zeile wieder abdecken',abRowNext:'Nächste Zeile aufdecken',abNextT:'Zur nächsten Lücke',abMore:'Mehr',abDone:'Fertig',abLoading:'Lese Markierungen …',abSheetBar:'Tippe aufs Blatt: nächste Zeile',
+ abNoHl:'Noch keine Markierungen. Markiere Begriffe mit dem Textmarker, dann werden sie hier zu Lücken.',abNoCol:'Schreib Antworten in einer zweiten Farbe, zum Beispiel Rot. Hier verschwinden sie dann wie unter einer roten Folie.',abNoColX:'In dieser Farbe steht nichts. Wähle eine andere.',
+ abResult:'{k} von {m} gewusst',abAgain:'Nochmals: {n} nicht gewusst',abAgainAll:'Nochmals alle',abOldT:'Letztes Mal {n} nicht gewusst',abOnlyB:'nur diese',abNoMore:'Alles aufgedeckt',abNoX:'Keine nicht gewussten Stellen',abSheetReset:'Alle Blätter wieder hochziehen',abSheetOpen:'Alle Blätter wegnehmen',abAll:'Alle aufdecken',abCoverAll:'Alle wieder abdecken',abEvery:'Wieder alle Stellen',abOnly:'Nur nicht gewusste ({n})',
+ abCardsX:'Nicht gewusste als Karteikarten ({n})',abCardsAll:'Alle als Karteikarten ({n})',abReset:'Ergebnisse für dieses Heft löschen',abResetDone:'Ergebnisse gelöscht',abSheetHint:'Tippen deckt die nächste Zeile auf',abSheetCornell:'Stichwort lesen, dann tippen',abGrip:'Blatt ziehen',abGripX:'Spalte ziehen',abReveal:'Aufdecken',abShown:'Aufgedeckt',abNot:'Nicht gewusst',
+ abCardsBusy:'Erstelle Karteikarten …',abNoCards:'Nichts für Karteikarten',abDeckT:'Abfragen: {t}',abDeckDone:'{n} Karteikarten erstellt',abDeckDone1:'1 Karteikarte erstellt',abOpenDeck:'Öffnen',abSheetCmd:'Abdeckblatt',abColCmd:'Farbe abdecken (rote Folie)',abHlT:'Markierte Stellen als Lücken abfragen'});
+Object.assign(L.en,{abT:'Self-test',abMenu:'Self-test …',abHl:'Highlights',abCol:'Colour',abSheet:'Cover sheet',abColPick:'Colour to hide',abRowBack:'Cover the line again',abRowNext:'Reveal next line',abNextT:'Go to the next gap',abMore:'More',abDone:'Done',abLoading:'Reading highlights …',abSheetBar:'Tap the sheet: next line',
+ abNoHl:'No highlights yet. Highlight terms with the highlighter and they turn into gaps here.',abNoCol:'Write answers in a second colour, for example red. Here they vanish as if under a red film.',abNoColX:'Nothing is written in this colour. Pick another one.',
+ abResult:'{k} of {m} known',abAgain:'Again: {n} not known',abAgainAll:'Again, all of them',abOldT:'Last time {n} not known',abOnlyB:'only these',abNoMore:'Everything is revealed',abNoX:'Nothing is marked as not known',abSheetReset:'Pull all sheets back up',abSheetOpen:'Remove all sheets',abAll:'Reveal all',abCoverAll:'Cover all again',abEvery:'All gaps again',abOnly:'Only not known ({n})',
+ abCardsX:'Not known as flashcards ({n})',abCardsAll:'All as flashcards ({n})',abReset:'Clear results for this notebook',abResetDone:'Results cleared',abSheetHint:'Tap to reveal the next line',abSheetCornell:'Read the cue, then tap',abGrip:'Drag the sheet',abGripX:'Drag the column',abReveal:'Reveal',abShown:'Revealed',abNot:'Didn’t know',
+ abCardsBusy:'Creating flashcards …',abNoCards:'Nothing for flashcards',abDeckT:'Self-test: {t}',abDeckDone:'{n} flashcards created',abDeckDone1:'1 flashcard created',abOpenDeck:'Open',abSheetCmd:'Cover sheet',abColCmd:'Hide a colour (red film)',abHlT:'Test yourself on highlighted passages'});
+Object.assign(L.fr,{abT:'Se tester',abMenu:'Se tester …',abHl:'Surlignages',abCol:'Couleur',abSheet:'Cache',abColPick:'Couleur à cacher',abRowBack:'Recouvrir la ligne',abRowNext:'Dévoiler la ligne suivante',abNextT:'Aller au trou suivant',abMore:'Plus',abDone:'Terminé',abLoading:'Lecture des surlignages …',abSheetBar:'Touche la feuille : ligne suivante',
+ abNoHl:'Pas encore de surlignage. Surligne des termes avec le surligneur et ils deviennent ici des trous.',abNoCol:'Écris les réponses dans une deuxième couleur, par exemple en rouge. Ici, elles disparaissent comme sous un film rouge.',abNoColX:'Rien n’est écrit dans cette couleur. Choisis-en une autre.',
+ abResult:'{k} sur {m} connus',abAgain:'Encore : {n} inconnus',abAgainAll:'Encore tout',abOldT:'La dernière fois {n} inconnus',abOnlyB:'seulement ceux-ci',abNoMore:'Tout est dévoilé',abNoX:'Aucun passage marqué comme inconnu',abSheetReset:'Remonter toutes les feuilles',abSheetOpen:'Retirer toutes les feuilles',abAll:'Tout dévoiler',abCoverAll:'Tout recouvrir',abEvery:'De nouveau tous les trous',abOnly:'Seulement les inconnus ({n})',
+ abCardsX:'Inconnus en fiches ({n})',abCardsAll:'Tout en fiches ({n})',abReset:'Effacer les résultats de ce cahier',abResetDone:'Résultats effacés',abSheetHint:'Touche pour dévoiler la ligne suivante',abSheetCornell:'Lis le mot-clé, puis touche',abGrip:'Tirer la feuille',abGripX:'Tirer la colonne',abReveal:'Dévoiler',abShown:'Dévoilé',abNot:'Pas su',
+ abCardsBusy:'Création des fiches …',abNoCards:'Rien pour des fiches',abDeckT:'Se tester : {t}',abDeckDone:'{n} fiches créées',abDeckDone1:'1 fiche créée',abOpenDeck:'Ouvrir',abSheetCmd:'Cache',abColCmd:'Cacher une couleur (film rouge)',abHlT:'Se tester sur les passages surlignés'});
+Object.assign(L.it,{abT:'Autoverifica',abMenu:'Autoverifica …',abHl:'Evidenziazioni',abCol:'Colore',abSheet:'Foglio copri',abColPick:'Colore da nascondere',abRowBack:'Ricopri la riga',abRowNext:'Scopri la riga successiva',abNextT:'Vai al prossimo spazio',abMore:'Altro',abDone:'Fine',abLoading:'Leggo le evidenziazioni …',abSheetBar:'Tocca il foglio: riga successiva',
+ abNoHl:'Ancora nessuna evidenziazione. Evidenzia i termini con l’evidenziatore e qui diventano spazi vuoti.',abNoCol:'Scrivi le risposte in un secondo colore, per esempio rosso. Qui spariscono come sotto una pellicola rossa.',abNoColX:'Niente è scritto in questo colore. Scegline un altro.',
+ abResult:'{k} su {m} sapute',abAgain:'Ancora: {n} non sapute',abAgainAll:'Ancora tutte',abOldT:'L’ultima volta {n} non sapute',abOnlyB:'solo queste',abNoMore:'Tutto scoperto',abNoX:'Nessun punto segnato come non saputo',abSheetReset:'Riporta su tutti i fogli',abSheetOpen:'Togli tutti i fogli',abAll:'Scopri tutto',abCoverAll:'Ricopri tutto',abEvery:'Di nuovo tutti gli spazi',abOnly:'Solo non sapute ({n})',
+ abCardsX:'Non sapute come flashcard ({n})',abCardsAll:'Tutte come flashcard ({n})',abReset:'Cancella i risultati di questo quaderno',abResetDone:'Risultati cancellati',abSheetHint:'Tocca per scoprire la riga successiva',abSheetCornell:'Leggi la parola chiave, poi tocca',abGrip:'Trascina il foglio',abGripX:'Trascina la colonna',abReveal:'Scopri',abShown:'Scoperto',abNot:'Non lo sapevo',
+ abCardsBusy:'Creo le flashcard …',abNoCards:'Niente per le flashcard',abDeckT:'Autoverifica: {t}',abDeckDone:'{n} flashcard create',abDeckDone1:'1 flashcard creata',abOpenDeck:'Apri',abSheetCmd:'Foglio copri',abColCmd:'Nascondi un colore (pellicola rossa)',abHlT:'Verificati sui passaggi evidenziati'});
 function t(k,v){let s=(L[S.lang]||L.de)[k];if(s==null)s=L.de[k];if(s==null)s=k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s}
 
 /* =========================================================
@@ -2696,6 +2784,7 @@ function subscribeLib(){
       if(id==='due'){const v=ch.type==='removed'?{}:(d.data()||{});if(ch.type!=='removed'&&(v.rev||0)<(Lib.due.rev||0))continue;Lib.due={list:v.list||[],done:v.done||{},rev:v.rev||0};continue}
       if(id.startsWith('lz_')){const dev=id.slice(3);const v=ch.type==='removed'?null:(d.data()||{});if(v)Lib.lz.set(dev,v);else Lib.lz.delete(dev);if(v&&dev===LZT.dev)lzAdopt(v);continue}
       if(id==='qs'){const v=ch.type==='removed'?{}:(d.data()||{});if(ch.type!=='removed'&&(v.rev||0)<(Lib.qs.rev||0))continue;Lib.qs={list:v.list||[],rev:v.rev||0};try{qsPins()}catch(e){}continue}
+      if(id==='ab'){const v=ch.type==='removed'?{}:(d.data()||{});if(ch.type!=='removed'&&(v.rev||0)<(Lib.ab.rev||0))continue;Lib.ab={nb:v.nb||{},rev:v.rev||0};continue}
       if(id==='spick'){const v=ch.type==='removed'?{}:(d.data()||{});if(ch.type!=='removed'&&(v.rev||0)<(Lib.spk.rev||0))continue;Lib.spk={sheets:v.sheets||[],cur:v.cur||null,rev:v.rev||0};if($('#spk'))spkRender();continue}
       if(id==='lib'){Lib.folders=ch.type==='removed'?[]:((d.data()||{}).folders||[]);continue}
       if(!id.startsWith('nb_'))continue;const nid=id.slice(3);
@@ -5132,6 +5221,12 @@ Object.assign(ICONS,{
    Jedes Update hängt OBEN einen Eintrag an: {v:<Zahl>,d:'JJJJ-MM-TT',items:[{ic,t:{de,en,fr,it},h:{de,en,fr,it}}]}
    t = Titel, h = so benutzt man es. Die Meldung erscheint einmal pro Gerät nach dem Update. */
 const NEWS=[
+ {v:44,d:'2026-12-03',items:[
+  {ic:'ab',t:{de:'Abfragen mit deinen eigenen Notizen',en:'Self-test with your own notes',fr:'Se tester avec tes propres notes',it:'Autoverifica con i tuoi appunti'},
+   h:{de:'Öffne ein Heft und wähle im Menü «…» › «Abfragen …» (oder beim Textmarker «Abfragen», ⌘K). «Markierungen»: alles, was du markiert hast, wird zur Lücke. Tippe darauf zum Aufdecken und auf «✗ Nicht gewusst», wenn du es nicht wusstest. Mit der Leertaste geht es zur nächsten Lücke. «Farbe»: schreib Antworten in Rot, hier verschwinden sie wie unter einer roten Folie. «Abdeckblatt»: jedes Tippen deckt die nächste Zeile auf, am Griff lässt es sich ziehen, auf Cornell-Seiten bleibt die Stichwortspalte frei. Heftli merkt sich, was du nicht wusstest: nächstes Mal «nur diese», oder unter «…» als Karteikarten-Stapel lernen, aus Markierungen sogar als Lückentext.',
+      en:'Open a notebook and choose “…” › “Self-test …” (or “Self-test” on the highlighter, ⌘K). “Highlights”: everything you highlighted becomes a gap. Tap it to reveal, and tap “✗ Didn’t know” if you did not know it. The space bar jumps to the next gap. “Colour”: write answers in red and they vanish as if under a red film. “Cover sheet”: every tap reveals the next line, drag the handle to move it; on Cornell pages the cue column stays visible. Heftli remembers what you did not know: next time choose “only these”, or turn them into a flashcard deck under “…”, from highlights even as fill-in-the-gap cards.',
+      fr:'Ouvre un cahier et choisis « … » › « Se tester … » (ou « Se tester » sur le surligneur, ⌘K). « Surlignages » : tout ce que tu as surligné devient un trou. Touche-le pour le dévoiler, puis « ✗ Pas su » si tu ne le savais pas. La barre d’espace passe au trou suivant. « Couleur » : écris les réponses en rouge, elles disparaissent comme sous un film rouge. « Cache » : chaque geste dévoile la ligne suivante, la poignée permet de le tirer ; sur les pages Cornell, la colonne des mots-clés reste visible. Heftli retient ce que tu ne savais pas : la prochaine fois « seulement ceux-ci », ou en fiches sous « … », depuis les surlignages même en texte à trous.',
+      it:'Apri un quaderno e scegli «…» › «Autoverifica …» (o «Autoverifica» sull’evidenziatore, ⌘K). «Evidenziazioni»: tutto ciò che hai evidenziato diventa uno spazio vuoto. Toccalo per scoprirlo e tocca «✗ Non lo sapevo» se non lo sapevi. La barra spaziatrice passa allo spazio successivo. «Colore»: scrivi le risposte in rosso, qui spariscono come sotto una pellicola rossa. «Foglio copri»: ogni tocco scopre la riga successiva, la maniglia lo sposta; sulle pagine Cornell la colonna delle parole chiave resta visibile. Heftli ricorda cosa non sapevi: la prossima volta «solo queste», oppure come mazzo di flashcard sotto «…», dalle evidenziazioni perfino come testo a buchi.'}}]},
  {v:43,d:'2026-12-03',items:[
   {ic:'week',t:{de:'Stundenplan aus myStudies',en:'Timetable from myStudies',fr:'Horaire depuis myStudies',it:'Orario da myStudies'},
    h:{de:'Lade deinen Stundenplan in myStudies als Kalenderdatei (.ics) herunter und importiere ihn über «Stundenplan» auf der Startseite (oder ⌘K › «Stundenplan importieren»). Heftli erkennt Fächer, Räume und ob Vorlesung oder Übung, schlägt zu jedem Fach das passende Heft vor und legt fehlende Hefte an. Auf der Startseite steht dann unter «Heute», was gerade läuft, mit Raum und Restzeit, und was als Nächstes kommt. Ein Tipp öffnet das Heft, «Seite für heute» legt eine neue Seite mit Fach und Datum an, «Woche» zeigt den ganzen Stundenplan. Ausgefallene Termine aus der Datei lässt Heftli weg.',
@@ -9265,6 +9360,426 @@ ckCommands=function(){const c=_ckCommands43();
   c.push({g:'cmd',ic:'week',label:t('planT'),fn:()=>ttWeek(),kw:'stundenplan woche vorlesung lektion timetable schedule week lecture horaire orario',b:1});
   c.push({g:'cmd',ic:'week',label:t('ttImpT'),fn:()=>ttPick(),kw:'stundenplan importieren mystudies ics kalender import timetable calendar',b:0});
   return c};
+/* ===== Version 44: Abfragen – mit den eigenen Notizen lernen ===== */
+/* Markierte Stellen werden zu Lücken, eine Stiftfarbe verschwindet wie unter einer roten Folie, ein Abdeckblatt deckt Zeile
+   für Zeile auf (auf Cornell-Seiten nur die Notizspalte). Was man nicht wusste, bleibt gemerkt und wird auf Wunsch zu Karteikarten.
+   Doc 'ab' {nb:{<nbId>:{<key>:[g,at,n,x]}},rev}: g 'v' gewusst / 'x' nicht gewusst, at Zeit, n wie oft aufgedeckt, x wie oft nicht gewusst. */
+Object.assign(ICONS,{ab:'<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M7 9.5h10"/><rect x="7" y="12.4" width="6.6" height="3.2" rx="1" fill="currentColor" stroke="none"/><path d="M16 14h1.2"/>',
+  abdn:'<path d="M6 9.5l6 6 6-6"/>',abup:'<path d="M6 14.5l6-6 6 6"/>'});
+Lib.ab={nb:{},rev:0};
+const AB={on:false,mode:'hl',col:null,cols:[],items:[],st:new Map(),sess:new Map(),only:false,onlySet:null,sheets:new Map(),rows:new Map(),
+  seq:0,chip:null,chipT:0,ro0:false,saveT:0,last:null,loading:false,busy:false};
+const abRef=()=>C.col.doc('ab');
+async function abSave(){
+  const L=Lib.ab;L.rev=(L.rev||0)+1;
+  for(const m of Object.values(L.nb)){const ks=Object.keys(m);if(ks.length>800){ks.sort((a,b)=>(m[b][1]||0)-(m[a][1]||0));for(const k of ks.slice(800))delete m[k]}}
+  const ids=Object.keys(L.nb);if(ids.length>60){const last=id=>Math.max(0,...Object.values(L.nb[id]).map(r=>r[1]||0));ids.sort((a,b)=>last(b)-last(a));for(const id of ids.slice(60))delete L.nb[id]}
+  try{await dbw(()=>abRef().set({nb:structuredClone(L.nb),rev:L.rev}))}catch(e){toast(dbErr(e))}
+}
+function abSaveSoon(){clearTimeout(AB.saveT);AB.saveT=setTimeout(abSave,1200)}
+const abRec=(nbId,key)=>(Lib.ab.nb[nbId]||{})[key]||null;
+/* Ergebnis einer Stelle merken (pro Sitzung zählt jede Stelle einmal) */
+function abMark(e,g){
+  const id=E.nb&&E.nb.id;if(!id)return;const m=Lib.ab.nb[id]||(Lib.ab.nb[id]={});const r=m[e.key]||[g,0,0,0];const s=AB.sess.get(e.key)||{};
+  if(!s.n){r[2]=(r[2]||0)+1;s.n=1}
+  if(g==='x'&&!s.x){r[3]=(r[3]||0)+1;s.x=1}else if(g==='v'&&s.x){r[3]=Math.max(0,(r[3]||0)-1);s.x=0}
+  r[0]=g;r[1]=Date.now();m[e.key]=r;AB.sess.set(e.key,s);abSaveSoon();
+}
+
+/* ---- Text einer Seite in Zeilen (für Lücken und Zusammenhang) ---- */
+/* wie mkHits, aber genauer für Lücken: nur Zeichen unter dem Strich selbst (ohne die runden Enden), dann auf ganze Wörter
+   erweitert und Satzzeichen am Rand weg – aus «f jeden Wert,» wird «jeden Wert» */
+const AB_W=/[\p{L}\p{N}]/u;
+function abTrim(str,lo,hi){
+  const cnt=(a,ch)=>[...a].filter(x=>x===ch).length;
+  for(let g=0;g<8&&lo<=hi;g++){const seg=str.slice(lo,hi+1),f=str[lo],l=str[hi];
+    if(/[\s,;:.!?]/.test(f)){lo++;continue}if(/[\s,;:!?]/.test(l)||(l==='.'&&!/\.\S+\.$/.test(seg)&&!/\d\.$/.test(seg))){hi--;continue}
+    let moved=false;for(const [o,c] of [['(',')'],['[',']'],['{','}'],['«','»'],['„','“'],['"','"']]){
+      if(f===o&&cnt(seg,o)>cnt(seg,c)){lo++;moved=true;break}if(l===c&&cnt(seg,c)>cnt(seg,o)){hi--;moved=true;break}}
+    if(!moved)break}
+  return [lo,hi];
+}
+function abHits(boxes,st){
+  const p=st.pts,r=Math.max(2,(st.w||0)/2)+1,bb=mkBB(st,1),out=[];let sx0=1e9,sx1=-1e9;for(let i=0;i<p.length;i+=2){sx0=Math.min(sx0,p[i]);sx1=Math.max(sx1,p[i])}
+  for(const b of boxes){if(b.x1<bb.x||b.x0>bb.x+bb.w||b.y1<bb.y||b.y0>bb.y+bb.h)continue;const yc=(b.y0+b.y1)/2,tol=r+(b.y1-b.y0)*.15;let lo=-1,hi=-1;
+    for(let k=0;k<b.str.length;k++){if(/\s/.test(b.str[k]))continue;const cw=b.cx[k+1]-b.cx[k],xc=(b.cx[k]+b.cx[k+1])/2;if(xc<sx0-cw*.3||xc>sx1+cw*.3)continue;if(mkDist(xc,yc,p)<=tol){if(lo<0)lo=k;hi=k}}
+    if(lo<0)continue;
+    while(lo>0&&AB_W.test(b.str[lo-1]||'')&&AB_W.test(b.str[lo]))lo--;while(hi<b.str.length-1&&AB_W.test(b.str[hi+1]||'')&&AB_W.test(b.str[hi]))hi++;
+    [lo,hi]=abTrim(b.str,lo,hi);if(lo>hi)continue;
+    out.push({y:yc,h:b.y1-b.y0,x:b.cx[lo],xe:b.cx[hi+1],s:b.str.slice(lo,hi+1),b,lo,hi})}
+  return out;
+}
+function abLines(boxes){
+  const B=boxes.filter(b=>b.str&&b.str.trim()).map(b=>({b,yc:(b.y0+b.y1)/2,h:b.y1-b.y0})).sort((a,b)=>a.yc-b.yc),L=[];
+  for(const o of B){let l=null;for(let j=L.length-1;j>=0&&j>=L.length-4;j--)if(Math.abs(L[j].yc-o.yc)<Math.min(L[j].h,o.h)*.5){l=L[j];break}
+    if(l){l.bs.push(o.b);l.y0=Math.min(l.y0,o.b.y0);l.y1=Math.max(l.y1,o.b.y1)}else L.push({yc:o.yc,h:o.h,y0:o.b.y0,y1:o.b.y1,bs:[o.b]})}
+  for(const l of L){l.bs.sort((a,b)=>a.x0-b.x0);l.x0=l.bs[0].x0;l.x1=Math.max(...l.bs.map(b=>b.x1))}
+  L.sort((a,b)=>a.yc-b.yc);return L;
+}
+function abLineText(l){let s='',prev=null;const off=new Map();
+  for(const b of l.bs){if(prev&&b.x0-prev.x1>(b.y1-b.y0)*.18&&!/\s$/.test(s)&&!/^\s/.test(b.str))s+=' ';off.set(b,s.length);s+=b.str;prev=b}
+  return {s,off}}
+const abLineOf=(lines,b)=>lines.findIndex(l=>l.bs.includes(b));
+/* Lückentext: Satz um die markierte Stelle, die Stelle selbst als ____ */
+function abContext(lines,e){
+  if(!e.hits||!e.hits.length)return null;const li=e.hits.map(h=>abLineOf(lines,h.b)).filter(j=>j>=0);if(!li.length)return null;
+  let a=Math.min(...li),z=Math.max(...li);const close=(i,j)=>lines[i]&&lines[j]&&lines[j].y0-lines[i].y1<Math.max(lines[i].h,lines[j].h)*.9;
+  for(let k=0;k<2&&a>0&&close(a-1,a);k++)a--;for(let k=0;k<2&&z<lines.length-1&&close(z,z+1);k++)z++;
+  let ctx='';const start=new Map(),offs=new Map();
+  for(let j=a;j<=z;j++){const {s,off}=abLineText(lines[j]);
+    if(ctx){if(/[A-Za-zÀ-ÿ]-$/.test(ctx)&&/^[a-zà-ÿ]/.test(s))ctx=ctx.slice(0,-1);else ctx+=' '}
+    start.set(j,ctx.length);offs.set(j,off);ctx+=s}
+  let st=1e9,en=-1;
+  for(const h of e.hits){const j=abLineOf(lines,h.b);if(j<a||j>z)continue;const o=start.get(j)+offs.get(j).get(h.b);st=Math.min(st,o+h.lo);en=Math.max(en,Math.min(ctx.length,o+h.hi+1))}
+  if(en<0)return null;const ans=(e.text||ctx.slice(st,en)).replace(/\s+/g,' ').trim();if(!ans)return null;
+  const sBack=from=>{for(let k=from-1;k>0;k--)if(/[.!?;•▪●◦]/.test(ctx[k])&&/\s/.test(ctx[k+1]||' ')&&!/\d/.test(ctx[k-1]||''))return k+1;return 0};
+  const sFwd=from=>{for(let k=from;k<ctx.length;k++)if(/[.!?]/.test(ctx[k])&&(k+1>=ctx.length||/\s/.test(ctx[k+1])))return k+1;return ctx.length};
+  const alnum=x=>x.replace(/[^A-Za-zÀ-ÿ0-9]/g,'').length;
+  let S=sBack(st),Z=sFwd(en);
+  /* zu kurzer Satz (z. B. «Satz 2.3 (…).»): den nächsten oder vorherigen Satz dazunehmen */
+  for(let k=0;k<2&&alnum(ctx.slice(S,st)+ctx.slice(en,Z))<25;k++){if(Z<ctx.length)Z=sFwd(Z+1);else if(S>0)S=sBack(S-1);else break}
+  let pre=ctx.slice(S,st).replace(/\s+/g,' ').trimStart(),post=ctx.slice(en,Z).replace(/\s+/g,' ').trimEnd();
+  if(pre.length>150){pre=pre.slice(-150);pre='…'+pre.slice(Math.max(0,pre.indexOf(' ')))}
+  if(post.length>120){post=post.slice(0,120);const k=post.lastIndexOf(' ');post=(k>40?post.slice(0,k):post)+'…'}
+  if((pre+post).replace(/[^A-Za-zÀ-ÿ0-9]/g,'').length<10)return null;
+  const blank='_'.repeat(Math.max(5,Math.min(14,Math.round(ans.length*.7))));
+  return {q:(pre+blank+post).replace(/\s+/g,' ').trim(),a:ans};
+}
+
+/* ---- Stellen sammeln ---- */
+function abMergeRects(R){
+  const L=R.slice().sort((a,b)=>Math.abs(a.y-b.y)<Math.min(a.h,b.h)*.35?a.x-b.x:a.y-b.y),out=[];
+  for(const r of L){const q=out[out.length-1];
+    if(q&&Math.abs(q.y-r.y)<Math.min(q.h,r.h)*.35&&r.x-(q.x+q.w)<Math.min(q.h,r.h)*.7){const x=Math.min(q.x,r.x),y=Math.min(q.y,r.y);q.w=Math.max(q.x+q.w,r.x+r.w)-x;q.h=Math.max(q.y+q.h,r.y+r.h)-y;q.x=x;q.y=y;continue}
+    out.push({...r})}
+  return out;
+}
+const abOvl=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;
+/* setzt e die markierte Stelle q auf der nächsten Zeile fort? (q endet am Zeilenende, e beginnt am Zeilenanfang) */
+function abCont(lines,q,e){
+  if(q.k!=='t'||e.k!=='t')return false;if(e.bb.y<q.bb.y+q.bb.h*.5||e.bb.y-(q.bb.y+q.bb.h)>Math.max(q.lh,e.lh)*.9)return false;
+  const A=q.hits.reduce((m,h)=>h.y>m.y+1||(Math.abs(h.y-m.y)<=1&&h.xe>m.xe)?h:m),B=e.hits.reduce((m,h)=>h.y<m.y-1||(Math.abs(h.y-m.y)<=1&&h.x<m.x)?h:m);
+  const la=lines[abLineOf(lines,A.b)],lb=lines[abLineOf(lines,B.b)];if(!la||!lb||la===lb)return false;
+  return A.xe>=la.x1-A.h*.6&&B.x<=lb.x0+B.h*.6;
+}
+async function abCollectHl(nb){
+  const out=[];
+  for(let i=0;i<nb.pages.length;i++){const pg=nb.pages[i];const hls=pg.items.filter(it=>it.t==='s'&&it.tool==='hl'&&it.pts&&it.pts.length>=2);if(!hls.length)continue;
+    const pb=pg.pdf!=null?await mkPdfBoxes(pg):[],tb=mkTxtBoxes(pg);if(E.nb!==nb||!AB.on)return null;const lines=abLines([...pb,...tb]),ex=[];
+    for(const st of hls){const hits=[...abHits(pb,st),...abHits(tb,st)];const e={pid:pg.id,pi:i,c:st.c,ids:[st.id],bb:mkBB(st),lh:st.w||10};
+      if(hits.length){e.k='t';e.hits=hits;e.rects=hits.map(h=>({x:h.x-1.5,y:h.y-h.h*.56,w:h.xe-h.x+3,h:h.h*1.12}))}
+      else{const ink=mkInk(pg,st);if(ink.length){e.k='h';e.ink=ink;e.rects=ink.map(s=>mkBB(s,2))}else{e.k='b';e.rects=[mkBB(st,0)]}}
+      ex.push(e)}
+    ex.sort((a,b)=>a.bb.y-b.bb.y||a.bb.x-b.bb.x);const mg=[];
+    for(const e of ex){
+      const q=mg.find(q=>q.c===e.c&&q.k===e.k&&(e.rects.some(r=>q.rects.some(s=>abOvl(r,s)))||abCont(lines,q,e)));
+      if(q){q.ids.push(...e.ids);q.bb=mkU(q.bb,e.bb);q.rects.push(...e.rects);if(e.hits)q.hits.push(...e.hits);if(e.ink)q.ink=[...new Set([...q.ink,...e.ink])];continue}
+      mg.push(e)}
+    for(const e of mg){e.rects=abMergeRects(e.rects);if(e.k==='t'){e.text=mkJoin(e.hits);e.ln=lines;if(!e.text)e.k='b'}e.key='h:'+e.ids.slice().sort().join(',');out.push(e)}
+  }
+  return out;
+}
+function abHsl(hex){let h=String(hex||'').replace('#','');if(h.length===3)h=h.split('').map(x=>x+x).join('');if(!/^[0-9a-f]{6}/i.test(h))return {h:0,s:0,l:0};
+  const r=parseInt(h.slice(0,2),16)/255,g=parseInt(h.slice(2,4),16)/255,b=parseInt(h.slice(4,6),16)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;let H=0,S=0;
+  if(d){S=d/(1-Math.abs(2*l-1));H=mx===r?((g-b)/d+6)%6:mx===g?(b-r)/d+2:(r-g)/d+4;H*=60}return {h:H,s:S,l}}
+/* Stiftfarben im Heft, die häufigste zuerst */
+function abColors(nb){const m=new Map();
+  for(const pg of nb.pages)for(const it of pg.items){if(!((it.t==='s'&&it.tool!=='hl'&&it.pts)||(it.t==='t'&&it.text&&it.text.trim())))continue;const c=String(it.c||'').toLowerCase();if(/^#[0-9a-f]{3,8}$/.test(c))m.set(c,(m.get(c)||0)+1)}
+  return [...m].sort((a,b)=>b[1]-a[1]).map(x=>x[0])}
+/* Rot, wenn es Rot gibt (rote Folie), sonst die zweithäufigste bunte Farbe – die häufigste ist meist die normale Schrift */
+function abDefCol(cols){
+  const red=cols.find(c=>{const x=abHsl(c);return x.s>.35&&x.l>.2&&x.l<.8&&(x.h<22||x.h>330)});if(red)return red;
+  const bunt=cols.filter(c=>{const x=abHsl(c);return x.s>.3&&x.l>.15&&x.l<.85});return bunt.find(c=>c!==cols[0])||cols[1]||null}
+/* Schrift in einer Farbe: Striche zu Wörtern/Zeilenstücken zusammenfassen */
+function abCollectCol(nb,col){
+  const out=[];
+  nb.pages.forEach((pg,i)=>{
+    const bs=[];
+    for(const it of pg.items){if(String(it.c||'').toLowerCase()!==col)continue;
+      if(it.t==='s'&&it.tool!=='hl'&&it.pts&&it.pts.length>=2)bs.push({b:mkBB(it,1),ids:[it.id]});
+      else if(it.t==='t'&&it.text&&it.text.trim()){mctx.font=`${it.size}px ${FONT}`;const w=Math.max(...(it.lines||[it.text]).map(l=>mctx.measureText(l).width),8);bs.push({b:{x:it.x-2,y:it.y,w:Math.min(it.w||w,w)+4,h:textH(it)+it.size*.25},ids:[it.id]})}}
+    if(!bs.length)return;
+    const hs=bs.map(o=>o.b.h).sort((a,b)=>a-b),hm=Math.max(8,hs[Math.floor(hs.length/2)]);const isBig=o=>o.b.h>=hm*.45||o.b.w>=hm*.6;
+    const big=bs.filter(isBig),small=bs.filter(o=>!isBig(o));
+    const P=big.map((_,k)=>k),f=k=>P[k]===k?k:(P[k]=f(P[k]));
+    for(let a=0;a<big.length;a++)for(let b=a+1;b<big.length;b++){const A=big[a].b,B=big[b].b;const vo=Math.min(A.y+A.h,B.y+B.h)-Math.max(A.y,B.y),gap=Math.max(A.x,B.x)-Math.min(A.x+A.w,B.x+B.w);
+      if((vo>=Math.min(A.h,B.h)*.4&&gap<=hm*.8)||(gap<0&&vo>0))P[f(a)]=f(b)}
+    const G=new Map();big.forEach((o,k)=>{const r=f(k);const g=G.get(r);if(g){g.b=mkU(g.b,o.b);g.ids.push(...o.ids)}else G.set(r,{b:{...o.b},ids:[...o.ids]})});
+    const groups=[...G.values()];
+    for(const o of small){let best=null,bd=hm*1.1;
+      for(const g of groups){const dx=Math.max(0,g.b.x-(o.b.x+o.b.w),o.b.x-(g.b.x+g.b.w)),dy=Math.max(0,g.b.y-(o.b.y+o.b.h),o.b.y-(g.b.y+g.b.h)),d=Math.hypot(dx,dy);if(d<bd){bd=d;best=g}}
+      if(best){best.b=mkU(best.b,o.b);best.ids.push(...o.ids)}else groups.push({b:{...o.b},ids:[...o.ids]})}
+    for(const g of groups)out.push({pid:pg.id,pi:i,c:col,k:'c',ids:g.ids,rects:[{x:g.b.x-1.5,y:g.b.y-1.5,w:g.b.w+3,h:g.b.h+3}],key:'c:'+g.ids.slice().sort().join(',')});
+  });
+  return out;
+}
+
+/* ---- Abdeckblatt ---- */
+const abSheetDef=pg=>pg.tpl==='cornell'?{x:r1(pg.w*.3),y:70}:{x:0,y:0};
+function abSheetOf(pg){let s=AB.sheets.get(pg.id);if(!s){s=abSheetDef(pg);AB.sheets.set(pg.id,s)}return s}
+/* Unterkanten der Inhaltszeilen rechts von x0 (Handschrift, Text, PDF-Text, Bilder) */
+function abRowsOf(pg,x0){
+  const key=pg.id+'@'+Math.round(x0);if(AB.rows.has(key))return AB.rows.get(key);
+  const pr=(async()=>{const iv=[];const add=(x,y,w,h)=>{if(x+w<=x0+2||h<=0)return;iv.push([y,y+h])};
+    for(const it of pg.items){if(it.t==='s'&&it.pts&&it.pts.length>=2){if(it.tool==='hl')continue;const b=mkBB(it,0);add(b.x,b.y,b.w,b.h)}
+      else if(it.t==='t')add(it.x,it.y,it.w||100,textH(it));else if(it.t==='i'||it.t==='n')add(it.x,it.y,it.w||0,it.h||0)}
+    if(pg.pdf!=null)for(const b of await mkPdfBoxes(pg))add(b.x0,b.y0,b.x1-b.x0,b.y1-b.y0);
+    iv.sort((a,b)=>a[0]-b[0]);const M=[];for(const v of iv){const q=M[M.length-1];if(q&&v[0]<=q[1]+1.5)q[1]=Math.max(q[1],v[1]);else M.push(v.slice())}
+    return M.map(v=>Math.min(pg.h,v[1]+3))})();
+  AB.rows.set(key,pr);return pr;
+}
+function abSheetPos(pg){const el=$(`#pages .absheet[data-pid="${pg.id}"]`);if(!el)return;const s=abSheetOf(pg);
+  el.style.left=(s.x/pg.w*100)+'%';el.style.top=(s.y/pg.h*100)+'%';el.classList.toggle('gone',s.y>=pg.h-1);el.classList.toggle('split',s.x>1)}
+async function abSheetStep(pg,dir){
+  const s=abSheetOf(pg);
+  if(dir>0&&s.y>=pg.h-1){const nx=E.nb.pages[E.nb.pages.indexOf(pg)+1],ps=nx&&E.ps.get(nx.id);if(ps){$('#desk').scrollTo({top:Math.max(0,ps.wrap.offsetTop-24),behavior:'smooth'});abSheetStep(nx,1)}return}
+  const rows=await abRowsOf(pg,s.x);if(!AB.on)return;
+  let ny=dir>0?rows.find(y=>y>s.y+2):[...rows].reverse().find(y=>y<s.y-2);
+  if(ny==null)ny=dir>0?pg.h:Math.min(s.y,abSheetDef(pg).y);
+  s.y=Math.max(0,Math.min(pg.h,ny));abSheetPos(pg);abStat();
+  const ps=E.ps.get(pg.id),desk=$('#desk');if(!ps||!desk)return;const yy=ps.wrap.offsetTop+s.y/pg.h*ps.wrap.offsetHeight;
+  if(dir>0&&yy>desk.scrollTop+desk.clientHeight*.78)desk.scrollTo({top:yy-desk.clientHeight*.5,behavior:'smooth'});
+  if(dir<0&&yy<desk.scrollTop+desk.clientHeight*.15)desk.scrollTo({top:Math.max(0,yy-desk.clientHeight*.4),behavior:'smooth'});
+}
+function abGrip(ev,pg,axis){
+  ev.preventDefault();ev.stopPropagation();const el=ev.currentTarget,sh=el.closest('.absheet'),ps=E.ps.get(pg.id);if(!ps)return;
+  try{el.setPointerCapture(ev.pointerId)}catch(_){}sh.classList.add('drag');
+  const mv=e=>{const r=ps.wrap.getBoundingClientRect(),s=abSheetOf(pg);
+    if(axis==='y')s.y=r1(Math.max(0,Math.min(pg.h,(e.clientY-r.top)/r.height*pg.h)));else s.x=r1(Math.max(0,Math.min(pg.w-40,(e.clientX-r.left)/r.width*pg.w)));abSheetPos(pg)};
+  const up=()=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);sh.classList.remove('drag');abStat()};
+  el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+}
+
+/* ---- Anzeige auf den Seiten ---- */
+const abStop0=ev=>ev.stopPropagation();
+function abShown(){return AB.only&&AB.onlySet?AB.items.filter(e=>AB.onlySet.has(e.key)):AB.items}
+const abState=e=>AB.st.get(e.key)||'c';
+function abClear(){$$('#pages .abc,#pages .absheet,#pages .abx').forEach(x=>x.remove())}
+function abPaint(){
+  abClear();AB.chip=null;if(!AB.on||!E.nb||$('#vEd').hidden)return;
+  if(AB.mode==='sheet'){
+    for(const pg of E.nb.pages){const ps=E.ps.get(pg.id);if(!ps)continue;const d=document.createElement('div');d.className='absheet';d.dataset.pid=pg.id;
+      d.innerHTML=`<button type="button" class="abtap" aria-label="${esc(t('abRowNext'))}"></button><span class="abhint">${icon('abdn')}<span>${esc(t(pg.tpl==='cornell'?'abSheetCornell':'abSheetHint'))}</span></span>
+        <button type="button" class="abgrip" aria-label="${esc(t('abGrip'))}" title="${esc(t('abGrip'))}"></button><button type="button" class="abgripx" aria-label="${esc(t('abGripX'))}" title="${esc(t('abGripX'))}"></button>`;
+      d.querySelectorAll('button').forEach(b=>b.addEventListener('pointerdown',abStop0));
+      d.querySelector('.abtap').onclick=ev=>{ev.stopPropagation();abSheetStep(pg,1)};
+      d.querySelector('.abgrip').addEventListener('pointerdown',ev=>abGrip(ev,pg,'y'));d.querySelector('.abgripx').addEventListener('pointerdown',ev=>abGrip(ev,pg,'x'));
+      ps.wrap.append(d);abSheetPos(pg)}
+    return}
+  for(const e of abShown()){const ps=E.ps.get(e.pid),pg=pageOf(e.pid);if(!ps||!pg)continue;const st=abState(e);
+    e.rects.forEach((r,k)=>{const b=document.createElement('button');b.type='button';b.className='abc'+(st!=='c'?' rv':'')+(st==='x'?' x':'')+(k===e.rects.length-1?' last':'');b.dataset.ab=e.key;
+      b.style.cssText=`left:${r.x/pg.w*100}%;top:${r.y/pg.h*100}%;width:${r.w/pg.w*100}%;height:${r.h/pg.h*100}%;--abc:${e.c}`;
+      b.setAttribute('aria-label',st==='c'?t('abReveal'):(e.text||t('abShown')));
+      b.addEventListener('pointerdown',abStop0);b.onclick=ev=>{ev.stopPropagation();abTap(e)};ps.wrap.append(b)})}
+}
+function abUpd(e){const st=abState(e);$$(`#pages .abc[data-ab="${CSS.escape(e.key)}"]`).forEach(b=>{b.classList.toggle('rv',st!=='c');b.classList.toggle('x',st==='x');b.setAttribute('aria-label',st==='c'?t('abReveal'):(e.text||t('abShown')))})}
+function abTap(e){
+  const st=abState(e);
+  if(st==='c'){AB.st.set(e.key,'v');abMark(e,'v');abUpd(e);abChip(e)}
+  else if(st==='x'){AB.st.set(e.key,'v');abMark(e,'v');abUpd(e)}
+  else{AB.st.set(e.key,'x');abMark(e,'x');abUpd(e);abChipHide()}
+  AB.last=e.key;abStat();
+}
+function abChip(e){
+  abChipHide();const pg=pageOf(e.pid),ps=E.ps.get(e.pid);if(!pg||!ps)return;const r=e.rects[e.rects.length-1];
+  const b=document.createElement('button');b.type='button';b.className='abx';b.innerHTML=`<b>✗</b><span>${esc(t('abNot'))}</span>`;
+  const below=r.y+r.h+34<pg.h;b.style.left=Math.max(6,Math.min(94,(r.x+r.w/2)/pg.w*100))+'%';b.style.top=((below?r.y+r.h:r.y)/pg.h*100)+'%';b.classList.toggle('up',!below);
+  b.addEventListener('pointerdown',abStop0);b.onclick=ev=>{ev.stopPropagation();AB.st.set(e.key,'x');abMark(e,'x');abUpd(e);AB.last=e.key;abStat();abChipHide()};
+  ps.wrap.append(b);AB.chip=b;clearTimeout(AB.chipT);AB.chipT=setTimeout(abChipHide,5000);
+}
+function abChipHide(){clearTimeout(AB.chipT);AB.chip?.remove();AB.chip=null}
+/* nächste verdeckte Stelle unterhalb des oberen Bildrands */
+function abNext(reveal){
+  const L=abShown().filter(e=>abState(e)==='c');if(!L.length){if(abCounts().n)toast(t('abNoMore'));return null}
+  const desk=$('#desk'),pos=e=>{const ps=E.ps.get(e.pid),pg=pageOf(e.pid);return ps?ps.wrap.offsetTop+e.rects[0].y/pg.h*ps.wrap.offsetHeight:0};
+  const top=desk.scrollTop;const e=L.find(x=>pos(x)>top+24)||L[0];const y=pos(e);
+  if(y<top+30||y>top+desk.clientHeight*.75)desk.scrollTo({top:Math.max(0,y-desk.clientHeight*.4),behavior:'smooth'});
+  if(reveal)abTap(e);else $$(`#pages .abc[data-ab="${CSS.escape(e.key)}"]`).forEach(b=>{b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash')});
+  return e;
+}
+
+/* ---- Leiste ---- */
+function abBar(){
+  let b=$('#abBar');if(!b){b=document.createElement('div');b.id='abBar';b.setAttribute('role','toolbar');document.body.append(b)}
+  b.setAttribute('aria-label',t('abT'));const M=AB.mode;
+  b.innerHTML=`<i class="abprog"></i><span class="abttl">${icon('ab')}<b>${esc(t('abT'))}</b></span>
+    <div class="seg abseg">${['hl','col','sheet'].map(m=>`<button type="button" data-m="${m}" class="${M===m?'on':''}">${esc(t({hl:'abHl',col:'abCol',sheet:'abSheet'}[m]))}</button>`).join('')}</div>
+    ${M==='col'&&AB.cols.length?`<div class="abcols" role="group" aria-label="${esc(t('abColPick'))}">${AB.cols.slice(0,6).map(c=>`<button type="button" class="abdot${c===AB.col?' on':''}" data-c="${esc(c)}" style="--c:${esc(c)}" aria-label="${esc(c)}" title="${esc(t('abColPick'))}"></button>`).join('')}</div>`:''}
+    <span class="abstat" aria-live="polite"></span>
+    ${M==='sheet'?`<button type="button" class="ghost abic" data-a="up" title="${esc(t('abRowBack'))}" aria-label="${esc(t('abRowBack'))}">${icon('abup')}</button><button type="button" class="ghost abic" data-a="down" title="${esc(t('abRowNext'))}" aria-label="${esc(t('abRowNext'))}">${icon('abdn')}</button>`
+      :`<button type="button" class="ghost abic" data-a="next" title="${esc(t('abNextT'))}" aria-label="${esc(t('abNextT'))}">${icon('abdn')}</button>`}
+    <button type="button" class="ghost abic" data-a="more" title="${esc(t('abMore'))}" aria-label="${esc(t('abMore'))}">${icon('more')}</button>
+    <button type="button" class="primary abok" data-a="x">${esc(t('abDone'))}</button>`;
+  b.querySelectorAll('[data-m]').forEach(x=>x.onclick=()=>abSetMode(x.dataset.m));
+  b.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{AB.col=x.dataset.c;abLoad()});
+  b.querySelector('[data-a=x]').onclick=()=>abStop();
+  b.querySelector('[data-a=more]').onclick=e=>abMenu(e.currentTarget);
+  b.querySelector('[data-a=next]')?.addEventListener('click',()=>abNext(false));
+  b.querySelector('[data-a=up]')?.addEventListener('click',()=>{const pg=E.nb.pages[curPageIdx()];pg&&abSheetStep(pg,-1)});
+  b.querySelector('[data-a=down]')?.addEventListener('click',()=>{const pg=E.nb.pages[curPageIdx()];pg&&abSheetStep(pg,1)});
+  abStat();
+}
+function abCounts(){const L=abShown();let rv=0,x=0,v=0;for(const e of L){const s=abState(e);if(s!=='c')rv++;if(s==='x')x++;if(s==='v')v++}return {n:L.length,rv,x,v}}
+const abOldX=()=>E.nb?AB.items.filter(e=>(abRec(E.nb.id,e.key)||[])[0]==='x').length:0;
+function abStat(){
+  const b=$('#abBar');if(!b)return;const s=b.querySelector('.abstat');b.classList.remove('done','empty');
+  if(AB.loading){s.innerHTML=`<i class="aispin"></i><span>${esc(t('abLoading'))}</span>`;b.style.setProperty('--p','0%');return}
+  if(AB.mode==='sheet'){const pg=E.nb&&E.nb.pages[curPageIdx()];let p=0;if(pg){const sh=abSheetOf(pg),d=abSheetDef(pg);p=Math.max(0,Math.min(1,(sh.y-d.y)/Math.max(1,pg.h-d.y)))}
+    b.style.setProperty('--p',Math.round(p*100)+'%');s.innerHTML=`<span class="abhintb">${esc(t('abSheetBar'))}</span>`;return}
+  const c=abCounts();b.style.setProperty('--p',(c.n?c.rv/c.n*100:0)+'%');
+  if(!c.n){b.classList.add('empty');s.innerHTML=`<span class="abhintb">${esc(t(AB.mode==='hl'?'abNoHl':(AB.cols.length<2&&!AB.col?'abNoCol':'abNoColX')))}</span>`;return}
+  if(c.rv===c.n&&(c.v+c.x)>0){b.classList.add('done');
+    s.innerHTML=`<b class="abres">${esc(t('abResult',{k:c.v,m:c.v+c.x}))}</b><button type="button" class="ghost abagain" data-a="again">${esc(c.x?t('abAgain',{n:c.x}):t('abAgainAll'))}</button>`;
+    s.querySelector('[data-a=again]').onclick=()=>abAgain();return}
+  const old=!c.rv&&!AB.only?abOldX():0;
+  s.innerHTML=`<b class="abnum">${c.rv} / ${c.n}</b>${c.x?`<small class="abxn">✗ ${c.x}</small>`:''}${old?`<button type="button" class="ghost abonly" data-a="only" title="${esc(t('abOldT',{n:old}))}">✗ ${old} · ${esc(t('abOnlyB'))}</button>`:''}`;
+  s.querySelector('[data-a=only]')?.addEventListener('click',()=>abOnly(true));
+}
+function abAgain(){const L=abShown(),xs=L.filter(e=>abState(e)==='x');
+  if(xs.length){AB.only=true;AB.onlySet=new Set(xs.map(e=>e.key))}else{AB.only=false;AB.onlySet=null}
+  for(const e of abShown())AB.st.set(e.key,'c');abChipHide();abPaint();abStat();abNext(false)}
+function abOnly(on){
+  if(on){const id=E.nb.id;const ks=AB.items.filter(e=>(abRec(id,e.key)||[])[0]==='x'||abState(e)==='x').map(e=>e.key);if(!ks.length){toast(t('abNoX'));return}
+    AB.only=true;AB.onlySet=new Set(ks);for(const k of ks)AB.st.set(k,'c')}
+  else{AB.only=false;AB.onlySet=null}
+  abChipHide();abPaint();abStat();
+}
+function abMenu(a){
+  const M=AB.mode,c=abCounts(),xAll=AB.items.filter(e=>abState(e)==='x'||(abRec(E.nb.id,e.key)||[])[0]==='x').length,items=[];
+  if(M==='sheet'){items.push({label:t('abSheetReset'),fn:()=>{AB.sheets.clear();abPaint();abStat()}},{label:t('abSheetOpen'),fn:()=>{for(const pg of E.nb.pages)abSheetOf(pg).y=pg.h;$$('#pages .absheet').forEach(el=>{const pg=pageOf(el.dataset.pid);pg&&abSheetPos(pg)});abStat()}})}
+  else{
+    if(c.n)items.push(c.rv<c.n?{label:t('abAll'),fn:()=>{for(const e of abShown())if(abState(e)==='c')AB.st.set(e.key,'r');abChipHide();abPaint();abStat()}}:{label:t('abCoverAll'),fn:()=>{for(const e of abShown())AB.st.set(e.key,'c');abPaint();abStat()}});
+    items.push(AB.only?{label:t('abEvery'),fn:()=>abOnly(false)}:{label:t('abOnly',{n:xAll}),fn:()=>abOnly(true)});
+    items.push('-',{label:t('abCardsX',{n:xAll}),fn:()=>abCards('x')},{label:t('abCardsAll',{n:abShown().length}),fn:()=>abCards('all')});
+    if(Lib.ab.nb[E.nb.id])items.push('-',{label:t('abReset'),danger:true,fn:()=>{delete Lib.ab.nb[E.nb.id];abSave();AB.st.clear();AB.sess.clear();AB.only=false;AB.onlySet=null;abPaint();abStat();toast(t('abResetDone'))}})}
+  menu(a,items);$('.menu')?.classList.add('abmenu');
+}
+
+/* ---- Start, Wechsel, Ende ---- */
+async function abLoad(){
+  const my=++AB.seq,nb=E.nb;if(!nb)return;abChipHide();
+  if(AB.mode==='sheet'){AB.items=[];AB.loading=false;abBar();abPaint();return}
+  AB.loading=true;abClear();abBar();
+  let L=[];if(AB.mode==='hl')L=await abCollectHl(nb)||[];else{if(!AB.col)AB.col=abDefCol(AB.cols);L=AB.col?abCollectCol(nb,AB.col):[]}
+  if(my!==AB.seq||!AB.on||E.nb!==nb)return;
+  L.sort((a,b)=>a.pi-b.pi||a.rects[0].y-b.rects[0].y||a.rects[0].x-b.rects[0].x);
+  AB.items=L;AB.loading=false;AB.only=false;AB.onlySet=null;abBar();abPaint();
+}
+function abSetMode(m){if(!AB.on||AB.mode===m)return;AB.mode=m;abLoad()}
+async function abStart(mode){
+  if(!E.nb||$('#vEd').hidden)return;if(AB.on){if(mode&&mode!==AB.mode)abSetMode(mode);return}
+  closeMenus();if(typeof mkClose==='function'&&$('#mkPanel'))mkClose();if(typeof qsStop==='function')qsStop();
+  AB.on=true;AB.ro0=!!E.ro;E.ro=true;document.body.classList.add('ro','abon');$('#roPill')?.remove();
+  AB.st=new Map();AB.sess=new Map();AB.sheets=new Map();AB.rows=new Map();AB.only=false;AB.onlySet=null;AB.last=null;
+  AB.cols=abColors(E.nb);const hasHl=E.nb.pages.some(pg=>pg.items.some(it=>it.t==='s'&&it.tool==='hl'));
+  AB.mode=mode||(hasHl?'hl':(abDefCol(AB.cols)?'col':'sheet'));AB.col=null;
+  await abLoad();
+}
+function abStop(){
+  if(!AB.on)return;AB.on=false;AB.seq++;abChipHide();abClear();$('#abBar')?.remove();document.body.classList.remove('abon');
+  E.ro=AB.ro0;document.body.classList.toggle('ro',!!E.ro);if(E.ro&&typeof roToggle==='function')roToggle(true);
+  clearTimeout(AB.saveT);if(AB.sess.size)abSave();
+}
+document.addEventListener('keydown',e=>{
+  if(!AB.on||e.metaKey||e.ctrlKey||e.altKey)return;if($('.dlg')||$('.menu')||(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')))return;
+  if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();abStop();return}
+  if(AB.mode==='sheet'){const pg=E.nb.pages[curPageIdx()];if(!pg)return;
+    if(e.key===' '||e.key==='Enter'||e.key==='ArrowDown'){e.preventDefault();e.stopImmediatePropagation();abSheetStep(pg,1)}
+    else if(e.key==='ArrowUp'){e.preventDefault();e.stopImmediatePropagation();abSheetStep(pg,-1)}
+    return}
+  if(e.key===' '||e.key==='Enter'){e.preventDefault();e.stopImmediatePropagation();abNext(true)}
+  else if((e.key==='x'||e.key==='X')&&AB.last){e.preventDefault();e.stopImmediatePropagation();const it=AB.items.find(x=>x.key===AB.last);if(it&&abState(it)!=='c'){AB.st.set(it.key,'x');abMark(it,'x');abUpd(it);abChipHide();abStat()}}
+},true);
+
+/* ---- Karteikarten aus Stellen ---- */
+function abFit(txt,w,maxH,sizes){for(const s of sizes){const L=wrapText(txt,s,w);if(L.length*s*1.3<=maxH)return [s,L]}const s=sizes[sizes.length-1];const L=wrapText(txt,s,w);return [s,L.slice(0,Math.max(1,Math.floor(maxH/(s*1.3))))]}
+function abTextCard(q,a,src,paper){
+  const pg=newPage('card','card',paper),dark=paper==='dark',col=dark?'#e8ecf4':'#1d2230',mut=dark?'#9aa3b5':'#6b7385',w=pg.w-56,m=pg.h/2;
+  const T=(text,y,size,lines,c)=>({t:'t',id:uid(),x:28,y,w,text,size,c,lines});
+  const [qs,ql]=abFit(q,w,m-52-34,[20,18,16,14,12.5]),[as,al]=abFit(a,w,m-50-20,[18,16,14,12.5]);
+  pg.items.push(T(q,48,qs,ql,col),T(src,m-24,8.5,wrapText(src,8.5,w).slice(0,1),mut),T(a,m+44,as,al,col));
+  return pg;
+}
+async function abPageCanvas(nb,pg){
+  const s=Math.min(2.5,Math.sqrt(6e6/(pg.w*pg.h))),W=Math.round(pg.w*s),H=Math.round(pg.h*s);
+  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');let bmp=null,own=false;
+  if(pg.pdf!=null){try{const r=srcOf(nb,pg.pdf);const doc=r&&await getPdfDoc(r.s);if(doc){const p=await doc.getPage(r.i+1);const vp=p.getViewport({scale:s});const cv=document.createElement('canvas');cv.width=Math.ceil(vp.width);cv.height=Math.ceil(vp.height);await p.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;p.cleanup();bmp=cv;own=true}}catch(x){console.warn(x)}
+    if(!bmp)bmp=pdfBmp(pg)}
+  drawBg(g,pg,s,bmp);
+  if(pg.items.some(it=>it.t==='s'&&it.tool==='hl')){const hc=document.createElement('canvas');hc.width=W;hc.height=H;drawItems(hc.getContext('2d'),null,pg,s,null,()=>{},nb);g.globalCompositeOperation='multiply';g.drawImage(hc,0,0);g.globalCompositeOperation='source-over';hc.width=0}
+  drawItems(null,g,pg,s,null,()=>{},nb);if(own)bmp.width=0;
+  return {c,s};
+}
+function abCrop(pg,e){
+  let u=null;for(const r of e.rects)u=u?mkU(u,r):{...r};const A=384/200;
+  let w=Math.max(u.w+120,230),h=Math.max(u.h+60,100);if(w/h>A)h=w/A;else w=h*A;w=Math.min(w,pg.w);h=Math.min(h,pg.h);
+  const x=Math.max(0,Math.min(pg.w-w,u.x+u.w/2-w/2)),y=Math.max(0,Math.min(pg.h-h,u.y+u.h/2-h/2));return {x,y,w,h};
+}
+function abRR(g,x,y,w,h,r){r=Math.min(r,w/2,h/2);g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function abMix(hex,k){const h=String(hex).replace('#','');if(!/^[0-9a-f]{6}/i.test(h))return hex;const f=i=>Math.round(parseInt(h.slice(i,i+2),16)*(1-k)+255*k);return `rgb(${f(0)},${f(2)},${f(4)})`}
+async function abImgCard(deck,pg,e,can,src,paper){
+  const R=abCrop(pg,e),s=can.s,W=Math.max(1,Math.round(R.w*s)),H=Math.max(1,Math.round(R.h*s));
+  const img=cover=>{const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(can.c,Math.round(R.x*s),Math.round(R.y*s),W,H,0,0,W,H);
+    for(const r of e.rects){const x=(r.x-R.x)*s,y=(r.y-R.y)*s,w=r.w*s,h=r.h*s;abRR(g,x,y,w,h,4*s);
+      if(cover){g.fillStyle=abMix(e.c,e.k==='c'?.55:.25);g.fill();g.lineWidth=1.2*s;g.strokeStyle=abMix(e.c,0);g.stroke()}else{g.lineWidth=1.6*s;g.strokeStyle=e.k==='c'?abMix(e.c,0):'#e0a800';g.setLineDash([5*s,3*s]);g.stroke();g.setLineDash([])}}
+    return new Promise(r=>c.toBlob(b=>{c.width=0;r(b)},'image/jpeg',.86))};
+  const fb=await img(true),bb=await img(false);if(!fb||!bb)return null;
+  const kf='img'+uid(),kb='img'+uid();deck.images[kf]=await upload(new Uint8Array(await fb.arrayBuffer()),'image/jpeg');deck.images[kb]=await upload(new Uint8Array(await bb.arrayBuffer()),'image/jpeg');
+  const cp=newPage('card','card',paper),m=cp.h/2,k=Math.min((cp.w-40)/R.w,(m-66)/R.h),w=R.w*k,h=R.h*k,x=(cp.w-w)/2,mut=paper==='dark'?'#9aa3b5':'#6b7385';
+  cp.items.push({t:'i',id:uid(),src:kf,x:r1(x),y:r1(36),w:r1(w),h:r1(h)},{t:'t',id:uid(),x:28,y:m-24,w:cp.w-56,text:src,size:8.5,c:mut,lines:wrapText(src,8.5,cp.w-56).slice(0,1)},{t:'i',id:uid(),src:kb,x:r1(x),y:r1(m+36),w:r1(w),h:r1(h)});
+  return cp;
+}
+async function abCards(which){
+  const nb=E.nb;if(!nb||AB.busy)return;
+  const L=(which==='x'?AB.items.filter(e=>abState(e)==='x'||(abRec(nb.id,e.key)||[])[0]==='x'):abShown()).slice(0,150);
+  if(!L.length){toast(t(which==='x'?'abNoX':'abNoCards'));return}
+  AB.busy=true;toast(t('abCardsBusy'));
+  try{
+    const paper=S.defPaper||'white',meta=Lib.nbs.get(nb.id)||{};
+    const deck=newNb(t('abDeckT',{t:nb.title||t('untitled')}),nb.cover||'#2f55d4','card','card',paper,'nb',meta.folder||nb.folder||[]);deck.pages=[];
+    let can=null,canPid=null;
+    for(const e of L){const pg=pageOf(e.pid);if(!pg)continue;const src=t('ckPage',{n:e.pi+1})+' · '+(nb.title||t('untitled'));let card=null;
+      if(e.k==='t'&&e.ln){const c=abContext(e.ln,e);if(c)card=abTextCard(c.q,c.a,src,paper)}
+      if(!card){if(canPid!==pg.id){if(can)can.c.width=0;can=await abPageCanvas(nb,pg);canPid=pg.id}try{card=await abImgCard(deck,pg,e,can,src,paper)}catch(x){console.warn(x)}}
+      if(card)deck.pages.push(card)}
+    if(can)can.c.width=0;
+    if(!deck.pages.length){toast(t('abNoCards'));return}
+    const th=thumbData(deck);const id=await createNb(deck,th);Lib.nbs.set(id,nbMetaFull(deck,th));if(typeof libChanged==='function')libChanged();
+    AB.lastDeck=id;toast(t(deck.pages.length===1?'abDeckDone1':'abDeckDone',{n:deck.pages.length}));const tb=$('.toast');
+    if(tb){const b=document.createElement('button');b.type='button';b.className='tact';b.textContent=t('abOpenDeck');b.onclick=()=>{tb.hidden=true;abStop();openNb(id,0)};tb.append(b)}
+    clearTimeout(toastT);toastT=setTimeout(()=>{const tb=$('.toast');if(tb)tb.hidden=true},9000);
+  }catch(x){console.warn(x);toast(String(x&&x.message||x))}
+  finally{AB.busy=false}
+}
+
+/* ---- Einstiege: Menü «…», ⌘K, Textmarker-Leiste, Markierungen-Panel; Seiten neu gebaut, Editor zu ---- */
+const _menu44=menu;
+menu=function(a,items){
+  if(E.nb&&!$('#vEd').hidden&&!AB.on&&Array.isArray(items)&&!(a&&a.closest&&a.closest('#abBar'))){
+    let i=items.findIndex(x=>x&&x!=='-'&&x.label===t('qsMark'));if(i<0)i=items.findIndex(x=>x&&x!=='-'&&x.label===t('photoPage'));
+    if(i>=0)items=[...items.slice(0,i+1),{label:t('abMenu'),fn:()=>abStart()},...items.slice(i+1)]}
+  return _menu44(a,items);
+};
+const _ckCommands44=ckCommands;
+ckCommands=function(){const c=_ckCommands44();
+  if(E.nb&&!$('#vEd').hidden){c.push({g:'cmd',ic:'ab',label:t('abT'),fn:()=>abStart(),kw:'abfragen lernen lücke lückentext selbsttest test quiz cloze abdecken rote folie abdeckblatt cornell recall réviser ripassare',b:1});
+    c.push({g:'cmd',ic:'ab',label:t('abSheetCmd'),fn:()=>abStart('sheet'),kw:'abdeckblatt cover sheet zeile für zeile cornell blatt',b:0});
+    c.push({g:'cmd',ic:'ab',label:t('abColCmd'),fn:()=>abStart('col'),kw:'rote folie farbe abdecken red film colour color',b:0})}
+  return c};
+const _extraOpts44=extraOpts;
+extraOpts=function(k,ts){let h=_extraOpts44(k,ts);if(k==='hl')h+=`<button class="opt" data-abq="1" title="${esc(t('abHlT'))}">${esc(t('abT'))}</button>`;return h};
+const _wireExtraOpts44=wireExtraOpts;
+wireExtraOpts=function(o,k,ts){_wireExtraOpts44(o,k,ts);o.querySelector('[data-abq]')?.addEventListener('click',()=>abStart('hl'))};
+const _mkOpen44=mkOpen;
+mkOpen=function(...a){const r=_mkOpen44.apply(this,a);const f=$('#mkPanel .mkfoot');
+  if(f&&!f.querySelector('[data-a=ab]')){const b=document.createElement('button');b.type='button';b.dataset.a='ab';b.innerHTML=icon('ab')+'<span>'+esc(t('abT'))+'</span>';b.onclick=()=>abStart('hl');f.prepend(b)}
+  return r};
+const _buildPages44=buildPages;
+buildPages=function(...a){const r=_buildPages44.apply(this,a);if(AB.on)try{abPaint()}catch(e){console.warn(e)}return r};
+const _closeEditor44=closeEditor;
+closeEditor=function(...a){abStop();return _closeEditor44.apply(this,a)};
+const _openNb44=openNb;
+openNb=function(...a){if(AB.on)abStop();return _openNb44.apply(this,a)};
 (async()=>{
   applyTheme();applyI18n();renderLib();nightApply();holoBoot();
   await initCloud();
