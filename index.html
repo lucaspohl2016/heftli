@@ -1113,6 +1113,72 @@ html.holo .lznav{border-color:var(--rim)}
 html[lang=en] .th.punew::after{content:'NEW'}html[lang=fr] .th.punew::after{content:'NOUV.'}html[lang=it] .th.punew::after{content:'NUOVA'}
 @media (max-width:520px){.pustats{gap:6px}.pustats>div{padding:10px}.pustats b{font-size:21px}}
 html.holo .pustats>div,html.holo .puask{background:var(--glass3);border-color:var(--rim)}
+
+/* Bibliothek: Spalte nie breiter als der Bildschirm */
+.lwrap{grid-template-columns:minmax(0,1fr)}
+@media (max-width:640px){html.holo .lbar>button:not(.primary)>span:not([data-icon]):not(.ic){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  html.holo .lbar{display:flex;flex-wrap:wrap;gap:8px}html.holo .lbar .search{flex:1 1 100%}
+  html.holo .lbar>button.primary{flex:1 1 auto;justify-content:center}}
+/* V42 Fragen */
+body.qsplace #pages .page{cursor:crosshair;outline:2px dashed color-mix(in srgb,var(--accent) 60%,transparent);outline-offset:4px}
+#pages .qpin{position:absolute;z-index:5;width:26px;height:26px;padding:0;margin:0;transform:translate(0,-100%);border-radius:50% 50% 50% 3px;display:grid;place-items:center;
+  background:var(--accent);color:#fff;border:1.5px solid #fff;box-shadow:0 3px 10px rgba(20,30,60,.28);font:700 14px/1 system-ui,-apple-system,sans-serif;cursor:pointer;opacity:.94}
+#pages .qpin b{font-weight:800;margin-top:1px}
+#pages .qpin:hover{opacity:1;transform:translate(0,-100%) scale(1.08)}
+#pages .qpin.done{width:20px;height:20px;background:#2f9e6a;opacity:.7}
+#pages .qpin.done svg{width:12px;height:12px;stroke-width:2.6}
+#pages .qpin.flash{animation:qsFlash 1.6s ease-out}
+@keyframes qsFlash{0%,40%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 70%,transparent),0 3px 10px rgba(20,30,60,.28)}100%{box-shadow:0 0 0 22px transparent,0 3px 10px rgba(20,30,60,.28)}}
+body.nightpg #pages .qpin{filter:invert(1) hue-rotate(180deg)}
+.th .qsth{position:absolute;top:5px;left:5px;width:16px;height:16px;border-radius:50% 50% 50% 2px;background:var(--accent);color:#fff;font:700 10px/16px system-ui,sans-serif;font-style:normal;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.qsdlg{width:520px;max-width:min(520px,96vw)!important}
+.qsimg{display:block;width:100%;max-height:180px;object-fit:contain;border-radius:10px;border:1px solid var(--line);background:#fff}
+.qswhere{margin:-6px 0 0}
+.qsdlg textarea{width:100%;resize:vertical;font:inherit;line-height:1.4}
+.qsdone{display:flex;gap:9px;align-items:center;font-size:14px;font-weight:600}
+.qsdone input{width:18px;height:18px;accent-color:#2f9e6a}
+.qsdel{margin-right:auto;color:var(--red)!important}
+.qshead{display:flex;align-items:center;gap:10px;margin-top:6px}
+.qshead h3{margin:0!important;display:flex;align-items:center;gap:8px}
+.qscnt{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--accent);color:#fff;font-size:11px;letter-spacing:0;font-variant-numeric:tabular-nums}
+.qsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.qsgrid>*{min-width:0}
+.dugrid>*{min-width:0}
+@media (max-width:600px){.dugrid{grid-template-columns:minmax(0,1fr)}}
+.qschip{display:inline-flex;align-items:center;gap:3px;margin-left:8px;padding:1px 7px 1px 5px;border-radius:9px;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);font-size:11.5px;font-weight:700;vertical-align:2px;font-variant-numeric:tabular-nums}
+.qschip svg{width:13px;height:13px}
+.qscard{cursor:pointer;padding:10px 10px 10px 10px;gap:12px;transition:border-color .15s ease}
+.qscard:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.qscard img,.qscard .qsph,.qsrow img,.qsrow .qsph{width:92px;height:46px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#fff;flex:none}
+.qsph{display:grid;place-items:center;background:var(--soft)!important;color:var(--accent)}.qsph svg{width:20px;height:20px}
+.qscard .xmeta b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.3;font-size:14px}
+.qsck{flex:none;width:34px;height:34px;padding:0;justify-content:center;border-radius:50%!important;color:var(--muted)}
+.qsck:hover{color:#2f9e6a}
+.qsmore{justify-self:start;align-self:center;color:var(--muted)}
+.qsdlgl{width:640px;max-width:min(640px,96vw)!important}
+.qshint{margin:-6px 0 0}
+.qstabs{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.qstabs .seg{flex:none}
+.qssub{margin-left:auto;max-width:240px;font:inherit;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.qslist{display:grid;gap:8px;max-height:min(52vh,520px);overflow:auto;margin:0 -4px;padding:0 4px}
+.qsrow{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.qsrow>div{display:grid;gap:3px;flex:1;min-width:0}
+.qsrow b{font-size:14px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.qsrow p{margin:0;font-size:13px;line-height:1.35;color:var(--ink);opacity:.85;overflow-wrap:anywhere}
+.qsrow small{color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qsrow.done b{color:var(--muted)}
+.qsacts{display:flex;gap:2px;flex:none}
+.qsacts button{width:34px;height:34px;padding:0;justify-content:center}
+.qsacts svg{width:18px;height:18px}
+.qsnone{padding:18px 4px;text-align:center}
+.qsdlgl .acts{flex-wrap:wrap}
+.qspdf{margin-right:0}
+.qspdf svg{width:18px;height:18px}
+@media (max-width:560px){.qsgrid{grid-template-columns:minmax(0,1fr)}.qsrow img,.qsrow .qsph{display:none}.qssub{margin-left:0;max-width:100%;flex:1}.qsdlgl .acts>button{flex:1 1 auto}}
+html.holo .qsrow,html.holo .qsimg{background:var(--glass3);border-color:var(--rim)}
+html.holo .qsimg{background:#fff}
+html.holo .qssub{background:var(--glass2);border-color:var(--rim)}
+html.holo .qscard .xmeta small{font-family:var(--f-mono)}
 </style>
 </head>
 <body data-layout="classic">
@@ -2035,6 +2101,42 @@ Object.assign(L.it,{puMenu:'Nuova versione del PDF …',puT:'Nuova versione del 
  puAskN:'{n} pagine',puAskYes:'Aggiorna il quaderno',puAskNo:'Nuovo quaderno',
  puAskIn:'Nuova versione riconosciuta',puAskInP:'Questo PDF sembra una nuova versione del PDF in questo quaderno. Heftli deve sostituirlo mantenendo le tue note, o aggiungere semplicemente le pagine alla fine?',
  puApplyQ:'Usa la nuova versione',puAppendQ:'Aggiungi alla fine'});
+Object.assign(L.de,{qsT:'Fragen',qsT1:'Frage',qsNewT:'Neue Frage',qsMark:'Frage markieren',qsTap:'Tippe auf die Stelle im Heft, die unklar ist.',
+ qsQ:'Was ist unklar?',qsQPh:'z. B. Warum gilt hier die Kettenregel?',qsA:'Antwort',qsAPh:'Was du in der Übungsstunde erfahren hast …',
+ qsDone:'Geklärt',qsReopen:'Wieder öffnen',qsSaveNew:'Frage speichern',qsAdded:'Frage gespeichert. Du findest sie auch auf der Startseite.',
+ qsDel:'Löschen',qsDeleted:'Frage gelöscht',qsOpenH:'Offene Fragen',qsAll:'Alle Fragen',qsAllSub:'Alle Fächer',qsOpenN:'Offen · {n}',qsDoneN:'Geklärt · {n}',
+ qsNone:'Keine offenen Fragen. Markiere eine unklare Stelle im Heft über «Frage markieren» im Menü oder mit der Taste ?.',qsNoneD:'Noch keine geklärten Fragen.',
+ qsPdf:'Als PDF',qsPdfT:'Fragen für die Übungsstunde',qsPdfFile:'Fragen',qsCopy:'Text kopieren',qsCopied:'Fragen kopiert',qsCopyErr:'Kopieren hat nicht geklappt.',
+ qsPg:'S. {n}',qsGone:'Seite gelöscht',qsInNb:'Fragen in diesem Heft ({n} offen)',qsMore:'+ {n} weitere',qsEmptyQ:'Frage ohne Text',
+ qsHint:'Nimm die Liste in die Übungsstunde mit: als PDF mit Ausschnitt oder als Text für eine Mail an die Assistenz.',qsSub:'Fach',qsGo:'Zur Stelle',qsEdit:'Bearbeiten',
+ qsDoneT:'Als geklärt markiert',qsN:'{n} Fragen',qsN1:'1 Frage',qsOpenC:'{n} offene Fragen',qsOpenC1:'1 offene Frage'});
+Object.assign(L.en,{qsT:'Questions',qsT1:'Question',qsNewT:'New question',qsMark:'Mark a question',qsTap:'Tap the spot in the notebook that is unclear.',
+ qsQ:'What is unclear?',qsQPh:'e.g. Why does the chain rule apply here?',qsA:'Answer',qsAPh:'What you learned in the exercise session …',
+ qsDone:'Resolved',qsReopen:'Reopen',qsSaveNew:'Save question',qsAdded:'Question saved. You will also find it on the start page.',
+ qsDel:'Delete',qsDeleted:'Question deleted',qsOpenH:'Open questions',qsAll:'All questions',qsAllSub:'All subjects',qsOpenN:'Open · {n}',qsDoneN:'Resolved · {n}',
+ qsNone:'No open questions. Mark an unclear spot in a notebook with “Mark a question” in the menu or the ? key.',qsNoneD:'No resolved questions yet.',
+ qsPdf:'As PDF',qsPdfT:'Questions for the exercise session',qsPdfFile:'Questions',qsCopy:'Copy text',qsCopied:'Questions copied',qsCopyErr:'Copying did not work.',
+ qsPg:'p. {n}',qsGone:'page deleted',qsInNb:'Questions in this notebook ({n} open)',qsMore:'+ {n} more',qsEmptyQ:'Question without text',
+ qsHint:'Take the list to your exercise session: as a PDF with snippets, or as text for an email to your teaching assistant.',qsSub:'Subject',qsGo:'Go to the spot',qsEdit:'Edit',
+ qsDoneT:'Marked as resolved',qsN:'{n} questions',qsN1:'1 question',qsOpenC:'{n} open questions',qsOpenC1:'1 open question'});
+Object.assign(L.fr,{qsT:'Questions',qsT1:'Question',qsNewT:'Nouvelle question',qsMark:'Marquer une question',qsTap:'Touche l’endroit du cahier qui n’est pas clair.',
+ qsQ:'Qu’est-ce qui n’est pas clair ?',qsQPh:'p. ex. Pourquoi la règle de dérivation en chaîne s’applique ici ?',qsA:'Réponse',qsAPh:'Ce que tu as appris en séance d’exercices …',
+ qsDone:'Résolue',qsReopen:'Rouvrir',qsSaveNew:'Enregistrer la question',qsAdded:'Question enregistrée. Tu la retrouves aussi sur la page d’accueil.',
+ qsDel:'Supprimer',qsDeleted:'Question supprimée',qsOpenH:'Questions ouvertes',qsAll:'Toutes les questions',qsAllSub:'Toutes les matières',qsOpenN:'Ouvertes · {n}',qsDoneN:'Résolues · {n}',
+ qsNone:'Aucune question ouverte. Marque un endroit pas clair dans un cahier avec « Marquer une question » dans le menu ou la touche ?.',qsNoneD:'Pas encore de questions résolues.',
+ qsPdf:'En PDF',qsPdfT:'Questions pour la séance d’exercices',qsPdfFile:'Questions',qsCopy:'Copier le texte',qsCopied:'Questions copiées',qsCopyErr:'La copie n’a pas fonctionné.',
+ qsPg:'p. {n}',qsGone:'page supprimée',qsInNb:'Questions de ce cahier ({n} ouvertes)',qsMore:'+ {n} autres',qsEmptyQ:'Question sans texte',
+ qsHint:'Emporte la liste en séance d’exercices : en PDF avec extraits, ou en texte pour un e-mail à ton assistant·e.',qsSub:'Matière',qsGo:'Aller à l’endroit',qsEdit:'Modifier',
+ qsDoneT:'Marquée comme résolue',qsN:'{n} questions',qsN1:'1 question',qsOpenC:'{n} questions ouvertes',qsOpenC1:'1 question ouverte'});
+Object.assign(L.it,{qsT:'Domande',qsT1:'Domanda',qsNewT:'Nuova domanda',qsMark:'Segna una domanda',qsTap:'Tocca il punto del quaderno che non è chiaro.',
+ qsQ:'Cosa non è chiaro?',qsQPh:'es. Perché qui vale la regola della catena?',qsA:'Risposta',qsAPh:'Quello che hai saputo all’esercitazione …',
+ qsDone:'Chiarita',qsReopen:'Riapri',qsSaveNew:'Salva domanda',qsAdded:'Domanda salvata. La trovi anche nella pagina iniziale.',
+ qsDel:'Elimina',qsDeleted:'Domanda eliminata',qsOpenH:'Domande aperte',qsAll:'Tutte le domande',qsAllSub:'Tutte le materie',qsOpenN:'Aperte · {n}',qsDoneN:'Chiarite · {n}',
+ qsNone:'Nessuna domanda aperta. Segna un punto poco chiaro in un quaderno con «Segna una domanda» nel menu o con il tasto ?.',qsNoneD:'Ancora nessuna domanda chiarita.',
+ qsPdf:'Come PDF',qsPdfT:'Domande per l’esercitazione',qsPdfFile:'Domande',qsCopy:'Copia testo',qsCopied:'Domande copiate',qsCopyErr:'Copia non riuscita.',
+ qsPg:'p. {n}',qsGone:'pagina eliminata',qsInNb:'Domande in questo quaderno ({n} aperte)',qsMore:'+ altre {n}',qsEmptyQ:'Domanda senza testo',
+ qsHint:'Porta la lista all’esercitazione: come PDF con estratti o come testo per un’e-mail all’assistente.',qsSub:'Materia',qsGo:'Vai al punto',qsEdit:'Modifica',
+ qsDoneT:'Segnata come chiarita',qsN:'{n} domande',qsN1:'1 domanda',qsOpenC:'{n} domande aperte',qsOpenC1:'1 domanda aperta'});
 function t(k,v){let s=(L[S.lang]||L.de)[k];if(s==null)s=L.de[k];if(s==null)s=k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s}
 
 /* =========================================================
@@ -2495,6 +2597,7 @@ function subscribeLib(){
       if(id==='practice'){const v=ch.type==='removed'?{}:(d.data()||{});if(ch.type!=='removed'&&(v.rev||0)<(Lib.px.rev||0))continue;Lib.px={list:v.list||[],rev:v.rev||0};pxRefresh();continue}
       if(id==='due'){const v=ch.type==='removed'?{}:(d.data()||{});if(ch.type!=='removed'&&(v.rev||0)<(Lib.due.rev||0))continue;Lib.due={list:v.list||[],done:v.done||{},rev:v.rev||0};continue}
       if(id.startsWith('lz_')){const dev=id.slice(3);const v=ch.type==='removed'?null:(d.data()||{});if(v)Lib.lz.set(dev,v);else Lib.lz.delete(dev);if(v&&dev===LZT.dev)lzAdopt(v);continue}
+      if(id==='qs'){const v=ch.type==='removed'?{}:(d.data()||{});if(ch.type!=='removed'&&(v.rev||0)<(Lib.qs.rev||0))continue;Lib.qs={list:v.list||[],rev:v.rev||0};try{qsPins()}catch(e){}continue}
       if(id==='spick'){const v=ch.type==='removed'?{}:(d.data()||{});if(ch.type!=='removed'&&(v.rev||0)<(Lib.spk.rev||0))continue;Lib.spk={sheets:v.sheets||[],cur:v.cur||null,rev:v.rev||0};if($('#spk'))spkRender();continue}
       if(id==='lib'){Lib.folders=ch.type==='removed'?[]:((d.data()||{}).folders||[]);continue}
       if(!id.startsWith('nb_'))continue;const nid=id.slice(3);
@@ -4931,6 +5034,12 @@ Object.assign(ICONS,{
    Jedes Update hängt OBEN einen Eintrag an: {v:<Zahl>,d:'JJJJ-MM-TT',items:[{ic,t:{de,en,fr,it},h:{de,en,fr,it}}]}
    t = Titel, h = so benutzt man es. Die Meldung erscheint einmal pro Gerät nach dem Update. */
 const NEWS=[
+ {v:42,d:'2026-12-03',items:[
+  {ic:'qs',t:{de:'Fragen sammeln',en:'Collect questions',fr:'Collecter tes questions',it:'Raccogli le domande'},
+   h:{de:'Beim Lernen verstehst du eine Stelle nicht? Wähl im Heft «…» › «Frage markieren» (oder drück die Taste ?), tippe auf die Stelle und schreib kurz auf, was unklar ist. Heftli setzt dort ein kleines «?» und merkt sich einen Ausschnitt der Seite. Auf der Startseite stehen deine offenen Fragen mit Fach und Seite, und auf der Abgabe-Karte siehst du, wie viele noch offen sind. Unter «Alle Fragen» nimmst du sie als PDF mit Ausschnitten oder als Text für eine Mail mit in die Übungsstunde. Dort trägst du die Antwort ein und hakst die Frage ab.',
+      en:'Stuck on a part while studying? In the notebook choose “…” › “Mark a question” (or press the ? key), tap the spot and briefly write what is unclear. Heftli places a small “?” there and keeps a snippet of the page. The start page lists your open questions with subject and page, and the deadline card shows how many are still open. Under “All questions” you take them to your exercise session as a PDF with snippets or as text for an email. There you add the answer and tick the question off.',
+      fr:'Un passage t’échappe pendant que tu étudies ? Dans le cahier, choisis « … » › « Marquer une question » (ou appuie sur la touche ?), touche l’endroit et écris brièvement ce qui n’est pas clair. Heftli y place un petit « ? » et garde un extrait de la page. La page d’accueil liste tes questions ouvertes avec matière et page, et la carte de rendu montre combien sont encore ouvertes. Sous « Toutes les questions », tu les emportes en séance d’exercices en PDF avec extraits ou en texte pour un e-mail. Là, tu ajoutes la réponse et tu coches la question.',
+      it:'Studiando non capisci un punto? Nel quaderno scegli «…» › «Segna una domanda» (o premi il tasto ?), tocca il punto e scrivi in breve cosa non è chiaro. Heftli ci mette un piccolo «?» e tiene un estratto della pagina. La pagina iniziale elenca le tue domande aperte con materia e pagina, e la scheda della consegna mostra quante sono ancora aperte. In «Tutte le domande» le porti all’esercitazione come PDF con estratti o come testo per un’e-mail. Lì aggiungi la risposta e spunti la domanda.'}}]},
  {v:41,d:'2026-12-03',items:[
   {ic:'pdfup',t:{de:'Neue PDF-Version, Notizen bleiben',en:'New PDF version, notes stay',fr:'Nouvelle version du PDF, notes conservées',it:'Nuova versione del PDF, note conservate'},
    h:{de:'Dein Prof lädt ein aktualisiertes Skript oder die Folien mit den neuen Wochen hoch? Zieh das neue PDF ins Heft oder wähl «…» › «Neue PDF-Version …». Heftli erkennt jede Seite am Text wieder (bei Scans am Bild): Deine Notizen bleiben auf der richtigen Seite, neue Seiten kommen an die passende Stelle und sind in der Seitenleiste mit «NEU» markiert. Seiten, die es nicht mehr gibt, bleiben mit deinen Notizen erhalten. Vorher zeigt dir Heftli, was gleich bleibt, was sich geändert hat und was neu ist. Importierst du in der Bibliothek ein PDF, das nach einer neuen Version aussieht, fragt Heftli nach. «Rückgängig» stellt alles wieder her.',
@@ -8675,6 +8784,219 @@ menu=function(a,items){
 const _ckCommands41=ckCommands;
 ckCommands=function(){const c=_ckCommands41();if(E.nb&&!$('#vEd').hidden&&E.nb.srcs&&E.nb.srcs.length)c.push({g:'cmd',ic:'pdfup',label:t('puT'),fn:()=>puPick(),kw:'pdf aktualisieren neue version update ersetzen replace skript folien slides nouvelle version aggiorna',b:0});return c};
 function puUsed(nb,k){let o=0;for(let q=0;q<k;q++)o+=nb.srcs[q].n;const e=o+nb.srcs[k].n;return nb.pages.some(p=>p.pdf!=null&&p.pdf>=o&&p.pdf<e)}
+/* ===== Version 42: Fragen sammeln ===== */
+/* Unklare Stellen im Heft mit einem «?» markieren, Frage dazuschreiben, auf der Startseite pro Fach sammeln
+   und für die Übungsstunde als PDF oder Text mitnehmen. Doc 'qs' {list:[{id,nb,pg,x,y,q,a,done,at,dn,img}],rev}. */
+Object.assign(ICONS,{dl:'<path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19.5h14"/>',qs:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.85.85c0 1.7-2.45 2.15-2.45 3.75"/><path d="M12 17.1v.2"/>'});
+Lib.qs={list:[],rev:0};
+const QS={place:false};
+const qsRef=()=>C.col.doc('qs');
+async function qsSave(){
+  const L=Lib.qs;L.rev=(L.rev||0)+1;
+  const op=L.list.filter(q=>!q.done),dn=L.list.filter(q=>q.done).sort((a,b)=>(b.dn||0)-(a.dn||0));
+  if(L.list.length>300)L.list=[...op,...dn.slice(0,Math.max(0,300-op.length))];
+  dn.slice(40).forEach(q=>{if(q.img)delete q.img});
+  try{await dbw(()=>qsRef().set({list:structuredClone(L.list),rev:L.rev}))}catch(e){toast(dbErr(e))}
+}
+const qsOf=nbId=>(Lib.qs.list||[]).filter(q=>q.nb===nbId);
+const qsOpenAll=()=>(Lib.qs.list||[]).filter(q=>!q.done&&Lib.nbs.has(q.nb));
+function qsSubj(q,X){try{if(typeof lzSubj==='function')return X?lzSubj(q.nb,X):lzSubj(q.nb)}catch(e){}const m=Lib.nbs.get(q.nb);return {k:'n:'+q.nb,name:(m&&m.title)||t('untitled')}}
+function qsWhere(q){const m=Lib.nbs.get(q.nb);let pn=-1;if(E.nb&&E.nb.id===q.nb)pn=E.nb.pages.findIndex(p=>p.id===q.pg);else if(m&&m.pages)pn=m.pages.findIndex(p=>p.id===q.pg);
+  return ((m&&m.title)||t('untitled'))+' · '+(pn>=0?t('qsPg',{n:pn+1}):t('qsGone'))}
+function qsLine(q,X){const w=qsWhere(q),S0=qsSubj(q,X),m=Lib.nbs.get(q.nb),tt=(m&&m.title)||t('untitled');return S0&&S0.name&&S0.name!==tt?S0.name+' · '+w:w}
+/* Ausschnitt rund um die Stelle aus den gezeichneten Ebenen der Seite */
+function qsCrop(pg,x,y){
+  try{const ps=E.ps.get(pg.id);if(!ps||!ps.bg||!ps.bg.width)return null;const k=ps.bg.width/pg.w;
+    const cw=Math.min(pg.w,300),ch=Math.min(pg.h,130);const sx=Math.max(0,Math.min(pg.w-cw,x-cw/2)),sy=Math.max(0,Math.min(pg.h-ch,y-ch*.45));
+    const W=280,H=Math.round(W*ch/cw);const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+    g.fillStyle=pg.paper==='dark'?'#22252b':'#fff';g.fillRect(0,0,W,H);
+    for(const cv of [ps.bg,ps.hl,ps.ink]){if(!cv||!cv.width)continue;const kk=cv.width/pg.w;g.globalCompositeOperation=cv===ps.hl?'multiply':'source-over';g.drawImage(cv,sx*kk,sy*kk,cw*kk,ch*kk,0,0,W,H)}
+    g.globalCompositeOperation='source-over';const px=(x-sx)/cw*W,py=(y-sy)/ch*H;
+    g.fillStyle='rgba(124,156,255,.95)';g.beginPath();g.arc(px,py,9,0,7);g.fill();g.fillStyle='#fff';g.font='bold 13px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('?',px,py+.5);
+    return c.toDataURL('image/jpeg',.6)}catch(e){console.warn(e);return null}
+}
+/* --- Markieren --- */
+function qsStart(){if(!E.nb||$('#vEd').hidden)return;QS.place=true;document.body.classList.add('qsplace');toast(t('qsTap'));const tb=$('.toast');
+  if(tb){const b=document.createElement('button');b.type='button';b.className='tact';b.textContent=t('cancel');b.onclick=()=>{tb.hidden=true;qsStop()};tb.append(b)}
+  clearTimeout(toastT);toastT=setTimeout(()=>{const tb=$('.toast');if(tb)tb.hidden=true},9000)}
+function qsStop(){QS.place=false;document.body.classList.remove('qsplace')}
+document.addEventListener('pointerdown',e=>{
+  if(!QS.place)return;const w=e.target.closest&&e.target.closest('#pages .page');
+  if(!w){if(!e.target.closest('.toast'))qsStop();return}
+  e.preventDefault();e.stopImmediatePropagation();
+  const pg=pageOf(w.dataset.pid);if(!pg)return;const r=w.getBoundingClientRect();
+  const x=r1((e.clientX-r.left)/r.width*pg.w),y=r1((e.clientY-r.top)/r.height*pg.h);qsStop();const tb=$('.toast');if(tb)tb.hidden=true;
+  setTimeout(()=>qsNew(pg,x,y),0);
+},true);
+document.addEventListener('keydown',e=>{
+  if(QS.place&&e.key==='Escape'){qsStop();const tb=$('.toast');if(tb)tb.hidden=true;return}
+  if(e.key==='?'&&!e.metaKey&&!e.ctrlKey&&E.nb&&!$('#vEd').hidden&&!$('.dlg')&&!e.target.closest('input,textarea,[contenteditable],.tx')){e.preventDefault();qsStart()}
+});
+async function qsNew(pg,x,y){
+  const nb=E.nb;if(!nb)return;const q={id:uid(),nb:nb.id,pg:pg.id,x,y,q:'',a:'',done:false,at:Date.now(),img:qsCrop(pg,x,y)};
+  if(!await qsEdit(q,true))return;Lib.qs.list.push(q);await qsSave();qsPins();toast(t('qsAdded'));
+}
+/* Frage bearbeiten; gibt true zurück, wenn gespeichert */
+async function qsEdit(q,isNew){
+  let del=false;
+  const html=`<h2 class="fxh">${icon('qs')}<span>${esc(t(isNew?'qsNewT':'qsT1'))}</span></h2>
+    ${q.img?`<img class="qsimg" src="${esc(q.img)}" alt="">`:''}${isNew?'':`<p class="small muted qswhere">${esc(qsWhere(q))}</p>`}
+    <label class="field"><span class="lab">${esc(t('qsQ'))}</span><textarea name="q" rows="3" placeholder="${esc(t('qsQPh'))}">${esc(q.q||'')}</textarea></label>
+    ${isNew?'':`<label class="field"><span class="lab">${esc(t('qsA'))}</span><textarea name="a" rows="2" placeholder="${esc(t('qsAPh'))}">${esc(q.a||'')}</textarea></label>
+      <label class="qsdone"><input type="checkbox" name="done"${q.done?' checked':''}><span>${esc(t('qsDone'))}</span></label>`}`;
+  const f=await dialog(html,{okLabel:t(isNew?'qsSaveNew':'save'),onOpen:f=>{f.classList.add('qsdlg');
+    if(!isNew){const b=document.createElement('button');b.type='button';b.className='ghost qsdel';b.innerHTML=icon('trash')+'<span>'+esc(t('qsDel'))+'</span>';b.onclick=()=>{del=true;f.querySelector('[data-x]')?.click()};f.querySelector('.acts').prepend(b)}
+    setTimeout(()=>f.q&&f.q.focus(),60)}});
+  if(del){Lib.qs.list=Lib.qs.list.filter(x=>x.id!==q.id);await qsSave();qsPins();qsRefresh();toast(t('qsDeleted'));return false}
+  if(!f)return false;
+  q.q=String(f.q.value||'').trim().slice(0,600);
+  if(!isNew){q.a=String(f.a.value||'').trim().slice(0,1200);const d=!!f.done.checked;if(d!==!!q.done){q.done=d;q.dn=d?Date.now():0}}
+  return true;
+}
+async function qsOpen(id){const q0=(Lib.qs.list||[]).find(x=>x.id===id);if(!q0)return;const q={...q0};if(!await qsEdit(q,false))return;
+  const cur=(Lib.qs.list||[]).find(x=>x.id===id);if(!cur)return;const nx={q:q.q,a:q.a,done:!!q.done,dn:q.dn||0};
+  if(cur.q===nx.q&&(cur.a||'')===nx.a&&!!cur.done===nx.done)return;Object.assign(cur,nx);await qsSave();qsPins();qsRefresh()}
+async function qsToggle(id){const q=(Lib.qs.list||[]).find(x=>x.id===id);if(!q)return;q.done=!q.done;q.dn=q.done?Date.now():0;await qsSave();qsPins();qsRefresh()}
+/* --- «?» auf den Seiten --- */
+function qsPins(){
+  $$('#pages .qpin').forEach(x=>x.remove());if(!E.nb||$('#vEd').hidden)return;try{qsThumbs()}catch(e){}
+  for(const q of qsOf(E.nb.id)){const ps=E.ps.get(q.pg),pg=pageOf(q.pg);if(!ps||!pg)continue;
+    const b=document.createElement('button');b.type='button';b.className='qpin'+(q.done?' done':'');b.dataset.q=q.id;b.style.left=(q.x/pg.w*100)+'%';b.style.top=(q.y/pg.h*100)+'%';
+    b.title=q.q||t('qsT1');b.setAttribute('aria-label',t('qsT1')+(q.q?': '+q.q:''));b.innerHTML=q.done?icon('check'):'<b>?</b>';
+    b.addEventListener('pointerdown',e=>e.stopPropagation());b.onclick=e=>{e.stopPropagation();qsOpen(q.id)};ps.wrap.append(b)}
+}
+const _buildPages42=buildPages;
+buildPages=function(...a){const r=_buildPages42.apply(this,a);try{qsPins()}catch(e){}return r};
+async function qsGo(q){
+  if(!E.nb||E.nb.id!==q.nb||$('#vEd').hidden){await openNb(q.nb);await new Promise(r=>setTimeout(r,250))}
+  if(!E.nb||E.nb.id!==q.nb)return;const i=E.nb.pages.findIndex(p=>p.id===q.pg);if(i<0){toast(t('qsGone'));return}
+  const pg=E.nb.pages[i];const w=E.ps.get(pg.id).wrap;const d=$('#desk');d.scrollTo({top:Math.max(0,w.offsetTop+q.y/pg.h*w.offsetHeight-d.clientHeight*.4),behavior:'auto'});
+  setTimeout(()=>{const p=$(`#pages .qpin[data-q="${q.id}"]`);if(p){p.classList.remove('flash');void p.offsetWidth;p.classList.add('flash')}},120);
+}
+/* --- Startseite --- */
+function qsCard(q){
+  const el=document.createElement('div');el.className='xcard qscard';el.tabIndex=0;el.setAttribute('role','button');
+  el.innerHTML=`${q.img?`<img src="${esc(q.img)}" alt="">`:`<span class="qsph">${icon('qs')}</span>`}<div class="xmeta"><b>${esc(q.q||t('qsEmptyQ'))}</b><small>${esc(qsLine(q))}</small></div>
+    <button type="button" class="ghost qsck" title="${esc(t('qsDone'))}" aria-label="${esc(t('qsDone'))}">${icon('check')}</button>`;
+  el.onclick=e=>{if(e.target.closest('.qsck'))return;qsGo(q)};el.onkeydown=e=>{if(e.key==='Enter')qsGo(q)};
+  el.querySelector('.qsck').onclick=e=>{e.stopPropagation();qsToggle(q.id).then(()=>{toast(t('qsDoneT'));const tb=$('.toast');if(tb){const u=document.createElement('button');u.type='button';u.className='tact';u.textContent=t('duUndo');u.onclick=()=>{tb.hidden=true;qsToggle(q.id)};tb.append(u);clearTimeout(toastT);toastT=setTimeout(()=>tb.hidden=true,5000)}})};
+  return el;
+}
+function qsSection(){
+  const open=qsOpenAll();if(!open.length)return null;
+  const h=document.createElement('div');h.className='qshead';h.innerHTML=`<h3>${esc(t('qsOpenH'))} <span class="qscnt">${open.length}</span></h3><button type="button" class="ghost xadd qsall">${icon('qs')}<span>${esc(t('qsAll'))}</span></button>`;
+  h.querySelector('.qsall').onclick=()=>qsList();
+  const g=document.createElement('div');g.className='qsgrid';
+  open.sort((a,b)=>b.at-a.at).slice(0,6).forEach(q=>g.append(qsCard(q)));
+  if(open.length>6){const m=document.createElement('button');m.type='button';m.className='ghost qsmore';m.textContent=t('qsMore',{n:open.length-6});m.onclick=()=>qsList();g.append(m)}
+  return [h,g];
+}
+const _homeHead42=homeHead;
+homeHead=function(all){const w=_homeHead42(all);try{
+  const sec=qsSection();if(sec){const c=w.querySelector('.cont'),lz=w.querySelector('.lzcard');if(c)c.after(...sec);else if(lz){const h=lz.previousElementSibling;(h&&h.tagName==='H3'?h:lz).before(...sec)}else w.append(...sec)}
+}catch(e){console.warn(e)}return w};
+/* offene Fragen auf der Abgabe-Karte des Fachs */
+if(typeof duCard==='function'){const _duCard42=duCard;duCard=function(s,now){const el=_duCard42(s,now);try{
+  const n=qsOpenAll().filter(q=>duOf(q.nb).some(c=>c.id===s.c.id)).length;const bb=el.querySelector('.xmeta b');
+  if(n&&bb){const ch=document.createElement('span');ch.className='qschip';const lbl=t(n===1?'qsOpenC1':'qsOpenC',{n});ch.title=lbl;ch.setAttribute('aria-label',lbl);ch.innerHTML=icon('qs')+'<span>'+n+'</span>';bb.append(ch)}
+}catch(e){}return el}}
+function qsRefresh(){if(!$('#vLib').hidden)renderLib();const L=$('.qslist');if(L&&L._paint)L._paint()}
+/* --- Liste aller Fragen, PDF und Text --- */
+async function qsList(pre){
+  let tab='open',sub=pre||'';
+  const html=`<h2 class="fxh">${icon('qs')}<span>${esc(t('qsT'))}</span></h2><p class="small muted qshint">${esc(t('qsHint'))}</p>
+    <div class="qstabs"><div class="seg"><button type="button" data-t="open"></button><button type="button" data-t="done"></button></div><select class="qssub" aria-label="${esc(t('qsSub'))}"></select></div>
+    <div class="qslist"></div>`;
+  await dialog(html,{okLabel:t('close'),noCancel:true,onOpen:f=>{f.classList.add('qsdlgl');
+    const acts=f.querySelector('.acts');const pdf=document.createElement('button');pdf.type='button';pdf.className='qspdf';pdf.innerHTML=icon('dl')+'<span>'+esc(t('qsPdf'))+'</span>';
+    const cp=document.createElement('button');cp.type='button';cp.className='qscopy';cp.textContent=t('qsCopy');acts.prepend(pdf,cp);
+    const L=f.querySelector('.qslist'),sel=f.querySelector('.qssub');
+    let X=null;const sj=q=>qsSubj(q,X);
+    const cur=()=>(Lib.qs.list||[]).filter(q=>Lib.nbs.has(q.nb)&&(tab==='done'?q.done:!q.done)&&(!sub||sj(q).k===sub)).sort((a,b)=>tab==='done'?(b.dn||0)-(a.dn||0):a.at-b.at);
+    const paint=()=>{X=typeof lzCtx==='function'?lzCtx():null;
+      const all=(Lib.qs.list||[]).filter(q=>Lib.nbs.has(q.nb));const subs=new Map();all.forEach(q=>{const S0=sj(q);if(!subs.has(S0.k))subs.set(S0.k,S0.name)});
+      if(sub&&!subs.has(sub))sub='';
+      sel.innerHTML=`<option value="">${esc(t('qsAllSub'))}</option>`+[...subs].map(([k,n])=>`<option value="${esc(k)}"${k===sub?' selected':''}>${esc(n)}</option>`).join('');
+      const no=all.filter(q=>!q.done&&(!sub||sj(q).k===sub)).length,nd=all.filter(q=>q.done&&(!sub||sj(q).k===sub)).length;
+      f.querySelector('[data-t=open]').textContent=t('qsOpenN',{n:no});f.querySelector('[data-t=done]').textContent=t('qsDoneN',{n:nd});
+      f.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+      const list=cur();pdf.disabled=cp.disabled=!list.length;
+      L.innerHTML=list.length?'':`<p class="small muted qsnone">${esc(t(tab==='done'?'qsNoneD':'qsNone'))}</p>`;
+      list.forEach(q=>{const r=document.createElement('div');r.className='qsrow'+(q.done?' done':'');
+        r.innerHTML=`${q.img?`<img src="${esc(q.img)}" alt="">`:`<span class="qsph">${icon('qs')}</span>`}<div><b>${esc(q.q||t('qsEmptyQ'))}</b>${q.a?`<p>${esc(q.a)}</p>`:''}<small>${esc(qsLine(q,X))}</small></div>
+          <span class="qsacts"><button type="button" class="ghost" data-a="go" title="${esc(t('qsGo'))}" aria-label="${esc(t('qsGo'))}">${icon('ext')}</button><button type="button" class="ghost" data-a="tg" title="${esc(t(q.done?'qsReopen':'qsDone'))}" aria-label="${esc(t(q.done?'qsReopen':'qsDone'))}">${icon(q.done?'undo':'check')}</button><button type="button" class="ghost" data-a="ed" title="${esc(t('qsEdit'))}" aria-label="${esc(t('qsEdit'))}">${icon('pen')}</button></span>`;
+        r.querySelector('[data-a=go]').onclick=()=>{f.querySelector('.acts [type=submit]').click();setTimeout(()=>qsGo(q),80)};
+        r.querySelector('[data-a=tg]').onclick=async()=>{await qsToggle(q.id);paint()};
+        r.querySelector('[data-a=ed]').onclick=async()=>{await qsOpen(q.id)};
+        L.append(r)});
+    };
+    L._paint=paint;
+    f.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;paint()});sel.onchange=()=>{sub=sel.value;paint()};
+    pdf.onclick=async()=>{const list=cur();if(!list.length)return;toast(t('preparing'));try{const nm=sub?(sel.selectedOptions[0]||{}).textContent:'';
+      const bytes=await qsPdf(list,nm);await download(bytes,safeName(t('qsPdfFile')+(nm?' '+nm:''))+'.pdf')}catch(e){console.error(e);toast(String(e.message||e))}};
+    cp.onclick=async()=>{const list=cur();const nm=sub?(sel.selectedOptions[0]||{}).textContent:'';
+      const txt=t('qsPdfT')+(nm?' · '+nm:'')+'\n\n'+list.map((q,i)=>`${i+1}. ${q.q||t('qsEmptyQ')}\n   ${qsLine(q,X)}${q.a?'\n   '+t('qsA')+': '+q.a:''}`).join('\n\n');
+      try{await navigator.clipboard.writeText(txt);toast(t('qsCopied'))}catch(e){toast(t('qsCopyErr'))}};
+    paint()}});
+  if(!$('#vLib').hidden)renderLib();
+}
+/* PDF für die Übungsstunde: Ausschnitt, Frage, Stelle. Text ausserhalb von Latin-1 (z. B. ∇, α, ∫) wird als Bild gesetzt. */
+async function qsPdf(list,sub){
+  const {PDFDocument,StandardFonts,rgb}=PDFLib;
+  const doc=await PDFDocument.create();const F=await doc.embedFont(StandardFonts.Helvetica),B=await doc.embedFont(StandardFonts.HelveticaBold);
+  const PW=595,PH=842,M=48,gray=rgb(.42,.45,.5),ink=rgb(.1,.11,.14),acc=rgb(.25,.38,.86),rule=rgb(.88,.89,.92);
+  const cx=document.createElement('canvas').getContext('2d'),fam='Helvetica,Arial,sans-serif';
+  const lay=(s,w,size,bold)=>{s=String(s);const uni=latin(s)!==s,font=bold?B:F;
+    const m=uni?(x=>{cx.font=(bold?'bold ':'')+size+'px '+fam;return cx.measureText(x).width}):(x=>font.widthOfTextAtSize(x,size));
+    const L=[];for(const para of s.split('\n')){let ln='';for(const wd of para.split(/\s+/)){if(!wd)continue;const tt=ln?ln+' '+wd:wd;if(m(tt)>w&&ln){L.push(ln);ln=wd}else ln=tt}L.push(ln)}
+    return {L,uni,size,bold,font,lh:Math.round(size*1.36),w}};
+  const hOf=b=>b.L.length*b.lh;
+  const draw=async(pg,b,x,y,color,css)=>{
+    if(!b.uni){let yy=y-b.size;for(const l of b.L){pg.drawText(l,{x,y:yy,size:b.size,font:b.font,color});yy-=b.lh}return}
+    const k=3,c=document.createElement('canvas');c.width=Math.ceil(b.w*k);c.height=Math.ceil((hOf(b)+b.size*.4)*k);const g=c.getContext('2d');g.scale(k,k);
+    g.font=(b.bold?'bold ':'')+b.size+'px '+fam;g.fillStyle=css;b.L.forEach((l,i)=>g.fillText(l,0,b.size+i*b.lh));
+    const bytes=await new Promise(r=>c.toBlob(bl=>bl.arrayBuffer().then(r),'image/png'));const im=await doc.embedPng(bytes);
+    pg.drawImage(im,{x,y:y-c.height/k,width:c.width/k,height:c.height/k})};
+  let pg=doc.addPage([PW,PH]),y=PH-M;
+  const T=lay(t('qsPdfT'),PW-2*M,20,true);await draw(pg,T,M,y,ink,'#1a1c24');y-=hOf(T)+4;
+  const D=new Date().toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const S0=lay([sub,D,t(list.length===1?'qsN1':'qsN',{n:list.length})].filter(Boolean).join(' · '),PW-2*M,10.5,false);await draw(pg,S0,M,y,gray,'#6b7280');y-=hOf(S0)+24;
+  for(let i=0;i<list.length;i++){const q=list[i];let im=null,iw=0,ih=0;
+    if(q.img){try{im=await doc.embedJpg(unb64(q.img.split(',')[1]));iw=196;ih=im.height*iw/im.width}catch(e){im=null}}
+    const tx=M+24+(im?iw+16:0),tw=PW-M-tx;
+    const Q=lay(q.q||t('qsEmptyQ'),tw,12,true),A=q.a?lay(t('qsA')+': '+q.a,tw,10.5,false):null,W=lay(qsLine(q),tw,9.5,false);
+    const th=hOf(Q)+(A?6+hOf(A):0)+5+hOf(W);const h=Math.max(ih,th)+28;
+    if(y-h<M&&y<PH-M-1){pg=doc.addPage([PW,PH]);y=PH-M}
+    pg.drawText(String(i+1)+'.',{x:M,y:y-12,size:12,font:B,color:acc});
+    if(im){pg.drawImage(im,{x:M+24,y:y-ih,width:iw,height:ih});pg.drawRectangle({x:M+24,y:y-ih,width:iw,height:ih,borderColor:rule,borderWidth:.7})}
+    let yy=y;await draw(pg,Q,tx,yy,ink,'#1a1c24');yy-=hOf(Q);
+    if(A){yy-=6;await draw(pg,A,tx,yy,ink,'#1a1c24');yy-=hOf(A)}
+    yy-=5;await draw(pg,W,tx,yy,gray,'#6b7280');
+    y-=h;if(i<list.length-1)pg.drawLine({start:{x:M,y:y+14},end:{x:PW-M,y:y+14},thickness:.6,color:rule});
+  }
+  const all=doc.getPages();if(all.length>1)all.forEach((p,i)=>{const s=(i+1)+' / '+all.length;p.drawText(s,{x:PW-M-F.widthOfTextAtSize(s,9),y:24,size:9,font:F,color:gray})});
+  doc.setTitle(latin(t('qsPdfT')+(sub?' · '+sub:'')));
+  return await doc.save();
+}
+/* --- Menü, ⌘K, Editor schliessen --- */
+const _menu42=menu;
+menu=function(a,items){
+  const i=(items||[]).findIndex(x=>x&&x!=='-'&&x.label===t('photoPage'));
+  if(i>=0&&E.nb&&!$('#vEd').hidden&&!_hfMenuId){const n=qsOf(E.nb.id).filter(q=>!q.done).length;
+    items=[...items.slice(0,i+1),{label:t('qsMark'),fn:()=>qsStart()},...(qsOf(E.nb.id).length?[{label:t('qsInNb',{n}),fn:()=>qsList(qsSubj({nb:E.nb.id}).k)}]:[]),...items.slice(i+1)]}
+  return _menu42(a,items);
+};
+const _ckCommands42=ckCommands;
+ckCommands=function(){const c=_ckCommands42();
+  c.push({g:'cmd',ic:'qs',label:t('qsT'),fn:()=>qsList(),kw:'fragen frage übungsstunde unklar questions question tutorial questions domande',b:1});
+  if(E.nb&&!$('#vEd').hidden)c.push({g:'cmd',ic:'qs',label:t('qsMark'),fn:()=>qsStart(),kw:'frage markieren unklar fragezeichen question mark ask',b:0});
+  return c};
+const _buildThumbs42=buildThumbs;
+buildThumbs=function(...a){const r=_buildThumbs42.apply(this,a);try{qsThumbs()}catch(e){}return r};
+function qsThumbs(){if(!E.nb)return;const open=new Set(qsOf(E.nb.id).filter(q=>!q.done).map(q=>q.pg));
+  $$('#thumbs .th').forEach(b=>{let i=b.querySelector('.qsth');if(open.has(b.dataset.pid)){if(!i){i=document.createElement('i');i.className='qsth';i.textContent='?';b.append(i)}}else if(i)i.remove()})}
+const _closeEditor42=closeEditor;
+closeEditor=function(...a){qsStop();return _closeEditor42.apply(this,a)};
 (async()=>{
   applyTheme();applyI18n();renderLib();nightApply();holoBoot();
   await initCloud();
