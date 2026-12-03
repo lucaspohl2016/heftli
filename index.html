@@ -1309,6 +1309,59 @@ html.holo #abBar .abnum{font-family:var(--f-mono)}
 @media (max-width:640px){#abBar{bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:7px;gap:6px;border-radius:16px}#abBar .abttl{display:none}
   body.abon .toast{bottom:calc(118px + env(safe-area-inset-bottom,0px))!important}
   #abBar .abseg{order:-1;flex:1 1 100%;display:flex}#abBar .abseg button{flex:1 1 0;padding:6px 6px}#abBar .abhintb{max-width:none;flex:1 1 100%;text-align:center}#abBar .abstat:has(.abhintb){flex:1 1 100%;justify-content:center}}
+
+/* V45 Noten */
+.hgreet .xadd+.gradd{margin-left:0}
+.hgreet .gradd em{font-style:normal;font-weight:600;color:var(--accent);margin-left:5px;font-variant-numeric:tabular-nums}
+.grask{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;margin:2px 0 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.grask .gri{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);flex:none}
+.grask .gri svg{width:21px;height:21px}
+.grask .grt{display:grid;gap:2px;flex:1 1 180px;min-width:0}
+.grask .grt b{font-size:15px;font-weight:600}
+.grask .grt small{font-size:12.5px;color:var(--muted)}
+.grask .grin{display:flex;gap:6px}
+.grask input{width:74px;font:inherit;font-size:14px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-align:center;font-variant-numeric:tabular-nums}
+.grask input.grk{width:62px}
+.grask input.bad{border-color:#e5484d;box-shadow:0 0 0 2px color-mix(in srgb,#e5484d 25%,transparent)}
+.grask .grlater{width:34px;height:34px;min-width:0;padding:0;display:grid;place-items:center}
+.grask .grlater svg{width:16px;height:16px}
+.grdlg{width:660px;max-width:min(660px,96vw)!important}
+.grsum{display:grid;gap:8px}
+.grbig{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:16px;align-items:center;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
+.grbig>b{grid-row:1/3;font-size:38px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
+.grbig>span{display:flex;flex-wrap:wrap;gap:2px 12px}.grbig small{font-size:12.5px;color:var(--muted)}
+.grbig .grsc{grid-column:2}
+.grsc{position:relative;display:block;height:6px;border-radius:3px;margin-top:8px;background:linear-gradient(90deg,color-mix(in srgb,#e5484d 32%,transparent) 0 60%,color-mix(in srgb,#2f9e6a 36%,transparent) 60% 100%)}
+.grsc .grpass{position:absolute;left:60%;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--ink);opacity:.45;border-radius:1px}
+.grsc .grdot{position:absolute;top:50%;width:13px;height:13px;border-radius:50%;background:var(--accent);border:2px solid var(--surface);transform:translate(-50%,-50%);box-shadow:0 1px 3px rgba(0,0,0,.28)}
+.grblk{display:grid;grid-template-columns:minmax(0,1fr) 130px 56px;column-gap:14px;align-items:center;padding:10px 14px;border-radius:12px;border:1px solid var(--line)}
+.grblk .grbn{display:grid;gap:1px;font-weight:600;font-size:14px}.grblk .grbn small{font-weight:400;font-size:12px;color:var(--muted)}
+.grblk>b{text-align:right;font-size:19px;font-variant-numeric:tabular-nums}
+.grblk .grsc{margin-top:0}
+.grblk .grst{grid-column:1/-1;font-size:12.5px;color:var(--muted);margin-top:5px}
+.grblk.ok{border-color:color-mix(in srgb,#2f9e6a 50%,var(--line))}.grblk.ok .grst{color:#2f9e6a;font-weight:600}
+.grblk.bad{border-color:color-mix(in srgb,#e5484d 50%,var(--line))}.grblk.bad .grst{color:#e5484d;font-weight:600}
+.grtg{margin:2px 0 0;color:var(--ink)}
+.grwarn{margin:0}
+.grhead,.grrow{display:grid;grid-template-columns:minmax(0,1fr) 64px 78px 138px 34px;gap:8px;align-items:center}
+.grhead{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin:8px 0 -4px;padding:0 4px}
+.grlist{display:grid;gap:6px;max-height:min(38vh,340px);overflow:auto;padding:2px}
+.grrow input,.grrow select{min-width:0;width:100%;font:inherit;font-size:14px;padding:7px 9px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-sizing:border-box}
+.grrow input[data-k=kp],.grrow input[data-k=g]{text-align:center;font-variant-numeric:tabular-nums}
+.grrow.low input[data-k=g]{color:#e5484d;border-color:color-mix(in srgb,#e5484d 50%,var(--line))}
+.grrow [data-del]{width:34px;height:34px;min-width:0;padding:0;display:grid;place-items:center}
+.grrow [data-del] svg{width:16px;height:16px}
+.grbtns{flex-wrap:wrap;align-items:center;gap:8px}
+.grtgl{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.grtgl input{width:70px;text-align:center;font:inherit;font-size:14px;padding:7px 8px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.grhint{margin:0;line-height:1.45}
+@media (max-width:560px){.hgreet .xadd,.hgreet .xadd+.gradd{margin-left:-10px}.grhead{display:none}.grrow{grid-template-columns:minmax(0,1fr) 54px 64px 34px;row-gap:6px;padding-bottom:6px;border-bottom:1px solid var(--line)}.grrow select{grid-column:1/4}
+  .grblk{grid-template-columns:minmax(0,1fr) 56px}.grblk .grsc{grid-column:1/-1;grid-row:2;margin-top:6px}.grblk .grst{grid-row:3}.grtgl{margin-left:0}.grbig>b{font-size:32px}.grask .grin{flex:1 1 auto}.grask input{flex:1 1 0}}
+html.holo .grask,html.holo .grblk,html.holo .grbig{background:var(--glass)!important;backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border-color:var(--rim)!important}
+html.holo .grbig{background:color-mix(in srgb,var(--accent) 7%,var(--glass))!important}
+html.holo .grblk.ok{border-color:color-mix(in srgb,#2f9e6a 50%,var(--rim))!important}html.holo .grblk.bad{border-color:color-mix(in srgb,#e5484d 50%,var(--rim))!important}
+html.holo .grask input,html.holo .grrow input,html.holo .grrow select,html.holo .grtgl input{background:var(--glass2);border-color:var(--rim)}
+html.holo .grbig>b,html.holo .grblk>b,html.holo .hgreet .gradd em{font-family:var(--f-mono)}
 </style>
 </head>
 <body data-layout="classic">
@@ -2323,6 +2376,30 @@ Object.assign(L.it,{abT:'Autoverifica',abMenu:'Autoverifica …',abHl:'Evidenzia
  abResult:'{k} su {m} sapute',abAgain:'Ancora: {n} non sapute',abAgainAll:'Ancora tutte',abOldT:'L’ultima volta {n} non sapute',abOnlyB:'solo queste',abNoMore:'Tutto scoperto',abNoX:'Nessun punto segnato come non saputo',abSheetReset:'Riporta su tutti i fogli',abSheetOpen:'Togli tutti i fogli',abAll:'Scopri tutto',abCoverAll:'Ricopri tutto',abEvery:'Di nuovo tutti gli spazi',abOnly:'Solo non sapute ({n})',
  abCardsX:'Non sapute come flashcard ({n})',abCardsAll:'Tutte come flashcard ({n})',abReset:'Cancella i risultati di questo quaderno',abResetDone:'Risultati cancellati',abSheetHint:'Tocca per scoprire la riga successiva',abSheetCornell:'Leggi la parola chiave, poi tocca',abGrip:'Trascina il foglio',abGripX:'Trascina la colonna',abReveal:'Scopri',abShown:'Scoperto',abNot:'Non lo sapevo',
  abCardsBusy:'Creo le flashcard …',abNoCards:'Niente per le flashcard',abDeckT:'Autoverifica: {t}',abDeckDone:'{n} flashcard create',abDeckDone1:'1 flashcard creata',abOpenDeck:'Apri',abSheetCmd:'Foglio copri',abColCmd:'Nascondi un colore (pellicola rossa)',abHlT:'Verificati sui passaggi evidenziati'});
+Object.assign(L.de,{grT:'Noten',grG:'Note',grKP:'KP',grSubj:'Fach',grOpen:'offen',grBlkL:'Block',grNoBlk:'kein Block',grBlk:'Block {n}',grAdd:'Fach hinzufügen',grFromEx:'Prüfungen übernehmen ({n})',grTarget:'Ziel-Ø',
+ grHint:'ETH-Noten gehen von 1 bis 6 in Viertelschritten, ab 4 ist bestanden. Der Schnitt ist nach Kreditpunkten (KP) gewichtet. Bei Blockprüfungen wie der Basisprüfung zählt der Schnitt des ganzen Blocks: ab 4.00 ist er bestanden, auch wenn einzelne Noten darunter liegen.',
+ grNone:'Noch keine Noten.',grAvgL:'Schnitt, nach KP gewichtet',grKpL:'{k} KP benotet · {p} KP bestanden',grBlkKp:'{n} Fächer · {k} KP',grPass:'bestanden',grFail:'nicht bestanden, Schnitt unter 4.00',grSafe:'sicher bestanden, egal wie die offenen Fächer laufen',grLost:'4.00 ist nicht mehr erreichbar',
+ grNeedB:'Für 4.00 brauchst du in den offenen Fächern ({n}) Ø {g}',grTgDone:'Alle Noten da: Ø {a}, Ziel {t}',grTgSafe:'Ziel-Ø {t} ist sicher',grTgLost:'Ziel-Ø {t} ist nicht mehr erreichbar',grTgNeed:'Für Ø {t} brauchst du in den offenen Fächern Ø {g}',grNoKp:'Bei manchen Fächern fehlen die KP. Sie zählen dann einfach.',
+ grAskT:'Wie lief {n}?',grAskS:'Prüfung am {d} · Note eintragen',grSave1:'Eintragen',grLater:'Nicht eintragen',grSaved:'Note {g} eingetragen · Schnitt {a}'});
+Object.assign(L.en,{grT:'Grades',grG:'Grade',grKP:'ECTS',grSubj:'Course',grOpen:'open',grBlkL:'Block',grNoBlk:'no block',grBlk:'Block {n}',grAdd:'Add course',grFromEx:'Take over exams ({n})',grTarget:'Target Ø',
+ grHint:'ETH grades go from 1 to 6 in quarter steps, 4 is a pass. The average is weighted by credits (ECTS). For block exams such as the first-year exam (Basisprüfung) the average of the whole block counts: from 4.00 it is passed, even if single grades are lower.',
+ grNone:'No grades yet.',grAvgL:'Average, weighted by ECTS',grKpL:'{k} ECTS graded · {p} ECTS passed',grBlkKp:'{n} courses · {k} ECTS',grPass:'passed',grFail:'not passed, average below 4.00',grSafe:'safely passed, whatever happens in the open courses',grLost:'4.00 can no longer be reached',
+ grNeedB:'For 4.00 you need Ø {g} in the open courses ({n})',grTgDone:'All grades in: Ø {a}, target {t}',grTgSafe:'Target Ø {t} is safe',grTgLost:'Target Ø {t} can no longer be reached',grTgNeed:'For Ø {t} you need Ø {g} in the open courses',grNoKp:'Some courses have no ECTS. They count once.',
+ grAskT:'How did {n} go?',grAskS:'Exam on {d} · add your grade',grSave1:'Add',grLater:'Don’t add',grSaved:'Grade {g} added · average {a}'});
+Object.assign(L.fr,{grT:'Notes',grG:'Note',grKP:'ECTS',grSubj:'Matière',grOpen:'ouverte',grBlkL:'Bloc',grNoBlk:'aucun bloc',grBlk:'Bloc {n}',grAdd:'Ajouter une matière',grFromEx:'Reprendre les examens ({n})',grTarget:'Moyenne visée',
+ grHint:'Les notes de l’ETH vont de 1 à 6 par quarts de point, 4 est suffisant. La moyenne est pondérée par les crédits (ECTS). Pour les examens en bloc comme l’examen propédeutique (Basisprüfung), c’est la moyenne du bloc entier qui compte : dès 4.00 il est réussi, même si certaines notes sont plus basses.',
+ grNone:'Pas encore de notes.',grAvgL:'Moyenne pondérée par ECTS',grKpL:'{k} ECTS notés · {p} ECTS réussis',grBlkKp:'{n} matières · {k} ECTS',grPass:'réussi',grFail:'échoué, moyenne sous 4.00',grSafe:'réussi de toute façon, quoi qu’il arrive dans les matières ouvertes',grLost:'4.00 n’est plus atteignable',
+ grNeedB:'Pour 4.00, il te faut une moyenne de {g} dans les matières ouvertes ({n})',grTgDone:'Toutes les notes sont là : moyenne {a}, objectif {t}',grTgSafe:'L’objectif {t} est assuré',grTgLost:'L’objectif {t} n’est plus atteignable',grTgNeed:'Pour une moyenne de {t}, il te faut {g} dans les matières ouvertes',grNoKp:'Certaines matières n’ont pas d’ECTS. Elles comptent une fois.',
+ grAskT:'Comment s’est passé {n} ?',grAskS:'Examen du {d} · inscrire la note',grSave1:'Inscrire',grLater:'Ne pas inscrire',grSaved:'Note {g} inscrite · moyenne {a}'});
+Object.assign(L.it,{grT:'Voti',grG:'Voto',grKP:'ECTS',grSubj:'Materia',grOpen:'aperto',grBlkL:'Blocco',grNoBlk:'nessun blocco',grBlk:'Blocco {n}',grAdd:'Aggiungi materia',grFromEx:'Riprendi gli esami ({n})',grTarget:'Media obiettivo',
+ grHint:'I voti dell’ETH vanno da 1 a 6 in quarti di punto, 4 è sufficiente. La media è ponderata con i crediti (ECTS). Per gli esami a blocchi come l’esame propedeutico (Basisprüfung) conta la media dell’intero blocco: da 4.00 è superato, anche se singoli voti sono più bassi.',
+ grNone:'Ancora nessun voto.',grAvgL:'Media ponderata per ECTS',grKpL:'{k} ECTS valutati · {p} ECTS superati',grBlkKp:'{n} materie · {k} ECTS',grPass:'superato',grFail:'non superato, media sotto 4.00',grSafe:'superato comunque, qualunque cosa succeda nelle materie aperte',grLost:'4.00 non è più raggiungibile',
+ grNeedB:'Per 4.00 ti serve una media di {g} nelle materie aperte ({n})',grTgDone:'Tutti i voti ci sono: media {a}, obiettivo {t}',grTgSafe:'L’obiettivo {t} è sicuro',grTgLost:'L’obiettivo {t} non è più raggiungibile',grTgNeed:'Per una media di {t} ti serve {g} nelle materie aperte',grNoKp:'Alcune materie non hanno ECTS. Contano una volta.',
+ grAskT:'Com’è andato {n}?',grAskS:'Esame del {d} · inserisci il voto',grSave1:'Inserisci',grLater:'Non inserire',grSaved:'Voto {g} inserito · media {a}'});
+Object.assign(L.de,{grBP:'Basisprüfung'});
+Object.assign(L.en,{grBP:'First-year exam'});
+Object.assign(L.fr,{grBP:'Propédeutique'});
+Object.assign(L.it,{grBP:'Propedeutico'});
 function t(k,v){let s=(L[S.lang]||L.de)[k];if(s==null)s=L.de[k];if(s==null)s=k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s}
 
 /* =========================================================
@@ -2785,6 +2862,7 @@ function subscribeLib(){
       if(id.startsWith('lz_')){const dev=id.slice(3);const v=ch.type==='removed'?null:(d.data()||{});if(v)Lib.lz.set(dev,v);else Lib.lz.delete(dev);if(v&&dev===LZT.dev)lzAdopt(v);continue}
       if(id==='qs'){const v=ch.type==='removed'?{}:(d.data()||{});if(ch.type!=='removed'&&(v.rev||0)<(Lib.qs.rev||0))continue;Lib.qs={list:v.list||[],rev:v.rev||0};try{qsPins()}catch(e){}continue}
       if(id==='ab'){const v=ch.type==='removed'?{}:(d.data()||{});if(ch.type!=='removed'&&(v.rev||0)<(Lib.ab.rev||0))continue;Lib.ab={nb:v.nb||{},rev:v.rev||0};continue}
+      if(id==='grades'){const v=ch.type==='removed'?{}:(d.data()||{});if(ch.type!=='removed'&&(v.rev||0)<(Lib.grades.rev||0))continue;Lib.grades={list:v.list||[],skip:v.skip||[],target:v.target==null?null:v.target,rev:v.rev||0};if(!$('#vLib').hidden)renderLib();continue}
       if(id==='spick'){const v=ch.type==='removed'?{}:(d.data()||{});if(ch.type!=='removed'&&(v.rev||0)<(Lib.spk.rev||0))continue;Lib.spk={sheets:v.sheets||[],cur:v.cur||null,rev:v.rev||0};if($('#spk'))spkRender();continue}
       if(id==='lib'){Lib.folders=ch.type==='removed'?[]:((d.data()||{}).folders||[]);continue}
       if(!id.startsWith('nb_'))continue;const nid=id.slice(3);
@@ -5221,6 +5299,12 @@ Object.assign(ICONS,{
    Jedes Update hängt OBEN einen Eintrag an: {v:<Zahl>,d:'JJJJ-MM-TT',items:[{ic,t:{de,en,fr,it},h:{de,en,fr,it}}]}
    t = Titel, h = so benutzt man es. Die Meldung erscheint einmal pro Gerät nach dem Update. */
 const NEWS=[
+ {v:45,d:'2026-12-03',items:[
+  {ic:'grade',t:{de:'Noten und Basisprüfung',en:'Grades and block exams',fr:'Notes et examens en bloc',it:'Voti ed esami a blocchi'},
+   h:{de:'Nach einer eingetragenen Prüfung fragt die Startseite «Wie lief …?»: Note und KP eintippen, fertig. Unter «Noten» auf der Startseite (oder ⌘K) siehst du deinen Schnitt nach KP gewichtet und wie viele KP bestanden sind. Ordne Fächer einem Block zu, etwa der Basisprüfung: Heftli rechnet den Blockschnitt und sagt dir, welchen Schnitt du in den offenen Fächern noch brauchst, um auf 4.00 zu kommen. Mit «Ziel-Ø» geht das auch für deinen eigenen Wunschschnitt. Noten werden auf Viertel gerundet, der Schnitt wird nie aufgerundet.',
+      en:'After an exam you added, the start page asks “How did … go?”: type grade and ECTS, done. Under “Grades” on the start page (or ⌘K) you see your average weighted by ECTS and how many ECTS you have passed. Assign courses to a block, such as the first-year exam (Basisprüfung): Heftli calculates the block average and tells you which average you still need in the open courses to reach 4.00. “Target Ø” does the same for your own goal. Grades are rounded to quarters, the average is never rounded up.',
+      fr:'Après un examen inscrit, la page d’accueil demande « Comment s’est passé … ? » : tape la note et les ECTS, c’est tout. Sous « Notes » sur la page d’accueil (ou ⌘K), tu vois ta moyenne pondérée par ECTS et combien d’ECTS sont réussis. Attribue des matières à un bloc, comme l’examen propédeutique (Basisprüfung) : Heftli calcule la moyenne du bloc et te dit quelle moyenne il te faut encore dans les matières ouvertes pour atteindre 4.00. « Moyenne visée » fait de même pour ton propre objectif. Les notes sont arrondies au quart, la moyenne n’est jamais arrondie vers le haut.',
+      it:'Dopo un esame inserito, la pagina iniziale chiede «Com’è andato …?»: scrivi voto ed ECTS, fatto. Sotto «Voti» nella pagina iniziale (o ⌘K) vedi la tua media ponderata per ECTS e quanti ECTS hai superato. Assegna le materie a un blocco, come l’esame propedeutico (Basisprüfung): Heftli calcola la media del blocco e ti dice quale media ti serve ancora nelle materie aperte per arrivare a 4.00. «Media obiettivo» fa lo stesso per il tuo traguardo. I voti sono arrotondati al quarto, la media non viene mai arrotondata per eccesso.'}}]},
  {v:44,d:'2026-12-03',items:[
   {ic:'ab',t:{de:'Abfragen mit deinen eigenen Notizen',en:'Self-test with your own notes',fr:'Se tester avec tes propres notes',it:'Autoverifica con i tuoi appunti'},
    h:{de:'Öffne ein Heft und wähle im Menü «…» › «Abfragen …» (oder beim Textmarker «Abfragen», ⌘K). «Markierungen»: alles, was du markiert hast, wird zur Lücke. Tippe darauf zum Aufdecken und auf «✗ Nicht gewusst», wenn du es nicht wusstest. Mit der Leertaste geht es zur nächsten Lücke. «Farbe»: schreib Antworten in Rot, hier verschwinden sie wie unter einer roten Folie. «Abdeckblatt»: jedes Tippen deckt die nächste Zeile auf, am Griff lässt es sich ziehen, auf Cornell-Seiten bleibt die Stichwortspalte frei. Heftli merkt sich, was du nicht wusstest: nächstes Mal «nur diese», oder unter «…» als Karteikarten-Stapel lernen, aus Markierungen sogar als Lückentext.',
@@ -9780,6 +9864,114 @@ const _closeEditor44=closeEditor;
 closeEditor=function(...a){abStop();return _closeEditor44.apply(this,a)};
 const _openNb44=openNb;
 openNb=function(...a){if(AB.on)abStop();return _openNb44.apply(this,a)};
+/* ===== Version 45: Noten und Basisprüfung ===== */
+/* Noten nach der Prüfung eintragen (die Startseite fragt nach), Schnitt nach KP gewichtet, Blöcke wie die Basisprüfung mit
+   «Was brauche ich noch?». Doc 'grades' {list:[{id,name,kp,g,blk,ex,at}],skip:[examId],target,rev}. ETH: Noten 1–6 in Vierteln, 4 = bestanden. */
+Object.assign(ICONS,{grade:'<path d="M2.5 9.2L12 5l9.5 4.2L12 13.4z"/><path d="M6.5 11.2v4.3c0 1.4 2.6 3 5.5 3s5.5-1.6 5.5-3v-4.3"/><path d="M21.5 9.2v5.3"/>'});
+Lib.grades={list:[],skip:[],target:null,rev:0};
+const grRef=()=>C.col.doc('grades');
+async function grSave(){const L=Lib.grades;L.rev=(L.rev||0)+1;
+  try{await dbw(()=>grRef().set({list:structuredClone(L.list),skip:(L.skip||[]).slice(-200),target:L.target==null?null:L.target,rev:L.rev}))}catch(e){toast(dbErr(e))}}
+const grQ=g=>{const n=parseFloat(String(g).replace(',','.'));if(!isFinite(n))return null;return Math.min(6,Math.max(1,Math.round(n*4)/4))};
+const grKP=k=>{const n=parseFloat(String(k).replace(',','.'));return isFinite(n)&&n>0?Math.min(60,Math.round(n*2)/2):null};
+const grW=x=>x.kp>0?x.kp:1;
+/* Schnitt auf zwei Stellen abgeschnitten (vorsichtig: 3.996 zeigt 3.99, nicht 4.00) */
+const grT=v=>v==null?null:Math.floor(v*100+1e-6)/100;
+const grF=v=>v==null?'–':grT(v).toFixed(2);
+const grF4=v=>(Math.round(v*4)/4).toFixed(2);
+function grAvg(rows){let s=0,w=0;for(const x of rows){if(x.g==null)continue;s+=x.g*grW(x);w+=grW(x)}return w?s/w:null}
+/* nötiger Schnitt in den offenen Fächern, damit der Gesamtschnitt T erreicht wird (auf Viertel aufgerundet) */
+function grNeed(rows,T){const open=rows.filter(x=>x.g==null);if(!open.length)return null;
+  const all=rows.reduce((a,x)=>a+grW(x),0),kpo=open.reduce((a,x)=>a+grW(x),0),sum=rows.filter(x=>x.g!=null).reduce((a,x)=>a+x.g*grW(x),0);
+  return Math.ceil(((T*all-sum)/kpo)*4-1e-6)/4}
+function grBlocks(list){
+  const m=new Map();for(const x of list){if(!x.blk)continue;if(!m.has(x.blk))m.set(x.blk,[]);m.get(x.blk).push(x)}
+  return [...m].sort((a,b)=>grBlkOrd(a[0]).localeCompare(grBlkOrd(b[0]))).map(([k,rows])=>{const avg=grAvg(rows),open=rows.filter(x=>x.g==null).length;
+    return {k,rows,avg,open,need:grNeed(rows,4),pass:!open&&avg!=null&&grT(avg)>=4,fail:!open&&avg!=null&&grT(avg)<4,kp:rows.reduce((a,x)=>a+(x.kp||0),0)}})}
+function grStats(list){
+  const graded=list.filter(x=>x.g!=null),avg=grAvg(list),bl=grBlocks(list);let passed=0;
+  for(const x of graded)if(!x.blk&&x.g>=4)passed+=x.kp||0;for(const b of bl)if(b.pass)passed+=b.kp;
+  return {avg,graded:graded.length,kp:graded.reduce((a,x)=>a+(x.kp||0),0),passed,bl,noKp:list.some(x=>x.g!=null&&!x.kp)}}
+const grBlkName=k=>k==='BP'?t('grBP'):t('grBlk',{n:String(k).replace(/\D/g,'')||k});
+const grBlkOrd=k=>k==='BP'?'0':k;
+function grNeedTxt(b){if(b.need==null)return '';if(b.need<=1)return t('grSafe');if(b.need>6)return t('grLost');return t('grNeedB',{g:grF4(b.need),n:b.open})}
+
+/* ---- Startseite: Knopf mit Schnitt, Nachfrage nach vergangenen Prüfungen ---- */
+function grAsk(){
+  const L=Lib.grades,have=new Set(L.list.filter(x=>x.ex&&x.g!=null).map(x=>x.ex)),skip=new Set(L.skip||[]);
+  return (Lib.exams||[]).map(x=>({...x,dl:exDays(x.date)})).filter(x=>x.dl!=null&&x.dl<0&&x.dl>=-120&&!have.has(x.id)&&!skip.has(x.id)).sort((a,b)=>b.dl-a.dl)[0]||null;
+}
+function grAskCard(x){
+  const w=document.createElement('div');w.className='grask';const prev=Lib.grades.list.find(r=>r.ex===x.id)||Lib.grades.list.find(r=>(r.name||'').toLowerCase()===(x.name||'').toLowerCase());
+  const ds=new Date(x.date+'T00:00:00').toLocaleDateString(loc(),{weekday:'short',day:'numeric',month:'short'});
+  w.innerHTML=`<span class="gri">${icon('grade')}</span><span class="grt"><b>${esc(t('grAskT',{n:x.name||t('exUnnamed')}))}</b><small>${esc(t('grAskS',{d:ds}))}</small></span>
+    <span class="grin"><input type="text" inputmode="decimal" class="grg" placeholder="${esc(t('grG'))}" aria-label="${esc(t('grG'))}"><input type="text" inputmode="decimal" class="grk" placeholder="${esc(t('grKP'))}" aria-label="${esc(t('grKP'))}" value="${esc(prev&&prev.kp?String(prev.kp):'')}"></span>
+    <button type="button" class="primary gron">${esc(t('grSave1'))}</button><button type="button" class="ghost grlater" title="${esc(t('grLater'))}" aria-label="${esc(t('grLater'))}">${icon('xclose')}</button>`;
+  const go=async()=>{const g=grQ(w.querySelector('.grg').value);if(g==null){w.querySelector('.grg').focus();w.querySelector('.grg').classList.add('bad');return}
+    const kp=grKP(w.querySelector('.grk').value);let r=Lib.grades.list.find(r=>r.ex===x.id);
+    if(!r){r={id:uid(),name:x.name||t('exUnnamed'),kp:null,g:null,blk:'',ex:x.id,at:Date.now()};Lib.grades.list.push(r)}
+    r.g=g;if(kp)r.kp=kp;r.at=Date.now();await grSave();renderLib();
+    const s=grStats(Lib.grades.list);toast(t('grSaved',{g:grF4(g),a:grF(s.avg)}));const tb=$('.toast');
+    if(tb){const b=document.createElement('button');b.type='button';b.className='tact';b.textContent=t('grT');b.onclick=()=>{tb.hidden=true;grDialog()};tb.append(b)}
+    clearTimeout(toastT);toastT=setTimeout(()=>{const tb=$('.toast');if(tb)tb.hidden=true},7000)};
+  w.querySelector('.gron').onclick=go;w.querySelectorAll('input').forEach(i=>i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}});
+  w.querySelector('.grlater').onclick=async()=>{(Lib.grades.skip||(Lib.grades.skip=[])).push(x.id);await grSave();w.remove()};
+  return w;
+}
+const _homeHead45=homeHead;
+homeHead=function(all){const w=_homeHead45(all);const g=w.querySelector('.hgreet');
+  if(g){const s=grStats(Lib.grades.list);const b=document.createElement('button');b.type='button';b.className='ghost xadd gradd';
+    b.innerHTML=icon('grade')+'<span>'+esc(t('grT'))+'</span>'+(s.avg!=null?`<em>Ø ${esc(grF(s.avg))}</em>`:'');b.onclick=()=>grDialog();g.append(b)}
+  const x=grAsk();if(x){const c=grAskCard(x);const after=w.querySelector('.exrow')||w.querySelector('.ttday')||g;if(after)after.after(c);else w.prepend(c)}
+  return w};
+
+/* ---- Dialog ---- */
+async function grDialog(){
+  let list=Lib.grades.list.map(x=>({...x}));let target=Lib.grades.target;
+  const blks=['','BP','B1','B2','B3'];
+  const rowH=(x,i)=>`<div class="grrow${x.g!=null&&x.g<4?' low':''}" data-n="${i}"><input type="text" data-k="name" value="${esc(x.name||'')}" placeholder="${esc(t('grSubj'))}" aria-label="${esc(t('grSubj'))}">
+    <input type="text" inputmode="decimal" data-k="kp" value="${x.kp?esc(String(x.kp)):''}" placeholder="${esc(t('grKP'))}" aria-label="${esc(t('grKP'))}">
+    <input type="text" inputmode="decimal" data-k="g" value="${x.g!=null?esc(x.g.toFixed(2)):''}" placeholder="${esc(t('grOpen'))}" aria-label="${esc(t('grG'))}">
+    <select data-k="blk" aria-label="${esc(t('grBlkL'))}">${blks.map(b=>`<option value="${b}" ${x.blk===b?'selected':''}>${esc(b?grBlkName(b):t('grNoBlk'))}</option>`).join('')}</select>
+    <button type="button" class="ghost" data-del aria-label="${esc(t('del'))}">${icon('trash')}</button></div>`;
+  const sumH=()=>{const s=grStats(list);
+    const scale=v=>v==null?'':`<span class="grsc" aria-hidden="true"><i class="grpass"></i>${v!=null?`<i class="grdot" style="left:${((Math.min(6,Math.max(1,v))-1)/5*100).toFixed(1)}%"></i>`:''}</span>`;
+    let h=`<div class="grbig"><b>${esc(grF(s.avg))}</b><span><small>${esc(t('grAvgL'))}</small><small>${esc(t('grKpL',{k:s.kp,p:s.passed}))}</small></span>${scale(s.avg)}</div>`;
+    for(const b of s.bl){const st=b.pass?'ok':b.fail?'bad':'open';
+      h+=`<div class="grblk ${st}"><span class="grbn">${esc(grBlkName(b.k))}<small>${esc(t('grBlkKp',{k:b.kp,n:b.rows.length}))}</small></span>${scale(b.avg)}<b>${esc(grF(b.avg))}</b><small class="grst">${esc(b.pass?t('grPass'):b.fail?t('grFail'):grNeedTxt(b))}</small></div>`}
+    if(target){const nd=grNeed(list,target);h+=`<p class="grtg small">${esc(nd==null?t('grTgDone',{a:grF(s.avg),t:target.toFixed(2)}):nd<=1?t('grTgSafe',{t:target.toFixed(2)}):nd>6?t('grTgLost',{t:target.toFixed(2)}):t('grTgNeed',{t:target.toFixed(2),g:grF4(nd)}))}</p>`}
+    if(s.noKp)h+=`<p class="small muted grwarn">${esc(t('grNoKp'))}</p>`;
+    return h};
+  const exams=(Lib.exams||[]).filter(x=>!list.some(r=>r.ex===x.id));
+  const f=await dialog(`<h2 class="fxh">${icon('grade')}<span>${esc(t('grT'))}</span></h2><div class="grsum" aria-live="polite"></div>
+    <div class="grhead" aria-hidden="true"><span>${esc(t('grSubj'))}</span><span>${esc(t('grKP'))}</span><span>${esc(t('grG'))}</span><span>${esc(t('grBlkL'))}</span><span></span></div><div class="grlist"></div>
+    <div class="row grbtns"><button type="button" id="grAdd">${icon('plus')}<span>${esc(t('grAdd'))}</span></button>${exams.length?`<button type="button" class="ghost" id="grEx">${icon('cal')}<span>${esc(t('grFromEx',{n:exams.length}))}</span></button>`:''}
+    <label class="grtgl"><span>${esc(t('grTarget'))}</span><input type="text" inputmode="decimal" id="grTg" value="${target?esc(target.toFixed(2)):''}" placeholder="–"></label></div>
+    <p class="small muted grhint">${esc(t('grHint'))}</p>`,{okLabel:t('save'),onOpen:f=>{
+      f.classList.add('grdlg');const box=f.querySelector('.grlist'),sum=f.querySelector('.grsum');
+      const upd=()=>{sum.innerHTML=sumH();box.querySelectorAll('.grrow').forEach(r=>{const x=list[+r.dataset.n];r.classList.toggle('low',x&&x.g!=null&&x.g<4)})};
+      const paint=()=>{box.innerHTML=list.map(rowH).join('')||`<p class="small muted" style="margin:0">${esc(t('grNone'))}</p>`;
+        box.querySelectorAll('.grrow').forEach(r=>{const i=+r.dataset.n;
+          r.querySelectorAll('[data-k]').forEach(inp=>{const k=inp.dataset.k;
+            inp.oninput=()=>{if(k==='name')list[i].name=inp.value;else if(k==='kp')list[i].kp=grKP(inp.value);else if(k==='g')list[i].g=inp.value.trim()?grQ(inp.value):null;else list[i].blk=inp.value;upd()};
+            if(k==='g')inp.onblur=()=>{inp.value=list[i].g!=null?list[i].g.toFixed(2):''};
+            if(k==='blk')inp.onchange=inp.oninput});
+          r.querySelector('[data-del]').onclick=()=>{list.splice(i,1);paint()}});
+        upd()};
+      paint();
+      f.querySelector('#grAdd').onclick=()=>{list.push({id:uid(),name:'',kp:null,g:null,blk:list.length&&list[list.length-1].blk||'',ex:null,at:Date.now()});paint();const ins=box.querySelectorAll('.grrow input[data-k="name"]');ins[ins.length-1]?.focus()};
+      f.querySelector('#grEx')?.addEventListener('click',e=>{for(const x of exams)if(!list.some(r=>r.ex===x.id))list.push({id:uid(),name:x.name||t('exUnnamed'),kp:null,g:null,blk:'',ex:x.id,at:Date.now()});e.currentTarget.remove();paint()});
+      const tg=f.querySelector('#grTg');tg.oninput=()=>{const v=parseFloat(tg.value.replace(',','.'));target=isFinite(v)&&v>=1&&v<=6?Math.round(v*100)/100:null;upd()};
+      if(!list.length)f.querySelector('#grAdd').click();
+      /* bestehende Liste: nicht das erste Feld fokussieren, sonst springt auf dem iPad die Tastatur auf */
+      else{const q=f.querySelector.bind(f);f.querySelector=s=>/^input(:not|\[type=text\])/.test(s)?null:q(s);queueMicrotask(()=>{delete f.querySelector})}
+    }});
+  if(!f)return;
+  Lib.grades.list=list.filter(x=>(x.name||'').trim()||x.g!=null).map(x=>({id:x.id||uid(),name:(x.name||'').trim()||t('exUnnamed'),kp:x.kp||null,g:x.g,blk:x.blk||'',ex:x.ex||null,at:x.at||Date.now()}));
+  Lib.grades.target=target||null;await grSave();renderLib();
+}
+const _ckCommands45=ckCommands;
+ckCommands=function(){const c=_ckCommands45();c.push({g:'cmd',ic:'grade',label:t('grT'),fn:()=>grDialog(),kw:'noten note notenschnitt schnitt durchschnitt basisprüfung block kp ects kreditpunkte gpa grades grade average notes moyenne voti media',b:1});return c};
 (async()=>{
   applyTheme();applyI18n();renderLib();nightApply();holoBoot();
   await initCloud();
